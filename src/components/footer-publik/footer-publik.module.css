@@ -1,0 +1,137 @@
+.footer-publik {
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  border-top: 1px solid var(--border-dark);
+}
+
+.wadah-dalam {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--section-gap-mobile) var(--container-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.blok-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.nama-perusahaan {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--base-white);
+}
+
+.daftar-kontak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.tautan-kontak {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rds-ocean-700);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.tautan-kontak:hover {
+  text-decoration: underline;
+}
+
+.tautan-kontak:focus-visible,
+.tautan-footer:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.grid-kolom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.judul-kolom {
+  margin-bottom: 8px;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rds-ocean-700);
+}
+
+.daftar-tautan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tautan-footer {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--base-white);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.tautan-footer:hover {
+  color: var(--rds-ocean-700);
+  text-decoration: underline;
+}
+
+.catatan-bawah {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--base-white);
+  opacity: 0.9;
+}
+
+@media (min-width: 640px) {
+  .wadah-dalam {
+    padding: var(--section-gap-mobile) var(--container-padding-desktop);
+  }
+
+  .grid-kolom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wadah-dalam {
+    padding: var(--section-gap-desktop) var(--container-padding-desktop);
+  }
+
+  .grid-kolom {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

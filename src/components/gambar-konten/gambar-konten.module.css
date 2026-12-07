@@ -1,0 +1,181 @@
+.wadah {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-specular);
+  box-shadow: var(--shadow-specular-inset);
+  background: var(--rds-teal-100);
+}
+
+.rasio-poster {
+  aspect-ratio: 3 / 4;
+}
+
+.rasio-kartu {
+  aspect-ratio: 16 / 10;
+}
+
+.rasio-persegi {
+  aspect-ratio: 1 / 1;
+}
+
+.media-gambar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  color: var(--base-white);
+  overflow: hidden;
+}
+
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent 34%,
+      rgba(0, 171, 199, 0.35) 34.4%,
+      transparent 34.8%
+    ),
+    linear-gradient(
+      135deg,
+      transparent 62%,
+      rgba(173, 246, 255, 0.25) 62.4%,
+      transparent 62.8%
+    );
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(0, 171, 199, 0.25), transparent 55%),
+    linear-gradient(to top, rgba(10, 27, 30, 0.85), transparent 60%);
+}
+
+.kategori-ott {
+  background: linear-gradient(
+    135deg,
+    var(--rds-primary-25) 0%,
+    var(--rds-primary-200) 55%,
+    var(--rds-teal-100) 100%
+  );
+}
+
+.kategori-channel {
+  background: linear-gradient(
+    135deg,
+    var(--rds-teal-100) 0%,
+    var(--rds-ocean-100) 60%,
+    var(--rds-teal-25) 100%
+  );
+}
+
+.kategori-artikel {
+  background: linear-gradient(
+    135deg,
+    var(--rds-primary-200) 0%,
+    var(--rds-primary-25) 50%,
+    var(--rds-teal-100) 100%
+  );
+}
+
+.kategori-promo {
+  background: linear-gradient(
+    135deg,
+    var(--rds-primary-25) 0%,
+    var(--rds-ocean-100) 55%,
+    var(--rds-teal-100) 100%
+  );
+}
+
+.kategori-testimoni {
+  background: linear-gradient(
+    135deg,
+    var(--rds-teal-100) 0%,
+    var(--rds-primary-50) 60%,
+    var(--rds-primary-25) 100%
+  );
+}
+
+.kepala-poster {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.inisial-besar {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
+  color: var(--base-white);
+}
+
+.nomor-channel {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--rds-ocean-700);
+}
+
+.konten-bawah {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-kategori {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rds-ocean-700);
+}
+
+.judul-poster {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-white);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sublabel-poster {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--base-white);
+  opacity: 0.9;
+}

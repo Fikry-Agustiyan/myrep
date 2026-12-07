@@ -1,0 +1,282 @@
+.kartu-paket {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  border-radius: var(--radius-xl);
+  padding: var(--card-padding);
+  gap: var(--card-gap);
+  background: var(--base-white);
+  color: var(--base-ink);
+  border: 1px solid var(--border-light);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.kartu-unggulan {
+  border: 2px solid var(--rds-primary-200);
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .kartu-paket:hover {
+    transform: translateY(-4px);
+    border-color: var(--rds-primary-300);
+  }
+}
+
+.lencana-unggulan {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.kepala-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sublabel-kategori {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rds-primary-200);
+}
+
+.nama-paket {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.baris-kecepatan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nilai-kecepatan {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+}
+
+.pill-booster {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--rds-teal-100);
+  color: var(--rds-ocean-700);
+  font-family: var(--font-sora), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.blok-harga {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.baris-harga {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nilai-harga {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+}
+
+.periode-harga {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--placeholder);
+}
+
+.keterangan-harga {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.teks-hubungi-sales {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--rds-primary-200);
+}
+
+.daftar-benefit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--base-ink);
+}
+
+.ikon-centang {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--success-100);
+}
+
+.catatan-publik {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-light-muted);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--base-ink);
+}
+
+.blok-aksi {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tombol-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-primary:hover {
+  background: var(--rds-primary-300);
+}
+
+.tombol-primary:active {
+  transform: scale(0.97);
+}
+
+.tombol-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-outline:hover {
+  background: var(--surface-light-muted);
+}
+
+.tombol-outline:active {
+  transform: scale(0.97);
+}
+
+.tombol-bandingkan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-bandingkan-aktif {
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  border-color: var(--rds-teal-100);
+}
+
+.tautan-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rds-primary-200);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.tautan-detail:hover {
+  text-decoration: underline;
+}
+
+.tombol-primary:focus-visible,
+.tombol-outline:focus-visible,
+.tombol-bandingkan:focus-visible,
+.tautan-detail:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}

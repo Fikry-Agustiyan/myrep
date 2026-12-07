@@ -1,0 +1,130 @@
+.section-faq {
+  background: var(--rds-teal-25);
+  color: var(--base-white);
+  padding: var(--section-gap-mobile) 0;
+}
+
+.wadah-section {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-title-gap);
+}
+
+.kepala-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.judul-section {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-white);
+}
+
+.tautan-semua {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--rds-teal-300);
+  border: 1px solid var(--border-dark);
+  color: var(--rds-ocean-700);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tautan-semua:hover {
+  background: var(--rds-primary-100);
+  color: var(--base-white);
+}
+
+.daftar-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-faq {
+  background: var(--rds-teal-300);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tombol-pertanyaan {
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--base-white);
+  font-family: var(--font-sora), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.tombol-pertanyaan:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tombol-pertanyaan:focus-visible,
+.tautan-semua:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.ikon-plus {
+  flex-shrink: 0;
+  color: var(--rds-ocean-700);
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.ikon-plus-terbuka {
+  transform: rotate(45deg);
+}
+
+.panel-jawaban {
+  padding: 24px;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--base-white);
+}
+
+@media (min-width: 640px) {
+  .wadah-section {
+    padding: 0 var(--container-padding-desktop);
+  }
+
+  .judul-section {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-faq {
+    padding: var(--section-gap-desktop) 0;
+  }
+}

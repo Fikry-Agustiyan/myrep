@@ -1,0 +1,26 @@
+import { FooterPublik } from "@/components/footer-publik/footer-publik";
+import { HeaderPublik } from "@/components/header-publik/header-publik";
+import { StickyCtaMobile } from "@/components/sticky-cta-mobile/sticky-cta-mobile";
+
+export default function LayoutPublik({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <>
+      <a
+        href="#konten-utama"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-md focus:bg-rds-primary-200 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-base-white"
+      >
+        Lewati ke konten utama
+      </a>
+      <HeaderPublik />
+      <main id="konten-utama" className="flex-1">
+        {children}
+      </main>
+      <FooterPublik />
+      <StickyCtaMobile />
+    </>
+  );
+}

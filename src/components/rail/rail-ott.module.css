@@ -52,7 +52,8 @@
 }
 
 .tautan-lihat-semua:focus-visible,
-.tombol-panah:focus-visible {
+.tombol-panah:focus-visible,
+.daftar-rail:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
 }

@@ -7,6 +7,7 @@ import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import type {
   HasilCakupanLokasi,
   KontakSalesPublik,
+  PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
 import {
   KODE_ERROR,
@@ -30,6 +31,51 @@ const PINTASAN_LAYANAN = [
   { label: "Speed Test", href: "/speed-test" },
   { label: "Pengaduan 24/7", href: "/pengaduan" },
 ];
+
+function pilihPaketPratinjauHero(hasil: HasilCakupanLokasi): PaketPublik[] {
+  if (hasil.status !== "terjangkau") {
+    return hasil.daftarPaket;
+  }
+
+  const dipilih: PaketPublik[] = [];
+  const sudahId = new Set<string>();
+
+  const tambahPaket = (item: PaketPublik) => {
+    if (sudahId.has(item.id) || dipilih.length >= 8) {
+      return false;
+    }
+    sudahId.add(item.id);
+    dipilih.push(item);
+    return true;
+  };
+
+  let hitungInternetOnly = 0;
+  for (const item of hasil.daftarPaket) {
+    if (item.kategori === "internet_only" && hitungInternetOnly < 6) {
+      if (tambahPaket(item)) {
+        hitungInternetOnly += 1;
+      }
+    }
+  }
+
+  let hitungAir = 0;
+  for (const item of hasil.daftarPaket) {
+    if (item.kategori === "myrepublic_air" && hitungAir < 2) {
+      if (tambahPaket(item)) {
+        hitungAir += 1;
+      }
+    }
+  }
+
+  for (const item of hasil.daftarPaket) {
+    if (dipilih.length >= 8) {
+      break;
+    }
+    tambahPaket(item);
+  }
+
+  return dipilih;
+}
 
 export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
   const [lokasi, setLokasi] = useState("");
@@ -77,6 +123,8 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
     setLokasi(namaKota);
     void jalankanPencarian(namaKota);
   }
+
+  const paketDitampilkan = hasil ? pilihPaketPratinjauHero(hasil) : [];
 
   return (
     <section aria-labelledby="judul-hero-utama" className={styles["hero"]}>
@@ -185,6 +233,20 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
                 </p>
               )}
 
+              {hasil.status === "terjangkau" && hasil.daftarPaket.length > 0 ? (
+                <>
+                  <p className={styles["subteks-status"]}>
+                    Tersedia {hasil.daftarPaket.length} paket di lokasi Anda (menampilkan{" "}
+                    {paketDitampilkan.length} paket pilihan).
+                  </p>
+                  {hasil.daftarPaket.length > paketDitampilkan.length ? (
+                    <Link href="/paket" className={styles["tombol-hubungi-sales"]}>
+                      Lihat Semua Paket
+                    </Link>
+                  ) : null}
+                </>
+              ) : null}
+
               {hasil.status === "belum_terjangkau_air" ||
               hasil.status === "belum_terjangkau" ||
               hasil.status === "tidak_ditemukan" ? (
@@ -199,9 +261,9 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
 
             {(hasil.status === "terjangkau" ||
               hasil.status === "belum_terjangkau_air") &&
-            hasil.daftarPaket.length > 0 ? (
+            paketDitampilkan.length > 0 ? (
               <div className={styles["grid-hasil-paket"]}>
-                {hasil.daftarPaket.map((paket) => (
+                {paketDitampilkan.map((paket) => (
                   <KartuPaket
                     key={paket.id}
                     paket={paket}

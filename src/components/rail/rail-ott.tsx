@@ -50,6 +50,7 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
 
           <div
             ref={railRef}
+            tabIndex={0}
             className={styles["daftar-rail"]}
             role="region"
             aria-label="Daftar platform streaming OTT"

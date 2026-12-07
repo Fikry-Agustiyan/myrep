@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import {
   addonOtt,
   addonPerangkat,
@@ -86,7 +86,11 @@ export async function ambilPaketTerbit(kategori?: KategoriPaket): Promise<PaketP
     .select(kolomPaketPublik)
     .from(paket)
     .where(kondisi)
-    .orderBy(asc(paket.kecepatanMbps), asc(paket.hargaBulananIdr));
+    .orderBy(
+      sql`${paket.hargaBulananIdr} IS NULL ASC`,
+      asc(paket.kecepatanMbps),
+      asc(paket.hargaBulananIdr)
+    );
 }
 
 export async function ambilPaketBySlug(slug: string): Promise<PaketPublik | null> {

@@ -51,3 +51,7 @@ body {
   color: var(--base-ink);
   font-family: var(--font-sans), sans-serif;
 }
+
+[id] {
+  scroll-margin-top: var(--scroll-margin-header);
+}

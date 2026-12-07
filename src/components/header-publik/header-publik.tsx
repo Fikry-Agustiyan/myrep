@@ -47,88 +47,90 @@ export function HeaderPublik() {
   }, []);
 
   return (
-    <header className={styles["navbar"]}>
-      <div className={styles["wadah-dalam"]}>
-        <Link href="/" className={styles["tautan-logo"]}>
-          <LogoMyRepublic />
-        </Link>
-
-        <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
-          <Link href="/paket?segmen=residensial" className={styles["tautan-nav"]}>
-            Residensial
-          </Link>
-          <Link href="/paket?segmen=apartemen" className={styles["tautan-nav"]}>
-            Apartemen
-          </Link>
-          <Link href="/bisnis" className={styles["tautan-nav"]}>
-            Bisnis
+    <>
+      <header className={styles["navbar"]}>
+        <div className={styles["wadah-dalam"]}>
+          <Link href="/" className={styles["tautan-logo"]}>
+            <LogoMyRepublic />
           </Link>
 
-          <div ref={dropdownRef} className={styles["wadah-dropdown"]}>
-            <button
-              type="button"
-              className={styles["tombol-dropdown"]}
-              aria-expanded={dropdownTerbuka}
-              aria-controls="menu-dropdown-paket"
-              onClick={() => setDropdownTerbuka((sebelum) => !sebelum)}
-            >
-              <span>Paket</span>
-              <ChevronDown
-                size={16}
-                aria-hidden="true"
-                className={`${styles["ikon-panah"]} ${
-                  dropdownTerbuka ? styles["ikon-panah-terbuka"] : ""
-                }`}
-              />
-            </button>
-            {dropdownTerbuka ? (
-              <div id="menu-dropdown-paket" className={styles["panel-dropdown"]}>
-                {TAUTAN_DROPDOWN_PAKET.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={styles["item-dropdown"]}
-                    onClick={() => setDropdownTerbuka(false)}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
+            <Link href="/paket?segmen=residensial" className={styles["tautan-nav"]}>
+              Residensial
+            </Link>
+            <Link href="/paket?segmen=apartemen" className={styles["tautan-nav"]}>
+              Apartemen
+            </Link>
+            <Link href="/bisnis" className={styles["tautan-nav"]}>
+              Bisnis
+            </Link>
 
-          <Link href="/promo" className={styles["tautan-nav"]}>
-            Promo
-          </Link>
-          <Link href="/berita" className={styles["tautan-nav"]}>
-            Berita
-          </Link>
-          <Link href="/tentang-kami" className={styles["tautan-nav"]}>
-            Tentang Kami
-          </Link>
-          <Link href="/cek-lokasi" className={styles["tautan-nav"]}>
-            Cek Lokasi
-          </Link>
-          <Link href="/daftar" className={styles["tombol-cta"]}>
-            Langganan Sekarang
-          </Link>
-        </nav>
+            <div ref={dropdownRef} className={styles["wadah-dropdown"]}>
+              <button
+                type="button"
+                className={styles["tombol-dropdown"]}
+                aria-expanded={dropdownTerbuka}
+                aria-controls="menu-dropdown-paket"
+                onClick={() => setDropdownTerbuka((sebelum) => !sebelum)}
+              >
+                <span>Paket</span>
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={`${styles["ikon-panah"]} ${
+                    dropdownTerbuka ? styles["ikon-panah-terbuka"] : ""
+                  }`}
+                />
+              </button>
+              {dropdownTerbuka ? (
+                <div id="menu-dropdown-paket" className={styles["panel-dropdown"]}>
+                  {TAUTAN_DROPDOWN_PAKET.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={styles["item-dropdown"]}
+                      onClick={() => setDropdownTerbuka(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
 
-        <button
-          type="button"
-          className={styles["tombol-hamburger"]}
-          aria-expanded={drawerTerbuka}
-          aria-controls="drawer-navigasi-publik"
-          aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
-        >
-          {drawerTerbuka ? (
-            <X size={24} aria-hidden="true" />
-          ) : (
-            <Menu size={24} aria-hidden="true" />
-          )}
-        </button>
-      </div>
+            <Link href="/promo" className={styles["tautan-nav"]}>
+              Promo
+            </Link>
+            <Link href="/berita" className={styles["tautan-nav"]}>
+              Berita
+            </Link>
+            <Link href="/tentang-kami" className={styles["tautan-nav"]}>
+              Tentang Kami
+            </Link>
+            <Link href="/cek-lokasi" className={styles["tautan-nav"]}>
+              Cek Lokasi
+            </Link>
+            <Link href="/daftar" className={styles["tombol-cta"]}>
+              Langganan Sekarang
+            </Link>
+          </nav>
+
+          <button
+            type="button"
+            className={styles["tombol-hamburger"]}
+            aria-expanded={drawerTerbuka}
+            aria-controls="drawer-navigasi-publik"
+            aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
+            onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
+          >
+            {drawerTerbuka ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </header>
 
       {drawerTerbuka ? (
         <nav
@@ -210,6 +212,6 @@ export function HeaderPublik() {
           </Link>
         </nav>
       ) : null}
-    </header>
+    </>
   );
 }

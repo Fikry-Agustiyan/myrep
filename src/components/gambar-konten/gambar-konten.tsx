@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { isUrlGambarLangsungValid } from "@/lib/validasi/url-dan-formulir";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -28,15 +29,6 @@ function cekUrlSupabaseMedia(rawUrl: string): boolean {
       target.hostname === sumber.hostname &&
       target.pathname.startsWith("/storage/v1/object/public/media/")
     );
-  } catch {
-    return false;
-  }
-}
-
-function cekUrlHttps(rawUrl: string): boolean {
-  try {
-    const target = new URL(rawUrl);
-    return target.protocol === "https:";
   } catch {
     return false;
   }
@@ -70,7 +62,7 @@ export function GambarKonten({
   const pakaiSupabaseImage =
     gambarUrl !== null && !gagalMuat && cekUrlSupabaseMedia(gambarUrl);
   const pakaiGambarEksternal =
-    gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && cekUrlHttps(gambarUrl);
+    gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && isUrlGambarLangsungValid(gambarUrl);
 
   useEffect(() => {
     const elemen = imgRef.current;

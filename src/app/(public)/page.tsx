@@ -118,8 +118,7 @@ export default async function BerandaPage() {
                   alt={item.nama}
                   judul={item.nama}
                   kategori="promo"
-                  labelKategori={item.periode}
-                  sublabel={item.catatanPublik ?? undefined}
+                  labelKategori="Promo"
                   rasio="kartu"
                 />
 

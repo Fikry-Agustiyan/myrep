@@ -1,0 +1,20 @@
+name: Pemeliharaan Supabase
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.x"
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/keep-alive.ts
+        env:
+          DATABASE_URL_MIGRASI: ${{ secrets.DATABASE_URL_MIGRASI }}

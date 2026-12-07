@@ -1,26 +1,53 @@
+@import "../styles/tokens.css";
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-rds-primary-25: var(--rds-primary-25);
+  --color-rds-primary-50: var(--rds-primary-50);
+  --color-rds-primary-100: var(--rds-primary-100);
+  --color-rds-primary-200: var(--rds-primary-200);
+  --color-rds-primary-300: var(--rds-primary-300);
+  --color-rds-primary-400: var(--rds-primary-400);
+  --color-rds-primary-500: var(--rds-primary-500);
+  --color-rds-ocean-50: var(--rds-ocean-50);
+  --color-rds-ocean-100: var(--rds-ocean-100);
+  --color-rds-ocean-200: var(--rds-ocean-200);
+  --color-rds-ocean-300: var(--rds-ocean-300);
+  --color-rds-ocean-400: var(--rds-ocean-400);
+  --color-rds-ocean-500: var(--rds-ocean-500);
+  --color-rds-ocean-600: var(--rds-ocean-600);
+  --color-rds-ocean-700: var(--rds-ocean-700);
+  --color-rds-teal-25: var(--rds-teal-25);
+  --color-rds-teal-100: var(--rds-teal-100);
+  --color-rds-teal-300: var(--rds-teal-300);
+  --color-base-ink: var(--base-ink);
+  --color-base-white: var(--base-white);
+  --color-base-black: var(--base-black);
+  --color-surface-light-muted: var(--surface-light-muted);
+  --color-error-500: var(--error-500);
+  --color-error-700: var(--error-700);
+  --color-success-25: var(--success-25);
+  --color-success-100: var(--success-100);
+  --color-success-500: var(--success-500);
+  --color-success-700: var(--success-700);
+  --color-warning-25: var(--warning-25);
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-500: var(--warning-500);
+  --color-warning-700: var(--warning-700);
+  --color-border-dark: var(--border-dark);
+  --color-border-specular: var(--border-specular);
+  --color-border-light: var(--border-light);
+  --color-border-input: var(--border-input);
+  --color-placeholder: var(--placeholder);
+  --color-focus-ring-dark: var(--focus-ring-dark);
+  --color-focus-ring-light: var(--focus-ring-light);
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-sans), sans-serif;
 }

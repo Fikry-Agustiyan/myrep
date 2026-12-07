@@ -1,0 +1,3664 @@
+{
+  "meta": {
+    "proyek": "myrepublic-indonesia",
+    "sumber_utama": "https://www.myrepublic.co.id/ (homepage render, browser bawaan Muse, 7 Des 2026 17.28-17.32 WIB) dan https://www.myrepublic.co.id/promo/gaspol-11-11-gratis-speed-booster (hasil pencarian myrepublic.co.id)",
+    "sumber_tambahan": "https://www.myrepublic.co.id/air, https://www.myrepublic.co.id/about, https://www.myrepublic.co.id/promo (hasil pencarian myrepublic.co.id, 7 Des 2026); https://www.myrepublic.co.id/channel-ott; https://forbusiness.myrepublic.co.id/; https://www.myrepublic.co.id/package?tab=1 (sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB)",
+    "mata_uang": "IDR",
+    "ppn": "Harga paket Fiber di homepage tertulis belum termasuk PPN 11%, kecuali disebutkan lain. Harga total contoh: Rp250.000 x 1,11 = Rp277.500.",
+    "tanggal_ekstraksi": "2026-12-07",
+    "catatan_kejujuran": "Tidak ada Lorem Ipsum dan tidak ada harga yang dikarang. Harga yang tidak tampil di homepage dicatat harga_idr null dan dijelaskan di catatan. Paket Business tidak ada di homepage; harganya di bawah ini berasal dari listing publik sekunder (kiosbank.id dan sites.google.com/view/wifimyrepublicid) dan ditandai sumber sekunder, perlu verifikasi ulang ke sales MyRepublic sebelum dipakai sebagai harga resmi.",
+    "tanggal_revisi": "2026-12-07",
+    "revisi": "Patch Final wa.me + kontak_sales (7 Des 2026): seluruh kirim data/beli/tanya/pengaduan langsung ke wa.me via tabel kontak_sales (1 nomor aktif); skema 16 tabel, 15 tabel di-seed, 33 rute; gambar CMS dual mode (upload file atau link langsung). Lihat SELF-AUDIT-LOG.md.",
+    "catatan_bisnis_resmi": "Halaman bisnis resmi https://forbusiness.myrepublic.co.id/ TIDAK menampilkan daftar paket bisnis sama sekali, hanya pengumuman MyRepublic for Business kini telah terintegrasi dengan Moratelindo dan tombol Jelajahi Moratelindo. Karena itu 6 paket Business di seed-data tetap berstatus sumber_sekunder true dan wajib berlabel verifikasi ulang.",
+    "gambar_url_sumber": "Seluruh gambar_url konten bernilai null di seed-data; seluruh aset gambar konten diunggah dan dikelola melalui Admin CMS (Supabase Storage bucket media). Kartu tanpa gambar memakai Bespoke Editorial Poster Card otomatis.",
+    "pemetaan_tabel": {
+      "paket": "paket",
+      "addon_perangkat": "addon_perangkat",
+      "addon_ott": "addon_ott",
+      "promo": "promo",
+      "channel_ott": "channel_ott",
+      "channel_tv": "channel_tv",
+      "artikel_dan_berita": "artikel",
+      "faq": "faq",
+      "cabang": "cabang",
+      "testimoni": "testimoni",
+      "area_jangkauan.provinsi": "provinsi",
+      "area_jangkauan.kota_utama": "area_kota",
+      "area_kecamatan": "area_kecamatan",
+      "area_jangkauan.statistik": "statistik_area",
+      "kontak_sales": "kontak_sales"
+    },
+    "catatan_provinsi": "API ProvinceList MyRepublic mengembalikan 34 provinsi (7 Des 2026). Jumlah itu belum mencakup 4 provinsi pemekaran Papua, sehingga total provinsi Indonesia saat ini 38 provinsi; 4 provinsi pemekaran belum ada di data MyRepublic dan tidak dikarang di sini.",
+    "kunci_tidak_di_seed": [
+      "about",
+      "channel_dan_ott",
+      "channel_ott_statistik",
+      "api_publik_yang_teramati",
+      "faq_topik",
+      "data_tidak_ditemukan",
+      "addon_ott_catatan"
+    ]
+  },
+  "paket": [
+    {
+      "slug": "velo-internet-only",
+      "nama": "Velo",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 350,
+      "harga_bulanan_idr": 250000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "DL & UL 1:1"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Promo pelanggan baru 1-31 Okt 2026. Speed upgrade gratis 150 ke 300 Mbps 6 bulan. Catatan selisih booster (AUD-10): kartu tab Internet Only menampilkan 150 ke 350 Mbps, sedangkan S&K promo GASPOL menampilkan 150 ke 300 Mbps selama 6 bulan. Kedua angka dicatat apa adanya dari sumber yang berbeda di situs yang sama; seed ini memakai angka kartu tab (350) sebagai kecepatan_booster_mbps.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "nexus-internet-only",
+      "nama": "Nexus",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 450,
+      "harga_bulanan_idr": 300000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "DL & UL 1:1"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Speed upgrade gratis 300 ke 400 Mbps 6 bulan. Catatan selisih booster (AUD-10): kartu tab Internet Only menampilkan 300 ke 450 Mbps, sedangkan S&K promo GASPOL menampilkan 300 ke 400 Mbps selama 6 bulan. Seed ini memakai angka kartu tab (450) sebagai kecepatan_booster_mbps.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "prime-internet-only",
+      "nama": "Prime",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": 600,
+      "harga_bulanan_idr": 500000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "DL & UL 1:1 up to 500 Mbps"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "wonder-internet-only",
+      "nama": "Wonder",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 650000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "DL & UL 1:1 up to 750 Mbps"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Hanya di area tertentu.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "ultra-internet-only",
+      "nama": "Ultra",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 850000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "DL & UL 1:1 up to 1 Gbps"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Hanya di area tertentu.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "neo-internet-only",
+      "nama": "Neo",
+      "kategori": "internet_only",
+      "kecepatan_mbps": 100,
+      "kecepatan_booster_mbps": 200,
+      "harga_bulanan_idr": null,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000"
+      ],
+      "sumber": "S&K promo GASPOL di myrepublic.co.id",
+      "catatan": "Nama dan speed booster tercatat di S&K promo, harga Neo tidak tampil di homepage 7 Des 2026, jadi harga_idr null.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "velo-internet-streaming",
+      "nama": "Velo",
+      "kategori": "internet_streaming",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 300,
+      "harga_bulanan_idr": 315000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE WeTV",
+        "FREE Vision+"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026, sub-tab Star Movie",
+      "catatan": "Promo pelanggan baru 1-30 Sep 2026. Sub-tab Planet Movie, Rocket Sports, Galaxy Ultimate tidak dicatat harganya satu per satu di observasi browser. Catatan selisih booster (AUD-10): kartu tab Internet + Streaming (sub-tab Star Movie) menampilkan 150 ke 300 Mbps, berbeda dengan tab Internet Only yang menampilkan 150 ke 350 Mbps. Seed ini memakai angka tab Streaming (300). Sub-tab: Star Movie.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sub_tab": "Star Movie",
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum"
+      ]
+    },
+    {
+      "slug": "nexus-internet-streaming",
+      "nama": "Nexus",
+      "kategori": "internet_streaming",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 400,
+      "harga_bulanan_idr": 365000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE WeTV",
+        "FREE Vision+"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Catatan selisih booster (AUD-10): kartu tab Internet + Streaming menampilkan 300 ke 400 Mbps, berbeda dengan tab Internet Only yang menampilkan 300 ke 450 Mbps. Seed ini memakai angka tab Streaming (400). Sub-tab: Star Movie.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sub_tab": "Star Movie",
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum"
+      ]
+    },
+    {
+      "slug": "prime-internet-streaming",
+      "nama": "Prime",
+      "kategori": "internet_streaming",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 565000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE WeTV",
+        "FREE Vision+"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Sub-tab: Star Movie.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sub_tab": "Star Movie",
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum"
+      ]
+    },
+    {
+      "slug": "wonder-internet-streaming",
+      "nama": "Wonder",
+      "kategori": "internet_streaming",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 715000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE WeTV",
+        "FREE Vision+"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Hanya di area tertentu. Sub-tab: Star Movie.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sub_tab": "Star Movie",
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum"
+      ]
+    },
+    {
+      "slug": "ultra-internet-streaming",
+      "nama": "Ultra",
+      "kategori": "internet_streaming",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 915000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE WeTV",
+        "FREE Vision+"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Hanya di area tertentu. Sub-tab: Star Movie.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sub_tab": "Star Movie",
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum"
+      ]
+    },
+    {
+      "slug": "mygamer-silver",
+      "nama": "Silver",
+      "kategori": "mygamer",
+      "kecepatan_mbps": 250,
+      "kecepatan_booster_mbps": 350,
+      "harga_bulanan_idr": 400000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "Vidio Lite FREE",
+        "IP Public Static",
+        "Ultra-Low Latency",
+        "No FUP"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026, tab Internet MyGamer",
+      "catatan": "Speed upgrade 250 ke 350 Mbps 3 bulan di S&K.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "ip-public-static"
+      ]
+    },
+    {
+      "slug": "mygamer-gold",
+      "nama": "Gold",
+      "kategori": "mygamer",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 550000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "Vidio Lite FREE",
+        "IP Public Static",
+        "Ultra-Low Latency",
+        "No FUP"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "ip-public-static"
+      ]
+    },
+    {
+      "slug": "mygamer-diamond",
+      "nama": "Diamond",
+      "kategori": "mygamer",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 700000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "Vidio Platinum FREE",
+        "IP Public Static",
+        "Ultra-Low Latency",
+        "No FUP",
+        "DL & UL 1:1 up to 500 Mbps"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Catatan selisih (AUD-10): kartu Diamond 750 Mbps menampilkan benefit DL & UL 1:1 up to 500 Mbps, bukan up to 750 Mbps. Angka 500 Mbps dicatat apa adanya dari kartu paket di homepage, bukan dikoreksi menjadi 750.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "ip-public-static"
+      ]
+    },
+    {
+      "slug": "mygamer-platinum",
+      "nama": "Platinum",
+      "kategori": "mygamer",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 900000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "Vidio Platinum FREE",
+        "IP Public Static",
+        "Ultra-Low Latency",
+        "No FUP",
+        "DL & UL 1:1 up to 1 Gbps"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "ip-public-static"
+      ]
+    },
+    {
+      "slug": "velo-internet-tv",
+      "nama": "Velo",
+      "kategori": "internet_tv",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 350,
+      "harga_bulanan_idr": 335000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "100+ Channel",
+        "Termasuk STB Android 14",
+        "FREE 12 BULAN Vidio Platinum",
+        "FREE 12 BULAN Genflix"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026, tab Internet + TV",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "genflix"
+      ]
+    },
+    {
+      "slug": "nexus-internet-tv",
+      "nama": "Nexus",
+      "kategori": "internet_tv",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 450,
+      "harga_bulanan_idr": 385000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "100+ Channel",
+        "Termasuk STB Android 14",
+        "FREE 12 BULAN Vidio Platinum",
+        "FREE 12 BULAN Genflix"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "genflix"
+      ]
+    },
+    {
+      "slug": "prime-internet-tv",
+      "nama": "Prime",
+      "kategori": "internet_tv",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": 600,
+      "harga_bulanan_idr": 585000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "100+ Channel",
+        "Termasuk STB Android 14",
+        "FREE 12 BULAN Vidio Platinum",
+        "FREE 12 BULAN Genflix"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "genflix"
+      ]
+    },
+    {
+      "slug": "wonder-internet-tv",
+      "nama": "Wonder",
+      "kategori": "internet_tv",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 735000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "100+ Channel",
+        "Termasuk STB Android 14",
+        "FREE 12 BULAN Vidio Platinum",
+        "FREE 12 BULAN Genflix"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "genflix"
+      ]
+    },
+    {
+      "slug": "ultra-internet-tv",
+      "nama": "Ultra",
+      "kategori": "internet_tv",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 935000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "100+ Channel",
+        "Termasuk STB Android 14",
+        "FREE 12 BULAN Vidio Platinum",
+        "FREE 12 BULAN Genflix"
+      ],
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "genflix"
+      ]
+    },
+    {
+      "slug": "air100-hemat",
+      "nama": "Air100 Hemat",
+      "kategori": "myrepublic_air",
+      "kecepatan_mbps": 100,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 100000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "hingga 5 perangkat",
+      "benefit": [
+        "Truly Unlimited",
+        "Wifi 6 Ultra Speed",
+        "True 5G Fiber Quality",
+        "+ 27 TV Channel",
+        "Streaming MyRepAir Apps (20 Channel)"
+      ],
+      "sumber": "https://www.myrepublic.co.id/air (hasil pencarian myrepublic.co.id, 7 Des 2026)",
+      "catatan": "Harga Rp100.000 / 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "catatan_publik": "Harga per 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 5,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "air100-keluarga",
+      "nama": "Air100 Keluarga",
+      "kategori": "myrepublic_air",
+      "kecepatan_mbps": 100,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 120000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "hingga 5 perangkat",
+      "benefit": [
+        "Truly Unlimited",
+        "Wifi 6 Ultra Speed",
+        "True 5G Fiber Quality",
+        "+ 44 TV Channel",
+        "Streaming MyRepAir Apps (20 Channel)"
+      ],
+      "sumber": "https://www.myrepublic.co.id/air (hasil pencarian myrepublic.co.id, 7 Des 2026)",
+      "catatan": "Harga Rp120.000 / 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "catatan_publik": "Harga per 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 5,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "air100-prima",
+      "nama": "Air100 Prima",
+      "kategori": "myrepublic_air",
+      "kecepatan_mbps": 100,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 130000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "hingga 5 perangkat",
+      "benefit": [
+        "Truly Unlimited",
+        "Wifi 6 Ultra Speed",
+        "True 5G Fiber Quality",
+        "+ 63 TV Channel",
+        "Streaming MyRepAir Apps (20 Channel)"
+      ],
+      "sumber": "https://www.myrepublic.co.id/air (hasil pencarian myrepublic.co.id, 7 Des 2026)",
+      "catatan": "Harga Rp130.000 / 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "catatan_publik": "Harga per 30 hari, belum termasuk PPN 11%. Harga beli modem Rp850.000.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 5,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "business-20",
+      "nama": "Business 20",
+      "kategori": "business",
+      "kecepatan_mbps": 20,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 315240,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Instalasi Gratis"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id, bukan homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "Harga setelah PPN menurut sumber sekunder. Perlu verifikasi ulang ke sales MyRepublic.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "business-50",
+      "nama": "Business 50",
+      "kategori": "business",
+      "kecepatan_mbps": 50,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 703740,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Instalasi Gratis"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id",
+      "catatan": "Harga setelah PPN menurut sumber sekunder. Kiosbank menampilkan harga pra-PPN Rp634.000; Rp634.000 x 1,11 = Rp703.740, sama dengan harga setelah PPN di sini. Jadi bukan selisih antar listing, melainkan harga pra-PPN vs setelah PPN dari sumber yang sama. Perlu verifikasi ulang ke sales MyRepublic.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "business-100",
+      "nama": "Business 100",
+      "kategori": "business",
+      "kecepatan_mbps": 100,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 1147740,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Instalasi Gratis"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id",
+      "catatan": "Harga setelah PPN menurut sumber sekunder. Kiosbank menampilkan harga pra-PPN Rp1.034.000; Rp1.034.000 x 1,11 = Rp1.147.740, sama dengan harga setelah PPN di sini. Jadi bukan selisih antar listing, melainkan harga pra-PPN vs setelah PPN dari sumber yang sama. Perlu verifikasi ulang ke sales MyRepublic.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "business-300",
+      "nama": "Business 300",
+      "kategori": "business",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 2479740,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Instalasi Gratis"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
+      "catatan": "Harga setelah PPN menurut sumber sekunder. Sama dengan BusinessPro 150 menurut sumber itu.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "businesspro-150",
+      "nama": "BusinessPro 150",
+      "kategori": "business",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 2479740,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Biaya Instalasi Rp1.000.000"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
+      "catatan": "Harga setelah PPN menurut sumber sekunder.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "businesspro-500",
+      "nama": "BusinessPro 500",
+      "kategori": "business",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 6697740,
+      "harga_termasuk_ppn": true,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Dynamic Private IP",
+        "CS prioritas 24 jam",
+        "GRATIS 1 Wi-Fi Router",
+        "ONT dengan fungsi Wi-Fi",
+        "Biaya Instalasi Rp1.000.000"
+      ],
+      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
+      "catatan": "Harga setelah PPN menurut sumber sekunder.",
+      "catatan_publik": null,
+      "sumber_sekunder": true,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": []
+    },
+    {
+      "slug": "velo-internet-streaming-planet-movie",
+      "nama": "Velo",
+      "kategori": "internet_streaming",
+      "sub_tab": "Planet Movie",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 300,
+      "harga_bulanan_idr": 375000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "nexus-internet-streaming-planet-movie",
+      "nama": "Nexus",
+      "kategori": "internet_streaming",
+      "sub_tab": "Planet Movie",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 400,
+      "harga_bulanan_idr": 425000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "prime-internet-streaming-planet-movie",
+      "nama": "Prime",
+      "kategori": "internet_streaming",
+      "sub_tab": "Planet Movie",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 625000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "wonder-internet-streaming-planet-movie",
+      "nama": "Wonder",
+      "kategori": "internet_streaming",
+      "sub_tab": "Planet Movie",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 775000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "ultra-internet-streaming-planet-movie",
+      "nama": "Ultra",
+      "kategori": "internet_streaming",
+      "sub_tab": "Planet Movie",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 975000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "velo-internet-streaming-rocket-sports",
+      "nama": "Velo",
+      "kategori": "internet_streaming",
+      "sub_tab": "Rocket Sports",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 300,
+      "harga_bulanan_idr": 400000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Ultimate",
+        "FREE V+ Premium Movies"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-ultimate",
+        "vision-plus-premium-movies"
+      ]
+    },
+    {
+      "slug": "nexus-internet-streaming-rocket-sports",
+      "nama": "Nexus",
+      "kategori": "internet_streaming",
+      "sub_tab": "Rocket Sports",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 400,
+      "harga_bulanan_idr": 450000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Ultimate",
+        "FREE V+ Premium Movies"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-ultimate",
+        "vision-plus-premium-movies"
+      ]
+    },
+    {
+      "slug": "prime-internet-streaming-rocket-sports",
+      "nama": "Prime",
+      "kategori": "internet_streaming",
+      "sub_tab": "Rocket Sports",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 650000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Ultimate",
+        "FREE V+ Premium Movies"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-ultimate",
+        "vision-plus-premium-movies"
+      ]
+    },
+    {
+      "slug": "wonder-internet-streaming-rocket-sports",
+      "nama": "Wonder",
+      "kategori": "internet_streaming",
+      "sub_tab": "Rocket Sports",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 800000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Ultimate",
+        "FREE V+ Premium Movies"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-ultimate",
+        "vision-plus-premium-movies"
+      ]
+    },
+    {
+      "slug": "ultra-internet-streaming-rocket-sports",
+      "nama": "Ultra",
+      "kategori": "internet_streaming",
+      "sub_tab": "Rocket Sports",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 1000000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Ultimate",
+        "FREE V+ Premium Movies"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-ultimate",
+        "vision-plus-premium-movies"
+      ]
+    },
+    {
+      "slug": "velo-internet-streaming-galaxy-ultimate",
+      "nama": "Velo",
+      "kategori": "internet_streaming",
+      "sub_tab": "Galaxy Ultimate",
+      "kecepatan_mbps": 150,
+      "kecepatan_booster_mbps": 250,
+      "harga_bulanan_idr": 500000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-8 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE Vision+ Premium Sports",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan. Harga Nexus/Prime/Wonder/Ultra Galaxy Ultimate sama dengan Planet Movie, hanya Velo berbeda (Galaxy Rp500.000, Planet Rp375.000), dicatat apa adanya. Anomali terverifikasi di DOM /package?tab=1 (7 Des 2026 18.11-18.14 WIB): Nexus Galaxy Ultimate Rp425.000 lebih murah daripada Velo Galaxy Ultimate Rp500.000 meski bandwidth Nexus 300 Mbps lebih besar daripada Velo 150 Mbps. Dicatat apa adanya, bukan kesalahan catat. Anomali booster tambahan: kecepatan booster Velo Galaxy Ultimate 250 Mbps, sedangkan Velo di sub-tab Star Movie/Planet Movie/Rocket Sports naik ke 300 Mbps (150 -> 300 Mbps). Dicatat apa adanya dari DOM.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 8,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "vision-plus-premium-sports",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "nexus-internet-streaming-galaxy-ultimate",
+      "nama": "Nexus",
+      "kategori": "internet_streaming",
+      "sub_tab": "Galaxy Ultimate",
+      "kecepatan_mbps": 300,
+      "kecepatan_booster_mbps": 400,
+      "harga_bulanan_idr": 425000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-12 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE Vision+ Premium Sports",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan. Harga Nexus/Prime/Wonder/Ultra Galaxy Ultimate sama dengan Planet Movie, hanya Velo berbeda (Galaxy Rp500.000, Planet Rp375.000), dicatat apa adanya. Anomali terverifikasi di DOM /package?tab=1 (7 Des 2026 18.11-18.14 WIB): Nexus Galaxy Ultimate Rp425.000 lebih murah daripada Velo Galaxy Ultimate Rp500.000 meski bandwidth Nexus 300 Mbps lebih besar daripada Velo 150 Mbps. Dicatat apa adanya, bukan kesalahan catat.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 12,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "vision-plus-premium-sports",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "prime-internet-streaming-galaxy-ultimate",
+      "nama": "Prime",
+      "kategori": "internet_streaming",
+      "sub_tab": "Galaxy Ultimate",
+      "kecepatan_mbps": 500,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 625000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": "1-15 device",
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE Vision+ Premium Sports",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan. Harga Nexus/Prime/Wonder/Ultra Galaxy Ultimate sama dengan Planet Movie, hanya Velo berbeda (Galaxy Rp500.000, Planet Rp375.000), dicatat apa adanya.",
+      "catatan_publik": null,
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": 15,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "vision-plus-premium-sports",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "wonder-internet-streaming-galaxy-ultimate",
+      "nama": "Wonder",
+      "kategori": "internet_streaming",
+      "sub_tab": "Galaxy Ultimate",
+      "kecepatan_mbps": 750,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 775000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE Vision+ Premium Sports",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan. Harga Nexus/Prime/Wonder/Ultra Galaxy Ultimate sama dengan Planet Movie, hanya Velo berbeda (Galaxy Rp500.000, Planet Rp375.000), dicatat apa adanya.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "vision-plus-premium-sports",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    },
+    {
+      "slug": "ultra-internet-streaming-galaxy-ultimate",
+      "nama": "Ultra",
+      "kategori": "internet_streaming",
+      "sub_tab": "Galaxy Ultimate",
+      "kecepatan_mbps": 1000,
+      "kecepatan_booster_mbps": null,
+      "harga_bulanan_idr": 975000,
+      "harga_termasuk_ppn": false,
+      "harga_coret_idr": null,
+      "ideal_perangkat": null,
+      "benefit": [
+        "Internet UNLIMITED Tanpa FUP",
+        "Include ONT/Modem",
+        "Gratis Instalasi Rp500.000",
+        "FREE Vidio Lite",
+        "FREE Vidio Platinum",
+        "FREE V+ Premium Movies",
+        "FREE Vision+ Premium Sports",
+        "FREE WeTV",
+        "FREE Genflix",
+        "FREE Bilibili"
+      ],
+      "sumber": "https://www.myrepublic.co.id/package?tab=1, sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB",
+      "catatan": "Semua harga belum termasuk PPN 11%, per bulan, promo pelanggan baru 1-30 Sep 2026, speed upgrade 6+6 bulan. Harga Nexus/Prime/Wonder/Ultra Galaxy Ultimate sama dengan Planet Movie, hanya Velo berbeda (Galaxy Rp500.000, Planet Rp375.000), dicatat apa adanya.",
+      "catatan_publik": "Hanya tersedia di area tertentu.",
+      "sumber_sekunder": false,
+      "sudah_terbit": true,
+      "maks_perangkat": null,
+      "label_unggulan": null,
+      "addon_gratis": [
+        "vidio-platinum",
+        "vision-plus-premium-movies",
+        "vision-plus-premium-sports",
+        "genflix",
+        "bstation-bilibili"
+      ]
+    }
+  ],
+  "addon_perangkat": [
+    {
+      "slug": "android-entertainment-box",
+      "nama": "Android Entertainment Box",
+      "harga_bulanan_idr": 85000,
+      "harga_termasuk_ppn": false,
+      "benefit": [
+        "Vidio Platinum",
+        "MetaX",
+        "MyPlay"
+      ],
+      "catatan": "Selected area only.",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "sudah_terbit": true,
+      "harga_coret_idr": null
+    },
+    {
+      "slug": "router-plus",
+      "nama": "Router Plus Wi-Fi single band 2,4 GHz",
+      "harga_bulanan_idr": 13636,
+      "harga_termasuk_ppn": false,
+      "benefit": [],
+      "catatan": "",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "sudah_terbit": true,
+      "harga_coret_idr": null
+    },
+    {
+      "slug": "ip-public-static",
+      "nama": "IP Public Static V4",
+      "harga_bulanan_idr": 50000,
+      "harga_termasuk_ppn": false,
+      "benefit": [
+        "Akses perangkat dari manapun"
+      ],
+      "catatan": "",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "sudah_terbit": true,
+      "harga_coret_idr": null
+    },
+    {
+      "slug": "router-pro",
+      "nama": "Router Pro Wi-Fi dual band 2,4 dan 5 GHz",
+      "harga_bulanan_idr": 40000,
+      "harga_termasuk_ppn": false,
+      "benefit": [],
+      "catatan": "",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "sudah_terbit": true,
+      "harga_coret_idr": null
+    },
+    {
+      "slug": "wifi-mesh",
+      "nama": "Wifi Mesh - Dua Wi-Fi Router",
+      "harga_bulanan_idr": 80000,
+      "harga_termasuk_ppn": false,
+      "benefit": [],
+      "catatan": "",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "sudah_terbit": true,
+      "harga_coret_idr": null
+    }
+  ],
+  "addon_ott": [
+    {
+      "slug": "vidio-ultimate",
+      "nama": "Vidio Ultimate",
+      "harga_bulanan_idr": 150000,
+      "harga_coret_idr": 175000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "vidio-platinum-extra",
+      "nama": "Vidio Platinum Extra",
+      "harga_bulanan_idr": 50000,
+      "harga_coret_idr": 65000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "vidio-platinum",
+      "nama": "Vidio Platinum",
+      "harga_bulanan_idr": 35000,
+      "harga_coret_idr": 45000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "myplay",
+      "nama": "Myplay",
+      "harga_bulanan_idr": 20000,
+      "harga_coret_idr": 199000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "vision-plus-premium-ultimate",
+      "nama": "Vision+ Premium Ultimate",
+      "harga_bulanan_idr": 59000,
+      "harga_coret_idr": null,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "vision-plus-premium-movies",
+      "nama": "Vision+ Premium Movies",
+      "harga_bulanan_idr": 30000,
+      "harga_coret_idr": 35000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "vision-plus-premium-sports",
+      "nama": "Vision+ Premium Sports",
+      "harga_bulanan_idr": 35000,
+      "harga_coret_idr": 40000,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "wetv-vip",
+      "nama": "WeTV VIP",
+      "harga_bulanan_idr": 30000,
+      "harga_coret_idr": null,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "catatan": "",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "bstation-bilibili",
+      "nama": "Bstation / Bilibili",
+      "harga_bulanan_idr": 25000,
+      "harga_coret_idr": null,
+      "catatan": "Juga tersedia Rp10.000/7 hari, Rp14.000/14 hari, Rp219.000/tahun.",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "genflix",
+      "nama": "Genflix",
+      "harga_bulanan_idr": 19000,
+      "harga_coret_idr": null,
+      "catatan": "Juga tersedia 3 bulan Rp49.000 dan 12 bulan Rp99.000.",
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "harga_termasuk_ppn": false,
+      "sudah_terbit": true
+    }
+  ],
+  "promo": [
+    {
+      "slug": "gaspol-11-11-gratis-speed-booster",
+      "nama": "GASPOL 11.11 - Gratis Speed Booster",
+      "periode": "10-30 Nov 2026 (info promo), S&K menyebut pendaftaran 1-31 Okt 2026, ada selisih tanggal di halaman asli dan dicatat apa adanya",
+      "deskripsi": "Gratis Speed Booster selama 11 bulan untuk paket Fiber. Velo 150 ke 300 Mbps 6 bulan, Nexus 300 ke 400 Mbps 6 bulan, Neo 100 ke 200 Mbps 6 bulan, MyGamer 250 ke 350 Mbps 3 bulan. Promo Tematik 18 Bulan tambah Rp10.000 di tagihan bulan pertama.",
+      "sumber": "https://www.myrepublic.co.id/promo/gaspol-11-11-gratis-speed-booster",
+      "gambar_url": null,
+      "gambar_url_catatan": "URL gambar promo ini tidak tampil di DOM /promo yang diperiksa (hanya 3 kartu yang tampil di halaman itu), jadi gambar_url tetap null.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-10-01",
+      "periode_selesai": "2026-11-30",
+      "catatan": "Info promo menyebut 10-30 Nov 2026, sedangkan S&K menyebut pendaftaran 1-31 Okt 2026; rentang di sini memakai gabungan terluas 1 Okt-30 Nov 2026 dan selisihnya dicatat apa adanya. Promo sudah lewat tanggal saat dokumen ditulis (badge 'Berakhir' tampil di UI).",
+      "catatan_publik": "Gratis Speed Booster selama 11 bulan untuk paket Fiber. Pendaftaran 1 Okt-30 Nov 2026."
+    },
+    {
+      "slug": "bebas-buffering-400-mbps",
+      "nama": "Bebas Buffering Seisi Rumah: 400 Mbps Hanya 300 Ribu",
+      "periode": "6 Agt-31 Des 2026",
+      "deskripsi": "Kartu promo di halaman /promo, kategori Paket.",
+      "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
+      "gambar_url": null,
+      "gambar_url_catatan": "Verifikasi VISUAL 7 Des 2026 18.48-18.50 WIB (gambar dibuka ukuran penuh): SEBAGIAN COCOK. Angka 400 Mbps, Rp300 ribu/bulan (dicoret dari Rp365 ribu), dan 'Gratis Vidio Basic' cocok dengan judul kartu; alt gambar sama dengan judul kartu, jadi pemasangan ini memang dari MyRepublic sendiri, bukan salah indeks DOM. Namun frasa 'Bebas Buffering Seisi Rumah' tidak ada di dalam gambar dan visual dominannya adalah D8 Academy. gambar_url bernilai null; gambar dikelola via Admin CMS (upload file atau link langsung).",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-08-06",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Periode 6 Agt-31 Des 2026 dari halaman /promo.",
+      "catatan_publik": "400 Mbps hanya Rp300.000. Periode 6 Agt-31 Des 2026."
+    },
+    {
+      "slug": "android-entertainment-box-85-ribu",
+      "nama": "Android Entertainment Box cuma 85 Ribu/Bulan",
+      "periode": "1 Jan-31 Des 2026",
+      "deskripsi": "Khusus yang sudah berlangganan.",
+      "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
+      "gambar_url": null,
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-01-01",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Periode 1 Jan-31 Des 2026 dari halaman /promo.",
+      "catatan_publik": "Khusus pelanggan yang sudah berlangganan. Periode 1 Jan-31 Des 2026."
+    },
+    {
+      "slug": "gratis-vidio-lite",
+      "nama": "Gratis Vidio Lite",
+      "periode": "1 Feb-31 Des 2026",
+      "deskripsi": "Partnership, khusus calon pelanggan.",
+      "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
+      "gambar_url": null,
+      "gambar_url_catatan": "Verifikasi VISUAL 7 Des 2026 18.48-18.50 WIB (gambar dibuka ukuran penuh): COCOK dengan judul kartu. Gambar menampilkan 'Saksikan PIALA PRESIDEN 2026' dan 'AKTIFKAN PAKET INTERNETMU DAN DAPATKAN Vidio Lite GRATIS' beserta logo SCTV, Indosiar, Mentari TV, Moji; kata 'Platinum' tidak ada di mana pun dalam gambar meski nama file mengandung 'vidio_platinum_2'. Alt gambar sama dengan judul kartu, jadi pemasangan ini memang dari MyRepublic sendiri. gambar_url bernilai null; gambar dikelola via Admin CMS (upload file atau link langsung); nama file yang menyesatkan dicatat di sini.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-02-01",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Periode 1 Feb-31 Des 2026 dari halaman /promo.",
+      "catatan_publik": "Gratis Vidio Lite. Khusus calon pelanggan. Periode 1 Feb-31 Des 2026."
+    },
+    {
+      "slug": "gratis-internet-7-bulan-air",
+      "nama": "Gratis Internet 7 Bulan - MyRepublic Air",
+      "periode": "Tidak tercantum tanggal akhir di hasil pencarian",
+      "deskripsi": "Selama 7 kali pembayaran pertama, bayar cicilan modem Rp121.429 per periode (belum termasuk PPN), tanpa biaya layanan internet. Setelah 7 kali, modem menjadi milik pelanggan. Pembayaran ke-8 normal: Air100 Hemat Rp100.000, Keluarga Rp120.000, Prima Rp130.000 per bulan.",
+      "sumber": "https://www.myrepublic.co.id/promo/gratis-internet-7-bulan",
+      "gambar_url": null,
+      "gambar_url_catatan": "URL gambar promo ini tidak tampil di DOM /promo yang diperiksa (hanya 3 kartu yang tampil di halaman itu), jadi gambar_url tetap null.",
+      "sudah_terbit": true,
+      "periode_mulai": null,
+      "periode_selesai": null,
+      "catatan": "Periode promo tidak tercantum eksplisit di halaman /promo yang diperiksa, jadi periode_mulai dan periode_selesai diisi null (bukan dikarang).",
+      "catatan_publik": "Gratis internet selama 7 kali pembayaran pertama untuk paket Air."
+    }
+  ],
+  "channel_dan_ott": {
+    "jumlah_channel_tv": "145 Channel TV (halaman https://www.myrepublic.co.id/channel-ott, judul Channel TV & Platform Streaming)",
+    "jumlah_platform_streaming": 6,
+    "platform_streaming": [
+      "Vidio",
+      "We TV",
+      "Vision+",
+      "Genflix",
+      "Bilibili",
+      "Viu"
+    ],
+    "catatan": "Logo MyRepublic di beranda adalah SVG inline di dalam link href /, bukan <img>, jadi tidak ada URL file logo (PNG/JPG) di DOM beranda (inspeksi 7 Des 2026). 6 platform streaming di halaman /channel-ott menurut DOM (F12-C2): Vidio, We TV, Vision+, Genflix, Bilibili, Viu. Daftar OTT lengkap hanya ada di array channel_ott (10 entri, satu-satunya sumber); array string duplikat di sini sudah dihapus pada CLAUDE-41. Banyak ubin channel di DOM /channel-ott memakai placeholder generik https://www.myrepublic.co.id/images/image-x.png, artinya artwork asli channel tersebut tidak ada di DOM. gambar_url channel_tv dan channel_ott bernilai null karena URL kanoniknya teruji 404 pada 7 Des 2026 18.30 WIB; seluruh 5 promo bernilai null dan gambar dikelola via Admin CMS (upload file atau link langsung)."
+  },
+  "area_jangkauan": {
+    "statistik": {
+      "kota": 64,
+      "kabupaten": 98,
+      "total_kota_kabupaten": 162,
+      "sumber": "homepage dan https://www.myrepublic.co.id/about, 7 Des 2026",
+      "kode": "nasional"
+    },
+    "provinsi": [
+      {
+        "nama": "ACEH",
+        "urutan": 1,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "aceh",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SUMATERA UTARA",
+        "urutan": 2,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sumatera-utara",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SUMATERA BARAT",
+        "urutan": 3,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sumatera-barat",
+        "wilayah_air": true
+      },
+      {
+        "nama": "RIAU",
+        "urutan": 4,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "riau",
+        "wilayah_air": true
+      },
+      {
+        "nama": "JAMBI",
+        "urutan": 5,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "jambi",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SUMATERA SELATAN",
+        "urutan": 6,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sumatera-selatan",
+        "wilayah_air": true
+      },
+      {
+        "nama": "BENGKULU",
+        "urutan": 7,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "bengkulu",
+        "wilayah_air": true
+      },
+      {
+        "nama": "LAMPUNG",
+        "urutan": 8,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "lampung",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KEPULAUAN BANGKA BELITUNG",
+        "urutan": 9,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kepulauan-bangka-belitung",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KEPULAUAN RIAU",
+        "urutan": 10,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kepulauan-riau",
+        "wilayah_air": true
+      },
+      {
+        "nama": "DKI JAKARTA",
+        "urutan": 11,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "dki-jakarta",
+        "wilayah_air": false
+      },
+      {
+        "nama": "JAWA BARAT",
+        "urutan": 12,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "jawa-barat",
+        "wilayah_air": false
+      },
+      {
+        "nama": "JAWA TENGAH",
+        "urutan": 13,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "jawa-tengah",
+        "wilayah_air": false
+      },
+      {
+        "nama": "DAERAH ISTIMEWA YOGYAKARTA",
+        "urutan": 14,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "daerah-istimewa-yogyakarta",
+        "wilayah_air": false
+      },
+      {
+        "nama": "JAWA TIMUR",
+        "urutan": 15,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "jawa-timur",
+        "wilayah_air": false
+      },
+      {
+        "nama": "BANTEN",
+        "urutan": 16,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "banten",
+        "wilayah_air": false
+      },
+      {
+        "nama": "BALI",
+        "urutan": 17,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "bali",
+        "wilayah_air": true
+      },
+      {
+        "nama": "NUSA TENGGARA BARAT",
+        "urutan": 18,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "nusa-tenggara-barat",
+        "wilayah_air": true
+      },
+      {
+        "nama": "NUSA TENGGARA TIMUR",
+        "urutan": 19,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "nusa-tenggara-timur",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KALIMANTAN BARAT",
+        "urutan": 20,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kalimantan-barat",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KALIMANTAN TENGAH",
+        "urutan": 21,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kalimantan-tengah",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KALIMANTAN SELATAN",
+        "urutan": 22,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kalimantan-selatan",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KALIMANTAN TIMUR",
+        "urutan": 23,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kalimantan-timur",
+        "wilayah_air": true
+      },
+      {
+        "nama": "KALIMANTAN UTARA",
+        "urutan": 24,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "kalimantan-utara",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SULAWESI UTARA",
+        "urutan": 25,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sulawesi-utara",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SULAWESI TENGAH",
+        "urutan": 26,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sulawesi-tengah",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SULAWESI SELATAN",
+        "urutan": 27,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sulawesi-selatan",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SULAWESI TENGGARA",
+        "urutan": 28,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sulawesi-tenggara",
+        "wilayah_air": true
+      },
+      {
+        "nama": "GORONTALO",
+        "urutan": 29,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "gorontalo",
+        "wilayah_air": true
+      },
+      {
+        "nama": "SULAWESI BARAT",
+        "urutan": 30,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "sulawesi-barat",
+        "wilayah_air": true
+      },
+      {
+        "nama": "MALUKU",
+        "urutan": 31,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "maluku",
+        "wilayah_air": false
+      },
+      {
+        "nama": "MALUKU UTARA",
+        "urutan": 32,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "maluku-utara",
+        "wilayah_air": false
+      },
+      {
+        "nama": "PAPUA",
+        "urutan": 33,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "papua",
+        "wilayah_air": false
+      },
+      {
+        "nama": "PAPUA BARAT",
+        "urutan": 34,
+        "sumber": "GET /api/garfield/administrative header administrative-content-type ProvinceList, 200, 7 Des 2026",
+        "slug": "papua-barat",
+        "wilayah_air": false
+      }
+    ],
+    "kota_utama": [
+      {
+        "slug": "jakarta-barat",
+        "nama": "Jakarta Barat",
+        "jenis": "kota",
+        "provinsi": "DKI JAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "jakarta-pusat",
+        "nama": "Jakarta Pusat",
+        "jenis": "kota",
+        "provinsi": "DKI JAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "jakarta-selatan",
+        "nama": "Jakarta Selatan",
+        "jenis": "kota",
+        "provinsi": "DKI JAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "jakarta-timur",
+        "nama": "Jakarta Timur",
+        "jenis": "kota",
+        "provinsi": "DKI JAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "jakarta-utara",
+        "nama": "Jakarta Utara",
+        "jenis": "kota",
+        "provinsi": "DKI JAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "bandung",
+        "nama": "Bandung",
+        "jenis": "kota",
+        "provinsi": "JAWA BARAT",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "bekasi",
+        "nama": "Bekasi",
+        "jenis": "kota",
+        "provinsi": "JAWA BARAT",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "bogor",
+        "nama": "Bogor",
+        "jenis": "kota",
+        "provinsi": "JAWA BARAT",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "depok",
+        "nama": "Depok",
+        "jenis": "kota",
+        "provinsi": "JAWA BARAT",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "tangerang",
+        "nama": "Tangerang",
+        "jenis": "kota",
+        "provinsi": "BANTEN",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "tangerang-selatan",
+        "nama": "Tangerang Selatan",
+        "jenis": "kota",
+        "provinsi": "BANTEN",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "surabaya",
+        "nama": "Surabaya",
+        "jenis": "kota",
+        "provinsi": "JAWA TIMUR",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "medan",
+        "nama": "Medan",
+        "jenis": "kota",
+        "provinsi": "SUMATERA UTARA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "semarang",
+        "nama": "Semarang",
+        "jenis": "kota",
+        "provinsi": "JAWA TENGAH",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "yogyakarta",
+        "nama": "Yogyakarta",
+        "jenis": "kota",
+        "provinsi": "DAERAH ISTIMEWA YOGYAKARTA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "batam",
+        "nama": "Batam",
+        "jenis": "kota",
+        "provinsi": "KEPULAUAN RIAU",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "denpasar",
+        "nama": "Denpasar",
+        "jenis": "kota",
+        "provinsi": "BALI",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "makassar",
+        "nama": "Makassar",
+        "jenis": "kota",
+        "provinsi": "SULAWESI SELATAN",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "balikpapan",
+        "nama": "Balikpapan",
+        "jenis": "kota",
+        "provinsi": "KALIMANTAN TIMUR",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "palembang",
+        "nama": "Palembang",
+        "jenis": "kota",
+        "provinsi": "SUMATERA SELATAN",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "pekanbaru",
+        "nama": "Pekanbaru",
+        "jenis": "kota",
+        "provinsi": "RIAU",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "bandar-lampung",
+        "nama": "Bandar Lampung",
+        "jenis": "kota",
+        "provinsi": "LAMPUNG",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "malang",
+        "nama": "Malang",
+        "jenis": "kota",
+        "provinsi": "JAWA TIMUR",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": true
+      },
+      {
+        "slug": "kupang",
+        "nama": "Kupang",
+        "jenis": "kota",
+        "provinsi": "NUSA TENGGARA TIMUR",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": false
+      },
+      {
+        "slug": "jayapura",
+        "nama": "Jayapura",
+        "jenis": "kota",
+        "provinsi": "PAPUA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": false
+      },
+      {
+        "slug": "ambon",
+        "nama": "Ambon",
+        "jenis": "kota",
+        "provinsi": "MALUKU",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": false
+      },
+      {
+        "slug": "pontianak",
+        "nama": "Pontianak",
+        "jenis": "kota",
+        "provinsi": "KALIMANTAN BARAT",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": false
+      },
+      {
+        "slug": "manado",
+        "nama": "Manado",
+        "jenis": "kota",
+        "provinsi": "SULAWESI UTARA",
+        "sumber_nama": "POST /api/garfield/homepass header hct itul, dictionary kota homepass, 7 Des 2026",
+        "sudah_terbit": true,
+        "terjangkau": false
+      }
+    ],
+    "kota_utama_catatan": "Daftar kota_utama adalah data cakupan awal untuk peluncuran, bukan peta cakupan resmi MyRepublic. 23 kota bertanda terjangkau true dan 5 kota (Kupang, Jayapura, Ambon, Pontianak, Manado) bertanda terjangkau false agar F1-C4 (Lokasi belum terjangkau) bisa diuji dari database. Nama kota diambil dari dictionary homepass publik. Data cakupan dapat diperbarui melalui Admin CMS.",
+    "homepass_dictionary": {
+      "total_entri": 580,
+      "unik": 579,
+      "duplikat": [
+        "Sidoarjo"
+      ],
+      "catatan": "Dictionary kota homepass publik, bukan peta cakupan. Berisi seluruh kota/kabupaten Indonesia yang dapat dipilih di form, termasuk entri All. CityList administratif (GET /api/garfield/administrative, params province, header CityList) dicoba 7 Des 2026 dengan kode/id/nama provinsi dan mengembalikan error E02/E04, jadi tidak dipakai; fungsi getCities di JS memakai params {province: <nilai provinsi terpilih>}, nilai pastinya tidak terverifikasi dari luar browser.",
+      "sumber": "POST /api/garfield/homepass header hct itul, body {limit, offset}, 7 Des 2026"
+    },
+    "wilayah_air": [
+      "Sumatra",
+      "Kalimantan",
+      "Sulawesi",
+      "Bali",
+      "Nusa Tenggara"
+    ],
+    "sumber": "homepage dan https://www.myrepublic.co.id/about, 7 Des 2026"
+  },
+  "cabang": [
+    {
+      "nama": "Kantor Cabang MyRepublic Batam",
+      "alamat": "Ruko Mahkota Raya Blok A No. 15, Teluk Tering, Batam Kota, Kota Batam, Kep. Riau",
+      "sumber": "https://www.myrepublic.co.id/pers/ekspansi-di-9-area-baru-myrepublic",
+      "slug": "kantor-cabang-myrepublic-batam",
+      "sudah_terbit": true
+    }
+  ],
+  "faq": [
+    {
+      "slug": "pilih-paket-internet-saja-atau-internet-tv",
+      "topik": "Berlangganan",
+      "pertanyaan": "Apakah saya dapat memilih paket internet saja atau paket internet dan TV?",
+      "jawaban": "Ya, Anda dapat memilih paket sesuai kebutuhan Anda: paket internet saja, atau paket internet dan TV.",
+      "urutan": 1,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    },
+    {
+      "slug": "biaya-yang-dibayar-per-bulan",
+      "topik": "Berlangganan",
+      "pertanyaan": "Biaya apa sajakah yang harus saya bayarkan per bulan?",
+      "jawaban": "Biaya berlangganan paket utama (internet only, atau bundling internet dan TV), biaya sewa ONT/Fiber Router, biaya sewa Set Top Box (jika ada), biaya administrasi, dan pajak 11% yang dihitung berdasarkan total biaya tersebut.",
+      "urutan": 2,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    },
+    {
+      "slug": "cara-berlangganan-myrepublic",
+      "topik": "Berlangganan",
+      "pertanyaan": "Bagaimana saya bisa berlangganan MyRepublic?",
+      "jawaban": "Anda dapat langsung berlangganan secara online disini. Anda juga dapat menghubungi Customer Service kami di 1500 818, WhatsApp ke 08898 1500 818, atau datang ke kantor cabang MyRepublic yang terdekat dengan tempat tinggal Anda.",
+      "urutan": 3,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    },
+    {
+      "slug": "kapan-layanan-mulai-diinstal",
+      "topik": "Berlangganan",
+      "pertanyaan": "Kapankah layanan MyRepublic dapat mulai di install di rumah saya?",
+      "jawaban": "Jika jaringan MyRepublic telah tersedia di wilayah Anda, maka layanan akan terpasang di rumah Anda dengan standard waktu pemasangan dalam H+1 dari tanggal registrasi.",
+      "urutan": 4,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    },
+    {
+      "slug": "paket-apa-saja-yang-dapat-dipilih",
+      "topik": "Berlangganan",
+      "pertanyaan": "Paket apa sajakah yang dapat saya pilih untuk berlangganan MyRepublic?",
+      "jawaban": "Anda dapat memilih dari berbagai paket yang ditawarkan oleh MyRepublic, termasuk paket internet dengan kecepatan yang berbeda, paket Internet dan TV kabel. Informasi paket dapat Anda lihat pada halaman harga paket.",
+      "urutan": 5,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    },
+    {
+      "slug": "paket-bundling-apa-saja",
+      "topik": "Berlangganan",
+      "pertanyaan": "Paket bundling apa sajakah yang dapat saya pilih?",
+      "jawaban": "Informasi paket dapat Anda lihat pada halaman Harga Paket.",
+      "urutan": 6,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+    }
+  ],
+  "faq_catatan": "6 FAQ riil di atas diambil dari halaman /help yang dirender penuh di browser bawaan Muse pada 7 Des 2026 17.47 WIB, tanpa login dan tanpa CAPTCHA. Topik bantuan yang tampil di halaman itu: Berlangganan, Instalasi, Tentang MyRepublic, TV Kabel, Layanan IP Publik, Lain-lain. Tab yang tampil: FAQ, Panduan, Metode Pembayaran, Troubleshoot. Kontak bantuan yang tampil: 1500818 dan cs@myrepublic.net.id.",
+  "artikel_dan_berita": [
+    {
+      "judul": "MyRepublic Indonesia Kembali Diakui sebagai Jaringan Terbaik dan Tercepat di Indonesia dari Ookla",
+      "url": "https://www.myrepublic.co.id/pers/myrepublic-indonesia-kembali-diakui-sebagai-jaringan-terbaik-dan-tercepat-di-indonesia-dari-ookla",
+      "sumber": "crawl myrepublic.co.id",
+      "gambar_url": null,
+      "slug": "myrepublic-indonesia-kembali-diakui-sebagai-jaringan-terbaik-dan-tercepat-di-indonesia-dari-ookla",
+      "sudah_terbit": true
+    },
+    {
+      "judul": "Cara Cek Jaringan dan Restart Modem Mandiri Hanya 1 Menit",
+      "url": "https://www.myrepublic.co.id/blog/cara-cek-jaringan-dan-restart-modem-mandiri",
+      "sumber": "crawl myrepublic.co.id",
+      "gambar_url": null,
+      "slug": "cara-cek-jaringan-dan-restart-modem-mandiri",
+      "sudah_terbit": true
+    },
+    {
+      "judul": "MyRepublic vs IndiHome vs Biznet 2026: Perbandingan Harga, Kecepatan & FUP",
+      "url": "https://www.myrepublic.co.id/blog/myrepublic-vs-indihome-vs-biznet-2026-perbandingan-harga-kecepatan-and-fup",
+      "sumber": "hasil pencarian myrepublic.co.id",
+      "gambar_url": null,
+      "slug": "myrepublic-vs-indihome-vs-biznet-2026-perbandingan-harga-kecepatan-and-fup",
+      "sudah_terbit": true
+    },
+    {
+      "judul": "WiFi Murah 2026: Internet 100 Mbps Mulai Rp100 Ribu",
+      "url": "https://www.myrepublic.co.id/blog/wifi-murah-2026-100-mbps",
+      "sumber": "hasil pencarian myrepublic.co.id",
+      "gambar_url": null,
+      "slug": "wifi-murah-2026-100-mbps",
+      "sudah_terbit": true
+    },
+    {
+      "judul": "Cara Pasang WiFi MyRepublic: Internet Cepat Tanpa Ribet Mulai 100 Ribuan",
+      "url": "https://www.myrepublic.co.id/blog/cara-pasang-wi-fi-my-republic-internet-cepat-tanpa-ribet-mulai-100-ribuan",
+      "sumber": "hasil pencarian myrepublic.co.id",
+      "gambar_url": null,
+      "slug": "cara-pasang-wi-fi-my-republic-internet-cepat-tanpa-ribet-mulai-100-ribuan",
+      "sudah_terbit": true
+    }
+  ],
+  "api_publik_yang_teramati": {
+    "catatan": "Endpoint di bawah ini ditemukan di file JavaScript Next.js situs asli. GET /api/garfield/administrative dengan header administrative-content-type ProvinceList terverifikasi mengembalikan daftar provinsi. Endpoint POST lain mengembalikan 405 untuk GET dan E05 untuk body yang ditebak, jadi bentuk body pastinya belum terverifikasi dan tidak boleh dipakai sebagai kontrak final tanpa observasi network dari browser.",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/garfield/administrative",
+        "header": "administrative-content-type: ProvinceList | CityList | SubDistrictList | VillageList",
+        "status_terverifikasi": "200 untuk ProvinceList"
+      },
+      {
+        "method": "POST",
+        "path": "/api/garfield/product",
+        "header": "pct: gplbc (GetProductListByCoordinate)",
+        "status_terverifikasi": "405 untuk GET, 200 dengan error E05 untuk body tebakan"
+      },
+      {
+        "method": "POST",
+        "path": "/api/garfield/homepass",
+        "header": "hct: itul (GetCityHomepassList) | bahlul (GetHomepassList)",
+        "status_terverifikasi": "405 untuk GET"
+      },
+      {
+        "method": "POST",
+        "path": "/api/garfield/register",
+        "header": "tidak tercatat",
+        "status_terverifikasi": "405 untuk GET"
+      },
+      {
+        "method": "POST",
+        "path": "/api/garfield/otp",
+        "header": "tidak tercatat",
+        "status_terverifikasi": "405 untuk GET"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/signin",
+        "header": "tidak tercatat",
+        "status_terverifikasi": "Ditemukan di JS, belum diuji"
+      },
+      {
+        "method": "POST",
+        "path": "/api/garfield/entertainment",
+        "header": "ect: ao / aov / aow / aog / aob",
+        "status_terverifikasi": "405 untuk GET"
+      }
+    ]
+  },
+  "data_tidak_ditemukan": [
+    "Alamat cabang selain Batam (halaman /about tidak menampilkan alamat cabang mana pun, hanya nama kota).",
+    "Daftar paket bisnis di halaman bisnis resmi (https://forbusiness.myrepublic.co.id/ tidak menampilkan paket sama sekali, hanya pengumuman integrasi dengan Moratelindo).",
+    "Harga asli/coretan pada kartu paket utama homepage (hanya harga promo yang tampil, harga coret hanya tampil di Add On OTT).",
+    "Harga sub-tab MyGamer Internet + TV (tidak dibuka di observasi browser).",
+    "Bentuk body pasti untuk POST /api/garfield/product dan /api/garfield/homepass (hanya header dan nama operasi yang terverifikasi dari JS).",
+    "Alamat Kantor Pusat MyRepublic Indonesia (entri placeholder sebelumnya dihapus dari array cabang pada revisi AUD-08; hanya cabang Batam yang terverifikasi).",
+    "Daftar nama kota/kabupaten satu per satu sebagai peta cakupan resmi (hanya total 64 kota dan 98 kabupaten, daftar 34 provinsi dari API administratif, dan dictionary homepass 580 entri yang bukan peta cakupan).",
+    "URL gambar yang masih null setelah AUD3-01 dan FLAG-09 (7 Des 2026 18.30-18.50 WIB): gambar 3 promo (GASPOL 11.11 dan Gratis Internet 7 Bulan Air tidak tampil di DOM /promo; Android Entertainment Box di-set null karena banner aslinya bertema balapan Home of Speed), logo MyRepublic (inline SVG tanpa URL file), 10 logo OTT (URL kanonik /images/ott/*.png teruji HTTP 404), artwork 145 channel TV (kebanyakan placeholder image-x.png di DOM; 2 sampel sapi teruji HTTP 404), dan gambar 5 artikel. Seluruh gambar konten bernilai null dan dikelola via Admin CMS (upload file atau link langsung); gambar wajib diisi admin dari CMS, bukan dikarang."
+  ],
+  "channel_ott": [
+    {
+      "slug": "vidio",
+      "nama": "Vidio",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "slug": "vidio-lite",
+      "nama": "Vidio Lite",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
+    },
+    {
+      "slug": "vidio-platinum",
+      "nama": "Vidio Platinum",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
+    },
+    {
+      "slug": "visionplus",
+      "nama": "Vision+",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "slug": "wetv",
+      "nama": "WeTV",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "slug": "bilibili",
+      "nama": "Bilibili",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "slug": "genflix",
+      "nama": "Genflix",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "slug": "myplay",
+      "nama": "MyPlay",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
+    },
+    {
+      "slug": "metax",
+      "nama": "MetaX",
+      "tipe": "ott",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "homepage myrepublic.co.id 7 Des 2026",
+      "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
+    },
+    {
+      "slug": "viu",
+      "nama": "Viu",
+      "tipe": "ott",
+      "gambar_url": null,
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah.",
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, inspeksi DOM 7 Des 2026 18.11-18.14 WIB"
+    }
+  ],
+  "channel_ott_statistik": {
+    "jumlah_channel_tv": 145,
+    "jumlah_platform_streaming": 6,
+    "platform_streaming": [
+      "Vidio",
+      "We TV",
+      "Vision+",
+      "Genflix",
+      "Bilibili",
+      "Viu"
+    ],
+    "jumlah_channel_combo": "100+ channel pada paket Internet + TV (klaim homepage)",
+    "catatan": "Nama channel TV satu per satu kini ada di array channel_tv (145 baris) dari https://www.myrepublic.co.id/channel-ott, sapuan browser kedua 7 Des 2026."
+  },
+  "testimoni": [
+    {
+      "slug": "achmad-abrar",
+      "nama": "Achmad Abrar",
+      "segmen": "Gamers Console",
+      "teks": "Buat main di PS 5 oke banget tanpa lag dan ping tinggi. Lancar terus buat main gamenya tanpa kendala.",
+      "kategori": "mygamer",
+      "gambar_url": null,
+      "sumber": "https://mygamer.myrepublic.co.id/ via browser, 7 Des 2026",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "patria",
+      "nama": "Patria",
+      "segmen": "Gamers Mobile",
+      "teks": "Ga pernah putus sama tiba tiba keluar game gara gara pakai MyRepublic. Buat main game di smartphone atau tablet aman jaya.",
+      "kategori": "mygamer",
+      "gambar_url": null,
+      "sumber": "https://mygamer.myrepublic.co.id/ via browser, 7 Des 2026",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "gilang-ainan",
+      "nama": "Gilang Ainan",
+      "segmen": "Gamers PC",
+      "teks": "Buat main game PC bareng keluarga enak banget, tanpa lag dan putus ditengah game.",
+      "kategori": "mygamer",
+      "gambar_url": null,
+      "sumber": "https://mygamer.myrepublic.co.id/ via browser, 7 Des 2026",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "chrisna",
+      "nama": "Chrisna",
+      "segmen": "Gamers Mobile",
+      "teks": "Gue ngerasa MyRepublic enak buat internetan pakai laptop maupun gaming.",
+      "kategori": "mygamer",
+      "gambar_url": null,
+      "sumber": "https://mygamer.myrepublic.co.id/ via browser, 7 Des 2026",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "cantika-devi",
+      "nama": "Cantika Devi",
+      "segmen": "Gamers PC",
+      "teks": "Cocok MyRepublic enak buat internetan pakai apalagi di PC buat main dota.",
+      "kategori": "mygamer",
+      "gambar_url": null,
+      "sumber": "https://mygamer.myrepublic.co.id/ via browser, 7 Des 2026",
+      "sudah_terbit": true
+    }
+  ],
+  "faq_topik": [
+    "Berlangganan",
+    "Instalasi",
+    "Tentang MyRepublic",
+    "TV Kabel",
+    "Layanan IP Publik",
+    "Lain-lain"
+  ],
+  "channel_tv": [
+    {
+      "nomor": 9,
+      "nama": "Hits Movies",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "nomor": 15,
+      "nama": "Zee Bioskop",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 16,
+      "nama": "Celestial Movies",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 17,
+      "nama": "Celestial Classic Movies",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 18,
+      "nama": "Thrill",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 52,
+      "nama": "CBeebies",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 55,
+      "nama": "Nickelodeon",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB",
+      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
+    },
+    {
+      "nomor": 56,
+      "nama": "Nick Junior",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 101,
+      "nama": "Discovery Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 103,
+      "nama": "Animal Planet",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 105,
+      "nama": "Discovery Asia",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 106,
+      "nama": "History",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 107,
+      "nama": "Love Nature",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 108,
+      "nama": "Crime & Investigation",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 150,
+      "nama": "HGTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 151,
+      "nama": "AFN",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 152,
+      "nama": "TLC",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 153,
+      "nama": "BBC Lifestyle",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 200,
+      "nama": "HITS NOW",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 201,
+      "nama": "AXN",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 203,
+      "nama": "ONE",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 206,
+      "nama": "Animax",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 208,
+      "nama": "Hits",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 210,
+      "nama": "Lifetime",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 252,
+      "nama": "CDI",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 350,
+      "nama": "BBC News",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 351,
+      "nama": "Bloomberg",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 400,
+      "nama": "CNA",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 401,
+      "nama": "Al Jazeera",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 402,
+      "nama": "CGTN",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 403,
+      "nama": "France 24 EN",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 404,
+      "nama": "Russia Today",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 405,
+      "nama": "France 24 FR",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 407,
+      "nama": "TRT World",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 408,
+      "nama": "TRT Arabic",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 409,
+      "nama": "Euronews",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 450,
+      "nama": "NHK World",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 451,
+      "nama": "CCTV4",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 452,
+      "nama": "TV 5 Monde",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 453,
+      "nama": "Arirang",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 454,
+      "nama": "DW TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 455,
+      "nama": "Xing Kong",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 456,
+      "nama": "ABC Australia",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 457,
+      "nama": "Sansha TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 499,
+      "nama": "Daystar",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 500,
+      "nama": "Rodja TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 501,
+      "nama": "Al Quran Al Kareem",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 502,
+      "nama": "U Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 503,
+      "nama": "Salam TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 505,
+      "nama": "GMS Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 552,
+      "nama": "Lejel Home Shopping",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 553,
+      "nama": "TV One",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 554,
+      "nama": "Metro TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 555,
+      "nama": "MDTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 556,
+      "nama": "Kompas TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 557,
+      "nama": "TVRI",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 558,
+      "nama": "BTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 559,
+      "nama": "SCTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 560,
+      "nama": "Indosiar",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 561,
+      "nama": "RTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 562,
+      "nama": "MOJI",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 564,
+      "nama": "Living Entertainment",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 565,
+      "nama": "JTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 566,
+      "nama": "Jak TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 567,
+      "nama": "K Drama",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 568,
+      "nama": "DAAI TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 571,
+      "nama": "Nusantara TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 572,
+      "nama": "Bali TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 574,
+      "nama": "Elshinta TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 576,
+      "nama": "IDX Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 800,
+      "nama": "TVN",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 801,
+      "nama": "Horee",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 802,
+      "nama": "Real Madrid TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 803,
+      "nama": "Champions TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 804,
+      "nama": "Musica TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 805,
+      "nama": "Trans TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 806,
+      "nama": "Trans 7",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 807,
+      "nama": "Bein TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 808,
+      "nama": "Indosiar",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 809,
+      "nama": "Moji",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 810,
+      "nama": "SCTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 811,
+      "nama": "InewsTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 812,
+      "nama": "NAUTICAL CHANNEL",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 813,
+      "nama": "LOVE 2 HATE",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 814,
+      "nama": "HOMERUN TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 815,
+      "nama": "LOL TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 816,
+      "nama": "EDGY TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 817,
+      "nama": "Gusto TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 818,
+      "nama": "HUNT FISH TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 819,
+      "nama": "HERITAGE TOURISM",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 820,
+      "nama": "KOZOOM TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 821,
+      "nama": "AMERICAS BOATING CHANNEL",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 822,
+      "nama": "DRIVE + SPEED",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 823,
+      "nama": "GAGS",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 824,
+      "nama": "Toon Goggles WW",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 825,
+      "nama": "AfroKiddos",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 826,
+      "nama": "TG Junior",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 827,
+      "nama": "Bloomberg Originals",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 828,
+      "nama": "Bloomberg TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 829,
+      "nama": "English Club",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 830,
+      "nama": "KUNG FU+",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 831,
+      "nama": "XTREM SPORT",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 832,
+      "nama": "THE EXPLORERS",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 833,
+      "nama": "NITRO TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 834,
+      "nama": "Heritage+",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 835,
+      "nama": "AUTOMOTION",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 836,
+      "nama": "THE EXPLORERS English",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 837,
+      "nama": "SPACE SERIES",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 838,
+      "nama": "Motorvision TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 839,
+      "nama": "WILDEST WISH TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 840,
+      "nama": "AFRICANEWS",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 841,
+      "nama": "GOAL TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 842,
+      "nama": "Cooking Panda",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 848,
+      "nama": "GGSTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 850,
+      "nama": "S+",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 851,
+      "nama": "BANG BANG",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 852,
+      "nama": "4K TRAVEL",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 853,
+      "nama": "BEST ACTION TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 854,
+      "nama": "BEST DRAMA TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 855,
+      "nama": "FACE CULTURE TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 856,
+      "nama": "SPORT FISHING TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 857,
+      "nama": "Sports First TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 858,
+      "nama": "HOOP TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 859,
+      "nama": "DRIVE-IN CHANNEL",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 860,
+      "nama": "UNCHAINEDTV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 861,
+      "nama": "CUISINE & CULTURE",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 862,
+      "nama": "Fuel TV Asia",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 863,
+      "nama": "Discovering China",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 864,
+      "nama": "GlobalBiz",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 865,
+      "nama": "Sidewalks TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 866,
+      "nama": "Fishing Offshore",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 867,
+      "nama": "Georgia Hollywood Review TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 868,
+      "nama": "Golf Kingdom",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 869,
+      "nama": "30A TV Movies",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 870,
+      "nama": "NautiStyles Luxury Yacht",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 871,
+      "nama": "We Are Tottenham TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 872,
+      "nama": "30A TV Music Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 873,
+      "nama": "Florida TV Channel",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 874,
+      "nama": "The First Timers",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 875,
+      "nama": "Wedo Big Stories Arabic",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 876,
+      "nama": "India Today International",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 877,
+      "nama": "Aaj Tak HD International",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 878,
+      "nama": "Good News Today",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 879,
+      "nama": "Newsmax",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    },
+    {
+      "nomor": 880,
+      "nama": "MMA TV",
+      "gambar_url": null,
+      "sudah_terbit": true,
+      "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+    }
+  ],
+  "about": {
+    "nama_perusahaan": "PT Eka Mas Republik",
+    "beroperasi_sejak": 2015,
+    "pelanggan": "2.000.000+ pelanggan",
+    "rumah_tersambung": "1.6 juta rumah tersambung",
+    "pengguna_internet": "lebih dari 2.3 juta pengguna internet",
+    "misi": "Internet untuk Semua Orang",
+    "jangkauan": "Kami Hadir di 162 Kota Madya dan Kabupaten, 64 Kota & 98 Kabupaten",
+    "kontak": "1500-818 / info@myrepublic.co.id",
+    "catatan": "Halaman https://www.myrepublic.co.id/about TIDAK menampilkan alamat cabang mana pun, hanya nama kota saja. Jadi tidak ada cabang baru yang ditambahkan dari halaman ini; cabang tetap 1 (Batam).",
+    "sumber": "https://www.myrepublic.co.id/about, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
+  },
+  "area_kecamatan": [
+    {
+      "slug": "jakarta-selatan-kebayoran-baru",
+      "nama": "Kebayoran Baru",
+      "kota": "Jakarta Selatan",
+      "kota_slug": "jakarta-selatan",
+      "provinsi": "DKI JAKARTA",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "jakarta-selatan-tebet",
+      "nama": "Tebet",
+      "kota": "Jakarta Selatan",
+      "kota_slug": "jakarta-selatan",
+      "provinsi": "DKI JAKARTA",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "jakarta-selatan-cilandak",
+      "nama": "Cilandak",
+      "kota": "Jakarta Selatan",
+      "kota_slug": "jakarta-selatan",
+      "provinsi": "DKI JAKARTA",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "bandung-coblong",
+      "nama": "Coblong",
+      "kota": "Bandung",
+      "kota_slug": "bandung",
+      "provinsi": "JAWA BARAT",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "bandung-sukajadi",
+      "nama": "Sukajadi",
+      "kota": "Bandung",
+      "kota_slug": "bandung",
+      "provinsi": "JAWA BARAT",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "bandung-lengkong",
+      "nama": "Lengkong",
+      "kota": "Bandung",
+      "kota_slug": "bandung",
+      "provinsi": "JAWA BARAT",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "surabaya-wonokromo",
+      "nama": "Wonokromo",
+      "kota": "Surabaya",
+      "kota_slug": "surabaya",
+      "provinsi": "JAWA TIMUR",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "surabaya-gubeng",
+      "nama": "Gubeng",
+      "kota": "Surabaya",
+      "kota_slug": "surabaya",
+      "provinsi": "JAWA TIMUR",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "surabaya-sukolilo",
+      "nama": "Sukolilo",
+      "kota": "Surabaya",
+      "kota_slug": "surabaya",
+      "provinsi": "JAWA TIMUR",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "batam-batam-kota",
+      "nama": "Batam Kota",
+      "kota": "Batam",
+      "kota_slug": "batam",
+      "provinsi": "KEPULAUAN RIAU",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "batam-lubuk-baja",
+      "nama": "Lubuk Baja",
+      "kota": "Batam",
+      "kota_slug": "batam",
+      "provinsi": "KEPULAUAN RIAU",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "batam-sekupang",
+      "nama": "Sekupang",
+      "kota": "Batam",
+      "kota_slug": "batam",
+      "provinsi": "KEPULAUAN RIAU",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "semarang-semarang-tengah",
+      "nama": "Semarang Tengah",
+      "kota": "Semarang",
+      "kota_slug": "semarang",
+      "provinsi": "JAWA TENGAH",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "semarang-banyumanik",
+      "nama": "Banyumanik",
+      "kota": "Semarang",
+      "kota_slug": "semarang",
+      "provinsi": "JAWA TENGAH",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    },
+    {
+      "slug": "semarang-tembalang",
+      "nama": "Tembalang",
+      "kota": "Semarang",
+      "kota_slug": "semarang",
+      "provinsi": "JAWA TENGAH",
+      "catatan": "Kecamatan untuk menguji dropdown berjenjang F14-C1 (Provinsi -> Kota -> Kecamatan). Nama kecamatan adalah nama kecamatan riil di kota tersebut; data cakupan dapat diperbarui melalui Admin CMS.",
+      "sudah_terbit": true
+    }
+  ],
+  "addon_ott_catatan": "Persentase diskon TIDAK disimpan di seed karena pembulatan di data lama meleset (mis. 150.000/175.000 = 14,28% bukan 15%). Aplikasi menghitung persentase diskon secara dinamis dari harga_coret_idr dan harga_bulanan_idr saat render.",
+  "kontak_sales": {
+    "kode": "utama",
+    "nama_kontak": "Sales & Layanan MyRepublic",
+    "nomor_wa": "6288981500818",
+    "pesan_pembuka_umum": "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
+    "diubah_oleh": null
+  }
+}

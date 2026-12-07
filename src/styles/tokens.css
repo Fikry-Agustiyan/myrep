@@ -1,0 +1,87 @@
+:root {
+  --rds-primary-25: #4d153a;
+  --rds-primary-50: #5e1b55;
+  --rds-primary-100: #692170;
+  --rds-primary-200: #662b81;
+  --rds-primary-300: #7c3e99;
+  --rds-primary-400: #925ab2;
+  --rds-primary-500: #aa80ca;
+
+  --rds-ocean-50: #243c6b;
+  --rds-ocean-100: #20588a;
+  --rds-ocean-200: #157ea8;
+  --rds-ocean-300: #00abc7;
+  --rds-ocean-400: #2ac6d8;
+  --rds-ocean-500: #57dce9;
+  --rds-ocean-600: #85eff9;
+  --rds-ocean-700: #adf6ff;
+
+  --rds-teal-25: #0a1b1e;
+  --rds-teal-100: #0d2629;
+  --rds-teal-300: #13363b;
+  --base-ink: #101828;
+  --base-white: #ffffff;
+  --base-black: #000000;
+  --surface-light-muted: #f2f4f7;
+
+  --error-500: #f04438;
+  --error-700: #b42318;
+  --success-25: #054f31;
+  --success-100: #027a48;
+  --success-500: #12b76a;
+  --success-700: #d1fadf;
+  --warning-25: #7a2e0e;
+  --warning-50: #93370d;
+  --warning-100: #b54708;
+  --warning-500: #f79009;
+  --warning-700: #fef0c7;
+
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-specular: rgba(255, 255, 255, 0.14);
+  --border-light: #e4e7ec;
+  --border-input: #667085;
+  --placeholder: #475467;
+  --focus-ring-dark: #adf6ff;
+  --focus-ring-light: #662b81;
+
+  --container-max-width: 1212px;
+  --container-padding-mobile: 16px;
+  --container-padding-desktop: 24px;
+  --section-gap-mobile: 48px;
+  --section-gap-desktop: 80px;
+  --section-title-gap: 24px;
+  --card-gap: 16px;
+  --card-padding: 24px;
+  --scroll-margin-header: 96px;
+  --touch-target-min: 44px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 50em;
+
+  --shadow-specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-press: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+
+  --z-sticky-cta: 30;
+  --z-compare-tray: 35;
+  --z-mobile-drawer: 45;
+  --z-navbar: 50;
+  --z-toast: 55;
+  --z-modal: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

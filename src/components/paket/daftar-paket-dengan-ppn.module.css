@@ -1,0 +1,54 @@
+.wadah-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.baris-kontrol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-light);
+}
+
+.keterangan-ppn {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.grid-paket {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+.grid-paket > * {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .baris-kontrol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grid-paket {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-paket {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

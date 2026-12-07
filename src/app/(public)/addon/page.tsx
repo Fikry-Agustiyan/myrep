@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Calculator, Check } from "lucide-react";
+import {
+  ambilAddonOttTerbit,
+  ambilAddonPerangkatTerbit,
+} from "@/lib/katalog/ambil-konten-terbit";
+import type { AddonOttPublik } from "@/lib/katalog/cakupan-lokasi";
+import {
+  formatRupiah,
+  hitungDiskonPersen,
+} from "@/lib/validasi/harga-dan-ppn";
+import styles from "./addon-page.module.css";
+
+interface PropsKartuAddon {
+  item: AddonOttPublik & { benefit?: string[] };
+}
+
+function KartuAddon({ item }: PropsKartuAddon) {
+  const diskonPersen = hitungDiskonPersen(
+    item.hargaBulananIdr,
+    item.hargaCoretIdr
+  );
+
+  return (
+    <article className={styles["kartu-addon"]}>
+      <div className={styles["kepala-kartu"]}>
+        <h3 className={styles["nama-addon"]}>{item.nama}</h3>
+        {diskonPersen !== null ? (
+          <span className={styles["badge-diskon"]}>
+            Hemat {diskonPersen}%
+          </span>
+        ) : null}
+      </div>
+
+      <div className={styles["blok-harga"]}>
+        {item.hargaCoretIdr !== null ? (
+          <del className={styles["harga-coret"]}>
+            {formatRupiah(item.hargaCoretIdr)}/bulan
+          </del>
+        ) : null}
+        <div className={styles["baris-harga"]}>
+          <span className={styles["nilai-harga"]}>
+            {formatRupiah(item.hargaBulananIdr)}
+          </span>
+          <span className={styles["periode-harga"]}>/bulan</span>
+        </div>
+        <span className={styles["keterangan-ppn"]}>
+          {item.hargaTermasukPpn
+            ? "Termasuk PPN 11%"
+            : "Belum termasuk PPN 11%"}
+        </span>
+      </div>
+
+      {item.benefit && item.benefit.length > 0 ? (
+        <ul className={styles["daftar-benefit"]}>
+          {item.benefit.map((fitur) => (
+            <li key={fitur} className={styles["item-benefit"]}>
+              <Check
+                size={16}
+                aria-hidden="true"
+                className={styles["ikon-centang"]}
+              />
+              <span>{fitur}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </article>
+  );
+}
+
+export const metadata: Metadata = {
+  title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
+  description:
+    "Daftar add-on perangkat Wi-Fi Router, Wifi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
+  openGraph: {
+    title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
+    description:
+      "Lengkapi paket internet MyRepublic dengan tambahan perangkat jaringan dan langganan hiburan OTT.",
+    locale: "id_ID",
+    type: "website",
+  },
+};
+
+export default async function AddonPage() {
+  const [daftarPerangkat, daftarOtt] = await Promise.all([
+    ambilAddonPerangkatTerbit(),
+    ambilAddonOttTerbit(),
+  ]);
+
+  return (
+    <div className={styles["halaman-addon"]}>
+      <header className={styles["header-halaman"]}>
+        <div className={styles["wadah-header"]}>
+          <nav aria-label="Breadcrumb">
+            <ol className={styles["breadcrumb-daftar"]}>
+              <li>
+                <Link href="/" className={styles["tautan-breadcrumb"]}>
+                  Beranda
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">Add On</li>
+            </ol>
+          </nav>
+          <h1 className={styles["judul-halaman"]}>
+            Add-on Perangkat & Streaming OTT
+          </h1>
+          <p className={styles["deskripsi-halaman"]}>
+            Tingkatkan jangkauan Wi-Fi rumah, tambahkan IP Public Static V4,
+            atau lengkapi hiburan Anda dengan add-on platform streaming resmi.
+          </p>
+        </div>
+      </header>
+
+      <div className={styles["wadah-konten"]}>
+        <section
+          aria-labelledby="judul-addon-perangkat"
+          className={styles["section-blok"]}
+        >
+          <div className={styles["kepala-section"]}>
+            <h2 id="judul-addon-perangkat" className={styles["judul-section"]}>
+              Add-on Perangkat ({daftarPerangkat.length} Pilihan)
+            </h2>
+            <p className={styles["subjudul-section"]}>
+              Tambahan perangkat keras dan layanan konektivitas untuk performa
+              jaringan rumah yang lebih optimal.
+            </p>
+          </div>
+
+          <div className={styles["grid-addon"]}>
+            {daftarPerangkat.map((item) => (
+              <KartuAddon key={item.id} item={item} />
+            ))}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="judul-addon-ott"
+          className={styles["section-blok"]}
+        >
+          <div className={styles["kepala-section"]}>
+            <h2 id="judul-addon-ott" className={styles["judul-section"]}>
+              Add-on Streaming OTT ({daftarOtt.length} Pilihan)
+            </h2>
+            <p className={styles["subjudul-section"]}>
+              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili,
+              Genflix, dan Myplay ke tagihan bulanan Anda.
+            </p>
+          </div>
+
+          <div className={styles["grid-addon"]}>
+            {daftarOtt.map((item) => (
+              <KartuAddon key={item.id} item={item} />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="judul-cta-addon" className={styles["panel-cta"]}>
+          <div className={styles["blok-teks-cta"]}>
+            <h2 id="judul-cta-addon" className={styles["judul-cta"]}>
+              Simulasikan Total Tagihan Paket + Add-on
+            </h2>
+            <p className={styles["deskripsi-cta"]}>
+              Cek add-on yang sudah gratis di paket pilihan Anda serta estimasi
+              biaya bulanan termasuk PPN 11% di Estimator Tagihan.
+            </p>
+          </div>
+
+          <div className={styles["baris-tombol-cta"]}>
+            <Link href="/paket#estimator" className={styles["tombol-primary"]}>
+              <Calculator size={16} aria-hidden="true" />
+              <span>Buka Estimator Tagihan</span>
+            </Link>
+            <Link href="/daftar" className={styles["tombol-sekunder"]}>
+              <span>Daftar Sekarang</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

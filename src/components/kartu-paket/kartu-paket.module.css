@@ -248,6 +248,14 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-bandingkan:active {
+  transform: scale(0.97);
 }
 
 .tombol-bandingkan-aktif {
@@ -267,10 +275,15 @@
   color: var(--rds-primary-200);
   text-decoration: none;
   border-radius: var(--radius-md);
+  transition: transform var(--duration-press) var(--ease-out-expo);
 }
 
 .tautan-detail:hover {
   text-decoration: underline;
+}
+
+.tautan-detail:active {
+  transform: scale(0.97);
 }
 
 .tombol-primary:focus-visible,

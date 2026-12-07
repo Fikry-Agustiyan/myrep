@@ -1,4 +1,11 @@
+import {
+  formatKecepatan,
+  formatRupiah,
+  hitungDiskonPersen,
+  hitungHargaDenganPpn,
+} from "@/lib/validasi/harga-dan-ppn";
 import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 
 export type KategoriPaket =
   | "internet_only"
@@ -46,6 +53,164 @@ export function formatNamaPaketLengkap(
     return `${paket.nama} · ${labelKategori} · ${paket.subTab}`;
   }
   return `${paket.nama} · ${labelKategori}`;
+}
+
+export type ModePpn = "sebelum" | "termasuk" | boolean;
+
+export interface RincianHargaTampil {
+  hargaTampil: number | null;
+  hargaCoretTampil: number | null;
+  diskonPersen: number | null;
+  akhiranPeriode: "/30 hari" | "/bulan";
+  labelPpn: string;
+}
+
+const NAMA_ADDON_BAWAAN: Record<string, string> = {
+  "vidio-platinum": "Vidio Platinum",
+  "vidio-platinum-extra": "Vidio Platinum Extra",
+  "vidio-ultimate": "Vidio Ultimate",
+  "vision-plus-premium-movies": "Vision+ Premium Movies",
+  "vision-plus-premium-sports": "Vision+ Premium Sports",
+  "vision-plus-premium-ultimate": "Vision+ Premium Ultimate",
+  "wetv-vip": "WeTV VIP",
+  "bstation-bilibili": "Bstation / Bilibili",
+  genflix: "Genflix",
+  myplay: "Myplay",
+  "ip-public-static": "IP Public Static V4",
+  "android-entertainment-box": "Android Entertainment Box",
+  "router-plus": "Router Plus Wi-Fi",
+  "router-pro": "Router Pro Wi-Fi",
+  "wifi-mesh": "Wifi Mesh",
+};
+
+export function buatPetaNamaAddon(
+  daftarPerangkat: ReadonlyArray<Pick<AddonPerangkatPublik, "slug" | "nama">>,
+  daftarOtt: ReadonlyArray<Pick<AddonOttPublik, "slug" | "nama">>
+): Record<string, string> {
+  const peta: Record<string, string> = {};
+  for (const item of daftarPerangkat) {
+    peta[item.slug] = item.nama;
+  }
+  for (const item of daftarOtt) {
+    peta[item.slug] = item.nama;
+  }
+  return peta;
+}
+
+export function formatNamaAddonDariSlug(
+  slug: string,
+  petaNamaAddon?: Record<string, string>
+): string {
+  const dariPeta = petaNamaAddon?.[slug];
+  if (dariPeta) {
+    return dariPeta;
+  }
+  const dikenal = NAMA_ADDON_BAWAAN[slug];
+  if (dikenal) {
+    return dikenal;
+  }
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((bagian) => bagian.charAt(0).toUpperCase() + bagian.slice(1))
+    .join(" ");
+}
+
+export function ambilRincianHargaTampil(
+  paket: Pick<
+    PaketPublik,
+    | "kategori"
+    | "hargaBulananIdr"
+    | "hargaTermasukPpn"
+    | "hargaCoretIdr"
+    | "sumberSekunder"
+  >,
+  modePpn: ModePpn
+): RincianHargaTampil {
+  const akhiranPeriode: "/30 hari" | "/bulan" =
+    paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
+
+  if (paket.hargaBulananIdr === null) {
+    return {
+      hargaTampil: null,
+      hargaCoretTampil: null,
+      diskonPersen: null,
+      akhiranPeriode,
+      labelPpn: "Hubungi Sales untuk harga",
+    };
+  }
+
+  if (paket.sumberSekunder) {
+    return {
+      hargaTampil: paket.hargaBulananIdr,
+      hargaCoretTampil: paket.hargaCoretIdr,
+      diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
+      akhiranPeriode,
+      labelPpn:
+        "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business",
+    };
+  }
+
+  const termasukPpn = modePpn === true || modePpn === "termasuk";
+  const hargaTampil = termasukPpn
+    ? hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
+    : paket.hargaBulananIdr;
+  const hargaCoretTampil =
+    paket.hargaCoretIdr !== null
+      ? termasukPpn
+        ? hitungHargaDenganPpn(paket.hargaCoretIdr, paket.hargaTermasukPpn)
+        : paket.hargaCoretIdr
+      : null;
+
+  return {
+    hargaTampil,
+    hargaCoretTampil,
+    diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
+    akhiranPeriode,
+    labelPpn:
+      termasukPpn || paket.hargaTermasukPpn
+        ? "Termasuk PPN 11%"
+        : "Belum termasuk PPN 11%",
+  };
+}
+
+export function buatTautanWaPaket(
+  paket: Pick<
+    PaketPublik,
+    | "nama"
+    | "kategori"
+    | "subTab"
+    | "kecepatanMbps"
+    | "hargaBulananIdr"
+    | "hargaTermasukPpn"
+    | "hargaCoretIdr"
+    | "sumberSekunder"
+  >,
+  modePpn: ModePpn,
+  nomorWaSales: string
+): string {
+  const namaLengkap = formatNamaPaketLengkap(paket);
+  const kecepatan = formatKecepatan(paket.kecepatanMbps);
+  const { hargaTampil, akhiranPeriode } = ambilRincianHargaTampil(paket, modePpn);
+
+  if (hargaTampil === null) {
+    return buatTautanWa(
+      nomorWaSales,
+      `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${namaLengkap} (${kecepatan}).`
+    );
+  }
+
+  if (paket.sumberSekunder) {
+    return buatTautanWa(
+      nomorWaSales,
+      `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatan}, estimasi ${formatRupiah(hargaTampil)}/bulan).`
+    );
+  }
+
+  return buatTautanWa(
+    nomorWaSales,
+    `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${namaLengkap} (${kecepatan}, ${formatRupiah(hargaTampil)}${akhiranPeriode}).`
+  );
 }
 
 export interface PromoPublik {

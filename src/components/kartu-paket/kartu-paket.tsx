@@ -4,20 +4,18 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import {
   LABEL_KATEGORI_PAKET,
+  ambilRincianHargaTampil,
+  buatTautanWaPaket,
+  type ModePpn,
   type PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
-import {
-  formatKecepatan,
-  formatRupiah,
-  hitungHargaDenganPpn,
-} from "@/lib/validasi/harga-dan-ppn";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./kartu-paket.module.css";
 
 export interface PropsKartuPaket {
   paket: PaketPublik;
   nomorWaSales: string;
-  modePpn?: "sebelum" | "termasuk";
+  modePpn?: ModePpn;
   tampilkanSublabelKategori?: boolean;
   terpilihBandingkan?: boolean;
   onToggleBandingkan?: (paket: PaketPublik) => void;
@@ -34,30 +32,11 @@ export function KartuPaket({
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
-  const akhiranPeriode = paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
-
-  const hargaTampil =
-    paket.hargaBulananIdr === null
-      ? null
-      : paket.sumberSekunder
-        ? paket.hargaBulananIdr
-        : modePpn === "termasuk"
-          ? hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
-          : paket.hargaBulananIdr;
-
-  const teksHargaWa =
-    hargaTampil === null
-      ? "Hubungi Sales untuk harga"
-      : `${formatRupiah(hargaTampil)}${akhiranPeriode}`;
-
-  const pesanWa =
-    paket.hargaBulananIdr === null
-      ? `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${paket.nama} (${labelSubTab}, ${kecepatanTampil}).`
-      : paket.sumberSekunder
-        ? `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatanTampil}, estimasi ${teksHargaWa}).`
-        : `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${paket.nama} (${labelSubTab}, ${kecepatanTampil}, ${teksHargaWa}).`;
-
-  const tautanWa = buatTautanWa(nomorWaSales, pesanWa);
+  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(
+    paket,
+    modePpn
+  );
+  const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
 
   return (
     <article
@@ -86,22 +65,7 @@ export function KartuPaket({
 
       <div className={styles["blok-harga"]}>
         {hargaTampil === null ? (
-          <span className={styles["teks-hubungi-sales"]}>
-            Hubungi Sales untuk harga
-          </span>
-        ) : paket.sumberSekunder ? (
-          <>
-            <div className={styles["baris-harga"]}>
-              <span className={styles["nilai-harga"]}>
-                {formatRupiah(hargaTampil)}
-              </span>
-              <span className={styles["periode-harga"]}>/bulan</span>
-            </div>
-            <span className={styles["keterangan-harga"]}>
-              Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales
-              Business
-            </span>
-          </>
+          <span className={styles["teks-hubungi-sales"]}>{labelPpn}</span>
         ) : (
           <>
             <div className={styles["baris-harga"]}>
@@ -110,11 +74,7 @@ export function KartuPaket({
               </span>
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
-            <span className={styles["keterangan-harga"]}>
-              {modePpn === "termasuk" || paket.hargaTermasukPpn
-                ? "Termasuk PPN 11%"
-                : "Belum termasuk PPN 11%"}
-            </span>
+            <span className={styles["keterangan-harga"]}>{labelPpn}</span>
           </>
         )}
       </div>

@@ -1,0 +1,67 @@
+.wadah-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-input);
+}
+
+.opsi-toggle {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.opsi-toggle:hover {
+  background: var(--base-white);
+}
+
+.opsi-toggle:active {
+  transform: scale(0.97);
+}
+
+.opsi-aktif,
+.opsi-aktif:hover {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.opsi-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .wadah-toggle {
+    width: auto;
+  }
+
+  .opsi-toggle {
+    flex: 0 1 auto;
+    padding: 8px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

@@ -1,11 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import styles from "./sticky-cta-mobile.module.css";
+
+function langgananCompareTray(callback: () => void) {
+  const observer = new MutationObserver(() => {
+    callback();
+  });
+
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["data-compare-tray-aktif"],
+  });
+
+  return () => {
+    observer.disconnect();
+  };
+}
+
+function bacaCompareTrayKlien(): boolean {
+  return document.body.dataset.compareTrayAktif === "true";
+}
+
+function bacaCompareTrayServer(): boolean {
+  return false;
+}
 
 export function StickyCtaMobile() {
   const [footerTerlihat, setFooterTerlihat] = useState(false);
+  const compareTrayAktif = useSyncExternalStore(
+    langgananCompareTray,
+    bacaCompareTrayKlien,
+    bacaCompareTrayServer
+  );
 
   useEffect(() => {
     const elemenFooter = document.getElementById("footer-publik");
@@ -30,7 +58,7 @@ export function StickyCtaMobile() {
     };
   }, []);
 
-  if (footerTerlihat) {
+  if (footerTerlihat || compareTrayAktif) {
     return null;
   }
 

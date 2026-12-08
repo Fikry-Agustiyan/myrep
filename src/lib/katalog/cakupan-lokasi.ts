@@ -2,7 +2,10 @@ import {
   formatKecepatan,
   formatRupiah,
   hitungDiskonPersen,
+  hitungEstimasiTagihan,
   hitungHargaDenganPpn,
+  type HasilEstimasiTagihan,
+  type KomponenTagihanAddon,
 } from "@/lib/validasi/harga-dan-ppn";
 import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
@@ -443,5 +446,66 @@ export function evaluasiCakupanLokasi(
     kotaCocok,
     provinsiCocok,
     daftarPaket: [],
+  };
+}
+
+export interface RingkasanAddonDanTagihan {
+  hasilEstimasi: HasilEstimasiTagihan | null;
+  setAddonGratisPaket: Set<string>;
+  setAddonGratisTerdeteksi: Set<string>;
+  setAddonGratis: Set<string>;
+  setAddonDipilihManual: Set<string>;
+  addonDipilihEfektif: string[];
+  addonBerbayarSlugs: string[];
+}
+
+export function hitungRingkasanAddonDanTagihan(
+  paketTerpilih: PaketPublik | null,
+  daftarAddonPerangkat: ReadonlyArray<KomponenTagihanAddon>,
+  daftarAddonOtt: ReadonlyArray<KomponenTagihanAddon>,
+  addonManualSlugs: ReadonlyArray<string>
+): RingkasanAddonDanTagihan {
+  const setAddonGratisPaket = new Set(paketTerpilih?.addonGratis ?? []);
+  const setAddonDipilihManual = new Set(addonManualSlugs);
+  const semuaAddonKomponen: KomponenTagihanAddon[] = [
+    ...daftarAddonPerangkat,
+    ...daftarAddonOtt,
+  ].map((item) => ({
+    slug: item.slug,
+    hargaBulananIdr: item.hargaBulananIdr,
+    hargaTermasukPpn: item.hargaTermasukPpn,
+  }));
+
+  const daftarAddonUntukHitung = semuaAddonKomponen.filter(
+    (addon) =>
+      setAddonDipilihManual.has(addon.slug) || setAddonGratisPaket.has(addon.slug)
+  );
+
+  const hasilEstimasi = paketTerpilih
+    ? hitungEstimasiTagihan(paketTerpilih, daftarAddonUntukHitung)
+    : null;
+
+  const setAddonGratisTerdeteksi = new Set(
+    hasilEstimasi?.slugAddonGratisTerdeteksi ?? []
+  );
+  const setAddonGratis = new Set([
+    ...setAddonGratisPaket,
+    ...setAddonGratisTerdeteksi,
+  ]);
+  const addonDipilihEfektif = Array.from(
+    new Set([...(paketTerpilih?.addonGratis ?? []), ...addonManualSlugs])
+  );
+  const addonBerbayarSlugs = addonManualSlugs.filter(
+    (slug) => !setAddonGratis.has(slug)
+  );
+
+  return {
+    hasilEstimasi,
+    setAddonGratisPaket,
+    setAddonGratisTerdeteksi,
+    setAddonGratis,
+    setAddonDipilihManual,
+    addonDipilihEfektif,
+    addonBerbayarSlugs,
   };
 }

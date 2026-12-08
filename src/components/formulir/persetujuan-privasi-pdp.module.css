@@ -1,0 +1,105 @@
+.blok-persetujuan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wadah-persetujuan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--surface-light-muted);
+  transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.wadah-persetujuan-error {
+  border-color: var(--error-500);
+}
+
+.label-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  cursor: pointer;
+}
+
+.input-checkbox {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-input);
+  background: var(--base-white);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.input-checkbox:active {
+  transform: scale(0.97);
+}
+
+.input-checkbox:checked {
+  border-color: var(--rds-primary-200);
+  background: var(--rds-primary-200);
+}
+
+.input-checkbox:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid var(--base-white);
+  border-bottom: 2px solid var(--base-white);
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.input-checkbox:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.teks-persetujuan {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--base-ink);
+}
+
+.tautan-privasi {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  margin-left: 36px;
+  padding: 0 2px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rds-primary-200);
+  text-decoration: underline;
+  border-radius: var(--radius-sm);
+  transition: transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tautan-privasi:active {
+  transform: scale(0.97);
+}
+
+.tautan-privasi:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}

@@ -1,0 +1,326 @@
+.wadah-utama {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 24px var(--container-padding-mobile) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel-statistik {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.kartu-statistik {
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-statistik {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--placeholder);
+}
+
+.nilai-statistik {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--base-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-pencarian {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.kartu-form {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.judul-kartu {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--base-ink);
+}
+
+.subjudul-kartu {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.form-vertikal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label-field {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--base-ink);
+}
+
+.baris-cari-cepat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-teks,
+.select-wilayah {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.input-teks::placeholder {
+  color: var(--placeholder);
+}
+
+.input-teks[aria-invalid="true"],
+.select-wilayah[aria-invalid="true"] {
+  border-color: var(--error-500);
+}
+
+.tombol-utama {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-utama:hover {
+  background: var(--rds-primary-300);
+}
+
+.tombol-utama:active {
+  transform: scale(0.97);
+}
+
+.section-hasil {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kartu-status {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.status-terjangkau {
+  background: var(--success-700);
+  border-color: var(--success-100);
+  color: var(--base-ink);
+}
+
+.status-belum-terjangkau {
+  background: var(--warning-700);
+  border-color: var(--warning-500);
+  color: var(--base-ink);
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.judul-status {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--base-ink);
+}
+
+.info-lokasi-hasil,
+.deskripsi-status {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}
+
+.aksi-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.tombol-daftar,
+.tombol-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-daftar {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.tombol-daftar:hover {
+  background: var(--rds-primary-300);
+}
+
+.tombol-wa {
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  border: 1px solid var(--rds-primary-200);
+}
+
+.tombol-wa:hover {
+  background: var(--surface-light-muted);
+}
+
+.tombol-daftar:active,
+.tombol-wa:active {
+  transform: scale(0.97);
+}
+
+.blok-paket-hasil {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.judul-paket-hasil {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--base-ink);
+}
+
+.grid-paket {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.input-teks:focus-visible,
+.select-wilayah:focus-visible,
+.tombol-utama:focus-visible,
+.tombol-daftar:focus-visible,
+.tombol-wa:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .wadah-utama {
+    padding: 32px var(--container-padding-desktop) 96px;
+  }
+
+  .panel-statistik {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .baris-cari-cepat {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .baris-cari-cepat .input-teks {
+    flex: 1;
+  }
+
+  .grid-paket {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-pencarian {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-paket {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

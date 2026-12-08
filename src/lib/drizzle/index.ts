@@ -11,7 +11,16 @@ let dbInstansi: DbDrizzle | null = null;
 export function getDb(): DbDrizzle {
   if (!dbInstansi) {
     const { DATABASE_URL } = getEnvServer();
-    const klien = postgres(DATABASE_URL, { prepare: false, max: 3 });
+    const opsiKlien = {
+      prepare: false,
+      fetch_types: false,
+      max: 3,
+      max_pipeline: 0,
+      idle_timeout: 20,
+      connect_timeout: 15,
+    } satisfies postgres.Options<Record<string, never>> & { max_pipeline: number };
+
+    const klien = postgres(DATABASE_URL, opsiKlien);
     dbInstansi = drizzle(klien, { schema });
   }
   return dbInstansi;

@@ -1,0 +1,19 @@
+.halaman-cek-lokasi {
+  background: var(--base-white);
+  color: var(--base-ink);
+}
+
+.skeleton-konten {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 32px var(--container-padding-mobile);
+  min-height: 420px;
+  color: var(--placeholder);
+  font-size: 15px;
+}
+
+@media (min-width: 640px) {
+  .skeleton-konten {
+    padding: 40px var(--container-padding-desktop);
+  }
+}

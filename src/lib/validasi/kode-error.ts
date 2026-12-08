@@ -21,6 +21,12 @@ export const PESAN_ERROR = {
   UKURAN_FILE_TERLALU_BESAR: "Ukuran file melebihi batas maksimal 5 MB",
   TIPE_FILE_TIDAK_DIDUKUNG: "Format file harus berupa JPG, PNG, atau WebP",
   BATAS_BANDINGKAN_TERCAPAI: "Maksimal 3 paket yang dapat dibandingkan secara bersamaan",
+  PROVINSI_WAJIB_DIPILIH: "Pilih provinsi terlebih dahulu",
+  KOTA_WAJIB_DIPILIH: "Pilih kota atau kabupaten terlebih dahulu",
+  PAKET_WAJIB_DIPILIH: "Pilih salah satu paket internet terlebih dahulu",
+  KATEGORI_KELUHAN_WAJIB: "Pilih kategori keluhan terlebih dahulu",
+  DETAIL_KELUHAN_WAJIB: "Detail keluhan wajib diisi",
+  TEKS_TERLALU_PANJANG: "Panjang isian melebihi batas karakter yang diizinkan",
 } as const;
 
 export type KodeError = keyof typeof PESAN_ERROR;

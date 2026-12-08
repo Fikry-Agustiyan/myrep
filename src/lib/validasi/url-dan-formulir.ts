@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { normalisasiNomorWa } from "@/lib/whatsapp/buat-tautan-wa";
-import { PESAN_ERROR } from "./kode-error";
+import {
+  KODE_ERROR,
+  PESAN_ERROR,
+  buatResponsError,
+  type KodeError,
+  type ResponsError,
+} from "./kode-error";
 
 export const REGEX_TELEPON_ID = /^(\+62|62|0)8[1-9][0-9]{7,11}$/;
 export const REGEX_NEXT_ADMIN = /^\/admin(\/[a-z0-9-]*)*$/;
@@ -75,12 +81,16 @@ export function normalisasiSlugLokasi(teks: string): string {
 }
 
 export const skemaKontakSales = z.object({
-  nama_kontak: z.string().trim().min(1, PESAN_ERROR.NAMA_WAJIB_DIISI).max(100),
+  nama_kontak: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.NAMA_WAJIB_DIISI)
+    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
   nomor_wa: z
     .string()
     .trim()
     .min(1, PESAN_ERROR.NOMOR_WA_TIDAK_VALID)
-    .max(25)
+    .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
     .transform((nilai, ctx) => {
       const ternormalisasi = normalisasiNomorWa(nilai);
       if (!ternormalisasi) {
@@ -93,26 +103,81 @@ export const skemaKontakSales = z.object({
       }
       return ternormalisasi;
     }),
-  pesan_pembuka_umum: z.string().trim().min(1, PESAN_ERROR.DATA_TIDAK_VALID).max(500),
+  pesan_pembuka_umum: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.DATA_TIDAK_VALID)
+    .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG),
 });
 
 export const skemaPendaftaran = z.object({
-  nama: z.string().trim().min(1, PESAN_ERROR.NAMA_WAJIB_DIISI).max(100),
-  telepon: z.string().trim().max(25).regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
-  email: z.string().trim().max(254).pipe(z.email(PESAN_ERROR.EMAIL_TIDAK_VALID)),
-  alamat: z.string().trim().min(1, PESAN_ERROR.ALAMAT_WAJIB_DIISI).max(500),
-  paketSlug: z.string().trim().max(120).optional().default(""),
-  addonSlugs: z.array(z.string().trim().max(120)).max(20).optional().default([]),
-  catatan: z.string().trim().max(500).optional().default(""),
+  nama: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.NAMA_WAJIB_DIISI)
+    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
+  telepon: z
+    .string()
+    .trim()
+    .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
+  email: z
+    .string()
+    .trim()
+    .max(254, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .pipe(z.email(PESAN_ERROR.EMAIL_TIDAK_VALID)),
+  alamat: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.ALAMAT_WAJIB_DIISI)
+    .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG),
+  paketSlug: z
+    .string()
+    .trim()
+    .max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .optional()
+    .default(""),
+  addonSlugs: z
+    .array(z.string().trim().max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG))
+    .max(20, PESAN_ERROR.DATA_TIDAK_VALID)
+    .optional()
+    .default([]),
+  catatan: z
+    .string()
+    .trim()
+    .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .optional()
+    .default(""),
   persetujuanPrivasi: z.literal(true, PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB),
 });
 
 export const skemaPengaduan = z.object({
-  nama: z.string().trim().min(1, PESAN_ERROR.NAMA_WAJIB_DIISI).max(100),
-  telepon: z.string().trim().max(25).regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
-  idPelanggan: z.string().trim().max(50).optional().default(""),
-  kategoriKeluhan: z.string().trim().min(1, PESAN_ERROR.DATA_TIDAK_VALID).max(100),
-  detailKeluhan: z.string().trim().min(1, PESAN_ERROR.DATA_TIDAK_VALID).max(1000),
+  nama: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.NAMA_WAJIB_DIISI)
+    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
+  telepon: z
+    .string()
+    .trim()
+    .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
+  idPelanggan: z
+    .string()
+    .trim()
+    .max(50, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .optional()
+    .default(""),
+  kategoriKeluhan: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.KATEGORI_KELUHAN_WAJIB)
+    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
+  detailKeluhan: z
+    .string()
+    .trim()
+    .min(1, PESAN_ERROR.DETAIL_KELUHAN_WAJIB)
+    .max(1000, PESAN_ERROR.TEKS_TERLALU_PANJANG),
   persetujuanPrivasi: z.literal(true, PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB),
 });
 
@@ -121,3 +186,24 @@ export const skemaQueryCekLokasi = z
   .trim()
   .min(1, PESAN_ERROR.LOKASI_WAJIB_DIISI)
   .max(100, PESAN_ERROR.LOKASI_TERLALU_PANJANG);
+
+const PETA_PESAN_KE_KODE: ReadonlyMap<string, KodeError> = new Map(
+  (Object.entries(PESAN_ERROR) as Array<[KodeError, string]>).map(
+    ([kode, pesan]) => [pesan, kode]
+  )
+);
+
+export function petakanErrorZod<K extends string>(
+  issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>
+): Partial<Record<K, ResponsError>> {
+  const hasil: Partial<Record<K, ResponsError>> = {};
+  for (const issue of issues) {
+    const kunci = String(issue.path[0] ?? "") as K;
+    if (kunci && !hasil[kunci]) {
+      const kode =
+        PETA_PESAN_KE_KODE.get(issue.message) ?? KODE_ERROR.DATA_TIDAK_VALID;
+      hasil[kunci] = buatResponsError(kode);
+    }
+  }
+  return hasil;
+}

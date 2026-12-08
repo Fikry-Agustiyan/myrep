@@ -18,6 +18,7 @@ import {
   buatTautanWaPaket,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
+  hitungRingkasanAddonDanTagihan,
   type AddonOttPublik,
   type AddonPerangkatPublik,
   type KategoriPaket,
@@ -27,9 +28,7 @@ import {
   formatKecepatan,
   formatRupiah,
   hitungDiskonPersen,
-  hitungEstimasiTagihan,
   hitungHargaDenganPpn,
-  type KomponenTagihanAddon,
 } from "@/lib/validasi/harga-dan-ppn";
 import {
   KODE_ERROR,
@@ -663,45 +662,22 @@ export function KatalogPaketInteraktif({
     );
   }, [daftarPaket, paketEstimatorSlug]);
 
-  const setAddonGratisPaket = useMemo(() => {
-    return new Set(paketTerpilihEstimator?.addonGratis ?? []);
-  }, [paketTerpilihEstimator]);
-
-  const setAddonDipilihManual = useMemo(
-    () => new Set(addonDipilihSlugs),
-    [addonDipilihSlugs]
+  const {
+    hasilEstimasi,
+    setAddonGratisPaket,
+    setAddonGratisTerdeteksi,
+    setAddonDipilihManual,
+    addonBerbayarSlugs: addonBerbayarUntukUrl,
+  } = useMemo(
+    () =>
+      hitungRingkasanAddonDanTagihan(
+        paketTerpilihEstimator,
+        daftarAddonPerangkat,
+        daftarAddonOtt,
+        addonDipilihSlugs
+      ),
+    [paketTerpilihEstimator, daftarAddonPerangkat, daftarAddonOtt, addonDipilihSlugs]
   );
-
-  const semuaAddonKomponen = useMemo<KomponenTagihanAddon[]>(() => {
-    return [...daftarAddonPerangkat, ...daftarAddonOtt].map((item) => ({
-      slug: item.slug,
-      hargaBulananIdr: item.hargaBulananIdr,
-      hargaTermasukPpn: item.hargaTermasukPpn,
-    }));
-  }, [daftarAddonPerangkat, daftarAddonOtt]);
-
-  const daftarAddonUntukHitung = useMemo(() => {
-    return semuaAddonKomponen.filter(
-      (addon) =>
-        setAddonDipilihManual.has(addon.slug) || setAddonGratisPaket.has(addon.slug)
-    );
-  }, [semuaAddonKomponen, setAddonDipilihManual, setAddonGratisPaket]);
-
-  const hasilEstimasi = useMemo(() => {
-    if (!paketTerpilihEstimator) {
-      return null;
-    }
-    return hitungEstimasiTagihan(paketTerpilihEstimator, daftarAddonUntukHitung);
-  }, [paketTerpilihEstimator, daftarAddonUntukHitung]);
-
-  const setAddonGratisTerdeteksi = useMemo(
-    () => new Set(hasilEstimasi?.slugAddonGratisTerdeteksi ?? []),
-    [hasilEstimasi]
-  );
-
-  const addonBerbayarUntukUrl = useMemo(() => {
-    return addonDipilihSlugs.filter((slug) => !setAddonGratisPaket.has(slug));
-  }, [addonDipilihSlugs, setAddonGratisPaket]);
 
   function resetSemuaFilter() {
     setKategoriAktif("semua");

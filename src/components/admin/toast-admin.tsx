@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import styles from "./toast-admin.module.css";
 
@@ -14,6 +14,25 @@ export interface PropsToastAdmin {
   toast: DataToastAdmin | null;
   onTutup: () => void;
   durasiMs?: number;
+}
+
+export function useToastAdmin() {
+  const [toast, setToast] = useState<DataToastAdmin | null>(null);
+  const urutanRef = useRef(0);
+
+  const tampilkanToast = useCallback(
+    (pesan: string, varian: "sukses" | "error" = "sukses") => {
+      urutanRef.current += 1;
+      setToast({ id: String(urutanRef.current), pesan, varian });
+    },
+    []
+  );
+
+  const tutupToast = useCallback(() => {
+    setToast(null);
+  }, []);
+
+  return { toast, tampilkanToast, tutupToast };
 }
 
 export function ToastAdmin({

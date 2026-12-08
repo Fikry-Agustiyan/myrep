@@ -1,12 +1,6 @@
 import { z } from "zod";
 import { normalisasiNomorWa } from "@/lib/whatsapp/buat-tautan-wa";
-import {
-  KODE_ERROR,
-  PESAN_ERROR,
-  buatResponsError,
-  type KodeError,
-  type ResponsError,
-} from "./kode-error";
+import { PESAN_ERROR } from "./kode-error";
 
 export const REGEX_TELEPON_ID = /^(\+62|62|0)8[1-9][0-9]{7,11}$/;
 export const REGEX_NEXT_ADMIN = /^\/admin(\/[a-z0-9-]*)*$/;
@@ -205,23 +199,4 @@ export const skemaQueryCekLokasi = z
   .min(1, PESAN_ERROR.LOKASI_WAJIB_DIISI)
   .max(100, PESAN_ERROR.LOKASI_TERLALU_PANJANG);
 
-const PETA_PESAN_KE_KODE: ReadonlyMap<string, KodeError> = new Map(
-  (Object.entries(PESAN_ERROR) as Array<[KodeError, string]>).map(
-    ([kode, pesan]) => [pesan, kode]
-  )
-);
-
-export function petakanErrorZod<K extends string>(
-  issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>
-): Partial<Record<K, ResponsError>> {
-  const hasil: Partial<Record<K, ResponsError>> = {};
-  for (const issue of issues) {
-    const kunci = String(issue.path[0] ?? "") as K;
-    if (kunci && !hasil[kunci]) {
-      const kode =
-        PETA_PESAN_KE_KODE.get(issue.message) ?? KODE_ERROR.DATA_TIDAK_VALID;
-      hasil[kunci] = buatResponsError(kode);
-    }
-  }
-  return hasil;
-}
+export { petakanErrorZod } from "./kode-error";

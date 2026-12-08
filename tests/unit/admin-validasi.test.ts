@@ -1,4 +1,11 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { tanganiErrorDatabaseAdmin } from "@/lib/admin/util-aksi";
+import {
+  KODE_ERROR,
+  PESAN_ERROR,
+  buatResponsErrorDariPesan,
+  petakanErrorZod,
+} from "@/lib/validasi/kode-error";
 import {
   FOLDER_MEDIA_RESMI,
   UKURAN_FILE_MAKS_BYTE,
@@ -10,6 +17,14 @@ import {
   ambilTargetRevalidasi,
   type TagRevalidasi,
 } from "@/lib/validasi/revalidasi-peta";
+import {
+  buatResponsErrorValidasi,
+  parseDaftarBaris,
+  petakanErrorSkemaAdmin,
+  skemaArtikelAdmin,
+  skemaPaketAdmin,
+  skemaPromoAdmin,
+} from "@/lib/validasi/skema-admin";
 import {
   isUrlStorageMediaProyek,
   validasiNextAdmin,
@@ -190,5 +205,306 @@ describe("validasiNextAdmin", () => {
     expect(validasiNextAdmin("/admin?redirect=//evil.com")).toBe("/admin");
     expect(validasiNextAdmin("")).toBe("/admin");
     expect(validasiNextAdmin(null)).toBe("/admin");
+  });
+});
+
+describe("parseDaftarBaris", () => {
+  it("harus memecah baris, memangkas spasi, dan membuang baris kosong ketika menerima teks multibaris", () => {
+    expect(
+      parseDaftarBaris("  Internet Unlimited \r\n\n  Include Modem \n   \r\nDL & UL 1:1 ")
+    ).toEqual(["Internet Unlimited", "Include Modem", "DL & UL 1:1"]);
+    expect(parseDaftarBaris("   \n  \r\n ")).toEqual([]);
+  });
+});
+
+describe("skemaPaketAdmin", () => {
+  const paketDasarValid = {
+    slug: "velo-internet-only",
+    nama: "Velo",
+    kategori: "internet_only" as const,
+    subTab: null,
+    kecepatanMbps: 150,
+    kecepatanBoosterMbps: 350,
+    hargaBulananIdr: 250000,
+    hargaTermasukPpn: false,
+    hargaCoretIdr: null,
+    idealPerangkat: "1-8 device",
+    maksPerangkat: 8,
+    addonGratis: ["vidio-platinum"],
+    labelUnggulan: "Terpopuler",
+    benefit: ["Internet UNLIMITED Tanpa FUP"],
+    catatan: null,
+    catatanPublik: "Hanya di area tertentu.",
+    sudahTerbit: true,
+    sumberSekunder: false,
+  };
+
+  it("harus menerima data paket valid dan mengisi default sumber Admin CMS ketika sumber dikosongkan", () => {
+    const hasilTanpaSumber = skemaPaketAdmin.safeParse(paketDasarValid);
+    expect(hasilTanpaSumber.success).toBe(true);
+    if (hasilTanpaSumber.success) {
+      expect(hasilTanpaSumber.data.sumber).toBe("Admin CMS");
+      expect(hasilTanpaSumber.data.hargaBulananIdr).toBe(250000);
+    }
+
+    const hasilHubungiSales = skemaPaketAdmin.safeParse({
+      ...paketDasarValid,
+      hargaBulananIdr: null,
+      sumber: "  ",
+    });
+    expect(hasilHubungiSales.success).toBe(true);
+    if (hasilHubungiSales.success) {
+      expect(hasilHubungiSales.data.sumber).toBe("Admin CMS");
+      expect(hasilHubungiSales.data.hargaBulananIdr).toBeNull();
+    }
+  });
+
+  it("harus menolak data paket ketika kategori, slug, kecepatan, harga, atau panjang teks tidak valid", () => {
+    expect(
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, kategori: "kategori_asing" })
+        .success
+    ).toBe(false);
+    expect(
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, slug: "Slug Tidak Valid!" })
+        .success
+    ).toBe(false);
+    expect(
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, kecepatanMbps: 0 }).success
+    ).toBe(false);
+    expect(
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, hargaBulananIdr: -1000 })
+        .success
+    ).toBe(false);
+
+    const terlaluPanjang = skemaPaketAdmin.safeParse({
+      ...paketDasarValid,
+      nama: "a".repeat(121),
+    });
+    expect(terlaluPanjang.success).toBe(false);
+    if (!terlaluPanjang.success) {
+      expect(terlaluPanjang.error.issues[0]?.message).toBe(
+        PESAN_ERROR.TEKS_TERLALU_PANJANG
+      );
+    }
+  });
+});
+
+describe("skemaPromoAdmin", () => {
+  const promoDasarValid = {
+    slug: "gaspol-11-11",
+    nama: "GASPOL 11.11",
+    periode: "1-30 Nov 2026",
+    periodeMulai: "2026-11-01",
+    periodeSelesai: "2026-11-30",
+    deskripsi: "Gratis speed booster untuk pelanggan baru.",
+    gambarUrl: null,
+    catatan: null,
+    catatanPublik: "Berlaku untuk paket Fiber tertentu.",
+    sumber: "Admin CMS",
+    sudahTerbit: true,
+  };
+
+  it("harus menerima promo dengan gambarUrl null atau URL HTTPS publik valid ketika semua field sesuai", () => {
+    expect(skemaPromoAdmin.safeParse(promoDasarValid).success).toBe(true);
+    expect(
+      skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        gambarUrl: "https://cdn.myrepublic.co.id/promo/banner-gaspol.webp",
+      }).success
+    ).toBe(true);
+  });
+
+  it("harus menolak promo ketika gambarUrl memakai http, javascript, localhost, atau placeholder image-x.png", () => {
+    const daftarUrlBuruk = [
+      "http://cdn.example.com/banner.png",
+      "javascript:alert(1)",
+      "https://localhost/banner.png",
+      "https://www.myrepublic.co.id/images/image-x.png",
+    ];
+
+    for (const urlBuruk of daftarUrlBuruk) {
+      const hasil = skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        gambarUrl: urlBuruk,
+      });
+      expect(hasil.success).toBe(false);
+      if (!hasil.success) {
+        expect(hasil.error.issues[0]?.message).toBe(
+          PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
+        );
+      }
+    }
+  });
+
+  it("harus menolak promo ketika tanggal tidak valid atau periodeSelesai lebih awal dari periodeMulai", () => {
+    expect(
+      skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        periodeMulai: "2026-02-30",
+      }).success
+    ).toBe(false);
+
+    expect(
+      skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        periodeMulai: "2026-11-15",
+        periodeSelesai: "2026-11-01",
+      }).success
+    ).toBe(false);
+  });
+});
+
+describe("skemaArtikelAdmin", () => {
+  const artikelDasar = {
+    slug: "pengakuan-ookla-myrepublic",
+    judul: "MyRepublic Kembali Diakui Ookla",
+    url: "https://www.myrepublic.co.id/pers/myrepublic-ookla",
+    gambarUrl: null,
+    sudahTerbit: true,
+    sumber: "Admin CMS",
+  };
+
+  it("harus menerima URL artikel domain resmi myrepublic.co.id ketika memakai HTTPS", () => {
+    expect(skemaArtikelAdmin.safeParse(artikelDasar).success).toBe(true);
+    expect(
+      skemaArtikelAdmin.safeParse({
+        ...artikelDasar,
+        url: "https://myrepublic.co.id/blog/tips-wifi",
+      }).success
+    ).toBe(true);
+  });
+
+  it("harus menolak URL artikel ketika memakai domain eksternal atau protokol HTTP", () => {
+    const hasilEksternal = skemaArtikelAdmin.safeParse({
+      ...artikelDasar,
+      url: "https://contoh-eksternal.id/berita",
+    });
+    expect(hasilEksternal.success).toBe(false);
+    if (!hasilEksternal.success) {
+      expect(hasilEksternal.error.issues[0]?.message).toBe(
+        PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID
+      );
+    }
+
+    const hasilHttp = skemaArtikelAdmin.safeParse({
+      ...artikelDasar,
+      url: "http://www.myrepublic.co.id/blog/tips-wifi",
+    });
+    expect(hasilHttp.success).toBe(false);
+    if (!hasilHttp.success) {
+      expect(hasilHttp.error.issues[0]?.message).toBe(
+        PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID
+      );
+    }
+  });
+});
+
+describe("buatResponsErrorValidasi dan pemetaan error Zod", () => {
+  it("harus mengembalikan DATA_TIDAK_VALID dengan pesan standar dan detail spesifik field ketika pesan issue bukan dari PESAN_ERROR", () => {
+    const hasil = buatResponsErrorValidasi("Slug paket wajib diisi");
+    expect(hasil).toEqual({
+      kode: KODE_ERROR.DATA_TIDAK_VALID,
+      pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+      detail: "Slug paket wajib diisi",
+    });
+  });
+
+  it("harus mengembalikan kode error sesuai PESAN_ERROR tanpa detail ketika pesan issue cocok dengan PESAN_ERROR", () => {
+    const hasilGambar = buatResponsErrorDariPesan(
+      PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
+    );
+    expect(hasilGambar).toEqual({
+      kode: KODE_ERROR.URL_GAMBAR_TIDAK_VALID,
+      pesan: PESAN_ERROR.URL_GAMBAR_TIDAK_VALID,
+    });
+    expect(hasilGambar.detail).toBeUndefined();
+
+    const hasilUmum = buatResponsErrorValidasi(PESAN_ERROR.DATA_TIDAK_VALID);
+    expect(hasilUmum).toEqual({
+      kode: KODE_ERROR.DATA_TIDAK_VALID,
+      pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+    });
+    expect(hasilUmum.detail).toBeUndefined();
+  });
+
+  it("harus mengembalikan DATA_TIDAK_VALID tanpa detail ketika pesan issue kosong atau undefined", () => {
+    expect(buatResponsErrorValidasi()).toEqual({
+      kode: KODE_ERROR.DATA_TIDAK_VALID,
+      pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+    });
+    expect(buatResponsErrorDariPesan("   ")).toEqual({
+      kode: KODE_ERROR.DATA_TIDAK_VALID,
+      pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+    });
+  });
+
+  it("harus memetakan issue Zod ke error per field dengan pesan standar dan detail field ketika validasi skema gagal", () => {
+    const hasilSkema = skemaPromoAdmin.safeParse({
+      slug: "Slug Salah!",
+      nama: "",
+      periode: "Nov 2026",
+      periodeMulai: null,
+      periodeSelesai: null,
+      deskripsi: "Deskripsi promo",
+      gambarUrl: "http://tidak-aman.example/banner.png",
+      catatan: null,
+      catatanPublik: null,
+      sumber: "Admin CMS",
+      sudahTerbit: false,
+    });
+
+    expect(hasilSkema.success).toBe(false);
+    if (!hasilSkema.success) {
+      const petaAdmin = petakanErrorSkemaAdmin<
+        "slug" | "nama" | "gambarUrl"
+      >(hasilSkema.error.issues);
+      const petaUmum = petakanErrorZod<"slug" | "nama" | "gambarUrl">(
+        hasilSkema.error.issues
+      );
+
+      expect(petaAdmin).toEqual(petaUmum);
+      expect(petaAdmin.slug).toEqual({
+        kode: KODE_ERROR.DATA_TIDAK_VALID,
+        pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+        detail: "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung",
+      });
+      expect(petaAdmin.nama).toEqual({
+        kode: KODE_ERROR.DATA_TIDAK_VALID,
+        pesan: PESAN_ERROR.DATA_TIDAK_VALID,
+        detail: "Nama promo wajib diisi",
+      });
+      expect(petaAdmin.gambarUrl).toEqual({
+        kode: KODE_ERROR.URL_GAMBAR_TIDAK_VALID,
+        pesan: PESAN_ERROR.URL_GAMBAR_TIDAK_VALID,
+      });
+    }
+  });
+});
+
+describe("tanganiErrorDatabaseAdmin", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("harus mengembalikan kode DATA_SUDAH_ADA ketika kode error Postgres adalah 23505", () => {
+    expect(
+      tanganiErrorDatabaseAdmin({ cause: { code: "23505" } }, "ujiDuplikat").kode
+    ).toBe(KODE_ERROR.DATA_SUDAH_ADA);
+  });
+
+  it("harus mengembalikan kode DATA_TIDAK_VALID ketika kode error Postgres adalah 23503", () => {
+    expect(
+      tanganiErrorDatabaseAdmin({ cause: { code: "23503" } }, "ujiRelasi").kode
+    ).toBe(KODE_ERROR.DATA_TIDAK_VALID);
+  });
+
+  it("harus mengembalikan kode KESALAHAN_SERVER ketika error bukan 23505 atau 23503", () => {
+    const spyConsole = vi.spyOn(console, "error").mockImplementation(() => {});
+    const hasilServer = tanganiErrorDatabaseAdmin(
+      new Error("Koneksi terputus"),
+      "ujiServer"
+    );
+    expect(hasilServer.kode).toBe(KODE_ERROR.KESALAHAN_SERVER);
+    expect(spyConsole).toHaveBeenCalledOnce();
   });
 });

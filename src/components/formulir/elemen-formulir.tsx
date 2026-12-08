@@ -22,7 +22,7 @@ export function PesanErrorField({ id, error }: PropsPesanErrorField) {
       />
       <span className={styles["isi-error"]}>
         <code className={styles["kode-error"]}>{error.kode}</code>{" "}
-        <span>{error.pesan}</span>
+        <span>{error.detail ? `${error.pesan}: ${error.detail}` : error.pesan}</span>
       </span>
     </p>
   );

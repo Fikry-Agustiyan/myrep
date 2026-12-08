@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import type { ResponsError } from "@/lib/validasi/kode-error";
 import styles from "./kontrol-tabel-admin.module.css";
 
 export const BARIS_PER_HALAMAN = 20;
@@ -35,6 +36,23 @@ export interface PropsKontrolTabelAdmin
   extends PropsToolbarTabelAdmin,
     PropsPaginasiTabelAdmin {
   children?: ReactNode;
+}
+
+export function buatPembersihErrorForm<K extends string>(
+  setErrorField: Dispatch<SetStateAction<Partial<Record<K, ResponsError>>>>,
+  setErrorForm: Dispatch<SetStateAction<ResponsError | null>>
+): (kunci: K) => void {
+  return (kunci: K) => {
+    setErrorField((sebelum) => {
+      if (!sebelum[kunci]) {
+        return sebelum;
+      }
+      const salinan = { ...sebelum };
+      delete salinan[kunci];
+      return salinan;
+    });
+    setErrorForm((sebelum) => (sebelum ? null : sebelum));
+  };
 }
 
 export function potongDataHalaman<T>(

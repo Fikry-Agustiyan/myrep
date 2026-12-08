@@ -41,6 +41,12 @@ export const KODE_ERROR = Object.fromEntries(
   Object.keys(PESAN_ERROR).map((kode) => [kode, kode])
 ) as { [K in KodeError]: K };
 
+export const PETA_PESAN_KE_KODE: ReadonlyMap<string, KodeError> = new Map(
+  (Object.entries(PESAN_ERROR) as Array<[KodeError, string]>).map(
+    ([kode, pesan]) => [pesan, kode]
+  )
+);
+
 export function buatResponsError(kode: KodeError, detail?: string): ResponsError {
   if (detail !== undefined) {
     return {
@@ -53,4 +59,32 @@ export function buatResponsError(kode: KodeError, detail?: string): ResponsError
     kode,
     pesan: PESAN_ERROR[kode],
   };
+}
+
+export function buatResponsErrorDariPesan(pesanIssue?: string): ResponsError {
+  const pesan = pesanIssue?.trim();
+  if (!pesan) {
+    return buatResponsError(KODE_ERROR.DATA_TIDAK_VALID);
+  }
+  const kode = PETA_PESAN_KE_KODE.get(pesan);
+  if (kode) {
+    return buatResponsError(kode);
+  }
+  if (pesan !== PESAN_ERROR.DATA_TIDAK_VALID) {
+    return buatResponsError(KODE_ERROR.DATA_TIDAK_VALID, pesan);
+  }
+  return buatResponsError(KODE_ERROR.DATA_TIDAK_VALID);
+}
+
+export function petakanErrorZod<K extends string>(
+  issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>
+): Partial<Record<K, ResponsError>> {
+  const hasil: Partial<Record<K, ResponsError>> = {};
+  for (const issue of issues) {
+    const kunci = String(issue.path[0] ?? "") as K;
+    if (kunci && !hasil[kunci]) {
+      hasil[kunci] = buatResponsErrorDariPesan(issue.message);
+    }
+  }
+  return hasil;
 }

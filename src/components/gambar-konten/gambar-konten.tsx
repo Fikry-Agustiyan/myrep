@@ -14,6 +14,7 @@ export interface PropsGambarKonten {
   sublabel?: string;
   nomorChannel?: number;
   rasio?: "poster" | "kartu" | "persegi";
+  sizes?: string;
 }
 
 function buatInisial(judul: string): string {
@@ -36,6 +37,7 @@ export function GambarKonten({
   sublabel,
   nomorChannel,
   rasio = "kartu",
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -70,7 +72,7 @@ export function GambarKonten({
           src={gambarUrl}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 50vw, 240px"
+          sizes={sizes}
           className={styles["media-gambar"]}
           onError={() => setUrlGagal(gambarUrl)}
         />

@@ -105,6 +105,12 @@ export async function generateMetadata({
     return {
       title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
       description: `Detail paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
+      openGraph: {
+        title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+        description: `Detail paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
+        locale: "id_ID",
+        type: "website",
+      },
     };
   }
 }

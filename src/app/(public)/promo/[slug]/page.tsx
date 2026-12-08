@@ -11,8 +11,20 @@ import {
   ambilPromoBySlug,
   ambilPromoTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
+import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
+
+function ambilGambarOpenGraphAman(url: string | null | undefined, alt: string) {
+  const bersih = url?.trim();
+  if (!bersih) {
+    return undefined;
+  }
+  if (!isUrlGambarLangsungValid(bersih) && !isUrlStorageMediaProyek(bersih)) {
+    return undefined;
+  }
+  return [{ url: bersih, alt }];
+}
 
 export async function generateStaticParams() {
   try {
@@ -46,6 +58,7 @@ export async function generateMetadata({
       };
     }
 
+    const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
     return {
       title: `${promo.nama} | Promo MyRepublic Indonesia`,
       description: promo.deskripsi,
@@ -54,6 +67,7 @@ export async function generateMetadata({
         description: promo.deskripsi,
         locale: "id_ID",
         type: "website",
+        ...(images ? { images } : {}),
       },
     };
   } catch {
@@ -65,9 +79,18 @@ export async function generateMetadata({
         title: "Promo Tidak Ditemukan | MyRepublic Indonesia",
       };
     }
+
+    const images = ambilGambarOpenGraphAman(dariSeed.gambar_url, dariSeed.nama);
     return {
       title: `${dariSeed.nama} | Promo MyRepublic Indonesia`,
       description: dariSeed.deskripsi,
+      openGraph: {
+        title: `${dariSeed.nama} | Promo MyRepublic Indonesia`,
+        description: dariSeed.deskripsi,
+        locale: "id_ID",
+        type: "website",
+        ...(images ? { images } : {}),
+      },
     };
   }
 }
@@ -137,6 +160,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               kategori="promo"
               labelKategori="Promo"
               rasio="kartu"
+              sizes="(max-width: 640px) 100vw, 768px"
             />
 
             <section aria-labelledby="judul-deskripsi-promo" className={styles["kartu-rincian"]}>

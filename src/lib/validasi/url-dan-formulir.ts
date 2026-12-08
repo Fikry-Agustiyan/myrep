@@ -26,9 +26,20 @@ export function isUrlGambarLangsungValid(rawUrl: string): boolean {
   if (url.protocol !== "https:") {
     return false;
   }
+  if (url.username || url.password) {
+    return false;
+  }
 
-  const hostname = url.hostname.toLowerCase();
-  if (!hostname || hostname === "localhost" || hostname.endsWith(".localhost")) {
+  const hostname = url.hostname.toLowerCase().replace(/\.+$/, "");
+  if (
+    !hostname ||
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    hostname === "local" ||
+    hostname.endsWith(".local") ||
+    hostname === "internal" ||
+    hostname.endsWith(".internal")
+  ) {
     return false;
   }
   if (!hostname.includes(".")) {

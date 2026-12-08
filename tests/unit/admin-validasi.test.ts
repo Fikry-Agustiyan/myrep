@@ -105,6 +105,12 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
       { path: "/paket" },
       { path: "/paket/[slug]", type: "page" },
       { path: "/" },
+      { path: "/air" },
+      { path: "/mygamer" },
+      { path: "/bisnis" },
+      { path: "/channel-ott" },
+      { path: "/cek-lokasi" },
+      { path: "/daftar" },
       { path: "/sitemap.xml" },
     ]);
   });
@@ -119,13 +125,27 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
   });
 
   it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, area, faq, cabang, artikel, testimoni, atau addon", () => {
-    expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }]);
-    expect(ambilTargetRevalidasi("area")).toEqual([{ path: "/cek-lokasi" }, { path: "/" }]);
-    expect(ambilTargetRevalidasi("faq")).toEqual([{ path: "/faq" }, { path: "/" }]);
+    expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }, { path: "/" }]);
+    expect(ambilTargetRevalidasi("area")).toEqual([
+      { path: "/cek-lokasi" },
+      { path: "/" },
+      { path: "/cabang" },
+      { path: "/tentang-kami" },
+    ]);
+    expect(ambilTargetRevalidasi("faq")).toEqual([
+      { path: "/faq" },
+      { path: "/" },
+      { path: "/bantuan" },
+    ]);
     expect(ambilTargetRevalidasi("cabang")).toEqual([{ path: "/cabang" }]);
     expect(ambilTargetRevalidasi("artikel")).toEqual([{ path: "/berita" }]);
     expect(ambilTargetRevalidasi("testimoni")).toEqual([{ path: "/mygamer" }]);
-    expect(ambilTargetRevalidasi("addon")).toEqual([{ path: "/addon" }, { path: "/paket" }]);
+    expect(ambilTargetRevalidasi("addon")).toEqual([
+      { path: "/addon" },
+      { path: "/paket" },
+      { path: "/paket/[slug]", type: "page" },
+      { path: "/daftar" },
+    ]);
   });
 
   it("harus mengembalikan layout root ketika tag adalah kontak-sales", () => {

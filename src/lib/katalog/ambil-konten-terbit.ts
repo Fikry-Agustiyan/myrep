@@ -378,17 +378,24 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   );
 }
 
-export async function cariLokasiCakupan(kueri: string): Promise<HasilCakupanLokasi> {
+async function ambilDataCakupanTercache(): Promise<
+  [KotaPublik[], ProvinsiPublik[], KecamatanPublik[], PaketPublik[]]
+> {
   "use cache";
   cacheTag("area", "paket");
   cacheLife("hours");
 
-  const [daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket] = await Promise.all([
+  return Promise.all([
     ambilKotaTerbit(),
     ambilProvinsiSemua(),
     ambilKecamatanTerbit(),
     ambilPaketTerbit(),
   ]);
+}
+
+export async function cariLokasiCakupan(kueri: string): Promise<HasilCakupanLokasi> {
+  const [daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket] =
+    await ambilDataCakupanTercache();
 
   return evaluasiCakupanLokasi(kueri, daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket);
 }

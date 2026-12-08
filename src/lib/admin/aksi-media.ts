@@ -1,10 +1,12 @@
 "use server";
 
+import { z } from "zod";
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { catatLogErrorServer, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
 import {
+  FOLDER_MEDIA_RESMI,
   UKURAN_FILE_MAKS_BYTE,
   deteksiTipeGambarMagicBytes,
   isFolderMediaResmi,
@@ -30,6 +32,14 @@ export interface HasilVerifikasiMedia {
   pathFile: string;
   mime: MimeGambarDidukung;
 }
+
+const skemaSignedUploadMedia = z.object({
+  folder: z.enum(FOLDER_MEDIA_RESMI),
+  ekstensi: z.string().trim().min(1).max(16),
+  ukuranByte: z.number().finite().positive(),
+});
+
+const skemaPathMedia = z.string().trim().min(1).max(200);
 
 const REGEX_NAMA_FILE_AMAN = /^[0-9a-zA-Z-]+\.(jpg|jpeg|png|webp)$/i;
 
@@ -63,40 +73,32 @@ export async function buatSignedUploadMedia(
     return { sukses: false, error: akses.error };
   }
 
-  if (!isFolderMediaResmi(masukan.folder)) {
+  const hasilValidasi = skemaSignedUploadMedia.safeParse(masukan);
+  if (!hasilValidasi.success) {
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID),
     };
   }
 
-  if (
-    typeof masukan.ukuranByte !== "number" ||
-    !Number.isFinite(masukan.ukuranByte) ||
-    masukan.ukuranByte <= 0
-  ) {
-    return {
-      sukses: false,
-      error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID),
-    };
-  }
+  const masukanValid = hasilValidasi.data;
 
-  if (masukan.ukuranByte > UKURAN_FILE_MAKS_BYTE) {
+  if (masukanValid.ukuranByte > UKURAN_FILE_MAKS_BYTE) {
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.UKURAN_FILE_TERLALU_BESAR),
     };
   }
 
-  const ekstensiBersih = masukan.ekstensi.trim().toLowerCase().replace(/^\./, "");
-  if (!petakanEkstensiKeMime(ekstensiBersih)) {
+  const ekstensiBersih = masukanValid.ekstensi.toLowerCase().replace(/^\./, "");
+  if (ekstensiBersih.includes(".") || !petakanEkstensiKeMime(ekstensiBersih)) {
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.TIPE_FILE_TIDAK_DIDUKUNG),
     };
   }
 
-  const pathFile = `${masukan.folder}/${Date.now()}-${crypto.randomUUID()}.${ekstensiBersih}`;
+  const pathFile = `${masukanValid.folder}/${Date.now()}-${crypto.randomUUID()}.${ekstensiBersih}`;
 
   try {
     const supabaseService = buatKlienSupabaseService();
@@ -137,18 +139,21 @@ export async function verifikasiUploadMedia(
     return { sukses: false, error: akses.error };
   }
 
-  if (!isPathMediaAman(pathFile)) {
+  const hasilPath = skemaPathMedia.safeParse(pathFile);
+  if (!hasilPath.success || !isPathMediaAman(hasilPath.data)) {
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID),
     };
   }
 
+  const pathBersih = hasilPath.data;
+
   try {
     const supabaseService = buatKlienSupabaseService();
     const { data: blob, error: errorDownload } = await supabaseService.storage
       .from("media")
-      .download(pathFile);
+      .download(pathBersih);
 
     if (errorDownload || !blob) {
       return {
@@ -160,7 +165,7 @@ export async function verifikasiUploadMedia(
     const bytes = new Uint8Array(await blob.arrayBuffer());
 
     if (bytes.byteLength > UKURAN_FILE_MAKS_BYTE) {
-      await supabaseService.storage.from("media").remove([pathFile]);
+      await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.UKURAN_FILE_TERLALU_BESAR),
@@ -168,21 +173,23 @@ export async function verifikasiUploadMedia(
     }
 
     const mime = deteksiTipeGambarMagicBytes(bytes);
-    if (!mime) {
-      await supabaseService.storage.from("media").remove([pathFile]);
+    const ekstensiPath = pathBersih.split(".").pop()?.toLowerCase() ?? "";
+    const mimeEkstensi = petakanEkstensiKeMime(ekstensiPath);
+    if (!mime || !mimeEkstensi || mime !== mimeEkstensi) {
+      await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.TIPE_FILE_TIDAK_DIDUKUNG),
       };
     }
 
-    const { data: publik } = supabaseService.storage.from("media").getPublicUrl(pathFile);
+    const { data: publik } = supabaseService.storage.from("media").getPublicUrl(pathBersih);
 
     return {
       sukses: true,
       data: {
         urlPublik: publik.publicUrl,
-        pathFile,
+        pathFile: pathBersih,
         mime,
       },
     };

@@ -243,6 +243,17 @@ export interface ChannelTvPublik {
   gambarUrl: string | null;
 }
 
+export const DAFTAR_TOPIK_BANTUAN = [
+  "Berlangganan",
+  "Instalasi",
+  "Tentang MyRepublic",
+  "TV Kabel",
+  "Layanan IP Publik",
+  "Lain-lain",
+] as const;
+
+export type TopikBantuan = (typeof DAFTAR_TOPIK_BANTUAN)[number];
+
 export interface FaqPublik {
   id: string;
   slug: string;

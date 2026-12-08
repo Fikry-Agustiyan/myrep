@@ -625,6 +625,92 @@
   border: 1px solid var(--border-light);
 }
 
+.baris-tab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+}
+
+.tombol-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-tab:hover:not(:disabled) {
+  background: var(--surface-light-muted);
+}
+
+.tombol-tab:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol-tab:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-tab-aktif {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.tombol-tab-aktif:hover:not(:disabled) {
+  background: var(--rds-primary-300);
+}
+
+.kartu-statistik-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.kotak-angka-statistik {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-angka-statistik {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--placeholder);
+}
+
+.nilai-angka-statistik {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 640px) {
   .kartu-form {
     padding: 24px;

@@ -1,5 +1,12 @@
-import "dotenv/config";
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+import { config } from "dotenv";
+
+if (fs.existsSync(path.resolve(".env.test"))) {
+  config({ path: path.resolve(".env.test") });
+}
+config();
 
 const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
@@ -10,14 +17,9 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: "html",
   use: {
-    baseURL:
-      process.env.PLAYWRIGHT_BASE_URL ||
-      process.env.NEXT_PUBLIC_SITE_URL ||
-      "http://127.0.0.1:3000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000",
     trace: "on-first-retry",
-    ...(bypassSecret
-      ? { extraHTTPHeaders: { "x-vercel-protection-bypass": bypassSecret } }
-      : {}),
+    ...(bypassSecret ? { extraHTTPHeaders: { "x-vercel-protection-bypass": bypassSecret } } : {}),
   },
   projects: [
     {
@@ -36,8 +38,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev",
-    url: "http://127.0.0.1:3000",
+    command: process.env.CI ? "npm run start" : "npm run dev",
+    url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },

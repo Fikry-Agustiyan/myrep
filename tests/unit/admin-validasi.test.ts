@@ -24,9 +24,13 @@ import {
   skemaArtikelAdmin,
   skemaPaketAdmin,
   skemaPromoAdmin,
+  skemaResetSandiPenggunaAdmin,
+  skemaTambahPenggunaAdmin,
+  skemaUbahPeranPenggunaAdmin,
 } from "@/lib/validasi/skema-admin";
 import {
   isUrlStorageMediaProyek,
+  skemaKontakSales,
   validasiNextAdmin,
 } from "@/lib/validasi/url-dan-formulir";
 
@@ -506,5 +510,199 @@ describe("tanganiErrorDatabaseAdmin", () => {
     );
     expect(hasilServer.kode).toBe(KODE_ERROR.KESALAHAN_SERVER);
     expect(spyConsole).toHaveBeenCalledOnce();
+  });
+});
+
+describe("skemaTambahPenggunaAdmin, skemaUbahPeranPenggunaAdmin, dan skemaResetSandiPenggunaAdmin", () => {
+  const uuidContoh = "550e8400-e29b-41d4-a716-446655440000";
+
+  it("harus menormalisasi email huruf kecil serta menerima kata sandi dan peran valid ketika data tambah pengguna sesuai", () => {
+    const hasil = skemaTambahPenggunaAdmin.safeParse({
+      email: "  Admin.Baru@MyRepublic.CO.ID  ",
+      kataSandi: "SandiAman123!",
+      peran: "editor",
+    });
+
+    expect(hasil.success).toBe(true);
+    if (hasil.success) {
+      expect(hasil.data).toEqual({
+        email: "admin.baru@myrepublic.co.id",
+        kataSandi: "SandiAman123!",
+        peran: "editor",
+      });
+    }
+  });
+
+  it("harus menolak tambah pengguna dengan pesan EMAIL_TIDAK_VALID ketika format email salah", () => {
+    const hasilEmailSalah = skemaTambahPenggunaAdmin.safeParse({
+      email: "bukan-email-valid",
+      kataSandi: "SandiAman123!",
+      peran: "viewer",
+    });
+
+    expect(hasilEmailSalah.success).toBe(false);
+    if (!hasilEmailSalah.success) {
+      expect(hasilEmailSalah.error.issues[0]?.message).toBe(
+        PESAN_ERROR.EMAIL_TIDAK_VALID
+      );
+    }
+
+    const hasilEmailKosong = skemaTambahPenggunaAdmin.safeParse({
+      email: "   ",
+      kataSandi: "SandiAman123!",
+      peran: "viewer",
+    });
+    expect(hasilEmailKosong.success).toBe(false);
+    if (!hasilEmailKosong.success) {
+      expect(hasilEmailKosong.error.issues[0]?.message).toBe(
+        "Email pengguna wajib diisi"
+      );
+    }
+  });
+
+  it("harus menolak tambah pengguna ketika kata sandi terlalu pendek, melebihi batas, atau peran tidak valid", () => {
+    expect(
+      skemaTambahPenggunaAdmin.safeParse({
+        email: "user@myrepublic.co.id",
+        kataSandi: "1234567",
+        peran: "viewer",
+      }).success
+    ).toBe(false);
+
+    const hasilSandiPanjang = skemaTambahPenggunaAdmin.safeParse({
+      email: "user@myrepublic.co.id",
+      kataSandi: "a".repeat(129),
+      peran: "viewer",
+    });
+    expect(hasilSandiPanjang.success).toBe(false);
+    if (!hasilSandiPanjang.success) {
+      expect(hasilSandiPanjang.error.issues[0]?.message).toBe(
+        PESAN_ERROR.TEKS_TERLALU_PANJANG
+      );
+    }
+
+    expect(
+      skemaTambahPenggunaAdmin.safeParse({
+        email: "user@myrepublic.co.id",
+        kataSandi: "SandiAman123!",
+        peran: "superadmin",
+      }).success
+    ).toBe(false);
+  });
+
+  it("harus memvalidasi UUID dan peran ketika mengubah peran pengguna", () => {
+    expect(
+      skemaUbahPeranPenggunaAdmin.safeParse({
+        id: uuidContoh,
+        peran: "admin",
+      }).success
+    ).toBe(true);
+
+    expect(
+      skemaUbahPeranPenggunaAdmin.safeParse({
+        id: "bukan-uuid",
+        peran: "editor",
+      }).success
+    ).toBe(false);
+
+    expect(
+      skemaUbahPeranPenggunaAdmin.safeParse({
+        id: uuidContoh,
+        peran: "tamu",
+      }).success
+    ).toBe(false);
+  });
+
+  it("harus menerima UUID valid dan menolak ID tidak valid ketika meminta reset sandi pengguna", () => {
+    expect(
+      skemaResetSandiPenggunaAdmin.safeParse({ id: uuidContoh }).success
+    ).toBe(true);
+
+    const hasilInvalid = skemaResetSandiPenggunaAdmin.safeParse({
+      id: "id-tidak-valid",
+    });
+    expect(hasilInvalid.success).toBe(false);
+    if (!hasilInvalid.success) {
+      expect(hasilInvalid.error.issues[0]?.message).toBe(
+        PESAN_ERROR.DATA_TIDAK_VALID
+      );
+    }
+  });
+});
+
+describe("skemaKontakSales", () => {
+  const kontakDasar = {
+    nama_kontak: "Sales & Layanan MyRepublic",
+    nomor_wa: "6288981500818",
+    pesan_pembuka_umum:
+      "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
+  };
+
+  it("harus menormalisasi nomor 08... dan +628... menjadi 628... ketika format nomor WhatsApp valid", () => {
+    const dariNolDelapan = skemaKontakSales.safeParse({
+      ...kontakDasar,
+      nomor_wa: "0889-8150-0818",
+    });
+    expect(dariNolDelapan.success).toBe(true);
+    if (dariNolDelapan.success) {
+      expect(dariNolDelapan.data.nomor_wa).toBe("6288981500818");
+    }
+
+    const dariPlusEnamDua = skemaKontakSales.safeParse({
+      ...kontakDasar,
+      nomor_wa: "+62 812 3456 7890",
+    });
+    expect(dariPlusEnamDua.success).toBe(true);
+    if (dariPlusEnamDua.success) {
+      expect(dariPlusEnamDua.data.nomor_wa).toBe("6281234567890");
+    }
+  });
+
+  it("harus menolak nomor WhatsApp dengan pesan NOMOR_WA_TIDAK_VALID ketika format nomor tidak sesuai", () => {
+    const daftarNomorBuruk = [
+      "12345",
+      "07123456789",
+      "628012345678",
+      "08123",
+      "bukan-nomor",
+      "",
+    ];
+
+    for (const nomorBuruk of daftarNomorBuruk) {
+      const hasil = skemaKontakSales.safeParse({
+        ...kontakDasar,
+        nomor_wa: nomorBuruk,
+      });
+      expect(hasil.success).toBe(false);
+      if (!hasil.success) {
+        expect(hasil.error.issues[0]?.message).toBe(
+          PESAN_ERROR.NOMOR_WA_TIDAK_VALID
+        );
+      }
+    }
+  });
+
+  it("harus menolak nama kontak atau pesan pembuka kosong ketika field wajib tidak diisi", () => {
+    const namaKosong = skemaKontakSales.safeParse({
+      ...kontakDasar,
+      nama_kontak: "   ",
+    });
+    expect(namaKosong.success).toBe(false);
+    if (!namaKosong.success) {
+      expect(namaKosong.error.issues[0]?.message).toBe(
+        PESAN_ERROR.NAMA_WAJIB_DIISI
+      );
+    }
+
+    const pesanKosong = skemaKontakSales.safeParse({
+      ...kontakDasar,
+      pesan_pembuka_umum: "  ",
+    });
+    expect(pesanKosong.success).toBe(false);
+    if (!pesanKosong.success) {
+      expect(pesanKosong.error.issues[0]?.message).toBe(
+        PESAN_ERROR.DATA_TIDAK_VALID
+      );
+    }
   });
 });

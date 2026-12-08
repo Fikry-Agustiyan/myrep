@@ -366,10 +366,38 @@ export const skemaAddonOttAdmin = z.object({
   sudahTerbit: z.boolean().default(false),
 });
 
+export const skemaTambahPenggunaAdmin = z.object({
+  email: z
+    .string()
+    .trim()
+    .min(1, "Email pengguna wajib diisi")
+    .max(254, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .pipe(z.email(PESAN_ERROR.EMAIL_TIDAK_VALID))
+    .transform((nilai) => nilai.toLowerCase()),
+  kataSandi: z
+    .string()
+    .min(8, "Kata sandi minimal 8 karakter")
+    .max(128, PESAN_ERROR.TEKS_TERLALU_PANJANG),
+  peran: z.enum(["admin", "editor", "viewer"], "Peran pengguna tidak valid"),
+});
+
+export const skemaUbahPeranPenggunaAdmin = z.object({
+  id: skemaIdUuidAdmin,
+  peran: z.enum(["admin", "editor", "viewer"], "Peran pengguna tidak valid"),
+});
+
+export const skemaResetSandiPenggunaAdmin = z.object({
+  id: skemaIdUuidAdmin,
+});
+
 export type MasukanPaketAdmin = z.input<typeof skemaPaketAdmin>;
 export type DataPaketTervalidasi = z.output<typeof skemaPaketAdmin>;
 export type MasukanPromoAdmin = z.input<typeof skemaPromoAdmin>;
 export type DataPromoTervalidasi = z.output<typeof skemaPromoAdmin>;
+export type MasukanTambahPenggunaAdmin = z.input<typeof skemaTambahPenggunaAdmin>;
+export type DataTambahPenggunaAdmin = z.output<typeof skemaTambahPenggunaAdmin>;
+export type MasukanUbahPeranPenggunaAdmin = z.input<typeof skemaUbahPeranPenggunaAdmin>;
+export type MasukanResetSandiPenggunaAdmin = z.input<typeof skemaResetSandiPenggunaAdmin>;
 
 export {
   buatResponsErrorDariPesan as buatResponsErrorValidasi,

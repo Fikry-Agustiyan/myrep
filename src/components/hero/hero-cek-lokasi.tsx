@@ -170,7 +170,7 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
           </div>
         ) : null}
 
-        <div className={styles["wadah-chips"]} aria-label="Kota populer">
+        <div role="group" className={styles["wadah-chips"]} aria-label="Kota populer">
           {KOTA_POPULER.map((namaKota) => (
             <button
               key={namaKota}
@@ -250,16 +250,19 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
 
             {(hasil.status === "terjangkau" || hasil.status === "belum_terjangkau_air") &&
             paketDitampilkan.length > 0 ? (
-              <div className={styles["grid-hasil-paket"]}>
-                {paketDitampilkan.map((paket) => (
-                  <KartuPaket
-                    key={paket.id}
-                    paket={paket}
-                    nomorWaSales={kontakSales.nomorWa}
-                    tampilkanSublabelKategori
-                  />
-                ))}
-              </div>
+              <>
+                <h2 className="sr-only">Rekomendasi Paket di Lokasi Anda</h2>
+                <div className={styles["grid-hasil-paket"]}>
+                  {paketDitampilkan.map((paket) => (
+                    <KartuPaket
+                      key={paket.id}
+                      paket={paket}
+                      nomorWaSales={kontakSales.nomorWa}
+                      tampilkanSublabelKategori
+                    />
+                  ))}
+                </div>
+              </>
             ) : null}
           </div>
         </div>

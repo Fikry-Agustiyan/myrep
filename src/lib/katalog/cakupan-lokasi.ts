@@ -139,7 +139,7 @@ export function ambilRincianHargaTampil(
     };
   }
 
-  if (paket.sumberSekunder) {
+  if (paket.sumberSekunder || paket.kategori === "business") {
     return {
       hargaTampil: paket.hargaBulananIdr,
       hargaCoretTampil: paket.hargaCoretIdr,

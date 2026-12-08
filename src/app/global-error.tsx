@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
+import { inter, sora } from "@/styles/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -26,16 +27,19 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="id" className="h-full antialiased">
+    <html lang="id" className={`${sora.variable} ${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-base-white text-base-ink">
         <header className="sticky top-0 z-50 border-b border-border-dark bg-rds-teal-100 text-base-white">
           <div className="mx-auto flex max-w-[var(--container-max-width)] items-center justify-between px-4 py-3 sm:px-6">
-            <Link href="/" className="inline-flex min-h-[44px] items-center">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-dark"
+            >
               <LogoMyRepublic />
             </Link>
             <a
               href="tel:1500818"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-rds-ocean-700"
+              className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-rds-ocean-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-dark"
             >
               Call Center 1500-818
             </a>
@@ -54,7 +58,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
             >
               Muat Ulang
             </button>

@@ -67,7 +67,7 @@ export function HeaderPublik() {
                 type="button"
                 className={styles["tombol-dropdown"]}
                 aria-expanded={dropdownTerbuka}
-                aria-controls="menu-dropdown-paket"
+                aria-controls={dropdownTerbuka ? "menu-dropdown-paket" : undefined}
                 onClick={() => setDropdownTerbuka((sebelum) => !sebelum)}
               >
                 <span>Paket</span>
@@ -116,7 +116,7 @@ export function HeaderPublik() {
             type="button"
             className={styles["tombol-hamburger"]}
             aria-expanded={drawerTerbuka}
-            aria-controls="drawer-navigasi-publik"
+            aria-controls={drawerTerbuka ? "drawer-navigasi-publik" : undefined}
             aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
             onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
           >

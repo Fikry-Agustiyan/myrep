@@ -218,6 +218,7 @@ export function InputGambarMedia({
               const isi = event.target.value;
               onUbahNilai(isi.trim().length === 0 ? null : isi);
             }}
+            aria-label={`Tautan gambar langsung ${labelKategoriPreview}`}
             aria-invalid={Boolean(errorAktif)}
             aria-describedby={errorAktif ? `${id}-error` : undefined}
             placeholder="https://contoh.domain/aset/gambar.webp"

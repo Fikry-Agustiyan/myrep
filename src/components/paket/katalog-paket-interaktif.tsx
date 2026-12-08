@@ -9,6 +9,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+import { tanganiTabModalTerbuka } from "@/components/fokus-dialog";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { TogglePpn } from "@/components/paket/toggle-ppn";
 import { TabelPerbandingan } from "@/components/tabel-perbandingan/tabel-perbandingan";
@@ -371,6 +372,7 @@ export function KatalogPaketInteraktif({
   const [slugBandingkan, setSlugBandingkan] = useState<string[]>([]);
   const [errorBandingkan, setErrorBandingkan] = useState<ResponsError | null>(null);
   const [modalBandingkanTerbuka, setModalBandingkanTerbuka] = useState<boolean>(false);
+  const dialogBandingkanRef = useRef<HTMLDivElement | null>(null);
   const tombolTutupModalRef = useRef<HTMLButtonElement | null>(null);
   const tombolBukaModalRef = useRef<HTMLButtonElement | null>(null);
   const tabBandingkanRef = useRef<Array<HTMLButtonElement | null>>([]);
@@ -425,7 +427,10 @@ export function KatalogPaketInteraktif({
         requestAnimationFrame(() => {
           tombolBukaModalRef.current?.focus();
         });
+        return;
       }
+
+      tanganiTabModalTerbuka(event, dialogBandingkanRef.current);
     }
 
     document.addEventListener("keydown", tanganiTombol);
@@ -796,6 +801,7 @@ export function KatalogPaketInteraktif({
           <nav aria-label="Langkah kuis pemilihan paket" className={styles["nav-langkah-kuis"]}>
             <button
               type="button"
+              aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
               onClick={() => {
                 setKuisSelesai(false);
                 setLangkahKuis(1);
@@ -808,6 +814,7 @@ export function KatalogPaketInteraktif({
             </button>
             <button
               type="button"
+              aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
               onClick={() => {
                 setKuisSelesai(false);
                 setLangkahKuis(2);
@@ -820,6 +827,7 @@ export function KatalogPaketInteraktif({
             </button>
             <button
               type="button"
+              aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
               onClick={() => {
                 setKuisSelesai(false);
                 setLangkahKuis(3);
@@ -1546,6 +1554,7 @@ export function KatalogPaketInteraktif({
           }}
         >
           <div
+            ref={dialogBandingkanRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="judul-modal-bandingkan"

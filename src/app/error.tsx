@@ -23,7 +23,10 @@ export default function HalamanError({
   }, [error]);
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-base-white px-4 py-16 text-base-ink sm:px-6">
+    <section
+      aria-label="Informasi gangguan sementara"
+      className="flex flex-1 items-center justify-center bg-base-white px-4 py-16 text-base-ink sm:px-6"
+    >
       <div className="flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-border-light bg-base-white p-8 text-center">
         <span className="rounded-full bg-error-700 px-3 py-1 text-xs font-bold tracking-wide text-base-white">
           {respons.kode}
@@ -40,6 +43,6 @@ export default function HalamanError({
           Coba Lagi
         </button>
       </div>
-    </main>
+    </section>
   );
 }

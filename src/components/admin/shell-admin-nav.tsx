@@ -198,7 +198,7 @@ export function ShellAdminNav({
             type="button"
             className={styles["tombol-menu-mobile"]}
             aria-expanded={drawerTerbuka}
-            aria-controls="drawer-admin-nav"
+            aria-controls={drawerTerbuka ? "drawer-admin-nav" : undefined}
             aria-label={drawerTerbuka ? "Tutup menu admin" : "Buka menu admin"}
             onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
           >

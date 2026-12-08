@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { tanganiTabModalTerbuka } from "@/components/fokus-dialog";
 import styles from "./modal-konfirmasi-hapus.module.css";
 
 export interface PropsModalKonfirmasiHapus {
@@ -22,6 +23,7 @@ export function ModalKonfirmasiHapus({
   onBatal,
   onKonfirmasi,
 }: PropsModalKonfirmasiHapus) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const tombolBatalRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -29,7 +31,26 @@ export function ModalKonfirmasiHapus({
       return;
     }
 
+    const pemicu = document.activeElement as HTMLElement | null;
     tombolBatalRef.current?.focus();
+
+    function tanganiTab(event: KeyboardEvent) {
+      tanganiTabModalTerbuka(event, dialogRef.current);
+    }
+
+    document.addEventListener("keydown", tanganiTab);
+    return () => {
+      document.removeEventListener("keydown", tanganiTab);
+      if (pemicu?.isConnected) {
+        pemicu.focus();
+      }
+    };
+  }, [terbuka]);
+
+  useEffect(() => {
+    if (!terbuka) {
+      return;
+    }
 
     function tanganiEscape(event: KeyboardEvent) {
       if (event.key === "Escape" && !sedangMenghapus) {
@@ -59,6 +80,7 @@ export function ModalKonfirmasiHapus({
         }}
       />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-modal-konfirmasi-hapus"

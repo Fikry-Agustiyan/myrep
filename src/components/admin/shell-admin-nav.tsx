@@ -131,9 +131,7 @@ function IsiSidebarAdmin({
                 href={item.href}
                 aria-current={aktif ? "page" : undefined}
                 onClick={onKlikTautan}
-                className={`${styles["tautan-nav"]} ${
-                  aktif ? styles["tautan-nav-aktif"] : ""
-                }`}
+                className={`${styles["tautan-nav"]} ${aktif ? styles["tautan-nav-aktif"] : ""}`}
               >
                 <IkonMenuAdmin kunci={item.ikon} />
                 <span>{item.label}</span>
@@ -230,11 +228,7 @@ export function ShellAdminNav({
         </div>
 
         <nav aria-label="Navigasi Admin">
-          <IsiSidebarAdmin
-            sesi={sesi}
-            daftarMenu={daftarMenu}
-            pathname={pathname}
-          />
+          <IsiSidebarAdmin sesi={sesi} daftarMenu={daftarMenu} pathname={pathname} />
         </nav>
       </aside>
 
@@ -272,9 +266,7 @@ export function ShellAdminNav({
               </div>
 
               <div className={styles["info-pengguna-atas"]}>
-                <span
-                  className={`${styles["badge-peran"]} ${KELAS_BADGE_PERAN[sesi.peran]}`}
-                >
+                <span className={`${styles["badge-peran"]} ${KELAS_BADGE_PERAN[sesi.peran]}`}>
                   {LABEL_PERAN[sesi.peran]}
                 </span>
                 <span className={styles["email-pengguna-atas"]}>{sesi.email}</span>

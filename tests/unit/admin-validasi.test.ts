@@ -41,9 +41,7 @@ describe("deteksiTipeGambarMagicBytes dan validasi media", () => {
   });
 
   it("harus mendeteksi PNG ketika magic bytes sesuai header PNG", () => {
-    const bytesPng = new Uint8Array([
-      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00,
-    ]);
+    const bytesPng = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]);
     expect(deteksiTipeGambarMagicBytes(bytesPng)).toBe("image/png");
   });
 
@@ -81,12 +79,7 @@ describe("deteksiTipeGambarMagicBytes dan validasi media", () => {
     expect(petakanEkstensiKeMime("svg")).toBeNull();
     expect(petakanEkstensiKeMime("gif")).toBeNull();
     expect(UKURAN_FILE_MAKS_BYTE).toBe(5 * 1024 * 1024);
-    expect(FOLDER_MEDIA_RESMI).toEqual([
-      "promo",
-      "artikel",
-      "channel",
-      "testimoni",
-    ]);
+    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "artikel", "channel", "testimoni"]);
   });
 });
 
@@ -127,24 +120,16 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
 
   it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, area, faq, cabang, artikel, testimoni, atau addon", () => {
     expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }]);
-    expect(ambilTargetRevalidasi("area")).toEqual([
-      { path: "/cek-lokasi" },
-      { path: "/" },
-    ]);
+    expect(ambilTargetRevalidasi("area")).toEqual([{ path: "/cek-lokasi" }, { path: "/" }]);
     expect(ambilTargetRevalidasi("faq")).toEqual([{ path: "/faq" }, { path: "/" }]);
     expect(ambilTargetRevalidasi("cabang")).toEqual([{ path: "/cabang" }]);
     expect(ambilTargetRevalidasi("artikel")).toEqual([{ path: "/berita" }]);
     expect(ambilTargetRevalidasi("testimoni")).toEqual([{ path: "/mygamer" }]);
-    expect(ambilTargetRevalidasi("addon")).toEqual([
-      { path: "/addon" },
-      { path: "/paket" },
-    ]);
+    expect(ambilTargetRevalidasi("addon")).toEqual([{ path: "/addon" }, { path: "/paket" }]);
   });
 
   it("harus mengembalikan layout root ketika tag adalah kontak-sales", () => {
-    expect(ambilTargetRevalidasi("kontak-sales")).toEqual([
-      { path: "/", type: "layout" },
-    ]);
+    expect(ambilTargetRevalidasi("kontak-sales")).toEqual([{ path: "/", type: "layout" }]);
   });
 });
 
@@ -265,20 +250,15 @@ describe("skemaPaketAdmin", () => {
 
   it("harus menolak data paket ketika kategori, slug, kecepatan, harga, atau panjang teks tidak valid", () => {
     expect(
-      skemaPaketAdmin.safeParse({ ...paketDasarValid, kategori: "kategori_asing" })
-        .success
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, kategori: "kategori_asing" }).success
     ).toBe(false);
     expect(
-      skemaPaketAdmin.safeParse({ ...paketDasarValid, slug: "Slug Tidak Valid!" })
-        .success
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, slug: "Slug Tidak Valid!" }).success
     ).toBe(false);
-    expect(
-      skemaPaketAdmin.safeParse({ ...paketDasarValid, kecepatanMbps: 0 }).success
-    ).toBe(false);
-    expect(
-      skemaPaketAdmin.safeParse({ ...paketDasarValid, hargaBulananIdr: -1000 })
-        .success
-    ).toBe(false);
+    expect(skemaPaketAdmin.safeParse({ ...paketDasarValid, kecepatanMbps: 0 }).success).toBe(false);
+    expect(skemaPaketAdmin.safeParse({ ...paketDasarValid, hargaBulananIdr: -1000 }).success).toBe(
+      false
+    );
 
     const terlaluPanjang = skemaPaketAdmin.safeParse({
       ...paketDasarValid,
@@ -286,9 +266,7 @@ describe("skemaPaketAdmin", () => {
     });
     expect(terlaluPanjang.success).toBe(false);
     if (!terlaluPanjang.success) {
-      expect(terlaluPanjang.error.issues[0]?.message).toBe(
-        PESAN_ERROR.TEKS_TERLALU_PANJANG
-      );
+      expect(terlaluPanjang.error.issues[0]?.message).toBe(PESAN_ERROR.TEKS_TERLALU_PANJANG);
     }
   });
 });
@@ -333,9 +311,7 @@ describe("skemaPromoAdmin", () => {
       });
       expect(hasil.success).toBe(false);
       if (!hasil.success) {
-        expect(hasil.error.issues[0]?.message).toBe(
-          PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
-        );
+        expect(hasil.error.issues[0]?.message).toBe(PESAN_ERROR.URL_GAMBAR_TIDAK_VALID);
       }
     }
   });
@@ -385,9 +361,7 @@ describe("skemaArtikelAdmin", () => {
     });
     expect(hasilEksternal.success).toBe(false);
     if (!hasilEksternal.success) {
-      expect(hasilEksternal.error.issues[0]?.message).toBe(
-        PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID
-      );
+      expect(hasilEksternal.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
     }
 
     const hasilHttp = skemaArtikelAdmin.safeParse({
@@ -396,9 +370,7 @@ describe("skemaArtikelAdmin", () => {
     });
     expect(hasilHttp.success).toBe(false);
     if (!hasilHttp.success) {
-      expect(hasilHttp.error.issues[0]?.message).toBe(
-        PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID
-      );
+      expect(hasilHttp.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
     }
   });
 });
@@ -414,9 +386,7 @@ describe("buatResponsErrorValidasi dan pemetaan error Zod", () => {
   });
 
   it("harus mengembalikan kode error sesuai PESAN_ERROR tanpa detail ketika pesan issue cocok dengan PESAN_ERROR", () => {
-    const hasilGambar = buatResponsErrorDariPesan(
-      PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
-    );
+    const hasilGambar = buatResponsErrorDariPesan(PESAN_ERROR.URL_GAMBAR_TIDAK_VALID);
     expect(hasilGambar).toEqual({
       kode: KODE_ERROR.URL_GAMBAR_TIDAK_VALID,
       pesan: PESAN_ERROR.URL_GAMBAR_TIDAK_VALID,
@@ -459,12 +429,10 @@ describe("buatResponsErrorValidasi dan pemetaan error Zod", () => {
 
     expect(hasilSkema.success).toBe(false);
     if (!hasilSkema.success) {
-      const petaAdmin = petakanErrorSkemaAdmin<
-        "slug" | "nama" | "gambarUrl"
-      >(hasilSkema.error.issues);
-      const petaUmum = petakanErrorZod<"slug" | "nama" | "gambarUrl">(
+      const petaAdmin = petakanErrorSkemaAdmin<"slug" | "nama" | "gambarUrl">(
         hasilSkema.error.issues
       );
+      const petaUmum = petakanErrorZod<"slug" | "nama" | "gambarUrl">(hasilSkema.error.issues);
 
       expect(petaAdmin).toEqual(petaUmum);
       expect(petaAdmin.slug).toEqual({
@@ -491,23 +459,20 @@ describe("tanganiErrorDatabaseAdmin", () => {
   });
 
   it("harus mengembalikan kode DATA_SUDAH_ADA ketika kode error Postgres adalah 23505", () => {
-    expect(
-      tanganiErrorDatabaseAdmin({ cause: { code: "23505" } }, "ujiDuplikat").kode
-    ).toBe(KODE_ERROR.DATA_SUDAH_ADA);
+    expect(tanganiErrorDatabaseAdmin({ cause: { code: "23505" } }, "ujiDuplikat").kode).toBe(
+      KODE_ERROR.DATA_SUDAH_ADA
+    );
   });
 
   it("harus mengembalikan kode DATA_TIDAK_VALID ketika kode error Postgres adalah 23503", () => {
-    expect(
-      tanganiErrorDatabaseAdmin({ cause: { code: "23503" } }, "ujiRelasi").kode
-    ).toBe(KODE_ERROR.DATA_TIDAK_VALID);
+    expect(tanganiErrorDatabaseAdmin({ cause: { code: "23503" } }, "ujiRelasi").kode).toBe(
+      KODE_ERROR.DATA_TIDAK_VALID
+    );
   });
 
   it("harus mengembalikan kode KESALAHAN_SERVER ketika error bukan 23505 atau 23503", () => {
     const spyConsole = vi.spyOn(console, "error").mockImplementation(() => {});
-    const hasilServer = tanganiErrorDatabaseAdmin(
-      new Error("Koneksi terputus"),
-      "ujiServer"
-    );
+    const hasilServer = tanganiErrorDatabaseAdmin(new Error("Koneksi terputus"), "ujiServer");
     expect(hasilServer.kode).toBe(KODE_ERROR.KESALAHAN_SERVER);
     expect(spyConsole).toHaveBeenCalledOnce();
   });
@@ -542,9 +507,7 @@ describe("skemaTambahPenggunaAdmin, skemaUbahPeranPenggunaAdmin, dan skemaResetS
 
     expect(hasilEmailSalah.success).toBe(false);
     if (!hasilEmailSalah.success) {
-      expect(hasilEmailSalah.error.issues[0]?.message).toBe(
-        PESAN_ERROR.EMAIL_TIDAK_VALID
-      );
+      expect(hasilEmailSalah.error.issues[0]?.message).toBe(PESAN_ERROR.EMAIL_TIDAK_VALID);
     }
 
     const hasilEmailKosong = skemaTambahPenggunaAdmin.safeParse({
@@ -554,9 +517,7 @@ describe("skemaTambahPenggunaAdmin, skemaUbahPeranPenggunaAdmin, dan skemaResetS
     });
     expect(hasilEmailKosong.success).toBe(false);
     if (!hasilEmailKosong.success) {
-      expect(hasilEmailKosong.error.issues[0]?.message).toBe(
-        "Email pengguna wajib diisi"
-      );
+      expect(hasilEmailKosong.error.issues[0]?.message).toBe("Email pengguna wajib diisi");
     }
   });
 
@@ -576,9 +537,7 @@ describe("skemaTambahPenggunaAdmin, skemaUbahPeranPenggunaAdmin, dan skemaResetS
     });
     expect(hasilSandiPanjang.success).toBe(false);
     if (!hasilSandiPanjang.success) {
-      expect(hasilSandiPanjang.error.issues[0]?.message).toBe(
-        PESAN_ERROR.TEKS_TERLALU_PANJANG
-      );
+      expect(hasilSandiPanjang.error.issues[0]?.message).toBe(PESAN_ERROR.TEKS_TERLALU_PANJANG);
     }
 
     expect(
@@ -614,18 +573,14 @@ describe("skemaTambahPenggunaAdmin, skemaUbahPeranPenggunaAdmin, dan skemaResetS
   });
 
   it("harus menerima UUID valid dan menolak ID tidak valid ketika meminta reset sandi pengguna", () => {
-    expect(
-      skemaResetSandiPenggunaAdmin.safeParse({ id: uuidContoh }).success
-    ).toBe(true);
+    expect(skemaResetSandiPenggunaAdmin.safeParse({ id: uuidContoh }).success).toBe(true);
 
     const hasilInvalid = skemaResetSandiPenggunaAdmin.safeParse({
       id: "id-tidak-valid",
     });
     expect(hasilInvalid.success).toBe(false);
     if (!hasilInvalid.success) {
-      expect(hasilInvalid.error.issues[0]?.message).toBe(
-        PESAN_ERROR.DATA_TIDAK_VALID
-      );
+      expect(hasilInvalid.error.issues[0]?.message).toBe(PESAN_ERROR.DATA_TIDAK_VALID);
     }
   });
 });
@@ -659,14 +614,7 @@ describe("skemaKontakSales", () => {
   });
 
   it("harus menolak nomor WhatsApp dengan pesan NOMOR_WA_TIDAK_VALID ketika format nomor tidak sesuai", () => {
-    const daftarNomorBuruk = [
-      "12345",
-      "07123456789",
-      "628012345678",
-      "08123",
-      "bukan-nomor",
-      "",
-    ];
+    const daftarNomorBuruk = ["12345", "07123456789", "628012345678", "08123", "bukan-nomor", ""];
 
     for (const nomorBuruk of daftarNomorBuruk) {
       const hasil = skemaKontakSales.safeParse({
@@ -675,9 +623,7 @@ describe("skemaKontakSales", () => {
       });
       expect(hasil.success).toBe(false);
       if (!hasil.success) {
-        expect(hasil.error.issues[0]?.message).toBe(
-          PESAN_ERROR.NOMOR_WA_TIDAK_VALID
-        );
+        expect(hasil.error.issues[0]?.message).toBe(PESAN_ERROR.NOMOR_WA_TIDAK_VALID);
       }
     }
   });
@@ -689,9 +635,7 @@ describe("skemaKontakSales", () => {
     });
     expect(namaKosong.success).toBe(false);
     if (!namaKosong.success) {
-      expect(namaKosong.error.issues[0]?.message).toBe(
-        PESAN_ERROR.NAMA_WAJIB_DIISI
-      );
+      expect(namaKosong.error.issues[0]?.message).toBe(PESAN_ERROR.NAMA_WAJIB_DIISI);
     }
 
     const pesanKosong = skemaKontakSales.safeParse({
@@ -700,9 +644,7 @@ describe("skemaKontakSales", () => {
     });
     expect(pesanKosong.success).toBe(false);
     if (!pesanKosong.success) {
-      expect(pesanKosong.error.issues[0]?.message).toBe(
-        PESAN_ERROR.DATA_TIDAK_VALID
-      );
+      expect(pesanKosong.error.issues[0]?.message).toBe(PESAN_ERROR.DATA_TIDAK_VALID);
     }
   });
 });

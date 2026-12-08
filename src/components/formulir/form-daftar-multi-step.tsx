@@ -2,10 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
-import {
-  KartuKonfirmasiWa,
-  PesanErrorField,
-} from "@/components/formulir/elemen-formulir";
+import { KartuKonfirmasiWa, PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { PersetujuanPrivasiPdp } from "@/components/formulir/persetujuan-privasi-pdp";
 import {
   buatPetaNamaAddon,
@@ -17,16 +14,8 @@ import {
   type KontakSalesPublik,
   type PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
-import {
-  formatKecepatan,
-  formatRupiah,
-  hitungDiskonPersen,
-} from "@/lib/validasi/harga-dan-ppn";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { formatKecepatan, formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorZod, skemaPendaftaran } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./form-daftar-multi-step.module.css";
@@ -90,9 +79,7 @@ function GrupAddonDaftar({
           return (
             <label
               key={addon.id}
-              className={`${styles["item-addon"]} ${
-                gratis ? styles["item-addon-gratis"] : ""
-              }`}
+              className={`${styles["item-addon"]} ${gratis ? styles["item-addon-gratis"] : ""}`}
             >
               <input
                 type="checkbox"
@@ -175,12 +162,7 @@ export function FormDaftarMultiStep({
     [daftarAddonPerangkat, daftarAddonOtt]
   );
 
-  const {
-    hasilEstimasi,
-    setAddonGratis,
-    setAddonDipilihManual,
-    addonDipilihEfektif,
-  } = useMemo(
+  const { hasilEstimasi, setAddonGratis, setAddonDipilihManual, addonDipilihEfektif } = useMemo(
     () =>
       hitungRingkasanAddonDanTagihan(
         paketTerpilih,
@@ -210,9 +192,7 @@ export function FormDaftarMultiStep({
 
   function tanganiToggleAddon(slug: string) {
     setAddonManualSlugs((sebelum) =>
-      sebelum.includes(slug)
-        ? sebelum.filter((item) => item !== slug)
-        : [...sebelum, slug]
+      sebelum.includes(slug) ? sebelum.filter((item) => item !== slug) : [...sebelum, slug]
     );
   }
 
@@ -375,8 +355,8 @@ export function FormDaftarMultiStep({
         <div role="status" className={styles["banner-hubungi-sales"]}>
           <span className={styles["badge-mode"]}>Mode Hubungi Sales</span>
           <p className={styles["teks-banner"]}>
-            Anda dapat mengirim formulir ini untuk konsultasi survei jaringan
-            atau rekomendasi paket terbaik tanpa harus memilih paket sekarang.
+            Anda dapat mengirim formulir ini untuk konsultasi survei jaringan atau rekomendasi paket
+            terbaik tanpa harus memilih paket sekarang.
           </p>
         </div>
       ) : null}
@@ -416,12 +396,10 @@ export function FormDaftarMultiStep({
       <form noValidate onSubmit={tanganiSubmitForm} className={styles["kartu-form"]}>
         {langkah === 1 ? (
           <fieldset className={styles["fieldset"]}>
-            <legend className={styles["judul-langkah"]}>
-              Langkah 1: Data Kontak Pemohon
-            </legend>
+            <legend className={styles["judul-langkah"]}>Langkah 1: Data Kontak Pemohon</legend>
             <p className={styles["deskripsi-langkah"]}>
-              Isi identitas kontak aktif agar tim Sales MyRepublic dapat
-              menghubungi Anda melalui WhatsApp maupun email.
+              Isi identitas kontak aktif agar tim Sales MyRepublic dapat menghubungi Anda melalui
+              WhatsApp maupun email.
             </p>
 
             <div className={styles["grup-field"]}>
@@ -443,9 +421,7 @@ export function FormDaftarMultiStep({
                 placeholder="Masukkan nama lengkap Anda"
                 className={styles["input-teks"]}
               />
-              {errors.nama ? (
-                <PesanErrorField id="error-daftar-nama" error={errors.nama} />
-              ) : null}
+              {errors.nama ? <PesanErrorField id="error-daftar-nama" error={errors.nama} /> : null}
             </div>
 
             <div className={styles["grup-field"]}>
@@ -515,8 +491,7 @@ export function FormDaftarMultiStep({
               Langkah 2: Alamat Pemasangan & Pilihan Paket
             </legend>
             <p className={styles["deskripsi-langkah"]}>
-              Lengkapi alamat pemasangan serta pilih paket dan add-on tambahan
-              bila diperlukan.
+              Lengkapi alamat pemasangan serta pilih paket dan add-on tambahan bila diperlukan.
             </p>
 
             <div className={styles["grup-field"]}>
@@ -544,9 +519,7 @@ export function FormDaftarMultiStep({
 
             <div className={styles["grup-field"]}>
               <label htmlFor="daftar-paket" className={styles["label-field"]}>
-                {modeHubungiSales
-                  ? "Pilihan Paket Internet (Opsional)"
-                  : "Pilihan Paket Internet"}
+                {modeHubungiSales ? "Pilihan Paket Internet (Opsional)" : "Pilihan Paket Internet"}
               </label>
               <select
                 id="daftar-paket"
@@ -573,8 +546,8 @@ export function FormDaftarMultiStep({
                         }${paket.sumberSekunder ? " (Estimasi inkl. PPN)" : ""}`;
                   return (
                     <option key={paket.id} value={paket.slug}>
-                      {formatNamaPaketLengkap(paket)} —{" "}
-                      {formatKecepatan(paket.kecepatanMbps)} ({teksHarga})
+                      {formatNamaPaketLengkap(paket)} — {formatKecepatan(paket.kecepatanMbps)} (
+                      {teksHarga})
                     </option>
                   );
                 })}
@@ -656,8 +629,8 @@ export function FormDaftarMultiStep({
               Langkah 3: Ringkasan & Persetujuan Privasi
             </legend>
             <p className={styles["deskripsi-langkah"]}>
-              Periksa kembali seluruh data sebelum mengirimkannya ke WhatsApp
-              resmi Sales MyRepublic Indonesia.
+              Periksa kembali seluruh data sebelum mengirimkannya ke WhatsApp resmi Sales MyRepublic
+              Indonesia.
             </p>
 
             <dl className={styles["daftar-ringkasan"]}>
@@ -679,9 +652,7 @@ export function FormDaftarMultiStep({
               </div>
               <div className={styles["baris-ringkasan"]}>
                 <dt className={styles["label-ringkasan"]}>Paket Dipilih</dt>
-                <dd className={styles["nilai-ringkasan"]}>
-                  {labelPaketRingkasan}
-                </dd>
+                <dd className={styles["nilai-ringkasan"]}>{labelPaketRingkasan}</dd>
               </div>
               <div className={styles["baris-ringkasan"]}>
                 <dt className={styles["label-ringkasan"]}>Add-on Terpilih</dt>
@@ -690,9 +661,7 @@ export function FormDaftarMultiStep({
                     ? addonDipilihEfektif
                         .map((slug) => {
                           const namaItem = formatNamaAddonDariSlug(slug, petaNamaAddon);
-                          return setAddonGratis.has(slug)
-                            ? `${namaItem} (Gratis)`
-                            : namaItem;
+                          return setAddonGratis.has(slug) ? `${namaItem} (Gratis)` : namaItem;
                         })
                         .join(", ")
                     : "Tidak ada add-on tambahan"}
@@ -711,8 +680,7 @@ export function FormDaftarMultiStep({
                     <>
                       <span>{formatRupiah(hasilEstimasi.total)}</span>
                       <span className={styles["keterangan-total"]}>
-                        {hasilEstimasi.labelPeriode} · PPN 11%:{" "}
-                        {formatRupiah(hasilEstimasi.ppn)}
+                        {hasilEstimasi.labelPeriode} · PPN 11%: {formatRupiah(hasilEstimasi.ppn)}
                         {paketTerpilih.sumberSekunder
                           ? " · Estimasi harga termasuk PPN (konfirmasi penawaran resmi via Sales Business)"
                           : ""}

@@ -2,16 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Pencil,
-  Plus,
-  Save,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from "lucide-react";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
@@ -36,11 +27,7 @@ import {
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   parseDaftarBaris,
   petakanErrorSkemaAdmin,
@@ -84,21 +71,10 @@ interface StateFormAddonOtt {
 }
 
 type KunciFieldAddonPerangkat =
-  | "nama"
-  | "slug"
-  | "hargaBulananIdr"
-  | "hargaCoretIdr"
-  | "benefit"
-  | "catatan"
-  | "sumber";
+  "nama" | "slug" | "hargaBulananIdr" | "hargaCoretIdr" | "benefit" | "catatan" | "sumber";
 
 type KunciFieldAddonOtt =
-  | "nama"
-  | "slug"
-  | "hargaBulananIdr"
-  | "hargaCoretIdr"
-  | "catatan"
-  | "sumber";
+  "nama" | "slug" | "hargaBulananIdr" | "hargaCoretIdr" | "catatan" | "sumber";
 
 const OPSI_FILTER_STATUS_ADDON: readonly OpsiFilterTabel[] = [
   { value: "", label: "Semua Status" },
@@ -124,16 +100,13 @@ function buatFormKosongPerangkat(): StateFormAddonPerangkat {
   };
 }
 
-function buatFormPerangkatDariBaris(
-  item: BarisAddonPerangkatAdmin
-): StateFormAddonPerangkat {
+function buatFormPerangkatDariBaris(item: BarisAddonPerangkatAdmin): StateFormAddonPerangkat {
   return {
     id: item.id,
     nama: item.nama,
     slug: item.slug,
     hargaBulananIdr: String(item.hargaBulananIdr),
-    hargaCoretIdr:
-      item.hargaCoretIdr !== null ? String(item.hargaCoretIdr) : "",
+    hargaCoretIdr: item.hargaCoretIdr !== null ? String(item.hargaCoretIdr) : "",
     hargaTermasukPpn: item.hargaTermasukPpn,
     benefitTeks: item.benefit.join("\n"),
     catatan: item.catatan ?? "",
@@ -161,8 +134,7 @@ function buatFormOttDariBaris(item: BarisAddonOttAdmin): StateFormAddonOtt {
     nama: item.nama,
     slug: item.slug,
     hargaBulananIdr: String(item.hargaBulananIdr),
-    hargaCoretIdr:
-      item.hargaCoretIdr !== null ? String(item.hargaCoretIdr) : "",
+    hargaCoretIdr: item.hargaCoretIdr !== null ? String(item.hargaCoretIdr) : "",
     hargaTermasukPpn: item.hargaTermasukPpn,
     catatan: item.catatan ?? "",
     sumber: item.sumber,
@@ -199,20 +171,17 @@ export function ManajemenAddon({
   const [tabAktif, setTabAktif] = useState<TabAddon>("perangkat");
   const [daftarPerangkat, setDaftarPerangkat] =
     useState<BarisAddonPerangkatAdmin[]>(daftarAddonPerangkatAwal);
-  const [daftarOtt, setDaftarOtt] =
-    useState<BarisAddonOttAdmin[]>(daftarAddonOttAwal);
+  const [daftarOtt, setDaftarOtt] = useState<BarisAddonOttAdmin[]>(daftarAddonOttAwal);
 
   const [kataKunci, setKataKunci] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [formPerangkat, setFormPerangkat] = useState<StateFormAddonPerangkat>(
-    () => buatFormKosongPerangkat()
+  const [formPerangkat, setFormPerangkat] = useState<StateFormAddonPerangkat>(() =>
+    buatFormKosongPerangkat()
   );
-  const [formOtt, setFormOtt] = useState<StateFormAddonOtt>(() =>
-    buatFormKosongOtt()
-  );
+  const [formOtt, setFormOtt] = useState<StateFormAddonOtt>(() => buatFormKosongOtt());
   const [slugManualPerangkat, setSlugManualPerangkat] = useState(false);
   const [slugManualOtt, setSlugManualOtt] = useState(false);
 
@@ -264,10 +233,7 @@ export function ManajemenAddon({
       if (!kueri) {
         return true;
       }
-      return [item.nama, item.slug, item.catatan ?? ""]
-        .join(" ")
-        .toLowerCase()
-        .includes(kueri);
+      return [item.nama, item.slug, item.catatan ?? ""].join(" ").toLowerCase().includes(kueri);
     });
   }, [daftarOtt, kataKunci, filterStatus]);
 
@@ -281,11 +247,10 @@ export function ManajemenAddon({
     [ottTersaring, halaman]
   );
 
-  const bersihkanErrorPerangkat =
-    buatPembersihErrorForm<KunciFieldAddonPerangkat>(
-      setErrorFieldPerangkat,
-      setErrorForm
-    );
+  const bersihkanErrorPerangkat = buatPembersihErrorForm<KunciFieldAddonPerangkat>(
+    setErrorFieldPerangkat,
+    setErrorForm
+  );
 
   const bersihkanErrorOtt = buatPembersihErrorForm<KunciFieldAddonOtt>(
     setErrorFieldOtt,
@@ -383,9 +348,7 @@ export function ManajemenAddon({
     const validasiKlien = skemaAddonPerangkatAdmin.safeParse(payload);
     if (!validasiKlien.success) {
       setErrorFieldPerangkat(
-        petakanErrorSkemaAdmin<KunciFieldAddonPerangkat>(
-          validasiKlien.error.issues
-        )
+        petakanErrorSkemaAdmin<KunciFieldAddonPerangkat>(validasiKlien.error.issues)
       );
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
@@ -449,9 +412,7 @@ export function ManajemenAddon({
 
     const validasiKlien = skemaAddonOttAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorFieldOtt(
-        petakanErrorSkemaAdmin<KunciFieldAddonOtt>(validasiKlien.error.issues)
-      );
+      setErrorFieldOtt(petakanErrorSkemaAdmin<KunciFieldAddonOtt>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -499,19 +460,14 @@ export function ManajemenAddon({
     setSedangToggleId(item.id);
 
     try {
-      const hasil = await ubahTerbitAddonPerangkatAdmin(
-        item.id,
-        !item.sudahTerbit
-      );
+      const hasil = await ubahTerbitAddonPerangkatAdmin(item.id, !item.sudahTerbit);
       if (!hasil.sukses) {
         tampilkanToast(hasil.error.pesan, "error");
         return;
       }
 
       setDaftarPerangkat((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -520,10 +476,7 @@ export function ManajemenAddon({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -544,9 +497,7 @@ export function ManajemenAddon({
       }
 
       setDaftarOtt((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -555,10 +506,7 @@ export function ManajemenAddon({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -579,21 +527,14 @@ export function ManajemenAddon({
           return;
         }
 
-        const sisa = daftarPerangkat.filter(
-          (baris) => baris.id !== hasil.data.id
-        );
+        const sisa = daftarPerangkat.filter((baris) => baris.id !== hasil.data.id);
         setDaftarPerangkat(sisa);
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
-        tampilkanToast(
-          `Add-on perangkat "${hasil.data.nama}" berhasil dihapus.`
-        );
+        tampilkanToast(`Add-on perangkat "${hasil.data.nama}" berhasil dihapus.`);
       } else {
         const hasil = await hapusAddonOttAdmin(targetHapus.id);
         if (!hasil.sukses) {
@@ -604,10 +545,7 @@ export function ManajemenAddon({
         const sisa = daftarOtt.filter((baris) => baris.id !== hasil.data.id);
         setDaftarOtt(sisa);
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
@@ -616,10 +554,7 @@ export function ManajemenAddon({
 
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -631,17 +566,13 @@ export function ManajemenAddon({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus add-on dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus add-on dinonaktifkan.
           </span>
         </div>
       ) : null}
 
-      <div
-        role="tablist"
-        aria-label="Pilih kategori add-on"
-        className={styles["baris-tab"]}
-      >
+      <div role="tablist" aria-label="Pilih kategori add-on" className={styles["baris-tab"]}>
         <button
           type="button"
           role="tab"
@@ -679,16 +610,10 @@ export function ManajemenAddon({
           className={styles["wadah-manajemen"]}
         >
           {modeForm ? (
-            <form
-              noValidate
-              onSubmit={tanganiSimpanPerangkat}
-              className={styles["kartu-form"]}
-            >
+            <form noValidate onSubmit={tanganiSimpanPerangkat} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
                 <h2 className={styles["judul-form"]}>
-                  {modeForm === "edit"
-                    ? "Ubah Add-on Perangkat"
-                    : "Tambah Add-on Perangkat Baru"}
+                  {modeForm === "edit" ? "Ubah Add-on Perangkat" : "Tambah Add-on Perangkat Baru"}
                 </h2>
                 <button
                   type="button"
@@ -703,10 +628,7 @@ export function ManajemenAddon({
 
               <div className={styles["grid-form-2-kolom"]}>
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-perangkat-nama"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-nama" className={styles["label-field"]}>
                     Nama Add-on Perangkat
                   </label>
                   <input
@@ -719,17 +641,13 @@ export function ManajemenAddon({
                       setFormPerangkat((sebelum) => ({
                         ...sebelum,
                         nama: namaBaru,
-                        slug: slugManualPerangkat
-                          ? sebelum.slug
-                          : buatSlugAman(namaBaru),
+                        slug: slugManualPerangkat ? sebelum.slug : buatSlugAman(namaBaru),
                       }));
                       bersihkanErrorPerangkat("nama");
                     }}
                     aria-invalid={Boolean(errorFieldPerangkat.nama)}
                     aria-describedby={
-                      errorFieldPerangkat.nama
-                        ? "addon-perangkat-nama-error"
-                        : undefined
+                      errorFieldPerangkat.nama ? "addon-perangkat-nama-error" : undefined
                     }
                     placeholder="Contoh: Wifi Mesh - Dua Wi-Fi Router"
                     className={styles["input-teks"]}
@@ -741,10 +659,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-perangkat-slug"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-slug" className={styles["label-field"]}>
                     Slug Add-on Perangkat
                   </label>
                   <input
@@ -762,9 +677,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldPerangkat.slug)}
                     aria-describedby={
-                      errorFieldPerangkat.slug
-                        ? "addon-perangkat-slug-error"
-                        : undefined
+                      errorFieldPerangkat.slug ? "addon-perangkat-slug-error" : undefined
                     }
                     placeholder="wifi-mesh"
                     className={styles["input-teks"]}
@@ -776,10 +689,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-perangkat-harga"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-harga" className={styles["label-field"]}>
                     Harga Bulanan (IDR)
                   </label>
                   <input
@@ -813,10 +723,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-perangkat-harga-coret"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-harga-coret" className={styles["label-field"]}>
                     Harga Coret (IDR, Opsional)
                   </label>
                   <input
@@ -850,10 +757,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="addon-perangkat-benefit"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-benefit" className={styles["label-field"]}>
                     Daftar Benefit (Satu poin per baris)
                   </label>
                   <textarea
@@ -869,9 +773,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldPerangkat.benefit)}
                     aria-describedby={
-                      errorFieldPerangkat.benefit
-                        ? "addon-perangkat-benefit-error"
-                        : undefined
+                      errorFieldPerangkat.benefit ? "addon-perangkat-benefit-error" : undefined
                     }
                     placeholder="Tulis satu poin benefit per baris"
                     className={styles["input-textarea"]}
@@ -883,10 +785,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="addon-perangkat-catatan"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-catatan" className={styles["label-field"]}>
                     Catatan (Opsional)
                   </label>
                   <textarea
@@ -902,9 +801,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldPerangkat.catatan)}
                     aria-describedby={
-                      errorFieldPerangkat.catatan
-                        ? "addon-perangkat-catatan-error"
-                        : undefined
+                      errorFieldPerangkat.catatan ? "addon-perangkat-catatan-error" : undefined
                     }
                     placeholder="Catatan spesifikasi atau syarat perangkat"
                     className={styles["input-textarea"]}
@@ -916,10 +813,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="addon-perangkat-sumber"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-perangkat-sumber" className={styles["label-field"]}>
                     Sumber Data
                   </label>
                   <input
@@ -936,9 +830,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldPerangkat.sumber)}
                     aria-describedby={
-                      errorFieldPerangkat.sumber
-                        ? "addon-perangkat-sumber-error"
-                        : undefined
+                      errorFieldPerangkat.sumber ? "addon-perangkat-sumber-error" : undefined
                     }
                     placeholder="Admin CMS"
                     className={styles["input-teks"]}
@@ -1006,11 +898,7 @@ export function ManajemenAddon({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan
-                      ? "Menyimpan..."
-                      : "Simpan Add-on Perangkat"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Add-on Perangkat"}</span>
                 </button>
               </div>
             </form>
@@ -1019,8 +907,7 @@ export function ManajemenAddon({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarPerangkat.length} add-on perangkat terdaftar (
-                  {daftarPerangkat.filter((item) => item.sudahTerbit).length}{" "}
-                  terbit)
+                  {daftarPerangkat.filter((item) => item.sudahTerbit).length} terbit)
                 </p>
 
                 {bolehUbah ? (
@@ -1082,8 +969,7 @@ export function ManajemenAddon({
                               colSpan={bolehUbah ? 6 : 5}
                               className={styles["keadaan-kosong-tabel"]}
                             >
-                              Tidak ada add-on perangkat yang cocok dengan
-                              pencarian.
+                              Tidak ada add-on perangkat yang cocok dengan pencarian.
                             </td>
                           </tr>
                         ) : (
@@ -1091,12 +977,8 @@ export function ManajemenAddon({
                             <tr key={item.id}>
                               <td>
                                 <div className={styles["sel-utama"]}>
-                                  <span className={styles["teks-primer"]}>
-                                    {item.nama}
-                                  </span>
-                                  <span className={styles["teks-sekunder"]}>
-                                    {item.slug}
-                                  </span>
+                                  <span className={styles["teks-primer"]}>{item.nama}</span>
+                                  <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                 </div>
                               </td>
                               <td className={styles["sel-angka"]}>
@@ -1110,9 +992,7 @@ export function ManajemenAddon({
                                     </span>
                                   ) : null}
                                   <span className={styles["teks-sekunder"]}>
-                                    {item.hargaTermasukPpn
-                                      ? "Termasuk PPN 11%"
-                                      : "Sebelum PPN 11%"}
+                                    {item.hargaTermasukPpn ? "Termasuk PPN 11%" : "Sebelum PPN 11%"}
                                   </span>
                                 </div>
                               </td>
@@ -1124,9 +1004,7 @@ export function ManajemenAddon({
                                 </span>
                               </td>
                               <td>
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.sumber}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                               </td>
                               <td>
                                 <span
@@ -1145,9 +1023,7 @@ export function ManajemenAddon({
                                     <button
                                       type="button"
                                       disabled={sedangToggleId === item.id}
-                                      onClick={() =>
-                                        tanganiToggleTerbitPerangkat(item)
-                                      }
+                                      onClick={() => tanganiToggleTerbitPerangkat(item)}
                                       aria-label={
                                         item.sudahTerbit
                                           ? `Jadikan draf ${item.nama}`
@@ -1219,16 +1095,10 @@ export function ManajemenAddon({
           className={styles["wadah-manajemen"]}
         >
           {modeForm ? (
-            <form
-              noValidate
-              onSubmit={tanganiSimpanOtt}
-              className={styles["kartu-form"]}
-            >
+            <form noValidate onSubmit={tanganiSimpanOtt} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
                 <h2 className={styles["judul-form"]}>
-                  {modeForm === "edit"
-                    ? "Ubah Add-on OTT"
-                    : "Tambah Add-on OTT Baru"}
+                  {modeForm === "edit" ? "Ubah Add-on OTT" : "Tambah Add-on OTT Baru"}
                 </h2>
                 <button
                   type="button"
@@ -1243,10 +1113,7 @@ export function ManajemenAddon({
 
               <div className={styles["grid-form-2-kolom"]}>
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-ott-nama"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-nama" className={styles["label-field"]}>
                     Nama Add-on OTT
                   </label>
                   <input
@@ -1259,30 +1126,20 @@ export function ManajemenAddon({
                       setFormOtt((sebelum) => ({
                         ...sebelum,
                         nama: namaBaru,
-                        slug: slugManualOtt
-                          ? sebelum.slug
-                          : buatSlugAman(namaBaru),
+                        slug: slugManualOtt ? sebelum.slug : buatSlugAman(namaBaru),
                       }));
                       bersihkanErrorOtt("nama");
                     }}
                     aria-invalid={Boolean(errorFieldOtt.nama)}
-                    aria-describedby={
-                      errorFieldOtt.nama ? "addon-ott-nama-error" : undefined
-                    }
+                    aria-describedby={errorFieldOtt.nama ? "addon-ott-nama-error" : undefined}
                     placeholder="Contoh: Vidio Platinum"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="addon-ott-nama-error"
-                    error={errorFieldOtt.nama}
-                  />
+                  <PesanErrorField id="addon-ott-nama-error" error={errorFieldOtt.nama} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-ott-slug"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-slug" className={styles["label-field"]}>
                     Slug Add-on OTT
                   </label>
                   <input
@@ -1299,23 +1156,15 @@ export function ManajemenAddon({
                       bersihkanErrorOtt("slug");
                     }}
                     aria-invalid={Boolean(errorFieldOtt.slug)}
-                    aria-describedby={
-                      errorFieldOtt.slug ? "addon-ott-slug-error" : undefined
-                    }
+                    aria-describedby={errorFieldOtt.slug ? "addon-ott-slug-error" : undefined}
                     placeholder="vidio-platinum"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="addon-ott-slug-error"
-                    error={errorFieldOtt.slug}
-                  />
+                  <PesanErrorField id="addon-ott-slug-error" error={errorFieldOtt.slug} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-ott-harga"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-harga" className={styles["label-field"]}>
                     Harga Bulanan (IDR)
                   </label>
                   <input
@@ -1335,9 +1184,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldOtt.hargaBulananIdr)}
                     aria-describedby={
-                      errorFieldOtt.hargaBulananIdr
-                        ? "addon-ott-harga-error"
-                        : undefined
+                      errorFieldOtt.hargaBulananIdr ? "addon-ott-harga-error" : undefined
                     }
                     placeholder="Contoh: 35000"
                     className={styles["input-teks"]}
@@ -1349,10 +1196,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="addon-ott-harga-coret"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-harga-coret" className={styles["label-field"]}>
                     Harga Coret (IDR, Opsional)
                   </label>
                   <input
@@ -1372,9 +1216,7 @@ export function ManajemenAddon({
                     }}
                     aria-invalid={Boolean(errorFieldOtt.hargaCoretIdr)}
                     aria-describedby={
-                      errorFieldOtt.hargaCoretIdr
-                        ? "addon-ott-harga-coret-error"
-                        : undefined
+                      errorFieldOtt.hargaCoretIdr ? "addon-ott-harga-coret-error" : undefined
                     }
                     placeholder="Contoh: 45000"
                     className={styles["input-teks"]}
@@ -1386,10 +1228,7 @@ export function ManajemenAddon({
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="addon-ott-catatan"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-catatan" className={styles["label-field"]}>
                     Catatan (Opsional)
                   </label>
                   <textarea
@@ -1404,25 +1243,15 @@ export function ManajemenAddon({
                       bersihkanErrorOtt("catatan");
                     }}
                     aria-invalid={Boolean(errorFieldOtt.catatan)}
-                    aria-describedby={
-                      errorFieldOtt.catatan
-                        ? "addon-ott-catatan-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldOtt.catatan ? "addon-ott-catatan-error" : undefined}
                     placeholder="Opsi durasi tambahan atau keterangan langganan"
                     className={styles["input-textarea"]}
                   />
-                  <PesanErrorField
-                    id="addon-ott-catatan-error"
-                    error={errorFieldOtt.catatan}
-                  />
+                  <PesanErrorField id="addon-ott-catatan-error" error={errorFieldOtt.catatan} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="addon-ott-sumber"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="addon-ott-sumber" className={styles["label-field"]}>
                     Sumber Data
                   </label>
                   <input
@@ -1438,18 +1267,11 @@ export function ManajemenAddon({
                       bersihkanErrorOtt("sumber");
                     }}
                     aria-invalid={Boolean(errorFieldOtt.sumber)}
-                    aria-describedby={
-                      errorFieldOtt.sumber
-                        ? "addon-ott-sumber-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldOtt.sumber ? "addon-ott-sumber-error" : undefined}
                     placeholder="Admin CMS"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="addon-ott-sumber-error"
-                    error={errorFieldOtt.sumber}
-                  />
+                  <PesanErrorField id="addon-ott-sumber-error" error={errorFieldOtt.sumber} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -1490,9 +1312,7 @@ export function ManajemenAddon({
                 </div>
               </div>
 
-              {errorForm ? (
-                <PesanErrorField id="addon-ott-form-error" error={errorForm} />
-              ) : null}
+              {errorForm ? <PesanErrorField id="addon-ott-form-error" error={errorForm} /> : null}
 
               <div className={styles["aksi-form"]}>
                 <button
@@ -1509,9 +1329,7 @@ export function ManajemenAddon({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan ? "Menyimpan..." : "Simpan Add-on OTT"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Add-on OTT"}</span>
                 </button>
               </div>
             </form>
@@ -1590,12 +1408,8 @@ export function ManajemenAddon({
                             <tr key={item.id}>
                               <td>
                                 <div className={styles["sel-utama"]}>
-                                  <span className={styles["teks-primer"]}>
-                                    {item.nama}
-                                  </span>
-                                  <span className={styles["teks-sekunder"]}>
-                                    {item.slug}
-                                  </span>
+                                  <span className={styles["teks-primer"]}>{item.nama}</span>
+                                  <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                 </div>
                               </td>
                               <td className={styles["sel-angka"]}>
@@ -1609,9 +1423,7 @@ export function ManajemenAddon({
                                     </span>
                                   ) : null}
                                   <span className={styles["teks-sekunder"]}>
-                                    {item.hargaTermasukPpn
-                                      ? "Termasuk PPN 11%"
-                                      : "Sebelum PPN 11%"}
+                                    {item.hargaTermasukPpn ? "Termasuk PPN 11%" : "Sebelum PPN 11%"}
                                   </span>
                                 </div>
                               </td>
@@ -1621,9 +1433,7 @@ export function ManajemenAddon({
                                 </span>
                               </td>
                               <td>
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.sumber}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                               </td>
                               <td>
                                 <span
@@ -1642,9 +1452,7 @@ export function ManajemenAddon({
                                     <button
                                       type="button"
                                       disabled={sedangToggleId === item.id}
-                                      onClick={() =>
-                                        tanganiToggleTerbitOtt(item)
-                                      }
+                                      onClick={() => tanganiToggleTerbitOtt(item)}
                                       aria-label={
                                         item.sudahTerbit
                                           ? `Jadikan draf ${item.nama}`
@@ -1713,11 +1521,7 @@ export function ManajemenAddon({
       {bolehUbah ? (
         <ModalKonfirmasiHapus
           terbuka={Boolean(targetHapus)}
-          judul={
-            targetHapus?.tipe === "ott"
-              ? "Hapus Add-on OTT"
-              : "Hapus Add-on Perangkat"
-          }
+          judul={targetHapus?.tipe === "ott" ? "Hapus Add-on OTT" : "Hapus Add-on Perangkat"}
           namaEntitas={targetHapus?.nama ?? ""}
           sedangMenghapus={sedangMenghapus}
           onBatal={() => setTargetHapus(null)}

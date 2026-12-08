@@ -261,9 +261,7 @@ async function jalankanSeed() {
         )
         .onConflictDoNothing({ target: areaKota.slug });
 
-      const daftarKota = await tx
-        .select({ id: areaKota.id, slug: areaKota.slug })
-        .from(areaKota);
+      const daftarKota = await tx.select({ id: areaKota.id, slug: areaKota.slug }).from(areaKota);
 
       const petaKota = new Map(daftarKota.map((baris) => [baris.slug, baris.id]));
 
@@ -273,7 +271,9 @@ async function jalankanSeed() {
           data.area_kecamatan.map((item) => {
             const kotaId = petaKota.get(item.kota_slug);
             if (!kotaId) {
-              throw new Error(`Kota tidak ditemukan untuk kecamatan ${item.nama}: ${item.kota_slug}`);
+              throw new Error(
+                `Kota tidak ditemukan untuk kecamatan ${item.nama}: ${item.kota_slug}`
+              );
             }
             return {
               slug: item.slug,

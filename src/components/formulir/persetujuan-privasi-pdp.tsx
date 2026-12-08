@@ -39,8 +39,8 @@ export function PersetujuanPrivasiPdp({
           />
           <span className={styles["teks-persetujuan"]}>
             Saya menyetujui data yang saya isi diteruskan ke layanan{" "}
-            <strong>WhatsApp (Meta)</strong> resmi MyRepublic Indonesia untuk
-            penanganan permohonan ini sesuai ketentuan perlindungan data pribadi.
+            <strong>WhatsApp (Meta)</strong> resmi MyRepublic Indonesia untuk penanganan permohonan
+            ini sesuai ketentuan perlindungan data pribadi.
           </span>
         </label>
 

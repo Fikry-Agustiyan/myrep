@@ -15,11 +15,7 @@ export function PesanErrorField({ id, error }: PropsPesanErrorField) {
 
   return (
     <p id={id} role="alert" className={styles["pesan-error"]}>
-      <AlertCircle
-        size={16}
-        aria-hidden="true"
-        className={styles["ikon-error"]}
-      />
+      <AlertCircle size={16} aria-hidden="true" className={styles["ikon-error"]} />
       <span className={styles["isi-error"]}>
         <code className={styles["kode-error"]}>{error.kode}</code>{" "}
         <span>{error.detail ? `${error.pesan}: ${error.detail}` : error.pesan}</span>
@@ -84,17 +80,9 @@ export function KartuKonfirmasiWa({
   onUlang,
 }: PropsKartuKonfirmasiWa) {
   return (
-    <section
-      role="status"
-      aria-live="polite"
-      className={styles["kartu-konfirmasi"]}
-    >
+    <section role="status" aria-live="polite" className={styles["kartu-konfirmasi"]}>
       <div className={styles["kepala-konfirmasi"]}>
-        <CheckCircle2
-          size={24}
-          aria-hidden="true"
-          className={styles["ikon-sukses"]}
-        />
+        <CheckCircle2 size={24} aria-hidden="true" className={styles["ikon-sukses"]} />
         <h2 className={styles["judul-konfirmasi"]}>{judul}</h2>
       </div>
       <p className={styles["teks-konfirmasi"]}>{pesan}</p>
@@ -109,11 +97,7 @@ export function KartuKonfirmasiWa({
           <span>{labelTombolWa}</span>
         </a>
         {labelTombolUlang && onUlang ? (
-          <button
-            type="button"
-            onClick={onUlang}
-            className={styles["tombol-ulang"]}
-          >
+          <button type="button" onClick={onUlang} className={styles["tombol-ulang"]}>
             {labelTombolUlang}
           </button>
         ) : null}

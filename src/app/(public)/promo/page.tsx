@@ -37,12 +37,10 @@ export default async function PromoPage() {
               <li aria-current="page">Promo</li>
             </ol>
           </nav>
-          <h1 className={styles["judul-halaman"]}>
-            Promo & Penawaran MyRepublic
-          </h1>
+          <h1 className={styles["judul-halaman"]}>Promo & Penawaran MyRepublic</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Temukan program promo internet fiber, upgrade kecepatan, add-on
-            perangkat, dan penawaran MyRepublic Air beserta periode berlakunya.
+            Temukan program promo internet fiber, upgrade kecepatan, add-on perangkat, dan penawaran
+            MyRepublic Air beserta periode berlakunya.
           </p>
         </div>
       </header>
@@ -63,10 +61,7 @@ export default async function PromoPage() {
 
                 <div className={styles["kepala-kartu"]}>
                   <h2 className={styles["judul-promo"]}>
-                    <Link
-                      href={`/promo/${promo.slug}`}
-                      className={styles["tautan-judul-promo"]}
-                    >
+                    <Link href={`/promo/${promo.slug}`} className={styles["tautan-judul-promo"]}>
                       {promo.nama}
                     </Link>
                   </h2>
@@ -78,16 +73,11 @@ export default async function PromoPage() {
                 <p className={styles["deskripsi-promo"]}>{promo.deskripsi}</p>
 
                 {promo.catatanPublik ? (
-                  <p className={styles["catatan-publik"]}>
-                    {promo.catatanPublik}
-                  </p>
+                  <p className={styles["catatan-publik"]}>{promo.catatanPublik}</p>
                 ) : null}
 
                 <div className={styles["blok-aksi"]}>
-                  <Link
-                    href={`/promo/${promo.slug}`}
-                    className={styles["tombol-detail"]}
-                  >
+                  <Link href={`/promo/${promo.slug}`} className={styles["tombol-detail"]}>
                     <span>Lihat Detail Promo</span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
@@ -96,9 +86,7 @@ export default async function PromoPage() {
             ))}
           </div>
         ) : (
-          <div className={styles["keadaan-kosong"]}>
-            Belum ada promo yang diterbitkan saat ini.
-          </div>
+          <div className={styles["keadaan-kosong"]}>Belum ada promo yang diterbitkan saat ini.</div>
         )}
       </div>
     </div>

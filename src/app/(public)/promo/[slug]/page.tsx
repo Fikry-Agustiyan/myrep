@@ -72,11 +72,7 @@ export async function generateMetadata({
   }
 }
 
-async function KontenDetailPromo({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
   const [promo, semuaPromo, kontakSales] = await Promise.all([
@@ -125,11 +121,7 @@ async function KontenDetailPromo({
           <h1 className={styles["judul-promo"]}>{promo.nama}</h1>
 
           <p className={styles["periode-hero"]}>
-            <Calendar
-              size={18}
-              aria-hidden="true"
-              className={styles["ikon-kalender"]}
-            />
+            <Calendar size={18} aria-hidden="true" className={styles["ikon-kalender"]} />
             <span>Periode: {promo.periode}</span>
           </p>
         </div>
@@ -147,10 +139,7 @@ async function KontenDetailPromo({
               rasio="kartu"
             />
 
-            <section
-              aria-labelledby="judul-deskripsi-promo"
-              className={styles["kartu-rincian"]}
-            >
+            <section aria-labelledby="judul-deskripsi-promo" className={styles["kartu-rincian"]}>
               <h2 id="judul-deskripsi-promo" className={styles["judul-blok"]}>
                 Ketentuan & Ringkasan Promo
               </h2>
@@ -165,9 +154,7 @@ async function KontenDetailPromo({
                 <h2 id="judul-catatan-promo" className={styles["judul-blok"]}>
                   Informasi Tambahan
                 </h2>
-                <p className={styles["teks-catatan-publik"]}>
-                  {promo.catatanPublik}
-                </p>
+                <p className={styles["teks-catatan-publik"]}>{promo.catatanPublik}</p>
               </section>
             ) : null}
           </div>
@@ -176,8 +163,8 @@ async function KontenDetailPromo({
             <div className={styles["panel-aksi"]}>
               <h2 className={styles["judul-blok"]}>Klaim atau Tanya Promo</h2>
               <p className={styles["deskripsi-aksi"]}>
-                Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan
-                promo di alamat Anda langsung dengan tim Sales MyRepublic.
+                Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan promo di alamat Anda
+                langsung dengan tim Sales MyRepublic.
               </p>
               <Link href="/daftar" className={styles["tombol-primary"]}>
                 <span>Daftar Sekarang</span>
@@ -197,10 +184,7 @@ async function KontenDetailPromo({
         </div>
 
         {promoLainnya.length > 0 ? (
-          <section
-            aria-labelledby="judul-promo-lainnya"
-            className={styles["section-lainnya"]}
-          >
+          <section aria-labelledby="judul-promo-lainnya" className={styles["section-lainnya"]}>
             <div className={styles["kepala-lainnya"]}>
               <h2 id="judul-promo-lainnya" className={styles["judul-lainnya"]}>
                 Promo Lainnya
@@ -226,19 +210,12 @@ async function KontenDetailPromo({
                     <h3 className={styles["judul-kartu-lainnya"]}>{item.nama}</h3>
                     <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
                   </div>
-                  <p className={styles["periode-kartu-lainnya"]}>
-                    {item.periode}
-                  </p>
+                  <p className={styles["periode-kartu-lainnya"]}>{item.periode}</p>
                   {item.catatanPublik ? (
-                    <p className={styles["teks-catatan-publik"]}>
-                      {item.catatanPublik}
-                    </p>
+                    <p className={styles["teks-catatan-publik"]}>{item.catatanPublik}</p>
                   ) : null}
                   <div className={styles["blok-bawah-kartu"]}>
-                    <Link
-                      href={`/promo/${item.slug}`}
-                      className={styles["tombol-outline"]}
-                    >
+                    <Link href={`/promo/${item.slug}`} className={styles["tombol-outline"]}>
                       Lihat Detail Promo
                     </Link>
                   </div>
@@ -252,11 +229,7 @@ async function KontenDetailPromo({
   );
 }
 
-export default function DetailPromoPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function DetailPromoPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <Suspense
       fallback={

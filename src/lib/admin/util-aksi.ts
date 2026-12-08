@@ -1,13 +1,8 @@
 import "server-only";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 
 export type ResponsAksiAdmin<T> =
-  | { sukses: true; data: T }
-  | { sukses: false; error: ResponsError };
+  { sukses: true; data: T } | { sukses: false; error: ResponsError };
 
 function ambilKodePostgresDariObjek(nilai: unknown): string | null {
   if (typeof nilai !== "object" || nilai === null) {
@@ -36,10 +31,7 @@ function ambilKodeErrorPostgres(error: unknown): string | null {
   return null;
 }
 
-export function tanganiErrorDatabaseAdmin(
-  error: unknown,
-  konteks: string
-): ResponsError {
+export function tanganiErrorDatabaseAdmin(error: unknown, konteks: string): ResponsError {
   const kodePostgres = ambilKodeErrorPostgres(error);
 
   if (kodePostgres === "23505") {

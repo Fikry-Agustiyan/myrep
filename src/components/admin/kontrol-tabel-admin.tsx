@@ -32,9 +32,7 @@ export interface PropsPaginasiTabelAdmin {
   onUbahHalaman: (halaman: number) => void;
 }
 
-export interface PropsKontrolTabelAdmin
-  extends PropsToolbarTabelAdmin,
-    PropsPaginasiTabelAdmin {
+export interface PropsKontrolTabelAdmin extends PropsToolbarTabelAdmin, PropsPaginasiTabelAdmin {
   children?: ReactNode;
 }
 

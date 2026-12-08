@@ -6,11 +6,7 @@ import { z } from "zod";
 import { adminUser } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
 
 export interface MasukanMasukAdmin {
@@ -27,9 +23,7 @@ export type HasilMasukAdmin = {
 const skemaEmailLogin = z.string().trim().min(1).max(254).pipe(z.email());
 const skemaKataSandiLogin = z.string().min(1).max(200);
 
-export async function masukAdmin(
-  masukan: FormData | MasukanMasukAdmin
-): Promise<HasilMasukAdmin> {
+export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise<HasilMasukAdmin> {
   const mentah =
     masukan instanceof FormData
       ? {

@@ -8,19 +8,9 @@ import { PanelMfaTotp } from "@/components/admin/panel-mfa-totp";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import elemenFormulirStyles from "@/components/formulir/elemen-formulir.module.css";
-import {
-  simpanKontakSalesAdmin,
-  type BarisKontakSalesAdmin,
-} from "@/lib/admin/aksi-kontak-sales";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  petakanErrorZod,
-  skemaKontakSales,
-} from "@/lib/validasi/url-dan-formulir";
+import { simpanKontakSalesAdmin, type BarisKontakSalesAdmin } from "@/lib/admin/aksi-kontak-sales";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { petakanErrorZod, skemaKontakSales } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./manajemen-tabel.module.css";
 
@@ -47,30 +37,20 @@ function formatTanggalWib(iso: string): string {
   }).format(tanggal);
 }
 
-export function FormKontakSales({
-  kontakAwal,
-  bisaUbah,
-  mfaTerverifikasi,
-}: PropsFormKontakSales) {
+export function FormKontakSales({ kontakAwal, bisaUbah, mfaTerverifikasi }: PropsFormKontakSales) {
   const router = useRouter();
-  const [kontakTersimpan, setKontakTersimpan] =
-    useState<BarisKontakSalesAdmin>(kontakAwal);
+  const [kontakTersimpan, setKontakTersimpan] = useState<BarisKontakSalesAdmin>(kontakAwal);
   const [form, setForm] = useState({
     nama_kontak: kontakAwal.namaKontak,
     nomor_wa: kontakAwal.nomorWa,
     pesan_pembuka_umum: kontakAwal.pesanPembukaUmum,
   });
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldKontak, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldKontak, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
-  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldKontak>(
-    setErrorField,
-    setErrorForm
-  );
+  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldKontak>(setErrorField, setErrorForm);
 
   const tautanLangsungWa = `https://wa.me/${kontakTersimpan.nomorWa}`;
   const tautanWaDenganPesan = buatTautanWa(
@@ -89,9 +69,7 @@ export function FormKontakSales({
 
     const validasiKlien = skemaKontakSales.safeParse(form);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorZod<KunciFieldKontak>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorZod<KunciFieldKontak>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -103,9 +81,7 @@ export function FormKontakSales({
       if (!hasil.sukses) {
         setErrorForm(hasil.error);
         tampilkanToast(
-          hasil.error.detail
-            ? `${hasil.error.pesan}: ${hasil.error.detail}`
-            : hasil.error.pesan,
+          hasil.error.detail ? `${hasil.error.pesan}: ${hasil.error.detail}` : hasil.error.pesan,
           "error"
         );
         return;
@@ -134,8 +110,8 @@ export function FormKontakSales({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Mode hanya baca: hanya pengguna dengan peran Admin yang dapat
-            mengubah pengaturan kontak WhatsApp sales.
+            Mode hanya baca: hanya pengguna dengan peran Admin yang dapat mengubah pengaturan kontak
+            WhatsApp sales.
           </span>
         </div>
       ) : null}
@@ -143,18 +119,10 @@ export function FormKontakSales({
       {bisaUbah && !mfaTerverifikasi ? <PanelMfaTotp /> : null}
 
       <div className={styles["layout-form-preview"]}>
-        <form
-          noValidate
-          onSubmit={tanganiSubmit}
-          className={styles["kartu-form"]}
-        >
+        <form noValidate onSubmit={tanganiSubmit} className={styles["kartu-form"]}>
           <div className={styles["kepala-form"]}>
-            <h2 className={styles["judul-form"]}>
-              Pengaturan Kontak Sales Utama
-            </h2>
-            <span
-              className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
-            >
+            <h2 className={styles["judul-form"]}>Pengaturan Kontak Sales Utama</h2>
+            <span className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}>
               Kode: {kontakTersimpan.kode}
             </span>
           </div>
@@ -179,16 +147,11 @@ export function FormKontakSales({
                   bersihkanErrorField("nama_kontak");
                 }}
                 aria-invalid={Boolean(errorField.nama_kontak)}
-                aria-describedby={
-                  errorField.nama_kontak ? "kontak-nama-error" : undefined
-                }
+                aria-describedby={errorField.nama_kontak ? "kontak-nama-error" : undefined}
                 placeholder="Sales & Layanan MyRepublic"
                 className={styles["input-teks"]}
               />
-              <PesanErrorField
-                id="kontak-nama-error"
-                error={errorField.nama_kontak}
-              />
+              <PesanErrorField id="kontak-nama-error" error={errorField.nama_kontak} />
             </div>
 
             <div className={styles["grup-field"]}>
@@ -216,20 +179,13 @@ export function FormKontakSales({
                 className={styles["input-teks"]}
               />
               <p id="kontak-nomor-wa-petunjuk" className={styles["petunjuk-field"]}>
-                Format 08... atau +628... akan dinormalisasi otomatis menjadi
-                628... saat disimpan.
+                Format 08... atau +628... akan dinormalisasi otomatis menjadi 628... saat disimpan.
               </p>
-              <PesanErrorField
-                id="kontak-nomor-wa-error"
-                error={errorField.nomor_wa}
-              />
+              <PesanErrorField id="kontak-nomor-wa-error" error={errorField.nomor_wa} />
             </div>
 
             <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-              <label
-                htmlFor="kontak-pesan-pembuka"
-                className={styles["label-field"]}
-              >
+              <label htmlFor="kontak-pesan-pembuka" className={styles["label-field"]}>
                 Pesan Pembuka Umum
               </label>
               <textarea
@@ -247,9 +203,7 @@ export function FormKontakSales({
                 }}
                 aria-invalid={Boolean(errorField.pesan_pembuka_umum)}
                 aria-describedby={
-                  errorField.pesan_pembuka_umum
-                    ? "kontak-pesan-pembuka-error"
-                    : undefined
+                  errorField.pesan_pembuka_umum ? "kontak-pesan-pembuka-error" : undefined
                 }
                 placeholder="Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic."
                 className={styles["input-textarea"]}
@@ -261,21 +215,13 @@ export function FormKontakSales({
             </div>
           </div>
 
-          {errorForm ? (
-            <PesanErrorField id="kontak-form-error" error={errorForm} />
-          ) : null}
+          {errorForm ? <PesanErrorField id="kontak-form-error" error={errorForm} /> : null}
 
           {bisaUbah ? (
             <div className={styles["aksi-form"]}>
-              <button
-                type="submit"
-                disabled={sedangMenyimpan}
-                className={styles["tombol-simpan"]}
-              >
+              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
                 <Save size={16} aria-hidden="true" />
-                <span>
-                  {sedangMenyimpan ? "Menyimpan..." : "Simpan Pengaturan"}
-                </span>
+                <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Pengaturan"}</span>
               </button>
             </div>
           ) : null}
@@ -291,21 +237,15 @@ export function FormKontakSales({
             <div className={styles["kartu-promo-preview"]}>
               <div className={styles["sel-utama"]}>
                 <span className={styles["teks-sekunder"]}>Nama Kontak</span>
-                <span className={styles["teks-primer"]}>
-                  {kontakTersimpan.namaKontak}
-                </span>
+                <span className={styles["teks-primer"]}>{kontakTersimpan.namaKontak}</span>
               </div>
 
               <div className={styles["sel-utama"]}>
-                <span className={styles["teks-sekunder"]}>
-                  Tautan Langsung WhatsApp
-                </span>
+                <span className={styles["teks-sekunder"]}>Tautan Langsung WhatsApp</span>
                 <span className={styles["teks-primer"]}>{tautanLangsungWa}</span>
               </div>
 
-              <p className={styles["catatan-promo-preview"]}>
-                {kontakTersimpan.pesanPembukaUmum}
-              </p>
+              <p className={styles["catatan-promo-preview"]}>{kontakTersimpan.pesanPembukaUmum}</p>
 
               <a
                 href={tautanLangsungWa}
@@ -331,18 +271,14 @@ export function FormKontakSales({
 
             <div className={styles["kartu-statistik-preview"]}>
               <div className={styles["kotak-angka-statistik"]}>
-                <span className={styles["label-angka-statistik"]}>
-                  Diubah Oleh
-                </span>
+                <span className={styles["label-angka-statistik"]}>Diubah Oleh</span>
                 <span className={styles["teks-primer"]}>
                   {kontakTersimpan.diubahOleh ?? "Seed awal sistem"}
                 </span>
               </div>
 
               <div className={styles["kotak-angka-statistik"]}>
-                <span className={styles["label-angka-statistik"]}>
-                  Pembaruan Terakhir (WIB)
-                </span>
+                <span className={styles["label-angka-statistik"]}>Pembaruan Terakhir (WIB)</span>
                 <span className={styles["teks-primer"]}>
                   {formatTanggalWib(kontakTersimpan.updatedAtIso)}
                 </span>

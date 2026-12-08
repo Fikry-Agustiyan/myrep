@@ -32,9 +32,7 @@ function formatIdealPerangkat(paket: PaketPublik): string {
 function SelKecepatanPaket({ paket }: { paket: PaketPublik }) {
   return (
     <div className={styles["blok-kecepatan"]}>
-      <span className={styles["nilai-kecepatan"]}>
-        {formatKecepatan(paket.kecepatanMbps)}
-      </span>
+      <span className={styles["nilai-kecepatan"]}>{formatKecepatan(paket.kecepatanMbps)}</span>
       {paket.kecepatanBoosterMbps ? (
         <span className={styles["pill-booster"]}>
           {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps
@@ -44,17 +42,8 @@ function SelKecepatanPaket({ paket }: { paket: PaketPublik }) {
   );
 }
 
-function SelHargaPaket({
-  paket,
-  modePpn,
-}: {
-  paket: PaketPublik;
-  modePpn: ModePpn;
-}) {
-  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(
-    paket,
-    modePpn
-  );
+function SelHargaPaket({ paket, modePpn }: { paket: PaketPublik; modePpn: ModePpn }) {
+  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(paket, modePpn);
 
   if (hargaTampil === null) {
     return <span className={styles["teks-hubungi-sales"]}>{labelPpn}</span>;
@@ -223,16 +212,11 @@ export function TabelPerbandingan({
               <tr key={paket.id}>
                 <th scope="row" className={styles["kolom-atribut"]}>
                   <div className={styles["sel-nama-paket"]}>
-                    <Link
-                      href={`/paket/${paket.slug}`}
-                      className={styles["tautan-nama-paket"]}
-                    >
+                    <Link href={`/paket/${paket.slug}`} className={styles["tautan-nama-paket"]}>
                       {formatNamaPaketLengkap(paket)}
                     </Link>
                     {paket.labelUnggulan ? (
-                      <span className={styles["badge-unggulan-tabel"]}>
-                        {paket.labelUnggulan}
-                      </span>
+                      <span className={styles["badge-unggulan-tabel"]}>{paket.labelUnggulan}</span>
                     ) : null}
                   </div>
                 </th>
@@ -250,11 +234,7 @@ export function TabelPerbandingan({
                   <SelBenefitPaket paket={paket} tampilkanCatatan />
                 </td>
                 <td className={styles["sel-nilai"]}>
-                  <SelAksiPaket
-                    paket={paket}
-                    modePpn={modePpn}
-                    nomorWaSales={nomorWaSales}
-                  />
+                  <SelAksiPaket paket={paket} modePpn={modePpn} nomorWaSales={nomorWaSales} />
                 </td>
               </tr>
             ))}
@@ -386,9 +366,7 @@ export function TabelPerbandingan({
               </th>
               {daftarPaket.map((paket) => (
                 <td key={paket.id} className={styles["sel-nilai"]}>
-                  {paket.catatanPublik ?? (
-                    <span className={styles["teks-kosong"]}>—</span>
-                  )}
+                  {paket.catatanPublik ?? <span className={styles["teks-kosong"]}>—</span>}
                 </td>
               ))}
             </tr>
@@ -400,11 +378,7 @@ export function TabelPerbandingan({
             </th>
             {daftarPaket.map((paket) => (
               <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelAksiPaket
-                  paket={paket}
-                  modePpn={modePpn}
-                  nomorWaSales={nomorWaSales}
-                />
+                <SelAksiPaket paket={paket} modePpn={modePpn} nomorWaSales={nomorWaSales} />
               </td>
             ))}
           </tr>

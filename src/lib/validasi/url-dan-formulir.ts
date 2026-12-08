@@ -143,23 +143,13 @@ export const skemaPendaftaran = z.object({
     .trim()
     .min(1, PESAN_ERROR.ALAMAT_WAJIB_DIISI)
     .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  paketSlug: z
-    .string()
-    .trim()
-    .max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .optional()
-    .default(""),
+  paketSlug: z.string().trim().max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
   addonSlugs: z
     .array(z.string().trim().max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG))
     .max(20, PESAN_ERROR.DATA_TIDAK_VALID)
     .optional()
     .default([]),
-  catatan: z
-    .string()
-    .trim()
-    .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .optional()
-    .default(""),
+  catatan: z.string().trim().max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
   persetujuanPrivasi: z.literal(true, PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB),
 });
 
@@ -174,12 +164,7 @@ export const skemaPengaduan = z.object({
     .trim()
     .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
     .regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
-  idPelanggan: z
-    .string()
-    .trim()
-    .max(50, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .optional()
-    .default(""),
+  idPelanggan: z.string().trim().max(50, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
   kategoriKeluhan: z
     .string()
     .trim()

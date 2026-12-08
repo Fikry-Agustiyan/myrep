@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
-import {
-  ambilAddonOttTerbit,
-  ambilAddonPerangkatTerbit,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import type { AddonOttPublik } from "@/lib/katalog/cakupan-lokasi";
-import {
-  formatRupiah,
-  hitungDiskonPersen,
-} from "@/lib/validasi/harga-dan-ppn";
+import { formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./addon-page.module.css";
 
 interface PropsKartuAddon {
@@ -17,38 +11,27 @@ interface PropsKartuAddon {
 }
 
 function KartuAddon({ item }: PropsKartuAddon) {
-  const diskonPersen = hitungDiskonPersen(
-    item.hargaBulananIdr,
-    item.hargaCoretIdr
-  );
+  const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, item.hargaCoretIdr);
 
   return (
     <article className={styles["kartu-addon"]}>
       <div className={styles["kepala-kartu"]}>
         <h3 className={styles["nama-addon"]}>{item.nama}</h3>
         {diskonPersen !== null ? (
-          <span className={styles["badge-diskon"]}>
-            Hemat {diskonPersen}%
-          </span>
+          <span className={styles["badge-diskon"]}>Hemat {diskonPersen}%</span>
         ) : null}
       </div>
 
       <div className={styles["blok-harga"]}>
         {item.hargaCoretIdr !== null ? (
-          <del className={styles["harga-coret"]}>
-            {formatRupiah(item.hargaCoretIdr)}/bulan
-          </del>
+          <del className={styles["harga-coret"]}>{formatRupiah(item.hargaCoretIdr)}/bulan</del>
         ) : null}
         <div className={styles["baris-harga"]}>
-          <span className={styles["nilai-harga"]}>
-            {formatRupiah(item.hargaBulananIdr)}
-          </span>
+          <span className={styles["nilai-harga"]}>{formatRupiah(item.hargaBulananIdr)}</span>
           <span className={styles["periode-harga"]}>/bulan</span>
         </div>
         <span className={styles["keterangan-ppn"]}>
-          {item.hargaTermasukPpn
-            ? "Termasuk PPN 11%"
-            : "Belum termasuk PPN 11%"}
+          {item.hargaTermasukPpn ? "Termasuk PPN 11%" : "Belum termasuk PPN 11%"}
         </span>
       </div>
 
@@ -56,11 +39,7 @@ function KartuAddon({ item }: PropsKartuAddon) {
         <ul className={styles["daftar-benefit"]}>
           {item.benefit.map((fitur) => (
             <li key={fitur} className={styles["item-benefit"]}>
-              <Check
-                size={16}
-                aria-hidden="true"
-                className={styles["ikon-centang"]}
-              />
+              <Check size={16} aria-hidden="true" className={styles["ikon-centang"]} />
               <span>{fitur}</span>
             </li>
           ))}
@@ -104,28 +83,23 @@ export default async function AddonPage() {
               <li aria-current="page">Add On</li>
             </ol>
           </nav>
-          <h1 className={styles["judul-halaman"]}>
-            Add-on Perangkat & Streaming OTT
-          </h1>
+          <h1 className={styles["judul-halaman"]}>Add-on Perangkat & Streaming OTT</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Tingkatkan jangkauan Wi-Fi rumah, tambahkan IP Public Static V4,
-            atau lengkapi hiburan Anda dengan add-on platform streaming resmi.
+            Tingkatkan jangkauan Wi-Fi rumah, tambahkan IP Public Static V4, atau lengkapi hiburan
+            Anda dengan add-on platform streaming resmi.
           </p>
         </div>
       </header>
 
       <div className={styles["wadah-konten"]}>
-        <section
-          aria-labelledby="judul-addon-perangkat"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-addon-perangkat" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-addon-perangkat" className={styles["judul-section"]}>
               Add-on Perangkat ({daftarPerangkat.length} Pilihan)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Tambahan perangkat keras dan layanan konektivitas untuk performa
-              jaringan rumah yang lebih optimal.
+              Tambahan perangkat keras dan layanan konektivitas untuk performa jaringan rumah yang
+              lebih optimal.
             </p>
           </div>
 
@@ -136,17 +110,14 @@ export default async function AddonPage() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="judul-addon-ott"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-addon-ott" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-addon-ott" className={styles["judul-section"]}>
               Add-on Streaming OTT ({daftarOtt.length} Pilihan)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili,
-              Genflix, dan Myplay ke tagihan bulanan Anda.
+              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili, Genflix, dan Myplay
+              ke tagihan bulanan Anda.
             </p>
           </div>
 
@@ -163,8 +134,8 @@ export default async function AddonPage() {
               Simulasikan Total Tagihan Paket + Add-on
             </h2>
             <p className={styles["deskripsi-cta"]}>
-              Cek add-on yang sudah gratis di paket pilihan Anda serta estimasi
-              biaya bulanan termasuk PPN 11% di Estimator Tagihan.
+              Cek add-on yang sudah gratis di paket pilihan Anda serta estimasi biaya bulanan
+              termasuk PPN 11% di Estimator Tagihan.
             </p>
           </div>
 

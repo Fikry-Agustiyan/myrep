@@ -2,17 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { MessageCircle, Phone } from "lucide-react";
-import {
-  KartuKonfirmasiWa,
-  PesanErrorField,
-} from "@/components/formulir/elemen-formulir";
+import { KartuKonfirmasiWa, PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { PersetujuanPrivasiPdp } from "@/components/formulir/persetujuan-privasi-pdp";
 import type { KontakSalesPublik } from "@/lib/katalog/cakupan-lokasi";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorZod, skemaPengaduan } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./form-pengaduan.module.css";
@@ -75,9 +68,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
     if (!parsed.success) {
       const err = petakanErrorZod<keyof ErrorFormulirPengaduan>(parsed.error.issues);
       if (!persetujuanPrivasi && !err.persetujuanPrivasi) {
-        err.persetujuanPrivasi = buatResponsError(
-          KODE_ERROR.PERSETUJUAN_PRIVASI_WAJIB
-        );
+        err.persetujuanPrivasi = buatResponsError(KODE_ERROR.PERSETUJUAN_PRIVASI_WAJIB);
       }
       setErrors(err);
       return;
@@ -100,14 +91,17 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
 
   return (
     <div className={styles["wadah-utama"]}>
-      <section aria-label="Saluran layanan pelanggan 24 jam" className={styles["banner-call-center"]}>
+      <section
+        aria-label="Saluran layanan pelanggan 24 jam"
+        className={styles["banner-call-center"]}
+      >
         <div className={styles["info-call-center"]}>
           <span className={styles["badge-24-7"]}>Layanan 24/7</span>
           <h2 className={styles["judul-call-center"]}>Call Center 1500-818</h2>
           <p className={styles["teks-call-center"]}>
             Untuk gangguan mendesak, Anda dapat menghubungi Call Center resmi{" "}
-            <strong>1500-818</strong> atau kirimkan detail pengaduan melalui
-            formulir di bawah agar diteruskan ke WhatsApp resmi MyRepublic.
+            <strong>1500-818</strong> atau kirimkan detail pengaduan melalui formulir di bawah agar
+            diteruskan ke WhatsApp resmi MyRepublic.
           </p>
         </div>
         <a href="tel:1500818" className={styles["tombol-call-center"]}>
@@ -149,9 +143,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
             placeholder="Masukkan nama lengkap Anda"
             className={styles["input-teks"]}
           />
-          {errors.nama ? (
-            <PesanErrorField id="error-pengaduan-nama" error={errors.nama} />
-          ) : null}
+          {errors.nama ? <PesanErrorField id="error-pengaduan-nama" error={errors.nama} /> : null}
         </div>
 
         <div className={styles["grup-field"]}>
@@ -169,9 +161,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
               bersihkanError("telepon");
             }}
             aria-invalid={Boolean(errors.telepon)}
-            aria-describedby={
-              errors.telepon ? "error-pengaduan-telepon" : undefined
-            }
+            aria-describedby={errors.telepon ? "error-pengaduan-telepon" : undefined}
             placeholder="Contoh: 081234567890 atau +6281234567890"
             className={styles["input-teks"]}
           />
@@ -194,17 +184,12 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
               bersihkanError("idPelanggan");
             }}
             aria-invalid={Boolean(errors.idPelanggan)}
-            aria-describedby={
-              errors.idPelanggan ? "error-pengaduan-id-pelanggan" : undefined
-            }
+            aria-describedby={errors.idPelanggan ? "error-pengaduan-id-pelanggan" : undefined}
             placeholder="Masukkan ID pelanggan MyRepublic bila ada"
             className={styles["input-teks"]}
           />
           {errors.idPelanggan ? (
-            <PesanErrorField
-              id="error-pengaduan-id-pelanggan"
-              error={errors.idPelanggan}
-            />
+            <PesanErrorField id="error-pengaduan-id-pelanggan" error={errors.idPelanggan} />
           ) : null}
         </div>
 
@@ -220,9 +205,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
               bersihkanError("kategoriKeluhan");
             }}
             aria-invalid={Boolean(errors.kategoriKeluhan)}
-            aria-describedby={
-              errors.kategoriKeluhan ? "error-pengaduan-kategori" : undefined
-            }
+            aria-describedby={errors.kategoriKeluhan ? "error-pengaduan-kategori" : undefined}
             className={styles["select-pilihan"]}
           >
             <option value="">-- Pilih Kategori Keluhan --</option>
@@ -233,10 +216,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
             ))}
           </select>
           {errors.kategoriKeluhan ? (
-            <PesanErrorField
-              id="error-pengaduan-kategori"
-              error={errors.kategoriKeluhan}
-            />
+            <PesanErrorField id="error-pengaduan-kategori" error={errors.kategoriKeluhan} />
           ) : null}
         </div>
 
@@ -254,9 +234,7 @@ export function FormPengaduan({ kontakSales }: PropsFormPengaduan) {
               bersihkanError("detailKeluhan");
             }}
             aria-invalid={Boolean(errors.detailKeluhan)}
-            aria-describedby={
-              errors.detailKeluhan ? "error-pengaduan-detail" : undefined
-            }
+            aria-describedby={errors.detailKeluhan ? "error-pengaduan-detail" : undefined}
             placeholder="Jelaskan kendala yang Anda alami, waktu kejadian, atau lampu indikator modem/ONT"
             className={styles["textarea-teks"]}
           />

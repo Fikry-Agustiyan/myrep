@@ -22,8 +22,7 @@ export const metadata: Metadata = {
     "Lengkapi formulir pendaftaran layanan internet fiber MyRepublic atau konsultasi Sales resmi melalui WhatsApp dengan transparansi PPN 11% dan UU PDP.",
   openGraph: {
     title: "Daftar Layanan Internet MyRepublic | MyRepublic Indonesia",
-    description:
-      "Formulir pendaftaran resmi layanan internet MyRepublic Indonesia via WhatsApp.",
+    description: "Formulir pendaftaran resmi layanan internet MyRepublic Indonesia via WhatsApp.",
     locale: "id_ID",
     type: "website",
   },
@@ -73,18 +72,13 @@ async function KontenDaftar({
   );
 }
 
-export default async function DaftarPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsDaftar;
-}) {
-  const [daftarPaket, daftarAddonPerangkat, daftarAddonOtt, kontakSales] =
-    await Promise.all([
-      ambilPaketTerbit(),
-      ambilAddonPerangkatTerbit(),
-      ambilAddonOttTerbit(),
-      ambilKontakSalesAktif(),
-    ]);
+export default async function DaftarPage({ searchParams }: { searchParams: SearchParamsDaftar }) {
+  const [daftarPaket, daftarAddonPerangkat, daftarAddonOtt, kontakSales] = await Promise.all([
+    ambilPaketTerbit(),
+    ambilAddonPerangkatTerbit(),
+    ambilAddonOttTerbit(),
+    ambilKontakSalesAktif(),
+  ]);
 
   return (
     <div className={styles["halaman-daftar"]}>

@@ -42,9 +42,7 @@ export const KODE_ERROR = Object.fromEntries(
 ) as { [K in KodeError]: K };
 
 export const PETA_PESAN_KE_KODE: ReadonlyMap<string, KodeError> = new Map(
-  (Object.entries(PESAN_ERROR) as Array<[KodeError, string]>).map(
-    ([kode, pesan]) => [pesan, kode]
-  )
+  (Object.entries(PESAN_ERROR) as Array<[KodeError, string]>).map(([kode, pesan]) => [pesan, kode])
 );
 
 export function buatResponsError(kode: KodeError, detail?: string): ResponsError {

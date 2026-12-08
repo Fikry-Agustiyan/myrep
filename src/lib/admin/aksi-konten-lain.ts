@@ -2,20 +2,10 @@
 
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
-import {
-  addonOtt,
-  addonPerangkat,
-  artikel,
-  cabang,
-  faq,
-  testimoni,
-} from "@/db/schema";
+import { addonOtt, addonPerangkat, artikel, cabang, faq, testimoni } from "@/db/schema";
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { revalidasiEntitas, type TagRevalidasi } from "@/lib/admin/revalidasi";
-import {
-  tanganiErrorDatabaseAdmin,
-  type ResponsAksiAdmin,
-} from "@/lib/admin/util-aksi";
+import { tanganiErrorDatabaseAdmin, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
 import { getDb } from "@/lib/drizzle";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
 import {
@@ -263,10 +253,7 @@ async function toggleTerbitGenerik<THasil>(
   sudahTerbit: boolean,
   konteks: string,
   tag: TagRevalidasi,
-  perbarui: (
-    idValid: string,
-    sudahTerbitValid: boolean
-  ) => Promise<THasil | undefined>
+  perbarui: (idValid: string, sudahTerbitValid: boolean) => Promise<THasil | undefined>
 ): Promise<ResponsAksiAdmin<THasil>> {
   const validasi = await validasiMutasi(skemaToggleTerbitAdmin, {
     id,
@@ -277,10 +264,7 @@ async function toggleTerbitGenerik<THasil>(
   }
 
   return eksekusiMutasiDb(konteks, tag, async () => {
-    const diperbarui = await perbarui(
-      validasi.data.id,
-      validasi.data.sudahTerbit
-    );
+    const diperbarui = await perbarui(validasi.data.id, validasi.data.sudahTerbit);
     if (!diperbarui) {
       return {
         sukses: false,
@@ -613,18 +597,13 @@ export async function ubahTerbitTestimoniAdmin(
 export async function hapusTestimoniAdmin(
   id: string
 ): Promise<ResponsAksiAdmin<{ id: string; nama: string }>> {
-  return hapusGenerik(
-    id,
-    "hapusTestimoniAdmin",
-    "testimoni",
-    async (idValid) => {
-      const [terhapus] = await getDb()
-        .delete(testimoni)
-        .where(eq(testimoni.id, idValid))
-        .returning({ id: testimoni.id, nama: testimoni.nama });
-      return terhapus;
-    }
-  );
+  return hapusGenerik(id, "hapusTestimoniAdmin", "testimoni", async (idValid) => {
+    const [terhapus] = await getDb()
+      .delete(testimoni)
+      .where(eq(testimoni.id, idValid))
+      .returning({ id: testimoni.id, nama: testimoni.nama });
+    return terhapus;
+  });
 }
 
 export async function simpanAddonPerangkatAdmin(
@@ -700,18 +679,13 @@ export async function ubahTerbitAddonPerangkatAdmin(
 export async function hapusAddonPerangkatAdmin(
   id: string
 ): Promise<ResponsAksiAdmin<{ id: string; nama: string }>> {
-  return hapusGenerik(
-    id,
-    "hapusAddonPerangkatAdmin",
-    "addon",
-    async (idValid) => {
-      const [terhapus] = await getDb()
-        .delete(addonPerangkat)
-        .where(eq(addonPerangkat.id, idValid))
-        .returning({ id: addonPerangkat.id, nama: addonPerangkat.nama });
-      return terhapus;
-    }
-  );
+  return hapusGenerik(id, "hapusAddonPerangkatAdmin", "addon", async (idValid) => {
+    const [terhapus] = await getDb()
+      .delete(addonPerangkat)
+      .where(eq(addonPerangkat.id, idValid))
+      .returning({ id: addonPerangkat.id, nama: addonPerangkat.nama });
+    return terhapus;
+  });
 }
 
 export async function simpanAddonOttAdmin(

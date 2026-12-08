@@ -19,9 +19,7 @@ export function TogglePpn({
         type="button"
         aria-pressed={!modePpn}
         onClick={() => onChange(false)}
-        className={`${styles["opsi-toggle"]} ${
-          !modePpn ? styles["opsi-aktif"] : ""
-        }`}
+        className={`${styles["opsi-toggle"]} ${!modePpn ? styles["opsi-aktif"] : ""}`}
       >
         Sebelum PPN
       </button>
@@ -29,9 +27,7 @@ export function TogglePpn({
         type="button"
         aria-pressed={modePpn}
         onClick={() => onChange(true)}
-        className={`${styles["opsi-toggle"]} ${
-          modePpn ? styles["opsi-aktif"] : ""
-        }`}
+        className={`${styles["opsi-toggle"]} ${modePpn ? styles["opsi-aktif"] : ""}`}
       >
         Total Termasuk PPN
       </button>

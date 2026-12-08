@@ -2,15 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
-import {
-  ambilSesiAdminSaatIni,
-  type PeranAdmin,
-} from "@/lib/admin/rbac";
+import { ambilSesiAdminSaatIni, type PeranAdmin } from "@/lib/admin/rbac";
 import { KODE_ERROR, PESAN_ERROR } from "@/lib/validasi/kode-error";
-import {
-  ShellAdminNav,
-  type ItemMenuAdmin,
-} from "./shell-admin-nav";
+import { ShellAdminNav, type ItemMenuAdmin } from "./shell-admin-nav";
 import styles from "./shell-admin.module.css";
 
 const MENU_ADMIN_DASAR: readonly ItemMenuAdmin[] = [
@@ -53,12 +47,9 @@ export async function KerangkaAdmin({
   }
 
   const daftarMenu: ItemMenuAdmin[] =
-    sesi.peran === "admin"
-      ? [...MENU_ADMIN_DASAR, MENU_KHUSUS_ADMIN]
-      : [...MENU_ADMIN_DASAR];
+    sesi.peran === "admin" ? [...MENU_ADMIN_DASAR, MENU_KHUSUS_ADMIN] : [...MENU_ADMIN_DASAR];
 
-  const bolehAkses =
-    !peranDiizinkan || peranDiizinkan.includes(sesi.peran);
+  const bolehAkses = !peranDiizinkan || peranDiizinkan.includes(sesi.peran);
 
   return (
     <ShellAdminNav
@@ -70,13 +61,8 @@ export async function KerangkaAdmin({
       {bolehAkses ? (
         children
       ) : (
-        <section
-          aria-label="Akses ditolak"
-          className={styles["kartu-akses-ditolak"]}
-        >
-          <span className={styles["kode-ditolak"]}>
-            {KODE_ERROR.AKSES_DITOLAK}
-          </span>
+        <section aria-label="Akses ditolak" className={styles["kartu-akses-ditolak"]}>
+          <span className={styles["kode-ditolak"]}>{KODE_ERROR.AKSES_DITOLAK}</span>
           <div className={styles["kepala-ditolak"]}>
             <ShieldAlert size={22} aria-hidden="true" />
             <h2 className={styles["judul-ditolak"]}>Akses Ditolak</h2>

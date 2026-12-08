@@ -44,18 +44,11 @@ function buatSkemaSlug(pesanWajib: string) {
     .trim()
     .min(1, pesanWajib)
     .max(160, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .regex(
-      REGEX_SLUG_ADMIN,
-      "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung"
-    );
+    .regex(REGEX_SLUG_ADMIN, "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung");
 }
 
 function buatSkemaTeksWajib(maks: number, pesanWajib: string) {
-  return z
-    .string()
-    .trim()
-    .min(1, pesanWajib)
-    .max(maks, PESAN_ERROR.TEKS_TERLALU_PANJANG);
+  return z.string().trim().min(1, pesanWajib).max(maks, PESAN_ERROR.TEKS_TERLALU_PANJANG);
 }
 
 function buatSkemaTeksNullable(maks: number) {
@@ -81,10 +74,7 @@ const skemaUrlGambarNullable = z
   .nullish()
   .transform((nilai) => (nilai && nilai.length > 0 ? nilai : null))
   .refine(
-    (nilai) =>
-      nilai === null ||
-      isUrlGambarLangsungValid(nilai) ||
-      isUrlStorageMediaProyek(nilai),
+    (nilai) => nilai === null || isUrlGambarLangsungValid(nilai) || isUrlStorageMediaProyek(nilai),
     PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
   );
 
@@ -211,10 +201,7 @@ export const skemaAreaKotaAdmin = z.object({
   id: skemaIdUuidAdmin.optional(),
   slug: buatSkemaSlug("Slug kota wajib diisi"),
   nama: buatSkemaTeksWajib(120, "Nama kota atau kabupaten wajib diisi"),
-  jenis: z.enum(
-    ["kota", "kabupaten"],
-    "Jenis wilayah harus kota atau kabupaten"
-  ),
+  jenis: z.enum(["kota", "kabupaten"], "Jenis wilayah harus kota atau kabupaten"),
   provinsiId: z.uuid(PESAN_ERROR.PROVINSI_WAJIB_DIPILIH),
   terjangkau: z.boolean().default(false),
   sudahTerbit: z.boolean().default(false),

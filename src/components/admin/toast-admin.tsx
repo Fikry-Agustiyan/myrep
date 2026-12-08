@@ -20,13 +20,10 @@ export function useToastAdmin() {
   const [toast, setToast] = useState<DataToastAdmin | null>(null);
   const urutanRef = useRef(0);
 
-  const tampilkanToast = useCallback(
-    (pesan: string, varian: "sukses" | "error" = "sukses") => {
-      urutanRef.current += 1;
-      setToast({ id: String(urutanRef.current), pesan, varian });
-    },
-    []
-  );
+  const tampilkanToast = useCallback((pesan: string, varian: "sukses" | "error" = "sukses") => {
+    urutanRef.current += 1;
+    setToast({ id: String(urutanRef.current), pesan, varian });
+  }, []);
 
   const tutupToast = useCallback(() => {
     setToast(null);
@@ -35,11 +32,7 @@ export function useToastAdmin() {
   return { toast, tampilkanToast, tutupToast };
 }
 
-export function ToastAdmin({
-  toast,
-  onTutup,
-  durasiMs = 4000,
-}: PropsToastAdmin) {
+export function ToastAdmin({ toast, onTutup, durasiMs = 4000 }: PropsToastAdmin) {
   useEffect(() => {
     if (!toast) {
       return;

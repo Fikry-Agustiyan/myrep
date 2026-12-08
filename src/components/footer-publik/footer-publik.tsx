@@ -57,10 +57,7 @@ export function FooterPublik() {
               <Phone size={16} aria-hidden="true" />
               <span>Call Center 1500-818</span>
             </a>
-            <a
-              href="mailto:info@myrepublic.co.id"
-              className={styles["tautan-kontak"]}
-            >
+            <a href="mailto:info@myrepublic.co.id" className={styles["tautan-kontak"]}>
               <Mail size={16} aria-hidden="true" />
               <span>info@myrepublic.co.id</span>
             </a>
@@ -85,8 +82,8 @@ export function FooterPublik() {
         </nav>
 
         <p className={styles["catatan-bawah"]}>
-          MyRepublic Indonesia — Layanan Internet Fiber Ultra Cepat, 1:1 Simetris, dan
-          100% Unlimited.
+          MyRepublic Indonesia — Layanan Internet Fiber Ultra Cepat, 1:1 Simetris, dan 100%
+          Unlimited.
         </p>
       </div>
     </footer>

@@ -64,8 +64,8 @@ export default async function FaqPage() {
               Topik Bantuan Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Cakupan topik bantuan pelanggan MyRepublic Indonesia yang dapat Anda
-              telusuri pada daftar pertanyaan maupun halaman Pusat Bantuan.
+              Cakupan topik bantuan pelanggan MyRepublic Indonesia yang dapat Anda telusuri pada
+              daftar pertanyaan maupun halaman Pusat Bantuan.
             </p>
           </div>
 
@@ -75,11 +75,7 @@ export default async function FaqPage() {
               return (
                 <li key={topik} className={styles["kartu-topik"]}>
                   <div className={styles["kepala-topik"]}>
-                    <BookOpen
-                      size={18}
-                      aria-hidden="true"
-                      className={styles["ikon-topik"]}
-                    />
+                    <BookOpen size={18} aria-hidden="true" className={styles["ikon-topik"]} />
                     <h3 className={styles["nama-topik"]}>{topik}</h3>
                   </div>
                   <p className={styles["keterangan-topik"]}>
@@ -103,9 +99,9 @@ export default async function FaqPage() {
               Masih Membutuhkan Bantuan Lebih Lanjut?
             </h2>
             <p className={styles["teks-cta"]}>
-              Kunjungi Pusat Bantuan untuk melihat saluran WhatsApp resmi, Call
-              Center 1500-818, serta panduan layanan mandiri, atau sampaikan
-              kendala teknis melalui layanan pengaduan 24/7.
+              Kunjungi Pusat Bantuan untuk melihat saluran WhatsApp resmi, Call Center 1500-818,
+              serta panduan layanan mandiri, atau sampaikan kendala teknis melalui layanan pengaduan
+              24/7.
             </p>
           </div>
 

@@ -30,15 +30,8 @@ import {
   hitungDiskonPersen,
   hitungHargaDenganPpn,
 } from "@/lib/validasi/harga-dan-ppn";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  rekomendasiPaketKuis,
-  type AktivitasKuis,
-} from "@/lib/validasi/kuis-paket";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { rekomendasiPaketKuis, type AktivitasKuis } from "@/lib/validasi/kuis-paket";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./katalog-paket-interaktif.module.css";
 
@@ -91,12 +84,7 @@ const DAFTAR_SUB_TAB_STREAMING = [
 
 type SubTabStreaming = (typeof DAFTAR_SUB_TAB_STREAMING)[number];
 
-const SUB_TAB_KONKRET = [
-  "Star Movie",
-  "Planet Movie",
-  "Rocket Sports",
-  "Galaxy Ultimate",
-] as const;
+const SUB_TAB_KONKRET = ["Star Movie", "Planet Movie", "Rocket Sports", "Galaxy Ultimate"] as const;
 
 const OPSI_PERANGKAT_KUIS = [
   { label: "1–5 perangkat", nilai: 5, keterangan: "Cocok untuk hunian kecil atau kos" },
@@ -135,10 +123,7 @@ const KATEGORI_VALID = new Set<string>([
 
 const KECEPATAN_VALID = new Set<string>(["50", "100", "250", "500"]);
 
-function normalisasiKategoriAwal(
-  kategoriAwal?: string,
-  segmenAwal?: string
-): FilterKategori {
+function normalisasiKategoriAwal(kategoriAwal?: string, segmenAwal?: string): FilterKategori {
   if (kategoriAwal && KATEGORI_VALID.has(kategoriAwal)) {
     return kategoriAwal as KategoriPaket;
   }
@@ -159,20 +144,13 @@ function normalisasiSubTabAwal(subTabAwal?: string): SubTabStreaming {
 }
 
 function normalisasiSortAwal(sortAwal?: string): OpsiSort {
-  if (
-    sortAwal === "termurah" ||
-    sortAwal === "termahal" ||
-    sortAwal === "tercepat"
-  ) {
+  if (sortAwal === "termurah" || sortAwal === "termahal" || sortAwal === "tercepat") {
     return sortAwal;
   }
   return "utama";
 }
 
-function normalisasiSegmenAwal(
-  segmenAwal?: string,
-  kategoriAwal?: string
-): FilterSegmen {
+function normalisasiSegmenAwal(segmenAwal?: string, kategoriAwal?: string): FilterSegmen {
   if (kategoriAwal && KATEGORI_VALID.has(kategoriAwal)) {
     return "semua";
   }
@@ -295,14 +273,9 @@ function GrupCheckboxAddon({
       <div className={styles["daftar-addon-checkbox"]}>
         {daftarAddon.map((addon) => {
           const termasukGratis =
-            setAddonGratisPaket.has(addon.slug) ||
-            setAddonGratisTerdeteksi.has(addon.slug);
-          const tercentang =
-            termasukGratis || setAddonDipilihManual.has(addon.slug);
-          const diskon = hitungDiskonPersen(
-            addon.hargaBulananIdr,
-            addon.hargaCoretIdr
-          );
+            setAddonGratisPaket.has(addon.slug) || setAddonGratisTerdeteksi.has(addon.slug);
+          const tercentang = termasukGratis || setAddonDipilihManual.has(addon.slug);
+          const diskon = hitungDiskonPersen(addon.hargaBulananIdr, addon.hargaCoretIdr);
 
           return (
             <label
@@ -339,14 +312,10 @@ function GrupCheckboxAddon({
                 {termasukGratis || diskon !== null ? (
                   <div className={styles["baris-badge-addon"]}>
                     {termasukGratis ? (
-                      <span className={styles["badge-gratis-paket"]}>
-                        Gratis (termasuk paket)
-                      </span>
+                      <span className={styles["badge-gratis-paket"]}>Gratis (termasuk paket)</span>
                     ) : null}
                     {!termasukGratis && diskon !== null ? (
-                      <span className={styles["badge-diskon"]}>
-                        Hemat {diskon}%
-                      </span>
+                      <span className={styles["badge-diskon"]}>Hemat {diskon}%</span>
                     ) : null}
                   </div>
                 ) : null}
@@ -379,9 +348,7 @@ export function KatalogPaketInteraktif({
   const [subTabAktif, setSubTabAktif] = useState<SubTabStreaming>(() =>
     normalisasiSubTabAwal(subTabAwal)
   );
-  const [sortAktif, setSortAktif] = useState<OpsiSort>(() =>
-    normalisasiSortAwal(sortAwal)
-  );
+  const [sortAktif, setSortAktif] = useState<OpsiSort>(() => normalisasiSortAwal(sortAwal));
   const [modePpn, setModePpn] = useState<boolean>(ppnAwal);
   const [pencarian, setPencarian] = useState<string>(qAwal);
   const [segmenFilter, setSegmenFilter] = useState<FilterSegmen>(() =>
@@ -390,12 +357,10 @@ export function KatalogPaketInteraktif({
   const [kecepatanFilter, setKecepatanFilter] = useState<FilterKecepatan>(() =>
     normalisasiKecepatanAwal(kecepatanAwal)
   );
-  const [kategoriPerbandingan, setKategoriPerbandingan] = useState<KategoriPaket>(
-    () => {
-      const awal = normalisasiKategoriAwal(kategoriAwal, segmenAwal);
-      return awal !== "semua" ? awal : "internet_only";
-    }
-  );
+  const [kategoriPerbandingan, setKategoriPerbandingan] = useState<KategoriPaket>(() => {
+    const awal = normalisasiKategoriAwal(kategoriAwal, segmenAwal);
+    return awal !== "semua" ? awal : "internet_only";
+  });
 
   const [langkahKuis, setLangkahKuis] = useState<1 | 2 | 3>(1);
   const [jumlahPerangkatKuis, setJumlahPerangkatKuis] = useState<number | null>(null);
@@ -523,27 +488,14 @@ export function KatalogPaketInteraktif({
     if (urlBaru !== urlSekarang) {
       window.history.replaceState(null, "", urlBaru);
     }
-  }, [
-    kategoriAktif,
-    subTabAktif,
-    sortAktif,
-    kecepatanFilter,
-    modePpn,
-    pencarian,
-    segmenFilter,
-  ]);
+  }, [kategoriAktif, subTabAktif, sortAktif, kecepatanFilter, modePpn, pencarian, segmenFilter]);
 
   const paketTersaring = useMemo(() => {
     const kueriKecil = pencarian.trim().toLowerCase();
-    const batasKecepatanMin =
-      kecepatanFilter === "semua" ? 0 : Number(kecepatanFilter);
+    const batasKecepatanMin = kecepatanFilter === "semua" ? 0 : Number(kecepatanFilter);
 
     const tersaring = daftarPaket.filter((paket) => {
-      if (
-        segmenFilter !== "semua" &&
-        kategoriAktif === "semua" &&
-        paket.kategori === "business"
-      ) {
+      if (segmenFilter !== "semua" && kategoriAktif === "semua" && paket.kategori === "business") {
         return false;
       }
 
@@ -601,9 +553,7 @@ export function KatalogPaketInteraktif({
           return -1;
         }
         if (hargaKiri !== hargaKanan) {
-          return sortAktif === "termurah"
-            ? hargaKiri - hargaKanan
-            : hargaKanan - hargaKiri;
+          return sortAktif === "termurah" ? hargaKiri - hargaKanan : hargaKanan - hargaKiri;
         }
         return sortAktif === "termurah"
           ? kiri.kecepatanMbps - kanan.kecepatanMbps
@@ -655,11 +605,7 @@ export function KatalogPaketInteraktif({
   }, [daftarPaket, kuisSelesai, jumlahPerangkatKuis, aktivitasKuis, anggaranKuis]);
 
   const paketTerpilihEstimator = useMemo(() => {
-    return (
-      daftarPaket.find((item) => item.slug === paketEstimatorSlug) ??
-      daftarPaket[0] ??
-      null
-    );
+    return daftarPaket.find((item) => item.slug === paketEstimatorSlug) ?? daftarPaket[0] ?? null;
   }, [daftarPaket, paketEstimatorSlug]);
 
   const {
@@ -691,9 +637,7 @@ export function KatalogPaketInteraktif({
   function tanganiToggleBandingkan(paket: PaketPublik) {
     if (slugBandingkan.includes(paket.slug)) {
       setErrorBandingkan(null);
-      setSlugBandingkan((sebelum) =>
-        sebelum.filter((slug) => slug !== paket.slug)
-      );
+      setSlugBandingkan((sebelum) => sebelum.filter((slug) => slug !== paket.slug));
       return;
     }
 
@@ -725,9 +669,7 @@ export function KatalogPaketInteraktif({
 
   function tanganiToggleAddon(slug: string) {
     setAddonDipilihSlugs((sebelum) =>
-      sebelum.includes(slug)
-        ? sebelum.filter((item) => item !== slug)
-        : [...sebelum, slug]
+      sebelum.includes(slug) ? sebelum.filter((item) => item !== slug) : [...sebelum, slug]
     );
   }
 
@@ -786,10 +728,8 @@ export function KatalogPaketInteraktif({
       : [];
 
   const subtotalAddonBerbayar =
-    hasilEstimasi?.addonBerbayar.reduce(
-      (akumulasi, item) => akumulasi + item.hargaBulananIdr,
-      0
-    ) ?? 0;
+    hasilEstimasi?.addonBerbayar.reduce((akumulasi, item) => akumulasi + item.hargaBulananIdr, 0) ??
+    0;
 
   const tautanDaftarEstimator = paketTerpilihEstimator
     ? addonBerbayarUntukUrl.length > 0
@@ -816,9 +756,7 @@ export function KatalogPaketInteraktif({
       );
 
   const judulSegmenAktif =
-    segmenFilter === "apartemen"
-      ? "Paket Internet Apartemen"
-      : "Paket Internet Residensial";
+    segmenFilter === "apartemen" ? "Paket Internet Apartemen" : "Paket Internet Residensial";
 
   return (
     <div className={styles["wadah-utama"]}>
@@ -829,8 +767,8 @@ export function KatalogPaketInteraktif({
             <h2 className={styles["judul-banner-segmen"]}>{judulSegmenAktif}</h2>
             <p className={styles["deskripsi-banner-segmen"]}>
               Menampilkan pilihan paket fiber untuk hunian{" "}
-              {segmenFilter === "apartemen" ? "apartemen" : "residensial"} (tidak
-              termasuk paket Business).
+              {segmenFilter === "apartemen" ? "apartemen" : "residensial"} (tidak termasuk paket
+              Business).
             </p>
           </div>
           <button
@@ -1003,14 +941,9 @@ export function KatalogPaketInteraktif({
             <div className={styles["ringkasan-jawaban-kuis"]}>
               <span>
                 Pilihan Anda: <strong>{labelPerangkatTerpilih}</strong> ·{" "}
-                <strong>{labelAktivitasTerpilih}</strong> ·{" "}
-                <strong>{labelAnggaranTerpilih}</strong>
+                <strong>{labelAktivitasTerpilih}</strong> · <strong>{labelAnggaranTerpilih}</strong>
               </span>
-              <button
-                type="button"
-                onClick={ulangiKuis}
-                className={styles["tombol-kembali-kuis"]}
-              >
+              <button type="button" onClick={ulangiKuis} className={styles["tombol-kembali-kuis"]}>
                 Ubah Jawaban Kuis
               </button>
             </div>
@@ -1064,11 +997,10 @@ export function KatalogPaketInteraktif({
                   Belum ada paket yang persis cocok dengan kombinasi kriteria Anda
                 </h3>
                 <p className={styles["teks-fallback"]}>
-                  Untuk kombinasi jumlah perangkat, aktivitas, dan anggaran yang
-                  dipilih, belum tersedia paket residensial yang memenuhi seluruh
-                  kriteria secara langsung. Anda dapat menaikkan batas anggaran, ubah
-                  aktivitas utama, atau kurangi jumlah perangkat, maupun berkonsultasi
-                  dengan Sales kami.
+                  Untuk kombinasi jumlah perangkat, aktivitas, dan anggaran yang dipilih, belum
+                  tersedia paket residensial yang memenuhi seluruh kriteria secara langsung. Anda
+                  dapat menaikkan batas anggaran, ubah aktivitas utama, atau kurangi jumlah
+                  perangkat, maupun berkonsultasi dengan Sales kami.
                 </p>
                 <div className={styles["baris-aksi-kuis"]}>
                   <button
@@ -1140,9 +1072,7 @@ export function KatalogPaketInteraktif({
                 <select
                   id="filter-kecepatan-paket"
                   value={kecepatanFilter}
-                  onChange={(event) =>
-                    setKecepatanFilter(event.target.value as FilterKecepatan)
-                  }
+                  onChange={(event) => setKecepatanFilter(event.target.value as FilterKecepatan)}
                   className={styles["select-kontrol"]}
                 >
                   <option value="semua">Semua</option>
@@ -1279,9 +1209,7 @@ export function KatalogPaketInteraktif({
         </div>
 
         <div className={styles["baris-info-hasil"]}>
-          <p className={styles["teks-jumlah-hasil"]}>
-            Menampilkan {paketTersaring.length} paket
-          </p>
+          <p className={styles["teks-jumlah-hasil"]}>Menampilkan {paketTersaring.length} paket</p>
         </div>
 
         {paketTersaring.length === 0 ? (
@@ -1289,11 +1217,7 @@ export function KatalogPaketInteraktif({
             <p className={styles["teks-kosong"]}>
               Tidak ada paket yang cocok dengan kata kunci atau filter Anda.
             </p>
-            <button
-              type="button"
-              onClick={resetSemuaFilter}
-              className={styles["tombol-reset"]}
-            >
+            <button type="button" onClick={resetSemuaFilter} className={styles["tombol-reset"]}>
               Reset Filter
             </button>
           </div>
@@ -1327,8 +1251,8 @@ export function KatalogPaketInteraktif({
               Perbandingan Paket per Kategori
             </h2>
             <p className={styles["deskripsi-perbandingan"]}>
-              Bandingkan kecepatan, harga, add-on gratis, dan benefit utama seluruh paket
-              dalam satu tabel ringkas tanpa berpindah halaman.
+              Bandingkan kecepatan, harga, add-on gratis, dan benefit utama seluruh paket dalam satu
+              tabel ringkas tanpa berpindah halaman.
             </p>
           </div>
           <span className={styles["badge-mode-ppn"]}>
@@ -1392,8 +1316,8 @@ export function KatalogPaketInteraktif({
             Estimator Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>
-            Pilih paket dan add-on perangkat maupun hiburan OTT untuk menghitung perkiraan
-            tagihan lengkap dengan PPN 11%.
+            Pilih paket dan add-on perangkat maupun hiburan OTT untuk menghitung perkiraan tagihan
+            lengkap dengan PPN 11%.
           </p>
         </div>
 
@@ -1419,7 +1343,8 @@ export function KatalogPaketInteraktif({
                           }${paket.sumberSekunder ? " (Estimasi inkl. PPN)" : ""}`;
                     return (
                       <option key={paket.id} value={paket.slug}>
-                        {formatNamaPaketLengkap(paket)} — {formatKecepatan(paket.kecepatanMbps)} ({teksHarga})
+                        {formatNamaPaketLengkap(paket)} — {formatKecepatan(paket.kecepatanMbps)} (
+                        {teksHarga})
                       </option>
                     );
                   })}
@@ -1461,8 +1386,8 @@ export function KatalogPaketInteraktif({
               {paketTerpilihEstimator.hargaBulananIdr === null ? (
                 <>
                   <p className={styles["catatan-estimator"]}>
-                    Harga paket ini tersedia melalui konfirmasi Sales MyRepublic. Hubungi tim
-                    Sales kami untuk penawaran resmi beserta estimasi tagihan bulanan.
+                    Harga paket ini tersedia melalui konfirmasi Sales MyRepublic. Hubungi tim Sales
+                    kami untuk penawaran resmi beserta estimasi tagihan bulanan.
                   </p>
                   <a
                     href={tautanWaEstimator}
@@ -1477,9 +1402,9 @@ export function KatalogPaketInteraktif({
                 <>
                   {paketTerpilihEstimator.sumberSekunder ? (
                     <p className={styles["catatan-estimator"]}>
-                      Paket Business menampilkan estimasi harga termasuk PPN 11% dari
-                      listing sekunder. Konfirmasi penawaran resmi dan ketersediaan add-on
-                      melalui Sales Business.
+                      Paket Business menampilkan estimasi harga termasuk PPN 11% dari listing
+                      sekunder. Konfirmasi penawaran resmi dan ketersediaan add-on melalui Sales
+                      Business.
                     </p>
                   ) : null}
 
@@ -1496,9 +1421,7 @@ export function KatalogPaketInteraktif({
                         </dd>
                       </div>
                       <div className={styles["baris-rincian"]}>
-                        <dt>
-                          Add-on Berbayar ({hasilEstimasi.addonBerbayar.length} item)
-                        </dt>
+                        <dt>Add-on Berbayar ({hasilEstimasi.addonBerbayar.length} item)</dt>
                         <dd className={styles["nilai-rincian"]}>
                           {formatRupiah(subtotalAddonBerbayar)}
                         </dd>
@@ -1506,8 +1429,8 @@ export function KatalogPaketInteraktif({
                       {hasilEstimasi.slugAddonGratisTerdeteksi.length > 0 ? (
                         <div className={styles["baris-rincian"]}>
                           <dt>
-                            Add-on Gratis ({hasilEstimasi.slugAddonGratisTerdeteksi.length}{" "}
-                            termasuk paket)
+                            Add-on Gratis ({hasilEstimasi.slugAddonGratisTerdeteksi.length} termasuk
+                            paket)
                           </dt>
                           <dd className={styles["nilai-rincian"]}>Rp0</dd>
                         </div>

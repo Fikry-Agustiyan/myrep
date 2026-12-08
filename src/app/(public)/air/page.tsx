@@ -1,18 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Calculator,
-  MapPin,
-  MessageCircle,
-  Router,
-  Wifi,
-} from "lucide-react";
+import { ArrowRight, Calculator, MapPin, MessageCircle, Router, Wifi } from "lucide-react";
 import { DaftarPaketDenganPpn } from "@/components/paket/daftar-paket-dengan-ppn";
-import {
-  ambilKontakSalesAktif,
-  ambilPaketTerbit,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./air-page.module.css";
@@ -67,9 +57,8 @@ export default async function AirPage() {
             MyRepublic Air — Internet 100 Mbps per 30 Hari
           </h1>
           <p className={styles["deskripsi-halaman"]}>
-            Solusi internet rumah berkecepatan 100 Mbps dengan Truly Unlimited,
-            ideal hingga 5 perangkat, lengkap dengan MyRepAir Apps dan pilihan
-            bundling channel TV.
+            Solusi internet rumah berkecepatan 100 Mbps dengan Truly Unlimited, ideal hingga 5
+            perangkat, lengkap dengan MyRepAir Apps dan pilihan bundling channel TV.
           </p>
 
           <div className={styles["baris-cta-hero"]}>
@@ -89,45 +78,32 @@ export default async function AirPage() {
       </header>
 
       <div className={styles["wadah-konten"]}>
-        <section
-          aria-labelledby="judul-paket-air"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-paket-air" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-paket-air" className={styles["judul-section"]}>
               Pilihan Paket MyRepublic Air
             </h2>
             <p className={styles["subjudul-section"]}>
-              Seluruh paket Air menawarkan kecepatan 100 Mbps dengan masa aktif
-              per 30 hari serta variasi channel TV sesuai kebutuhan keluarga.
+              Seluruh paket Air menawarkan kecepatan 100 Mbps dengan masa aktif per 30 hari serta
+              variasi channel TV sesuai kebutuhan keluarga.
             </p>
           </div>
 
-          <DaftarPaketDenganPpn
-            daftarPaket={daftarPaketAir}
-            nomorWaSales={kontakSales.nomorWa}
-          />
+          <DaftarPaketDenganPpn daftarPaket={daftarPaketAir} nomorWaSales={kontakSales.nomorWa} />
         </section>
 
         <div className={styles["grid-info"]}>
-          <section
-            aria-labelledby="judul-wilayah-air"
-            className={styles["kartu-info"]}
-          >
+          <section aria-labelledby="judul-wilayah-air" className={styles["kartu-info"]}>
             <div className={styles["kepala-info"]}>
-              <MapPin
-                size={20}
-                aria-hidden="true"
-                className={styles["ikon-info"]}
-              />
+              <MapPin size={20} aria-hidden="true" className={styles["ikon-info"]} />
               <h2 id="judul-wilayah-air" className={styles["judul-kartu"]}>
                 Wilayah Jangkauan MyRepublic Air
               </h2>
             </div>
 
             <p className={styles["teks-info"]}>
-              Layanan MyRepublic Air tersedia untuk menjangkau area di luar
-              jaringan kabel fiber pada wilayah operasional berikut:
+              Layanan MyRepublic Air tersedia untuk menjangkau area di luar jaringan kabel fiber
+              pada wilayah operasional berikut:
             </p>
 
             <p className={styles["sorotan-wilayah"]}>
@@ -142,25 +118,17 @@ export default async function AirPage() {
             </div>
           </section>
 
-          <section
-            aria-labelledby="judul-detail-air"
-            className={styles["kartu-info"]}
-          >
+          <section aria-labelledby="judul-detail-air" className={styles["kartu-info"]}>
             <div className={styles["kepala-info"]}>
-              <Router
-                size={20}
-                aria-hidden="true"
-                className={styles["ikon-info"]}
-              />
+              <Router size={20} aria-hidden="true" className={styles["ikon-info"]} />
               <h2 id="judul-detail-air" className={styles["judul-kartu"]}>
                 Detail Paket & Perangkat Modem Air
               </h2>
             </div>
 
             <p className={styles["teks-info"]}>
-              Tarif paket berlaku per 30 hari dan belum termasuk PPN 11%.
-              Perangkat modem dapat dibeli dengan harga resmi{" "}
-              <strong>{hargaModemTeks}</strong>.
+              Tarif paket berlaku per 30 hari dan belum termasuk PPN 11%. Perangkat modem dapat
+              dibeli dengan harga resmi <strong>{hargaModemTeks}</strong>.
             </p>
 
             <dl className={styles["daftar-detail"]}>

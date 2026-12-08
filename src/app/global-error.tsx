@@ -50,9 +50,7 @@ export default function GlobalError({
             <h1 className="font-display text-2xl font-bold leading-tight text-base-ink">
               Terjadi Kesalahan Sistem
             </h1>
-            <p className="text-base leading-relaxed text-placeholder">
-              {respons.pesan}
-            </p>
+            <p className="text-base leading-relaxed text-placeholder">{respons.pesan}</p>
             <button
               type="button"
               onClick={() => reset()}

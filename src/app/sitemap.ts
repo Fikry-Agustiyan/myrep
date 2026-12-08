@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
 import seedData from "../../data/seed-data.json";
-import {
-  ambilPaketTerbit,
-  ambilPromoTerbit,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilPaketTerbit, ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
 
 const RUTE_STATIS_PUBLIK = [
   "/",
@@ -34,10 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let slugPromoTerbit: string[];
 
   try {
-    const [daftarPaket, daftarPromo] = await Promise.all([
-      ambilPaketTerbit(),
-      ambilPromoTerbit(),
-    ]);
+    const [daftarPaket, daftarPromo] = await Promise.all([ambilPaketTerbit(), ambilPromoTerbit()]);
     slugPaketTerbit = daftarPaket.map((item) => item.slug);
     slugPromoTerbit = daftarPromo.map((item) => item.slug);
   } catch {

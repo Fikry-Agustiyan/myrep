@@ -33,15 +33,8 @@ import {
   type MasukanArtikelAdmin,
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  petakanErrorSkemaAdmin,
-  skemaArtikelAdmin,
-} from "@/lib/validasi/skema-admin";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { petakanErrorSkemaAdmin, skemaArtikelAdmin } from "@/lib/validasi/skema-admin";
 import {
   isUrlArtikelResmiValid,
   isUrlGambarLangsungValid,
@@ -102,36 +95,27 @@ function buatFormDariBaris(item: BarisArtikelAdmin): StateFormArtikel {
 
 function ambilUrlGambarAman(gambarUrl: string | null): string | null {
   const bersih = gambarUrl?.trim() ?? "";
-  if (
-    bersih.length > 0 &&
-    (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))
-  ) {
+  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
     return bersih;
   }
   return null;
 }
 
-export function ManajemenArtikel({
-  daftarArtikelAwal,
-  peran,
-}: PropsManajemenArtikel) {
+export function ManajemenArtikel({ daftarArtikelAwal, peran }: PropsManajemenArtikel) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
-  const [daftarArtikel, setDaftarArtikel] =
-    useState<BarisArtikelAdmin[]>(daftarArtikelAwal);
+  const [daftarArtikel, setDaftarArtikel] = useState<BarisArtikelAdmin[]>(daftarArtikelAwal);
   const [kataKunci, setKataKunci] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [form, setForm] = useState<StateFormArtikel>(() =>
-    buatFormKosongArtikel()
-  );
+  const [form, setForm] = useState<StateFormArtikel>(() => buatFormKosongArtikel());
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldArtikel, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldArtikel, ResponsError>>>(
+    {}
+  );
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -154,10 +138,7 @@ export function ManajemenArtikel({
       if (!kueri) {
         return true;
       }
-      return [item.judul, item.slug, item.url]
-        .join(" ")
-        .toLowerCase()
-        .includes(kueri);
+      return [item.judul, item.slug, item.url].join(" ").toLowerCase().includes(kueri);
     });
   }, [daftarArtikel, kataKunci, filterStatus]);
 
@@ -222,9 +203,7 @@ export function ManajemenArtikel({
 
     const validasiKlien = skemaArtikelAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldArtikel>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldArtikel>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -282,9 +261,7 @@ export function ManajemenArtikel({
       }
 
       setDaftarArtikel((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -293,10 +270,7 @@ export function ManajemenArtikel({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -319,20 +293,14 @@ export function ManajemenArtikel({
       const sisa = daftarArtikel.filter((baris) => baris.id !== hasil.data.id);
       setDaftarArtikel(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
       tampilkanToast(`Artikel "${hasil.data.judul}" berhasil dihapus.`);
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -344,24 +312,18 @@ export function ManajemenArtikel({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus artikel dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus artikel dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
         <div className={styles["layout-form-preview"]}>
-          <form
-            noValidate
-            onSubmit={tanganiSimpanForm}
-            className={styles["kartu-form"]}
-          >
+          <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
               <h2 className={styles["judul-form"]}>
-                {modeForm === "edit"
-                  ? "Ubah Data Artikel"
-                  : "Tambah Artikel Baru"}
+                {modeForm === "edit" ? "Ubah Data Artikel" : "Tambah Artikel Baru"}
               </h2>
               <button
                 type="button"
@@ -389,23 +351,16 @@ export function ManajemenArtikel({
                     setForm((sebelum) => ({
                       ...sebelum,
                       judul: judulBaru,
-                      slug: slugManual
-                        ? sebelum.slug
-                        : buatSlugAman(judulBaru),
+                      slug: slugManual ? sebelum.slug : buatSlugAman(judulBaru),
                     }));
                     bersihkanErrorField("judul");
                   }}
                   aria-invalid={Boolean(errorField.judul)}
-                  aria-describedby={
-                    errorField.judul ? "artikel-judul-error" : undefined
-                  }
+                  aria-describedby={errorField.judul ? "artikel-judul-error" : undefined}
                   placeholder="Contoh: Cara Cek Jaringan dan Restart Modem Mandiri"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="artikel-judul-error"
-                  error={errorField.judul}
-                />
+                <PesanErrorField id="artikel-judul-error" error={errorField.judul} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -426,16 +381,11 @@ export function ManajemenArtikel({
                     bersihkanErrorField("slug");
                   }}
                   aria-invalid={Boolean(errorField.slug)}
-                  aria-describedby={
-                    errorField.slug ? "artikel-slug-error" : undefined
-                  }
+                  aria-describedby={errorField.slug ? "artikel-slug-error" : undefined}
                   placeholder="cara-cek-jaringan-dan-restart-modem-mandiri"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="artikel-slug-error"
-                  error={errorField.slug}
-                />
+                <PesanErrorField id="artikel-slug-error" error={errorField.slug} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -455,16 +405,11 @@ export function ManajemenArtikel({
                     bersihkanErrorField("sumber");
                   }}
                   aria-invalid={Boolean(errorField.sumber)}
-                  aria-describedby={
-                    errorField.sumber ? "artikel-sumber-error" : undefined
-                  }
+                  aria-describedby={errorField.sumber ? "artikel-sumber-error" : undefined}
                   placeholder="Admin CMS"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="artikel-sumber-error"
-                  error={errorField.sumber}
-                />
+                <PesanErrorField id="artikel-sumber-error" error={errorField.sumber} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -484,23 +429,19 @@ export function ManajemenArtikel({
                     bersihkanErrorField("url");
                   }}
                   aria-invalid={Boolean(errorField.url)}
-                  aria-describedby={
-                    errorField.url ? "artikel-url-error" : "artikel-url-petunjuk"
-                  }
+                  aria-describedby={errorField.url ? "artikel-url-error" : "artikel-url-petunjuk"}
                   placeholder="https://www.myrepublic.co.id/..."
                   className={styles["input-teks"]}
                 />
                 <p id="artikel-url-petunjuk" className={styles["petunjuk-field"]}>
-                  Hanya menerima tautan HTTPS dari domain resmi
-                  myrepublic.co.id atau www.myrepublic.co.id.
+                  Hanya menerima tautan HTTPS dari domain resmi myrepublic.co.id atau
+                  www.myrepublic.co.id.
                 </p>
                 <PesanErrorField id="artikel-url-error" error={errorField.url} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <span className={styles["label-field"]}>
-                  Gambar Sampul Artikel (Opsional)
-                </span>
+                <span className={styles["label-field"]}>Gambar Sampul Artikel (Opsional)</span>
                 <InputGambarMedia
                   key={`artikel-${modeForm}-${form.id ?? "baru"}`}
                   id="artikel-gambar-url"
@@ -543,9 +484,7 @@ export function ManajemenArtikel({
               </div>
             </div>
 
-            {errorForm ? (
-              <PesanErrorField id="artikel-form-error" error={errorForm} />
-            ) : null}
+            {errorForm ? <PesanErrorField id="artikel-form-error" error={errorForm} /> : null}
 
             <div className={styles["aksi-form"]}>
               <button
@@ -556,28 +495,17 @@ export function ManajemenArtikel({
               >
                 Batal
               </button>
-              <button
-                type="submit"
-                disabled={sedangMenyimpan}
-                className={styles["tombol-simpan"]}
-              >
+              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
                 <Save size={16} aria-hidden="true" />
-                <span>
-                  {sedangMenyimpan ? "Menyimpan..." : "Simpan Artikel"}
-                </span>
+                <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Artikel"}</span>
               </button>
             </div>
           </form>
 
-          <aside
-            aria-label="Pratinjau langsung kartu artikel"
-            className={styles["kolom-preview"]}
-          >
+          <aside aria-label="Pratinjau langsung kartu artikel" className={styles["kolom-preview"]}>
             <div className={styles["kartu-wadah-preview"]}>
               <div className={styles["kepala-preview"]}>
-                <h2 className={styles["judul-preview"]}>
-                  Live Preview Kartu Artikel
-                </h2>
+                <h2 className={styles["judul-preview"]}>Live Preview Kartu Artikel</h2>
                 <span className={styles["badge-preview"]}>Langsung</span>
               </div>
 
@@ -616,11 +544,7 @@ export function ManajemenArtikel({
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Artikel</span>
               </button>
@@ -669,10 +593,7 @@ export function ManajemenArtikel({
                   <tbody>
                     {artikelHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 5 : 4}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 5 : 4} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada artikel yang cocok dengan pencarian.
                         </td>
                       </tr>
@@ -681,12 +602,8 @@ export function ManajemenArtikel({
                         <tr key={item.id}>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.judul}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.judul}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                             </div>
                           </td>
                           <td>
@@ -700,26 +617,20 @@ export function ManajemenArtikel({
                                 {item.url}
                               </a>
                             ) : (
-                              <span className={styles["teks-sekunder"]}>
-                                {item.url}
-                              </span>
+                              <span className={styles["teks-sekunder"]}>{item.url}</span>
                             )}
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                             >
-                              {item.gambarUrl
-                                ? "Gambar Khusus"
-                                : "Poster Editorial"}
+                              {item.gambarUrl ? "Gambar Khusus" : "Poster Editorial"}
                             </span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

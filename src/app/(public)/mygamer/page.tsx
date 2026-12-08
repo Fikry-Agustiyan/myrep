@@ -42,11 +42,8 @@ export default async function MyGamerPage() {
     ambilKontakSalesAktif(),
   ]);
 
-  const testimoniMyGamer = daftarTestimoni.filter(
-    (item) => item.kategori === "mygamer"
-  );
-  const daftarTestimoniTampil =
-    testimoniMyGamer.length > 0 ? testimoniMyGamer : daftarTestimoni;
+  const testimoniMyGamer = daftarTestimoni.filter((item) => item.kategori === "mygamer");
+  const daftarTestimoniTampil = testimoniMyGamer.length > 0 ? testimoniMyGamer : daftarTestimoni;
 
   const tautanWaMyGamer = buatTautanWa(
     kontakSales.nomorWa,
@@ -78,9 +75,8 @@ export default async function MyGamerPage() {
             MyGamer — Ultra-Low Latency & IP Public Static
           </h1>
           <p className={styles["deskripsi-halaman"]}>
-            Dirancang khusus untuk gamer console, mobile, maupun PC dengan
-            routing stabil, tanpa FUP, serta dukungan IP Public Static langsung
-            dalam paket.
+            Dirancang khusus untuk gamer console, mobile, maupun PC dengan routing stabil, tanpa
+            FUP, serta dukungan IP Public Static langsung dalam paket.
           </p>
 
           <div className={styles["baris-keunggulan"]}>
@@ -116,17 +112,14 @@ export default async function MyGamerPage() {
       </header>
 
       <div className={styles["wadah-konten"]}>
-        <section
-          aria-labelledby="judul-paket-mygamer"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-paket-mygamer" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-paket-mygamer" className={styles["judul-section"]}>
               Pilihan Paket MyGamer
             </h2>
             <p className={styles["subjudul-section"]}>
-              Bandingkan paket Silver, Gold, Diamond, dan Platinum lengkap
-              dengan toggle tampilan harga sebelum dan sesudah PPN 11%.
+              Bandingkan paket Silver, Gold, Diamond, dan Platinum lengkap dengan toggle tampilan
+              harga sebelum dan sesudah PPN 11%.
             </p>
           </div>
 
@@ -136,17 +129,13 @@ export default async function MyGamerPage() {
           />
         </section>
 
-        <section
-          aria-labelledby="judul-testimoni-mygamer"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-testimoni-mygamer" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-testimoni-mygamer" className={styles["judul-section"]}>
               Kata Para Gamer Pengguna MyRepublic
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pengalaman bermain game di console, smartphone, dan PC dengan
-              jaringan MyGamer.
+              Pengalaman bermain game di console, smartphone, dan PC dengan jaringan MyGamer.
             </p>
           </div>
 
@@ -170,9 +159,7 @@ export default async function MyGamerPage() {
                   </span>
                   <div className={styles["identitas-testimoni"]}>
                     <h3 className={styles["nama-testimoni"]}>{item.nama}</h3>
-                    <span className={styles["segmen-testimoni"]}>
-                      {item.segmen}
-                    </span>
+                    <span className={styles["segmen-testimoni"]}>{item.segmen}</span>
                   </div>
                 </div>
 

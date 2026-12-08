@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import {
-  isUrlGambarLangsungValid,
-  isUrlStorageMediaProyek,
-} from "@/lib/validasi/url-dan-formulir";
+import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -44,8 +41,7 @@ export function GambarKonten({
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
-  const pakaiSupabaseImage =
-    gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
+  const pakaiSupabaseImage = gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
   const pakaiGambarEksternal =
     gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && isUrlGambarLangsungValid(gambarUrl);
 
@@ -90,11 +86,7 @@ export function GambarKonten({
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : (
-        <div
-          className={`${styles["poster"]} ${kelasKategori}`}
-          role="img"
-          aria-label={alt}
-        >
+        <div className={`${styles["poster"]} ${kelasKategori}`} role="img" aria-label={alt}>
           <div className={styles["kepala-poster"]}>
             {nomorChannel !== undefined ? (
               <span className={styles["nomor-channel"]} aria-hidden="true">
@@ -109,9 +101,7 @@ export function GambarKonten({
           <div className={styles["konten-bawah"]}>
             <span className={styles["label-kategori"]}>{labelKategori}</span>
             <span className={styles["judul-poster"]}>{judul}</span>
-            {sublabel ? (
-              <span className={styles["sublabel-poster"]}>{sublabel}</span>
-            ) : null}
+            {sublabel ? <span className={styles["sublabel-poster"]}>{sublabel}</span> : null}
           </div>
         </div>
       )}

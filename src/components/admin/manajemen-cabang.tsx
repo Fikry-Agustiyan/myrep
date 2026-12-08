@@ -2,16 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Pencil,
-  Plus,
-  Save,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from "lucide-react";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
@@ -30,15 +21,8 @@ import {
   type MasukanCabangAdmin,
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  petakanErrorSkemaAdmin,
-  skemaCabangAdmin,
-} from "@/lib/validasi/skema-admin";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { petakanErrorSkemaAdmin, skemaCabangAdmin } from "@/lib/validasi/skema-admin";
 import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
@@ -89,27 +73,19 @@ function buatFormDariBaris(item: BarisCabangAdmin): StateFormCabang {
   };
 }
 
-export function ManajemenCabang({
-  daftarCabangAwal,
-  peran,
-}: PropsManajemenCabang) {
+export function ManajemenCabang({ daftarCabangAwal, peran }: PropsManajemenCabang) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
-  const [daftarCabang, setDaftarCabang] =
-    useState<BarisCabangAdmin[]>(daftarCabangAwal);
+  const [daftarCabang, setDaftarCabang] = useState<BarisCabangAdmin[]>(daftarCabangAwal);
   const [kataKunci, setKataKunci] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [form, setForm] = useState<StateFormCabang>(() =>
-    buatFormKosongCabang()
-  );
+  const [form, setForm] = useState<StateFormCabang>(() => buatFormKosongCabang());
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldCabang, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldCabang, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -132,10 +108,7 @@ export function ManajemenCabang({
       if (!kueri) {
         return true;
       }
-      return [item.nama, item.slug, item.alamat]
-        .join(" ")
-        .toLowerCase()
-        .includes(kueri);
+      return [item.nama, item.slug, item.alamat].join(" ").toLowerCase().includes(kueri);
     });
   }, [daftarCabang, kataKunci, filterStatus]);
 
@@ -144,10 +117,7 @@ export function ManajemenCabang({
     [cabangTersaring, halaman]
   );
 
-  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldCabang>(
-    setErrorField,
-    setErrorForm
-  );
+  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldCabang>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
     if (!bolehUbah) {
@@ -197,9 +167,7 @@ export function ManajemenCabang({
 
     const validasiKlien = skemaCabangAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldCabang>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldCabang>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -254,9 +222,7 @@ export function ManajemenCabang({
       }
 
       setDaftarCabang((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -265,10 +231,7 @@ export function ManajemenCabang({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -291,20 +254,14 @@ export function ManajemenCabang({
       const sisa = daftarCabang.filter((baris) => baris.id !== hasil.data.id);
       setDaftarCabang(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
       tampilkanToast(`Cabang "${hasil.data.nama}" berhasil dihapus.`);
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -316,18 +273,14 @@ export function ManajemenCabang({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus cabang dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus cabang dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
-        <form
-          noValidate
-          onSubmit={tanganiSimpanForm}
-          className={styles["kartu-form"]}
-        >
+        <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
           <div className={styles["kepala-form"]}>
             <h2 className={styles["judul-form"]}>
               {modeForm === "edit" ? "Ubah Data Cabang" : "Tambah Cabang Baru"}
@@ -363,9 +316,7 @@ export function ManajemenCabang({
                   bersihkanErrorField("nama");
                 }}
                 aria-invalid={Boolean(errorField.nama)}
-                aria-describedby={
-                  errorField.nama ? "cabang-nama-error" : undefined
-                }
+                aria-describedby={errorField.nama ? "cabang-nama-error" : undefined}
                 placeholder="Contoh: Kantor Cabang MyRepublic Batam"
                 className={styles["input-teks"]}
               />
@@ -390,9 +341,7 @@ export function ManajemenCabang({
                   bersihkanErrorField("slug");
                 }}
                 aria-invalid={Boolean(errorField.slug)}
-                aria-describedby={
-                  errorField.slug ? "cabang-slug-error" : undefined
-                }
+                aria-describedby={errorField.slug ? "cabang-slug-error" : undefined}
                 placeholder="kantor-cabang-myrepublic-batam"
                 className={styles["input-teks"]}
               />
@@ -415,16 +364,11 @@ export function ManajemenCabang({
                   bersihkanErrorField("alamat");
                 }}
                 aria-invalid={Boolean(errorField.alamat)}
-                aria-describedby={
-                  errorField.alamat ? "cabang-alamat-error" : undefined
-                }
+                aria-describedby={errorField.alamat ? "cabang-alamat-error" : undefined}
                 placeholder="Tuliskan alamat kantor cabang resmi secara lengkap"
                 className={styles["input-textarea"]}
               />
-              <PesanErrorField
-                id="cabang-alamat-error"
-                error={errorField.alamat}
-              />
+              <PesanErrorField id="cabang-alamat-error" error={errorField.alamat} />
             </div>
 
             <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -444,16 +388,11 @@ export function ManajemenCabang({
                   bersihkanErrorField("sumber");
                 }}
                 aria-invalid={Boolean(errorField.sumber)}
-                aria-describedby={
-                  errorField.sumber ? "cabang-sumber-error" : undefined
-                }
+                aria-describedby={errorField.sumber ? "cabang-sumber-error" : undefined}
                 placeholder="Admin CMS"
                 className={styles["input-teks"]}
               />
-              <PesanErrorField
-                id="cabang-sumber-error"
-                error={errorField.sumber}
-              />
+              <PesanErrorField id="cabang-sumber-error" error={errorField.sumber} />
             </div>
 
             <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -478,9 +417,7 @@ export function ManajemenCabang({
             </div>
           </div>
 
-          {errorForm ? (
-            <PesanErrorField id="cabang-form-error" error={errorForm} />
-          ) : null}
+          {errorForm ? <PesanErrorField id="cabang-form-error" error={errorForm} /> : null}
 
           <div className={styles["aksi-form"]}>
             <button
@@ -491,11 +428,7 @@ export function ManajemenCabang({
             >
               Batal
             </button>
-            <button
-              type="submit"
-              disabled={sedangMenyimpan}
-              className={styles["tombol-simpan"]}
-            >
+            <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
               <Save size={16} aria-hidden="true" />
               <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Cabang"}</span>
             </button>
@@ -510,11 +443,7 @@ export function ManajemenCabang({
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Cabang</span>
               </button>
@@ -563,10 +492,7 @@ export function ManajemenCabang({
                   <tbody>
                     {cabangHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 5 : 4}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 5 : 4} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada cabang yang cocok dengan pencarian.
                         </td>
                       </tr>
@@ -575,30 +501,20 @@ export function ManajemenCabang({
                         <tr key={item.id}>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.nama}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.nama}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                             </div>
                           </td>
                           <td>
-                            <span className={styles["teks-sekunder"]}>
-                              {item.alamat}
-                            </span>
+                            <span className={styles["teks-sekunder"]}>{item.alamat}</span>
                           </td>
                           <td>
-                            <span className={styles["teks-sekunder"]}>
-                              {item.sumber}
-                            </span>
+                            <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

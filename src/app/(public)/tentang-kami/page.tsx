@@ -62,10 +62,9 @@ export default async function TentangKamiPage() {
             </h2>
           </div>
           <p className={styles["teks-misi"]}>
-            {namaPerusahaan} menghadirkan layanan MyRepublic Indonesia sejak{" "}
-            {beroperasiSejak} untuk menyediakan koneksi internet fiber berkecepatan
-            tinggi yang simetris 1:1 dan tanpa batas kuota (unlimited tanpa FUP)
-            bagi keluarga, gamer, dan pelaku usaha di Indonesia.
+            {namaPerusahaan} menghadirkan layanan MyRepublic Indonesia sejak {beroperasiSejak} untuk
+            menyediakan koneksi internet fiber berkecepatan tinggi yang simetris 1:1 dan tanpa batas
+            kuota (unlimited tanpa FUP) bagi keluarga, gamer, dan pelaku usaha di Indonesia.
           </p>
         </section>
 
@@ -75,8 +74,7 @@ export default async function TentangKamiPage() {
               Pencapaian &amp; Skala Layanan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pertumbuhan layanan MyRepublic Indonesia dalam memperluas akses internet
-              berkualitas.
+              Pertumbuhan layanan MyRepublic Indonesia dalam memperluas akses internet berkualitas.
             </p>
           </div>
 
@@ -113,8 +111,7 @@ export default async function TentangKamiPage() {
               Jangkauan Nasional &amp; Saluran Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Informasi wilayah layanan, katalog produk, serta kontak resmi{" "}
-              {namaPerusahaan}.
+              Informasi wilayah layanan, katalog produk, serta kontak resmi {namaPerusahaan}.
             </p>
           </div>
 
@@ -128,8 +125,8 @@ export default async function TentangKamiPage() {
                 {statistikArea.totalKotaKabupaten} kota/kabupaten
               </p>
               <p className={styles["teks-info"]}>
-                Hadir di {statistikArea.kota} kota &amp; {statistikArea.kabupaten}{" "}
-                kabupaten untuk memperluas konektivitas internet rumah dan bisnis.
+                Hadir di {statistikArea.kota} kota &amp; {statistikArea.kabupaten} kabupaten untuk
+                memperluas konektivitas internet rumah dan bisnis.
               </p>
               <div className={styles["aksi-info"]}>
                 <Link href="/cek-lokasi" className={styles["tautan-sekunder"]}>
@@ -149,8 +146,8 @@ export default async function TentangKamiPage() {
               </div>
               <p className={styles["nilai-info"]}>Fiber 1:1 &amp; MyRepublic Air</p>
               <p className={styles["teks-info"]}>
-                Tersedia paket Internet Only, Internet + Streaming, Internet + TV,
-                MyGamer, MyRepublic Air, serta solusi Business.
+                Tersedia paket Internet Only, Internet + Streaming, Internet + TV, MyGamer,
+                MyRepublic Air, serta solusi Business.
               </p>
               <div className={styles["aksi-info"]}>
                 <Link href="/paket" className={styles["tautan-sekunder"]}>
@@ -165,27 +162,20 @@ export default async function TentangKamiPage() {
 
             <article className={styles["kartu-info"]}>
               <div className={styles["kepala-info"]}>
-                <Headphones
-                  size={20}
-                  aria-hidden="true"
-                  className={styles["ikon-aksen"]}
-                />
+                <Headphones size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
                 <h3 className={styles["judul-info"]}>Kontak Resmi</h3>
               </div>
               <p className={styles["nilai-info"]}>1500-818</p>
               <p className={styles["teks-info"]}>
-                Email layanan resmi: info@myrepublic.co.id. Hubungi kami untuk
-                pertanyaan layanan, bantuan teknis, maupun kerja sama.
+                Email layanan resmi: info@myrepublic.co.id. Hubungi kami untuk pertanyaan layanan,
+                bantuan teknis, maupun kerja sama.
               </p>
               <div className={styles["aksi-info"]}>
                 <a href="tel:1500818" className={styles["tautan-sekunder"]}>
                   <Phone size={15} aria-hidden="true" />
                   <span>1500-818</span>
                 </a>
-                <a
-                  href="mailto:info@myrepublic.co.id"
-                  className={styles["tautan-sekunder"]}
-                >
+                <a href="mailto:info@myrepublic.co.id" className={styles["tautan-sekunder"]}>
                   <Mail size={15} aria-hidden="true" />
                   <span>Email</span>
                 </a>

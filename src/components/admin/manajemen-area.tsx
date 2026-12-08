@@ -41,11 +41,7 @@ import {
   type MasukanStatistikAreaAdmin,
 } from "@/lib/admin/aksi-area";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   petakanErrorSkemaAdmin,
   skemaAreaKecamatanAdmin,
@@ -116,11 +112,7 @@ interface StateFormStatistik {
 type KunciFieldKota = "nama" | "slug" | "jenis" | "provinsiId" | "sumber";
 type KunciFieldKecamatan = "nama" | "slug" | "kotaId" | "catatan";
 type KunciFieldProvinsi = "nama" | "slug" | "urutan" | "sumber";
-type KunciFieldStatistik =
-  | "kota"
-  | "kabupaten"
-  | "totalKotaKabupaten"
-  | "sumber";
+type KunciFieldStatistik = "kota" | "kabupaten" | "totalKotaKabupaten" | "sumber";
 
 const OPSI_FILTER_PROVINSI_AIR: readonly OpsiFilterTabel[] = [
   { value: "", label: "Semua Status Air" },
@@ -163,9 +155,7 @@ function buatFormKosongKecamatan(): StateFormKecamatan {
   };
 }
 
-function buatFormKecamatanDariBaris(
-  item: BarisAreaKecamatanAdmin
-): StateFormKecamatan {
+function buatFormKecamatanDariBaris(item: BarisAreaKecamatanAdmin): StateFormKecamatan {
   return {
     id: item.id,
     nama: item.nama,
@@ -187,9 +177,7 @@ function buatFormProvinsiDariBaris(item: BarisProvinsiAdmin): StateFormProvinsi 
   };
 }
 
-function buatFormStatistikDariData(
-  data: DataStatistikAreaAwal
-): StateFormStatistik {
+function buatFormStatistikDariData(data: DataStatistikAreaAwal): StateFormStatistik {
   return {
     id: data.id,
     kode: data.kode,
@@ -220,10 +208,8 @@ export function ManajemenArea({
   const bolehUbah = peran === "admin" || peran === "editor";
 
   const [tabAktif, setTabAktif] = useState<TabArea>("kota");
-  const [daftarProvinsi, setDaftarProvinsi] =
-    useState<BarisProvinsiAdmin[]>(daftarProvinsiAwal);
-  const [daftarKota, setDaftarKota] =
-    useState<BarisAreaKotaAdmin[]>(daftarKotaAwal);
+  const [daftarProvinsi, setDaftarProvinsi] = useState<BarisProvinsiAdmin[]>(daftarProvinsiAwal);
+  const [daftarKota, setDaftarKota] = useState<BarisAreaKotaAdmin[]>(daftarKotaAwal);
   const [daftarKecamatan, setDaftarKecamatan] =
     useState<BarisAreaKecamatanAdmin[]>(daftarKecamatanAwal);
 
@@ -232,9 +218,7 @@ export function ManajemenArea({
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [formKota, setFormKota] = useState<StateFormKota>(() =>
-    buatFormKosongKota()
-  );
+  const [formKota, setFormKota] = useState<StateFormKota>(() => buatFormKosongKota());
   const [slugManualKota, setSlugManualKota] = useState(false);
 
   const [formKecamatan, setFormKecamatan] = useState<StateFormKecamatan>(() =>
@@ -242,9 +226,7 @@ export function ManajemenArea({
   );
   const [slugManualKecamatan, setSlugManualKecamatan] = useState(false);
 
-  const [formProvinsi, setFormProvinsi] = useState<StateFormProvinsi | null>(
-    null
-  );
+  const [formProvinsi, setFormProvinsi] = useState<StateFormProvinsi | null>(null);
 
   const [formStatistik, setFormStatistik] = useState<StateFormStatistik>(() =>
     buatFormStatistikDariData(statistikAwal)
@@ -278,10 +260,7 @@ export function ManajemenArea({
     [daftarProvinsi]
   );
 
-  const petaKota = useMemo(
-    () => new Map(daftarKota.map((item) => [item.id, item])),
-    [daftarKota]
-  );
+  const petaKota = useMemo(() => new Map(daftarKota.map((item) => [item.id, item])), [daftarKota]);
 
   const daftarProvinsiUrut = useMemo(
     () => [...daftarProvinsi].sort((a, b) => a.urutan - b.urutan),
@@ -289,8 +268,7 @@ export function ManajemenArea({
   );
 
   const daftarKotaUrut = useMemo(
-    () =>
-      [...daftarKota].sort((a, b) => a.nama.localeCompare(b.nama, "id")),
+    () => [...daftarKota].sort((a, b) => a.nama.localeCompare(b.nama, "id")),
     [daftarKota]
   );
 
@@ -345,7 +323,7 @@ export function ManajemenArea({
       const kotaTerkait = petaKota.get(item.kotaId);
       const namaKota = kotaTerkait?.nama ?? "";
       const namaProvinsi = kotaTerkait
-        ? petaProvinsi.get(kotaTerkait.provinsiId)?.nama ?? ""
+        ? (petaProvinsi.get(kotaTerkait.provinsiId)?.nama ?? "")
         : "";
       return [item.nama, item.slug, item.catatan ?? "", namaKota, namaProvinsi]
         .join(" ")
@@ -366,10 +344,7 @@ export function ManajemenArea({
       if (!kueri) {
         return true;
       }
-      return [item.nama, item.slug, item.sumber]
-        .join(" ")
-        .toLowerCase()
-        .includes(kueri);
+      return [item.nama, item.slug, item.sumber].join(" ").toLowerCase().includes(kueri);
     });
   }, [daftarProvinsiUrut, filterDropdown, kataKunci]);
 
@@ -507,9 +482,7 @@ export function ManajemenArea({
 
     const validasiKlien = skemaAreaKotaAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorFieldKota(
-        petakanErrorSkemaAdmin<KunciFieldKota>(validasiKlien.error.issues)
-      );
+      setErrorFieldKota(petakanErrorSkemaAdmin<KunciFieldKota>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -564,9 +537,7 @@ export function ManajemenArea({
       }
 
       setDaftarKota((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -575,10 +546,7 @@ export function ManajemenArea({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -661,9 +629,7 @@ export function ManajemenArea({
       }
 
       setDaftarKecamatan((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -672,10 +638,7 @@ export function ManajemenArea({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -701,9 +664,7 @@ export function ManajemenArea({
 
     const validasiKlien = skemaProvinsiAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorFieldProvinsi(
-        petakanErrorSkemaAdmin<KunciFieldProvinsi>(validasiKlien.error.issues)
-      );
+      setErrorFieldProvinsi(petakanErrorSkemaAdmin<KunciFieldProvinsi>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -719,9 +680,7 @@ export function ManajemenArea({
       }
 
       setDaftarProvinsi((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       setFormProvinsi(null);
       tampilkanToast(`Provinsi "${hasil.data.nama}" berhasil disimpan.`);
@@ -758,9 +717,7 @@ export function ManajemenArea({
       }
 
       setDaftarProvinsi((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.wilayahAir
@@ -769,10 +726,7 @@ export function ManajemenArea({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -844,18 +798,11 @@ export function ManajemenArea({
           return;
         }
 
-        const sisaKota = daftarKota.filter(
-          (baris) => baris.id !== hasil.data.id
-        );
+        const sisaKota = daftarKota.filter((baris) => baris.id !== hasil.data.id);
         setDaftarKota(sisaKota);
-        setDaftarKecamatan((sebelum) =>
-          sebelum.filter((baris) => baris.kotaId !== hasil.data.id)
-        );
+        setDaftarKecamatan((sebelum) => sebelum.filter((baris) => baris.kotaId !== hasil.data.id));
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisaKota.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisaKota.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
@@ -867,15 +814,10 @@ export function ManajemenArea({
           return;
         }
 
-        const sisaKecamatan = daftarKecamatan.filter(
-          (baris) => baris.id !== hasil.data.id
-        );
+        const sisaKecamatan = daftarKecamatan.filter((baris) => baris.id !== hasil.data.id);
         setDaftarKecamatan(sisaKecamatan);
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisaKecamatan.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisaKecamatan.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
@@ -884,10 +826,7 @@ export function ManajemenArea({
 
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -899,8 +838,8 @@ export function ManajemenArea({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus data area dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus data area dinonaktifkan.
           </span>
         </div>
       ) : null}
@@ -975,16 +914,10 @@ export function ManajemenArea({
           className={styles["wadah-manajemen"]}
         >
           {modeForm ? (
-            <form
-              noValidate
-              onSubmit={tanganiSimpanKota}
-              className={styles["kartu-form"]}
-            >
+            <form noValidate onSubmit={tanganiSimpanKota} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
                 <h2 className={styles["judul-form"]}>
-                  {modeForm === "edit"
-                    ? "Ubah Kota / Kabupaten"
-                    : "Tambah Kota / Kabupaten Baru"}
+                  {modeForm === "edit" ? "Ubah Kota / Kabupaten" : "Tambah Kota / Kabupaten Baru"}
                 </h2>
                 <button
                   type="button"
@@ -1012,23 +945,16 @@ export function ManajemenArea({
                       setFormKota((sebelum) => ({
                         ...sebelum,
                         nama: namaBaru,
-                        slug: slugManualKota
-                          ? sebelum.slug
-                          : normalisasiSlugLokasi(namaBaru),
+                        slug: slugManualKota ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
                       }));
                       bersihkanErrorKota("nama");
                     }}
                     aria-invalid={Boolean(errorFieldKota.nama)}
-                    aria-describedby={
-                      errorFieldKota.nama ? "kota-nama-error" : undefined
-                    }
+                    aria-describedby={errorFieldKota.nama ? "kota-nama-error" : undefined}
                     placeholder="Contoh: Kota Uji"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="kota-nama-error"
-                    error={errorFieldKota.nama}
-                  />
+                  <PesanErrorField id="kota-nama-error" error={errorFieldKota.nama} />
                 </div>
 
                 <div className={styles["grup-field"]}>
@@ -1049,23 +975,15 @@ export function ManajemenArea({
                       bersihkanErrorKota("slug");
                     }}
                     aria-invalid={Boolean(errorFieldKota.slug)}
-                    aria-describedby={
-                      errorFieldKota.slug ? "kota-slug-error" : undefined
-                    }
+                    aria-describedby={errorFieldKota.slug ? "kota-slug-error" : undefined}
                     placeholder="kota-uji"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="kota-slug-error"
-                    error={errorFieldKota.slug}
-                  />
+                  <PesanErrorField id="kota-slug-error" error={errorFieldKota.slug} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="kota-provinsi"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="kota-provinsi" className={styles["label-field"]}>
                     Provinsi
                   </label>
                   <select
@@ -1080,11 +998,7 @@ export function ManajemenArea({
                       bersihkanErrorKota("provinsiId");
                     }}
                     aria-invalid={Boolean(errorFieldKota.provinsiId)}
-                    aria-describedby={
-                      errorFieldKota.provinsiId
-                        ? "kota-provinsi-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldKota.provinsiId ? "kota-provinsi-error" : undefined}
                     className={styles["input-select"]}
                   >
                     <option value="">Pilih provinsi</option>
@@ -1094,10 +1008,7 @@ export function ManajemenArea({
                       </option>
                     ))}
                   </select>
-                  <PesanErrorField
-                    id="kota-provinsi-error"
-                    error={errorFieldKota.provinsiId}
-                  />
+                  <PesanErrorField id="kota-provinsi-error" error={errorFieldKota.provinsiId} />
                 </div>
 
                 <div className={styles["grup-field"]}>
@@ -1116,18 +1027,13 @@ export function ManajemenArea({
                       bersihkanErrorKota("jenis");
                     }}
                     aria-invalid={Boolean(errorFieldKota.jenis)}
-                    aria-describedby={
-                      errorFieldKota.jenis ? "kota-jenis-error" : undefined
-                    }
+                    aria-describedby={errorFieldKota.jenis ? "kota-jenis-error" : undefined}
                     className={styles["input-select"]}
                   >
                     <option value="kota">Kota</option>
                     <option value="kabupaten">Kabupaten</option>
                   </select>
-                  <PesanErrorField
-                    id="kota-jenis-error"
-                    error={errorFieldKota.jenis}
-                  />
+                  <PesanErrorField id="kota-jenis-error" error={errorFieldKota.jenis} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -1147,22 +1053,15 @@ export function ManajemenArea({
                       bersihkanErrorKota("sumber");
                     }}
                     aria-invalid={Boolean(errorFieldKota.sumber)}
-                    aria-describedby={
-                      errorFieldKota.sumber ? "kota-sumber-error" : undefined
-                    }
+                    aria-describedby={errorFieldKota.sumber ? "kota-sumber-error" : undefined}
                     placeholder="Admin CMS"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="kota-sumber-error"
-                    error={errorFieldKota.sumber}
-                  />
+                  <PesanErrorField id="kota-sumber-error" error={errorFieldKota.sumber} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <span className={styles["label-field"]}>
-                    Status Cakupan &amp; Penerbitan
-                  </span>
+                  <span className={styles["label-field"]}>Status Cakupan &amp; Penerbitan</span>
                   <div className={styles["baris-checkbox"]}>
                     <label className={styles["label-checkbox"]}>
                       <input
@@ -1199,9 +1098,7 @@ export function ManajemenArea({
                 </div>
               </div>
 
-              {errorForm ? (
-                <PesanErrorField id="kota-form-error" error={errorForm} />
-              ) : null}
+              {errorForm ? <PesanErrorField id="kota-form-error" error={errorForm} /> : null}
 
               <div className={styles["aksi-form"]}>
                 <button
@@ -1218,9 +1115,7 @@ export function ManajemenArea({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan ? "Menyimpan..." : "Simpan Wilayah"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Wilayah"}</span>
                 </button>
               </div>
             </form>
@@ -1229,8 +1124,7 @@ export function ManajemenArea({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarKota.length} kota/kabupaten terdaftar (
-                  {daftarKota.filter((item) => item.terjangkau).length}{" "}
-                  terjangkau Fiber,{" "}
+                  {daftarKota.filter((item) => item.terjangkau).length} terjangkau Fiber,{" "}
                   {daftarKota.filter((item) => item.sudahTerbit).length} terbit)
                 </p>
 
@@ -1293,33 +1187,25 @@ export function ManajemenArea({
                               colSpan={bolehUbah ? 6 : 5}
                               className={styles["keadaan-kosong-tabel"]}
                             >
-                              Tidak ada kota atau kabupaten yang cocok dengan
-                              filter.
+                              Tidak ada kota atau kabupaten yang cocok dengan filter.
                             </td>
                           </tr>
                         ) : (
                           kotaHalaman.map((item) => {
-                            const namaProvinsi =
-                              petaProvinsi.get(item.provinsiId)?.nama ?? "-";
+                            const namaProvinsi = petaProvinsi.get(item.provinsiId)?.nama ?? "-";
                             return (
                               <tr key={item.id}>
                                 <td>
                                   <div className={styles["sel-utama"]}>
-                                    <span className={styles["teks-primer"]}>
-                                      {item.nama}
-                                    </span>
-                                    <span className={styles["teks-sekunder"]}>
-                                      {item.slug}
-                                    </span>
+                                    <span className={styles["teks-primer"]}>{item.nama}</span>
+                                    <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                   </div>
                                 </td>
                                 <td>
                                   <span
                                     className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                                   >
-                                    {item.jenis === "kabupaten"
-                                      ? "Kabupaten"
-                                      : "Kota"}
+                                    {item.jenis === "kabupaten" ? "Kabupaten" : "Kota"}
                                   </span>
                                 </td>
                                 <td>{namaProvinsi}</td>
@@ -1331,9 +1217,7 @@ export function ManajemenArea({
                                         : styles["status-draf"]
                                     }`}
                                   >
-                                    {item.terjangkau
-                                      ? "Terjangkau"
-                                      : "Belum Terjangkau"}
+                                    {item.terjangkau ? "Terjangkau" : "Belum Terjangkau"}
                                   </span>
                                 </td>
                                 <td>
@@ -1353,9 +1237,7 @@ export function ManajemenArea({
                                       <button
                                         type="button"
                                         disabled={sedangToggleId === item.id}
-                                        onClick={() =>
-                                          tanganiToggleTerbitKota(item)
-                                        }
+                                        onClick={() => tanganiToggleTerbitKota(item)}
                                         aria-label={
                                           item.sudahTerbit
                                             ? `Jadikan draf ${item.nama}`
@@ -1369,10 +1251,7 @@ export function ManajemenArea({
                                       >
                                         {item.sudahTerbit ? (
                                           <>
-                                            <EyeOff
-                                              size={15}
-                                              aria-hidden="true"
-                                            />
+                                            <EyeOff size={15} aria-hidden="true" />
                                             <span>Jadikan Draf</span>
                                           </>
                                         ) : (
@@ -1433,16 +1312,10 @@ export function ManajemenArea({
           className={styles["wadah-manajemen"]}
         >
           {modeForm ? (
-            <form
-              noValidate
-              onSubmit={tanganiSimpanKecamatan}
-              className={styles["kartu-form"]}
-            >
+            <form noValidate onSubmit={tanganiSimpanKecamatan} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
                 <h2 className={styles["judul-form"]}>
-                  {modeForm === "edit"
-                    ? "Ubah Kecamatan"
-                    : "Tambah Kecamatan Baru"}
+                  {modeForm === "edit" ? "Ubah Kecamatan" : "Tambah Kecamatan Baru"}
                 </h2>
                 <button
                   type="button"
@@ -1457,10 +1330,7 @@ export function ManajemenArea({
 
               <div className={styles["grid-form-2-kolom"]}>
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="kecamatan-nama"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="kecamatan-nama" className={styles["label-field"]}>
                     Nama Kecamatan
                   </label>
                   <input
@@ -1473,32 +1343,20 @@ export function ManajemenArea({
                       setFormKecamatan((sebelum) => ({
                         ...sebelum,
                         nama: namaBaru,
-                        slug: slugManualKecamatan
-                          ? sebelum.slug
-                          : normalisasiSlugLokasi(namaBaru),
+                        slug: slugManualKecamatan ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
                       }));
                       bersihkanErrorKecamatan("nama");
                     }}
                     aria-invalid={Boolean(errorFieldKecamatan.nama)}
-                    aria-describedby={
-                      errorFieldKecamatan.nama
-                        ? "kecamatan-nama-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldKecamatan.nama ? "kecamatan-nama-error" : undefined}
                     placeholder="Contoh: Kecamatan Uji"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="kecamatan-nama-error"
-                    error={errorFieldKecamatan.nama}
-                  />
+                  <PesanErrorField id="kecamatan-nama-error" error={errorFieldKecamatan.nama} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="kecamatan-slug"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="kecamatan-slug" className={styles["label-field"]}>
                     Slug Kecamatan
                   </label>
                   <input
@@ -1515,25 +1373,15 @@ export function ManajemenArea({
                       bersihkanErrorKecamatan("slug");
                     }}
                     aria-invalid={Boolean(errorFieldKecamatan.slug)}
-                    aria-describedby={
-                      errorFieldKecamatan.slug
-                        ? "kecamatan-slug-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldKecamatan.slug ? "kecamatan-slug-error" : undefined}
                     placeholder="kecamatan-uji"
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="kecamatan-slug-error"
-                    error={errorFieldKecamatan.slug}
-                  />
+                  <PesanErrorField id="kecamatan-slug-error" error={errorFieldKecamatan.slug} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="kecamatan-kota"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="kecamatan-kota" className={styles["label-field"]}>
                     Kota / Kabupaten Induk
                   </label>
                   <select
@@ -1549,9 +1397,7 @@ export function ManajemenArea({
                     }}
                     aria-invalid={Boolean(errorFieldKecamatan.kotaId)}
                     aria-describedby={
-                      errorFieldKecamatan.kotaId
-                        ? "kecamatan-kota-error"
-                        : undefined
+                      errorFieldKecamatan.kotaId ? "kecamatan-kota-error" : undefined
                     }
                     className={styles["input-select"]}
                   >
@@ -1562,17 +1408,11 @@ export function ManajemenArea({
                       </option>
                     ))}
                   </select>
-                  <PesanErrorField
-                    id="kecamatan-kota-error"
-                    error={errorFieldKecamatan.kotaId}
-                  />
+                  <PesanErrorField id="kecamatan-kota-error" error={errorFieldKecamatan.kotaId} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <label
-                    htmlFor="kecamatan-catatan"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="kecamatan-catatan" className={styles["label-field"]}>
                     Catatan (Opsional)
                   </label>
                   <textarea
@@ -1588,9 +1428,7 @@ export function ManajemenArea({
                     }}
                     aria-invalid={Boolean(errorFieldKecamatan.catatan)}
                     aria-describedby={
-                      errorFieldKecamatan.catatan
-                        ? "kecamatan-catatan-error"
-                        : undefined
+                      errorFieldKecamatan.catatan ? "kecamatan-catatan-error" : undefined
                     }
                     placeholder="Catatan cakupan perumahan atau wilayah khusus"
                     className={styles["input-textarea"]}
@@ -1602,9 +1440,7 @@ export function ManajemenArea({
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <span className={styles["label-field"]}>
-                    Status Penerbitan
-                  </span>
+                  <span className={styles["label-field"]}>Status Penerbitan</span>
                   <div className={styles["baris-checkbox"]}>
                     <label className={styles["label-checkbox"]}>
                       <input
@@ -1625,9 +1461,7 @@ export function ManajemenArea({
                 </div>
               </div>
 
-              {errorForm ? (
-                <PesanErrorField id="kecamatan-form-error" error={errorForm} />
-              ) : null}
+              {errorForm ? <PesanErrorField id="kecamatan-form-error" error={errorForm} /> : null}
 
               <div className={styles["aksi-form"]}>
                 <button
@@ -1644,9 +1478,7 @@ export function ManajemenArea({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan ? "Menyimpan..." : "Simpan Kecamatan"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Kecamatan"}</span>
                 </button>
               </div>
             </form>
@@ -1655,8 +1487,7 @@ export function ManajemenArea({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarKecamatan.length} kecamatan terdaftar (
-                  {daftarKecamatan.filter((item) => item.sudahTerbit).length}{" "}
-                  terbit)
+                  {daftarKecamatan.filter((item) => item.sudahTerbit).length} terbit)
                 </p>
 
                 {bolehUbah ? (
@@ -1724,19 +1555,14 @@ export function ManajemenArea({
                           kecamatanHalaman.map((item) => {
                             const kotaTerkait = petaKota.get(item.kotaId);
                             const namaProvinsi = kotaTerkait
-                              ? petaProvinsi.get(kotaTerkait.provinsiId)?.nama ??
-                                "-"
+                              ? (petaProvinsi.get(kotaTerkait.provinsiId)?.nama ?? "-")
                               : "-";
                             return (
                               <tr key={item.id}>
                                 <td>
                                   <div className={styles["sel-utama"]}>
-                                    <span className={styles["teks-primer"]}>
-                                      {item.nama}
-                                    </span>
-                                    <span className={styles["teks-sekunder"]}>
-                                      {item.slug}
-                                    </span>
+                                    <span className={styles["teks-primer"]}>{item.nama}</span>
+                                    <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                     {item.catatan ? (
                                       <span className={styles["teks-sekunder"]}>
                                         {item.catatan}
@@ -1763,9 +1589,7 @@ export function ManajemenArea({
                                       <button
                                         type="button"
                                         disabled={sedangToggleId === item.id}
-                                        onClick={() =>
-                                          tanganiToggleTerbitKecamatan(item)
-                                        }
+                                        onClick={() => tanganiToggleTerbitKecamatan(item)}
                                         aria-label={
                                           item.sudahTerbit
                                             ? `Jadikan draf ${item.nama}`
@@ -1779,10 +1603,7 @@ export function ManajemenArea({
                                       >
                                         {item.sudahTerbit ? (
                                           <>
-                                            <EyeOff
-                                              size={15}
-                                              aria-hidden="true"
-                                            />
+                                            <EyeOff size={15} aria-hidden="true" />
                                             <span>Jadikan Draf</span>
                                           </>
                                         ) : (
@@ -1795,9 +1616,7 @@ export function ManajemenArea({
 
                                       <button
                                         type="button"
-                                        onClick={() =>
-                                          bukaFormEditKecamatan(item)
-                                        }
+                                        onClick={() => bukaFormEditKecamatan(item)}
                                         aria-label={`Ubah kecamatan ${item.nama}`}
                                         className={styles["tombol-aksi"]}
                                       >
@@ -1845,11 +1664,7 @@ export function ManajemenArea({
           className={styles["wadah-manajemen"]}
         >
           {formProvinsi ? (
-            <form
-              noValidate
-              onSubmit={tanganiSimpanProvinsi}
-              className={styles["kartu-form"]}
-            >
+            <form noValidate onSubmit={tanganiSimpanProvinsi} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
                 <h2 className={styles["judul-form"]}>Ubah Data Provinsi</h2>
                 <button
@@ -1865,10 +1680,7 @@ export function ManajemenArea({
 
               <div className={styles["grid-form-2-kolom"]}>
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="provinsi-nama"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="provinsi-nama" className={styles["label-field"]}>
                     Nama Provinsi
                   </label>
                   <input
@@ -1878,31 +1690,19 @@ export function ManajemenArea({
                     disabled={sedangMenyimpan}
                     onChange={(event) => {
                       setFormProvinsi((sebelum) =>
-                        sebelum
-                          ? { ...sebelum, nama: event.target.value }
-                          : null
+                        sebelum ? { ...sebelum, nama: event.target.value } : null
                       );
                       bersihkanErrorProvinsi("nama");
                     }}
                     aria-invalid={Boolean(errorFieldProvinsi.nama)}
-                    aria-describedby={
-                      errorFieldProvinsi.nama
-                        ? "provinsi-nama-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldProvinsi.nama ? "provinsi-nama-error" : undefined}
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="provinsi-nama-error"
-                    error={errorFieldProvinsi.nama}
-                  />
+                  <PesanErrorField id="provinsi-nama-error" error={errorFieldProvinsi.nama} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="provinsi-slug"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="provinsi-slug" className={styles["label-field"]}>
                     Slug Provinsi
                   </label>
                   <input
@@ -1912,31 +1712,19 @@ export function ManajemenArea({
                     disabled={sedangMenyimpan}
                     onChange={(event) => {
                       setFormProvinsi((sebelum) =>
-                        sebelum
-                          ? { ...sebelum, slug: event.target.value }
-                          : null
+                        sebelum ? { ...sebelum, slug: event.target.value } : null
                       );
                       bersihkanErrorProvinsi("slug");
                     }}
                     aria-invalid={Boolean(errorFieldProvinsi.slug)}
-                    aria-describedby={
-                      errorFieldProvinsi.slug
-                        ? "provinsi-slug-error"
-                        : undefined
-                    }
+                    aria-describedby={errorFieldProvinsi.slug ? "provinsi-slug-error" : undefined}
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="provinsi-slug-error"
-                    error={errorFieldProvinsi.slug}
-                  />
+                  <PesanErrorField id="provinsi-slug-error" error={errorFieldProvinsi.slug} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="provinsi-urutan"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="provinsi-urutan" className={styles["label-field"]}>
                     Urutan Tampil
                   </label>
                   <input
@@ -1949,31 +1737,21 @@ export function ManajemenArea({
                     disabled={sedangMenyimpan}
                     onChange={(event) => {
                       setFormProvinsi((sebelum) =>
-                        sebelum
-                          ? { ...sebelum, urutan: event.target.value }
-                          : null
+                        sebelum ? { ...sebelum, urutan: event.target.value } : null
                       );
                       bersihkanErrorProvinsi("urutan");
                     }}
                     aria-invalid={Boolean(errorFieldProvinsi.urutan)}
                     aria-describedby={
-                      errorFieldProvinsi.urutan
-                        ? "provinsi-urutan-error"
-                        : undefined
+                      errorFieldProvinsi.urutan ? "provinsi-urutan-error" : undefined
                     }
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="provinsi-urutan-error"
-                    error={errorFieldProvinsi.urutan}
-                  />
+                  <PesanErrorField id="provinsi-urutan-error" error={errorFieldProvinsi.urutan} />
                 </div>
 
                 <div className={styles["grup-field"]}>
-                  <label
-                    htmlFor="provinsi-sumber"
-                    className={styles["label-field"]}
-                  >
+                  <label htmlFor="provinsi-sumber" className={styles["label-field"]}>
                     Sumber Data
                   </label>
                   <input
@@ -1983,30 +1761,21 @@ export function ManajemenArea({
                     disabled={sedangMenyimpan}
                     onChange={(event) => {
                       setFormProvinsi((sebelum) =>
-                        sebelum
-                          ? { ...sebelum, sumber: event.target.value }
-                          : null
+                        sebelum ? { ...sebelum, sumber: event.target.value } : null
                       );
                       bersihkanErrorProvinsi("sumber");
                     }}
                     aria-invalid={Boolean(errorFieldProvinsi.sumber)}
                     aria-describedby={
-                      errorFieldProvinsi.sumber
-                        ? "provinsi-sumber-error"
-                        : undefined
+                      errorFieldProvinsi.sumber ? "provinsi-sumber-error" : undefined
                     }
                     className={styles["input-teks"]}
                   />
-                  <PesanErrorField
-                    id="provinsi-sumber-error"
-                    error={errorFieldProvinsi.sumber}
-                  />
+                  <PesanErrorField id="provinsi-sumber-error" error={errorFieldProvinsi.sumber} />
                 </div>
 
                 <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                  <span className={styles["label-field"]}>
-                    Status Wilayah MyRepublic Air
-                  </span>
+                  <span className={styles["label-field"]}>Status Wilayah MyRepublic Air</span>
                   <div className={styles["baris-checkbox"]}>
                     <label className={styles["label-checkbox"]}>
                       <input
@@ -2031,9 +1800,7 @@ export function ManajemenArea({
                 </div>
               </div>
 
-              {errorForm ? (
-                <PesanErrorField id="provinsi-form-error" error={errorForm} />
-              ) : null}
+              {errorForm ? <PesanErrorField id="provinsi-form-error" error={errorForm} /> : null}
 
               <div className={styles["aksi-form"]}>
                 <button
@@ -2050,9 +1817,7 @@ export function ManajemenArea({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan ? "Menyimpan..." : "Simpan Provinsi"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Provinsi"}</span>
                 </button>
               </div>
             </form>
@@ -2061,8 +1826,7 @@ export function ManajemenArea({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarProvinsi.length} provinsi terdaftar (
-                  {daftarProvinsi.filter((item) => item.wilayahAir).length}{" "}
-                  wilayah MyRepublic Air)
+                  {daftarProvinsi.filter((item) => item.wilayahAir).length} wilayah MyRepublic Air)
                 </p>
               </div>
 
@@ -2118,17 +1882,11 @@ export function ManajemenArea({
                         ) : (
                           provinsiHalaman.map((item) => (
                             <tr key={item.id}>
-                              <td className={styles["sel-angka"]}>
-                                {item.urutan}
-                              </td>
+                              <td className={styles["sel-angka"]}>{item.urutan}</td>
                               <td>
                                 <div className={styles["sel-utama"]}>
-                                  <span className={styles["teks-primer"]}>
-                                    {item.nama}
-                                  </span>
-                                  <span className={styles["teks-sekunder"]}>
-                                    {item.slug}
-                                  </span>
+                                  <span className={styles["teks-primer"]}>{item.nama}</span>
+                                  <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                 </div>
                               </td>
                               <td>
@@ -2139,15 +1897,11 @@ export function ManajemenArea({
                                       : styles["status-kategori"]
                                   }`}
                                 >
-                                  {item.wilayahAir
-                                    ? "Wilayah Air"
-                                    : "Non-Wilayah Air"}
+                                  {item.wilayahAir ? "Wilayah Air" : "Non-Wilayah Air"}
                                 </span>
                               </td>
                               <td>
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.sumber}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                               </td>
                               {bolehUbah ? (
                                 <td>
@@ -2155,9 +1909,7 @@ export function ManajemenArea({
                                     <button
                                       type="button"
                                       disabled={sedangToggleId === item.id}
-                                      onClick={() =>
-                                        tanganiToggleWilayahAirProvinsi(item)
-                                      }
+                                      onClick={() => tanganiToggleWilayahAirProvinsi(item)}
                                       aria-label={
                                         item.wilayahAir
                                           ? `Nonaktifkan wilayah Air ${item.nama}`
@@ -2171,9 +1923,7 @@ export function ManajemenArea({
                                     >
                                       <Wifi size={15} aria-hidden="true" />
                                       <span>
-                                        {item.wilayahAir
-                                          ? "Nonaktifkan Air"
-                                          : "Aktifkan Air"}
+                                        {item.wilayahAir ? "Nonaktifkan Air" : "Aktifkan Air"}
                                       </span>
                                     </button>
 
@@ -2211,50 +1961,33 @@ export function ManajemenArea({
         >
           <div className={styles["kartu-statistik-preview"]}>
             <div className={styles["kotak-angka-statistik"]}>
-              <span className={styles["label-angka-statistik"]}>
-                Kota Terjangkau
-              </span>
-              <span className={styles["nilai-angka-statistik"]}>
-                {formStatistik.kota || "0"}
-              </span>
+              <span className={styles["label-angka-statistik"]}>Kota Terjangkau</span>
+              <span className={styles["nilai-angka-statistik"]}>{formStatistik.kota || "0"}</span>
             </div>
 
             <div className={styles["kotak-angka-statistik"]}>
-              <span className={styles["label-angka-statistik"]}>
-                Kabupaten Terjangkau
-              </span>
+              <span className={styles["label-angka-statistik"]}>Kabupaten Terjangkau</span>
               <span className={styles["nilai-angka-statistik"]}>
                 {formStatistik.kabupaten || "0"}
               </span>
             </div>
 
             <div className={styles["kotak-angka-statistik"]}>
-              <span className={styles["label-angka-statistik"]}>
-                Total Kota &amp; Kabupaten
-              </span>
+              <span className={styles["label-angka-statistik"]}>Total Kota &amp; Kabupaten</span>
               <span className={styles["nilai-angka-statistik"]}>
                 {formStatistik.totalKotaKabupaten || "0"}
               </span>
             </div>
           </div>
 
-          <form
-            noValidate
-            onSubmit={tanganiSimpanStatistik}
-            className={styles["kartu-form"]}
-          >
+          <form noValidate onSubmit={tanganiSimpanStatistik} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
-              <h2 className={styles["judul-form"]}>
-                Statistik Cakupan Area Nasional
-              </h2>
+              <h2 className={styles["judul-form"]}>Statistik Cakupan Area Nasional</h2>
             </div>
 
             <div className={styles["grid-form-2-kolom"]}>
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="statistik-kota"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="statistik-kota" className={styles["label-field"]}>
                   Jumlah Kota Terjangkau
                 </label>
                 <input
@@ -2273,25 +2006,15 @@ export function ManajemenArea({
                     bersihkanErrorStatistik("kota");
                   }}
                   aria-invalid={Boolean(errorFieldStatistik.kota)}
-                  aria-describedby={
-                    errorFieldStatistik.kota
-                      ? "statistik-kota-error"
-                      : undefined
-                  }
+                  aria-describedby={errorFieldStatistik.kota ? "statistik-kota-error" : undefined}
                   placeholder="64"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="statistik-kota-error"
-                  error={errorFieldStatistik.kota}
-                />
+                <PesanErrorField id="statistik-kota-error" error={errorFieldStatistik.kota} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="statistik-kabupaten"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="statistik-kabupaten" className={styles["label-field"]}>
                   Jumlah Kabupaten Terjangkau
                 </label>
                 <input
@@ -2311,9 +2034,7 @@ export function ManajemenArea({
                   }}
                   aria-invalid={Boolean(errorFieldStatistik.kabupaten)}
                   aria-describedby={
-                    errorFieldStatistik.kabupaten
-                      ? "statistik-kabupaten-error"
-                      : undefined
+                    errorFieldStatistik.kabupaten ? "statistik-kabupaten-error" : undefined
                   }
                   placeholder="98"
                   className={styles["input-teks"]}
@@ -2325,10 +2046,7 @@ export function ManajemenArea({
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="statistik-total"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="statistik-total" className={styles["label-field"]}>
                   Total Kota &amp; Kabupaten
                 </label>
                 <input
@@ -2348,9 +2066,7 @@ export function ManajemenArea({
                   }}
                   aria-invalid={Boolean(errorFieldStatistik.totalKotaKabupaten)}
                   aria-describedby={
-                    errorFieldStatistik.totalKotaKabupaten
-                      ? "statistik-total-error"
-                      : undefined
+                    errorFieldStatistik.totalKotaKabupaten ? "statistik-total-error" : undefined
                   }
                   placeholder="162"
                   className={styles["input-teks"]}
@@ -2362,10 +2078,7 @@ export function ManajemenArea({
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="statistik-sumber"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="statistik-sumber" className={styles["label-field"]}>
                   Sumber Data
                 </label>
                 <input
@@ -2382,23 +2095,16 @@ export function ManajemenArea({
                   }}
                   aria-invalid={Boolean(errorFieldStatistik.sumber)}
                   aria-describedby={
-                    errorFieldStatistik.sumber
-                      ? "statistik-sumber-error"
-                      : undefined
+                    errorFieldStatistik.sumber ? "statistik-sumber-error" : undefined
                   }
                   placeholder="Admin CMS"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="statistik-sumber-error"
-                  error={errorFieldStatistik.sumber}
-                />
+                <PesanErrorField id="statistik-sumber-error" error={errorFieldStatistik.sumber} />
               </div>
             </div>
 
-            {errorForm ? (
-              <PesanErrorField id="statistik-form-error" error={errorForm} />
-            ) : null}
+            {errorForm ? <PesanErrorField id="statistik-form-error" error={errorForm} /> : null}
 
             {bolehUbah ? (
               <div className={styles["aksi-form"]}>
@@ -2408,9 +2114,7 @@ export function ManajemenArea({
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
-                  <span>
-                    {sedangMenyimpan ? "Menyimpan..." : "Simpan Statistik Area"}
-                  </span>
+                  <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Statistik Area"}</span>
                 </button>
               </div>
             ) : null}
@@ -2421,11 +2125,7 @@ export function ManajemenArea({
       {bolehUbah ? (
         <ModalKonfirmasiHapus
           terbuka={Boolean(targetHapus)}
-          judul={
-            targetHapus?.tipe === "kota"
-              ? "Hapus Kota / Kabupaten"
-              : "Hapus Kecamatan"
-          }
+          judul={targetHapus?.tipe === "kota" ? "Hapus Kota / Kabupaten" : "Hapus Kecamatan"}
           namaEntitas={targetHapus?.nama ?? ""}
           deskripsi={
             targetHapus?.tipe === "kota"

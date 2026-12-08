@@ -4,25 +4,15 @@ import { useState, type ChangeEvent } from "react";
 import { Link2, Trash2, Upload } from "lucide-react";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import {
-  buatSignedUploadMedia,
-  verifikasiUploadMedia,
-} from "@/lib/admin/aksi-media";
+import { buatSignedUploadMedia, verifikasiUploadMedia } from "@/lib/admin/aksi-media";
 import { buatKlienSupabaseBrowser } from "@/lib/supabase/klien-browser";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   UKURAN_FILE_MAKS_BYTE,
   petakanEkstensiKeMime,
   type FolderMediaResmi,
 } from "@/lib/validasi/magic-bytes";
-import {
-  isUrlGambarLangsungValid,
-  isUrlStorageMediaProyek,
-} from "@/lib/validasi/url-dan-formulir";
+import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import styles from "./input-gambar-media.module.css";
 
 export interface PropsInputGambarMedia {
@@ -60,9 +50,7 @@ export function InputGambarMedia({
 }: PropsInputGambarMedia) {
   const [mode, setMode] = useState<ModeInputGambar>(() => {
     const nilaiAwal = nilai?.trim() ?? "";
-    return nilaiAwal.length > 0 && !isUrlStorageMediaProyek(nilaiAwal)
-      ? "link"
-      : "upload";
+    return nilaiAwal.length > 0 && !isUrlStorageMediaProyek(nilaiAwal) ? "link" : "upload";
   });
   const [sedangUnggah, setSedangUnggah] = useState(false);
   const [errorUpload, setErrorUpload] = useState<ResponsError | null>(null);
@@ -73,9 +61,7 @@ export function InputGambarMedia({
     (isUrlGambarLangsungValid(nilaiBersih) || isUrlStorageMediaProyek(nilaiBersih));
   const linkValid = nilaiBersih.length === 0 || nilaiUrlValid;
   const errorLink =
-    mode === "link" && !linkValid
-      ? buatResponsError(KODE_ERROR.URL_GAMBAR_TIDAK_VALID)
-      : null;
+    mode === "link" && !linkValid ? buatResponsError(KODE_ERROR.URL_GAMBAR_TIDAK_VALID) : null;
 
   const errorAktif = errorUpload ?? errorLink ?? errorEksternal;
   const urlPreviewAman = nilaiUrlValid ? nilaiBersih : null;
@@ -118,23 +104,16 @@ export function InputGambarMedia({
       const supabase = buatKlienSupabaseBrowser();
       const { error: errorUnggah } = await supabase.storage
         .from("media")
-        .uploadToSignedUrl(
-          hasilSigned.data.pathFile,
-          hasilSigned.data.token,
-          file,
-          {
-            contentType: file.type || mime,
-          }
-        );
+        .uploadToSignedUrl(hasilSigned.data.pathFile, hasilSigned.data.token, file, {
+          contentType: file.type || mime,
+        });
 
       if (errorUnggah) {
         setErrorUpload(buatResponsError(KODE_ERROR.KESALAHAN_SERVER));
         return;
       }
 
-      const hasilVerifikasi = await verifikasiUploadMedia(
-        hasilSigned.data.pathFile
-      );
+      const hasilVerifikasi = await verifikasiUploadMedia(hasilSigned.data.pathFile);
 
       if (!hasilVerifikasi.sukses) {
         setErrorUpload(hasilVerifikasi.error);
@@ -151,11 +130,7 @@ export function InputGambarMedia({
 
   return (
     <div className={styles["wadah-media"]}>
-      <div
-        role="group"
-        aria-label="Pilih mode input gambar"
-        className={styles["tab-mode"]}
-      >
+      <div role="group" aria-label="Pilih mode input gambar" className={styles["tab-mode"]}>
         <button
           type="button"
           disabled={disabled || sedangUnggah}
@@ -210,9 +185,7 @@ export function InputGambarMedia({
               }`}
             >
               <Upload size={16} aria-hidden="true" />
-              <span>
-                {sedangUnggah ? "Mengunggah gambar..." : "Pilih File Gambar"}
-              </span>
+              <span>{sedangUnggah ? "Mengunggah gambar..." : "Pilih File Gambar"}</span>
             </label>
 
             {nilaiBersih.length > 0 && !disabled && !sedangUnggah ? (
@@ -231,8 +204,7 @@ export function InputGambarMedia({
           </div>
 
           <p className={styles["keterangan-media"]}>
-            Unggah langsung ke bucket resmi media (format JPG, PNG, atau WebP,
-            maksimal 5 MB).
+            Unggah langsung ke bucket resmi media (format JPG, PNG, atau WebP, maksimal 5 MB).
           </p>
         </div>
       ) : (
@@ -269,15 +241,12 @@ export function InputGambarMedia({
           ) : null}
 
           <p className={styles["keterangan-media"]}>
-            Wajib memakai tautan HTTPS publik yang valid (bukan HTTP, localhost,
-            atau IP privat).
+            Wajib memakai tautan HTTPS publik yang valid (bukan HTTP, localhost, atau IP privat).
           </p>
         </div>
       )}
 
-      {errorAktif ? (
-        <PesanErrorField id={`${id}-error`} error={errorAktif} />
-      ) : null}
+      {errorAktif ? <PesanErrorField id={`${id}-error`} error={errorAktif} /> : null}
 
       <div className={styles["blok-preview"]}>
         <span className={styles["judul-preview"]}>Pratinjau Gambar</span>
@@ -289,9 +258,7 @@ export function InputGambarMedia({
           labelKategori={labelKategoriPreview}
           rasio="kartu"
         />
-        {urlPreviewAman ? (
-          <p className={styles["url-tersimpan"]}>{urlPreviewAman}</p>
-        ) : null}
+        {urlPreviewAman ? <p className={styles["url-tersimpan"]}>{urlPreviewAman}</p> : null}
       </div>
     </div>
   );

@@ -32,10 +32,7 @@ export function KartuPaket({
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
-  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(
-    paket,
-    modePpn
-  );
+  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(paket, modePpn);
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
 
   return (
@@ -69,9 +66,7 @@ export function KartuPaket({
         ) : (
           <>
             <div className={styles["baris-harga"]}>
-              <span className={styles["nilai-harga"]}>
-                {formatRupiah(hargaTampil)}
-              </span>
+              <span className={styles["nilai-harga"]}>{formatRupiah(hargaTampil)}</span>
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
             <span className={styles["keterangan-harga"]}>{labelPpn}</span>
@@ -113,10 +108,7 @@ export function KartuPaket({
           </a>
         ) : (
           <>
-            <Link
-              href={`/daftar?paket=${paket.slug}`}
-              className={styles["tombol-primary"]}
-            >
+            <Link href={`/daftar?paket=${paket.slug}`} className={styles["tombol-primary"]}>
               Langganan Sekarang
             </Link>
             <a

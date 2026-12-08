@@ -1,11 +1,6 @@
 export const UKURAN_FILE_MAKS_BYTE = 5 * 1024 * 1024;
 
-export const FOLDER_MEDIA_RESMI = [
-  "promo",
-  "artikel",
-  "channel",
-  "testimoni",
-] as const;
+export const FOLDER_MEDIA_RESMI = ["promo", "artikel", "channel", "testimoni"] as const;
 
 export type FolderMediaResmi = (typeof FOLDER_MEDIA_RESMI)[number];
 
@@ -29,15 +24,8 @@ export function isFolderMediaResmi(nilai: string): nilai is FolderMediaResmi {
   return (FOLDER_MEDIA_RESMI as readonly string[]).includes(nilai);
 }
 
-export function deteksiTipeGambarMagicBytes(
-  bytes: Uint8Array
-): MimeGambarDidukung | null {
-  if (
-    bytes.length >= 3 &&
-    bytes[0] === 0xff &&
-    bytes[1] === 0xd8 &&
-    bytes[2] === 0xff
-  ) {
+export function deteksiTipeGambarMagicBytes(bytes: Uint8Array): MimeGambarDidukung | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
     return "image/jpeg";
   }
 

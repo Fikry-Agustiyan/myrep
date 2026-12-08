@@ -2,16 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Pencil,
-  Plus,
-  Save,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from "lucide-react";
 import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
@@ -32,15 +23,8 @@ import {
   type MasukanTestimoniAdmin,
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  petakanErrorSkemaAdmin,
-  skemaTestimoniAdmin,
-} from "@/lib/validasi/skema-admin";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { petakanErrorSkemaAdmin, skemaTestimoniAdmin } from "@/lib/validasi/skema-admin";
 import {
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
@@ -66,13 +50,7 @@ interface StateFormTestimoni {
 }
 
 type KunciFieldTestimoni =
-  | "nama"
-  | "slug"
-  | "segmen"
-  | "kategori"
-  | "teks"
-  | "gambarUrl"
-  | "sumber";
+  "nama" | "slug" | "segmen" | "kategori" | "teks" | "gambarUrl" | "sumber";
 
 const OPSI_FILTER_STATUS_TESTIMONI: readonly OpsiFilterTabel[] = [
   { value: "", label: "Semua Status" },
@@ -113,19 +91,13 @@ function buatFormDariBaris(item: BarisTestimoniAdmin): StateFormTestimoni {
 
 function ambilUrlGambarAman(gambarUrl: string | null): string | null {
   const bersih = gambarUrl?.trim() ?? "";
-  if (
-    bersih.length > 0 &&
-    (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))
-  ) {
+  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
     return bersih;
   }
   return null;
 }
 
-export function ManajemenTestimoni({
-  daftarTestimoniAwal,
-  peran,
-}: PropsManajemenTestimoni) {
+export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajemenTestimoni) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
@@ -136,13 +108,11 @@ export function ManajemenTestimoni({
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [form, setForm] = useState<StateFormTestimoni>(() =>
-    buatFormKosongTestimoni()
-  );
+  const [form, setForm] = useState<StateFormTestimoni>(() => buatFormKosongTestimoni());
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldTestimoni, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldTestimoni, ResponsError>>>(
+    {}
+  );
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -235,9 +205,7 @@ export function ManajemenTestimoni({
 
     const validasiKlien = skemaTestimoniAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldTestimoni>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldTestimoni>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -292,9 +260,7 @@ export function ManajemenTestimoni({
       }
 
       setDaftarTestimoni((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -303,10 +269,7 @@ export function ManajemenTestimoni({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -326,25 +289,17 @@ export function ManajemenTestimoni({
         return;
       }
 
-      const sisa = daftarTestimoni.filter(
-        (baris) => baris.id !== hasil.data.id
-      );
+      const sisa = daftarTestimoni.filter((baris) => baris.id !== hasil.data.id);
       setDaftarTestimoni(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
       tampilkanToast(`Testimoni "${hasil.data.nama}" berhasil dihapus.`);
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -356,24 +311,18 @@ export function ManajemenTestimoni({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus testimoni dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus testimoni dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
         <div className={styles["layout-form-preview"]}>
-          <form
-            noValidate
-            onSubmit={tanganiSimpanForm}
-            className={styles["kartu-form"]}
-          >
+          <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
               <h2 className={styles["judul-form"]}>
-                {modeForm === "edit"
-                  ? "Ubah Data Testimoni"
-                  : "Tambah Testimoni Baru"}
+                {modeForm === "edit" ? "Ubah Data Testimoni" : "Tambah Testimoni Baru"}
               </h2>
               <button
                 type="button"
@@ -406,16 +355,11 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("nama");
                   }}
                   aria-invalid={Boolean(errorField.nama)}
-                  aria-describedby={
-                    errorField.nama ? "testimoni-nama-error" : undefined
-                  }
+                  aria-describedby={errorField.nama ? "testimoni-nama-error" : undefined}
                   placeholder="Contoh: Achmad Abrar"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="testimoni-nama-error"
-                  error={errorField.nama}
-                />
+                <PesanErrorField id="testimoni-nama-error" error={errorField.nama} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -436,23 +380,15 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("slug");
                   }}
                   aria-invalid={Boolean(errorField.slug)}
-                  aria-describedby={
-                    errorField.slug ? "testimoni-slug-error" : undefined
-                  }
+                  aria-describedby={errorField.slug ? "testimoni-slug-error" : undefined}
                   placeholder="achmad-abrar"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="testimoni-slug-error"
-                  error={errorField.slug}
-                />
+                <PesanErrorField id="testimoni-slug-error" error={errorField.slug} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="testimoni-segmen"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="testimoni-segmen" className={styles["label-field"]}>
                   Segmen Pelanggan
                 </label>
                 <input
@@ -468,23 +404,15 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("segmen");
                   }}
                   aria-invalid={Boolean(errorField.segmen)}
-                  aria-describedby={
-                    errorField.segmen ? "testimoni-segmen-error" : undefined
-                  }
+                  aria-describedby={errorField.segmen ? "testimoni-segmen-error" : undefined}
                   placeholder="Contoh: Gamers Console"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="testimoni-segmen-error"
-                  error={errorField.segmen}
-                />
+                <PesanErrorField id="testimoni-segmen-error" error={errorField.segmen} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="testimoni-kategori"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="testimoni-kategori" className={styles["label-field"]}>
                   Kategori Testimoni
                 </label>
                 <input
@@ -500,23 +428,15 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("kategori");
                   }}
                   aria-invalid={Boolean(errorField.kategori)}
-                  aria-describedby={
-                    errorField.kategori ? "testimoni-kategori-error" : undefined
-                  }
+                  aria-describedby={errorField.kategori ? "testimoni-kategori-error" : undefined}
                   placeholder="Contoh: mygamer"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="testimoni-kategori-error"
-                  error={errorField.kategori}
-                />
+                <PesanErrorField id="testimoni-kategori-error" error={errorField.kategori} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <label
-                  htmlFor="testimoni-sumber"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="testimoni-sumber" className={styles["label-field"]}>
                   Sumber Data
                 </label>
                 <input
@@ -532,16 +452,11 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("sumber");
                   }}
                   aria-invalid={Boolean(errorField.sumber)}
-                  aria-describedby={
-                    errorField.sumber ? "testimoni-sumber-error" : undefined
-                  }
+                  aria-describedby={errorField.sumber ? "testimoni-sumber-error" : undefined}
                   placeholder="Admin CMS"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="testimoni-sumber-error"
-                  error={errorField.sumber}
-                />
+                <PesanErrorField id="testimoni-sumber-error" error={errorField.sumber} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -560,22 +475,15 @@ export function ManajemenTestimoni({
                     bersihkanErrorField("teks");
                   }}
                   aria-invalid={Boolean(errorField.teks)}
-                  aria-describedby={
-                    errorField.teks ? "testimoni-teks-error" : undefined
-                  }
+                  aria-describedby={errorField.teks ? "testimoni-teks-error" : undefined}
                   placeholder="Tuliskan pengalaman pelanggan menggunakan layanan MyRepublic"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="testimoni-teks-error"
-                  error={errorField.teks}
-                />
+                <PesanErrorField id="testimoni-teks-error" error={errorField.teks} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <span className={styles["label-field"]}>
-                  Foto / Avatar Pelanggan (Opsional)
-                </span>
+                <span className={styles["label-field"]}>Foto / Avatar Pelanggan (Opsional)</span>
                 <InputGambarMedia
                   key={`testimoni-${modeForm}-${form.id ?? "baru"}`}
                   id="testimoni-gambar-url"
@@ -618,9 +526,7 @@ export function ManajemenTestimoni({
               </div>
             </div>
 
-            {errorForm ? (
-              <PesanErrorField id="testimoni-form-error" error={errorForm} />
-            ) : null}
+            {errorForm ? <PesanErrorField id="testimoni-form-error" error={errorForm} /> : null}
 
             <div className={styles["aksi-form"]}>
               <button
@@ -631,15 +537,9 @@ export function ManajemenTestimoni({
               >
                 Batal
               </button>
-              <button
-                type="submit"
-                disabled={sedangMenyimpan}
-                className={styles["tombol-simpan"]}
-              >
+              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
                 <Save size={16} aria-hidden="true" />
-                <span>
-                  {sedangMenyimpan ? "Menyimpan..." : "Simpan Testimoni"}
-                </span>
+                <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Testimoni"}</span>
               </button>
             </div>
           </form>
@@ -650,9 +550,7 @@ export function ManajemenTestimoni({
           >
             <div className={styles["kartu-wadah-preview"]}>
               <div className={styles["kepala-preview"]}>
-                <h2 className={styles["judul-preview"]}>
-                  Live Preview Kartu Testimoni
-                </h2>
+                <h2 className={styles["judul-preview"]}>Live Preview Kartu Testimoni</h2>
                 <span className={styles["badge-preview"]}>Langsung</span>
               </div>
 
@@ -671,9 +569,7 @@ export function ManajemenTestimoni({
                   <h3 className={styles["judul-promo-preview"]}>
                     {form.nama.trim() || "Nama Pelanggan"}
                   </h3>
-                  <span
-                    className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
-                  >
+                  <span className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}>
                     {form.kategori.trim() || "mygamer"}
                   </span>
                 </div>
@@ -695,16 +591,11 @@ export function ManajemenTestimoni({
           <div className={styles["baris-kepala-aksi"]}>
             <p className={styles["ringkasan-baris"]}>
               Total {daftarTestimoni.length} testimoni terdaftar (
-              {daftarTestimoni.filter((item) => item.sudahTerbit).length}{" "}
-              terbit)
+              {daftarTestimoni.filter((item) => item.sudahTerbit).length} terbit)
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Testimoni</span>
               </button>
@@ -754,10 +645,7 @@ export function ManajemenTestimoni({
                   <tbody>
                     {testimoniHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 6 : 5}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 6 : 5} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada testimoni yang cocok dengan pencarian.
                         </td>
                       </tr>
@@ -766,19 +654,13 @@ export function ManajemenTestimoni({
                         <tr key={item.id}>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.nama}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.nama}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                             </div>
                           </td>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.segmen}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.segmen}</span>
                               <span
                                 className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                               >
@@ -787,25 +669,19 @@ export function ManajemenTestimoni({
                             </div>
                           </td>
                           <td>
-                            <span className={styles["teks-sekunder"]}>
-                              {item.teks}
-                            </span>
+                            <span className={styles["teks-sekunder"]}>{item.teks}</span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                             >
-                              {item.gambarUrl
-                                ? "Foto Khusus"
-                                : "Poster Editorial"}
+                              {item.gambarUrl ? "Foto Khusus" : "Poster Editorial"}
                             </span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

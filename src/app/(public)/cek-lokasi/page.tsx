@@ -80,21 +80,15 @@ export default async function CekLokasiPage({
 }: {
   searchParams: SearchParamsCekLokasi;
 }) {
-  const [
-    daftarProvinsi,
-    daftarKota,
-    daftarKecamatan,
-    daftarPaket,
-    statistikArea,
-    kontakSales,
-  ] = await Promise.all([
-    ambilProvinsiSemua(),
-    ambilKotaTerbit(),
-    ambilKecamatanTerbit(),
-    ambilPaketTerbit(),
-    ambilStatistikArea(),
-    ambilKontakSalesAktif(),
-  ]);
+  const [daftarProvinsi, daftarKota, daftarKecamatan, daftarPaket, statistikArea, kontakSales] =
+    await Promise.all([
+      ambilProvinsiSemua(),
+      ambilKotaTerbit(),
+      ambilKecamatanTerbit(),
+      ambilPaketTerbit(),
+      ambilStatistikArea(),
+      ambilKontakSalesAktif(),
+    ]);
 
   return (
     <div className={styles["halaman-cek-lokasi"]}>

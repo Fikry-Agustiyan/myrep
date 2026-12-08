@@ -33,11 +33,7 @@ import {
   type BarisPromoAdmin,
 } from "@/lib/admin/aksi-promo";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   petakanErrorSkemaAdmin,
   skemaPromoAdmin,
@@ -123,15 +119,11 @@ function buatFormDariBaris(item: BarisPromoAdmin): StateFormPromo {
   };
 }
 
-export function ManajemenPromo({
-  daftarPromoAwal,
-  peran,
-}: PropsManajemenPromo) {
+export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
-  const [daftarPromo, setDaftarPromo] =
-    useState<BarisPromoAdmin[]>(daftarPromoAwal);
+  const [daftarPromo, setDaftarPromo] = useState<BarisPromoAdmin[]>(daftarPromoAwal);
   const [kataKunci, setKataKunci] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
   const [halaman, setHalaman] = useState(1);
@@ -139,9 +131,7 @@ export function ManajemenPromo({
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
   const [form, setForm] = useState<StateFormPromo>(() => buatFormKosongPromo());
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldPromo, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldPromo, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -164,9 +154,7 @@ export function ManajemenPromo({
       if (!kueri) {
         return true;
       }
-      const gabungan = [item.nama, item.periode, item.slug]
-        .join(" ")
-        .toLowerCase();
+      const gabungan = [item.nama, item.periode, item.slug].join(" ").toLowerCase();
       return gabungan.includes(kueri);
     });
   }, [daftarPromo, kataKunci, filterStatus]);
@@ -179,21 +167,15 @@ export function ManajemenPromo({
   const urlGambarBersih = form.gambarUrl?.trim() ?? "";
   const urlGambarPreviewAman =
     urlGambarBersih.length > 0 &&
-    (isUrlGambarLangsungValid(urlGambarBersih) ||
-      isUrlStorageMediaProyek(urlGambarBersih))
+    (isUrlGambarLangsungValid(urlGambarBersih) || isUrlStorageMediaProyek(urlGambarBersih))
       ? urlGambarBersih
       : null;
 
-  const periodeSelesaiPreview = REGEX_TANGGAL_ISO_SEDERHANA.test(
-    form.periodeSelesai.trim()
-  )
+  const periodeSelesaiPreview = REGEX_TANGGAL_ISO_SEDERHANA.test(form.periodeSelesai.trim())
     ? form.periodeSelesai.trim()
     : null;
 
-  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPromo>(
-    setErrorField,
-    setErrorForm
-  );
+  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPromo>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
     if (!bolehUbah) {
@@ -249,9 +231,7 @@ export function ManajemenPromo({
 
     const validasiKlien = skemaPromoAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldPromo>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldPromo>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -306,9 +286,7 @@ export function ManajemenPromo({
       }
 
       setDaftarPromo((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -340,10 +318,7 @@ export function ManajemenPromo({
       const sisa = daftarPromo.filter((baris) => baris.id !== hasil.data.id);
       setDaftarPromo(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
@@ -362,19 +337,15 @@ export function ManajemenPromo({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus promo dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus promo dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
         <div className={styles["layout-form-preview"]}>
-          <form
-            noValidate
-            onSubmit={tanganiSimpanForm}
-            className={styles["kartu-form"]}
-          >
+          <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
               <h2 className={styles["judul-form"]}>
                 {modeForm === "edit" ? "Ubah Data Promo" : "Tambah Promo Baru"}
@@ -405,9 +376,7 @@ export function ManajemenPromo({
                     setForm((sebelum) => ({
                       ...sebelum,
                       nama: namaBaru,
-                      slug: slugManual
-                        ? sebelum.slug
-                        : normalisasiSlugLokasi(namaBaru),
+                      slug: slugManual ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
                     }));
                     bersihkanErrorField("nama");
                   }}
@@ -461,16 +430,11 @@ export function ManajemenPromo({
                     bersihkanErrorField("periode");
                   }}
                   aria-invalid={Boolean(errorField.periode)}
-                  aria-describedby={
-                    errorField.periode ? "promo-periode-error" : undefined
-                  }
+                  aria-describedby={errorField.periode ? "promo-periode-error" : undefined}
                   placeholder="Contoh: 1-31 Des 2026"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="promo-periode-error"
-                  error={errorField.periode}
-                />
+                <PesanErrorField id="promo-periode-error" error={errorField.periode} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -490,9 +454,7 @@ export function ManajemenPromo({
                     bersihkanErrorField("sumber");
                   }}
                   aria-invalid={Boolean(errorField.sumber)}
-                  aria-describedby={
-                    errorField.sumber ? "promo-sumber-error" : undefined
-                  }
+                  aria-describedby={errorField.sumber ? "promo-sumber-error" : undefined}
                   placeholder="Admin CMS"
                   className={styles["input-teks"]}
                 />
@@ -500,10 +462,7 @@ export function ManajemenPromo({
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="promo-periode-mulai"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="promo-periode-mulai" className={styles["label-field"]}>
                   Tanggal Mulai (Opsional)
                 </label>
                 <input
@@ -520,23 +479,15 @@ export function ManajemenPromo({
                   }}
                   aria-invalid={Boolean(errorField.periodeMulai)}
                   aria-describedby={
-                    errorField.periodeMulai
-                      ? "promo-periode-mulai-error"
-                      : undefined
+                    errorField.periodeMulai ? "promo-periode-mulai-error" : undefined
                   }
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="promo-periode-mulai-error"
-                  error={errorField.periodeMulai}
-                />
+                <PesanErrorField id="promo-periode-mulai-error" error={errorField.periodeMulai} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="promo-periode-selesai"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="promo-periode-selesai" className={styles["label-field"]}>
                   Tanggal Selesai (Opsional)
                 </label>
                 <input
@@ -553,9 +504,7 @@ export function ManajemenPromo({
                   }}
                   aria-invalid={Boolean(errorField.periodeSelesai)}
                   aria-describedby={
-                    errorField.periodeSelesai
-                      ? "promo-periode-selesai-error"
-                      : undefined
+                    errorField.periodeSelesai ? "promo-periode-selesai-error" : undefined
                   }
                   className={styles["input-teks"]}
                 />
@@ -581,22 +530,15 @@ export function ManajemenPromo({
                     bersihkanErrorField("deskripsi");
                   }}
                   aria-invalid={Boolean(errorField.deskripsi)}
-                  aria-describedby={
-                    errorField.deskripsi ? "promo-deskripsi-error" : undefined
-                  }
+                  aria-describedby={errorField.deskripsi ? "promo-deskripsi-error" : undefined}
                   placeholder="Jelaskan ketentuan, kecepatan, atau keuntungan promo"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="promo-deskripsi-error"
-                  error={errorField.deskripsi}
-                />
+                <PesanErrorField id="promo-deskripsi-error" error={errorField.deskripsi} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <span className={styles["label-field"]}>
-                  Gambar Banner Promo (Opsional)
-                </span>
+                <span className={styles["label-field"]}>Gambar Banner Promo (Opsional)</span>
                 <InputGambarMedia
                   key={`${modeForm}-${form.id ?? "baru"}`}
                   id="promo-gambar-url"
@@ -618,10 +560,7 @@ export function ManajemenPromo({
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <label
-                  htmlFor="promo-catatan-publik"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="promo-catatan-publik" className={styles["label-field"]}>
                   Catatan Publik (Tampil di kartu promo, opsional)
                 </label>
                 <textarea
@@ -637,17 +576,12 @@ export function ManajemenPromo({
                   }}
                   aria-invalid={Boolean(errorField.catatanPublik)}
                   aria-describedby={
-                    errorField.catatanPublik
-                      ? "promo-catatan-publik-error"
-                      : undefined
+                    errorField.catatanPublik ? "promo-catatan-publik-error" : undefined
                   }
                   placeholder="Khusus pelanggan baru selama periode berlangsung"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="promo-catatan-publik-error"
-                  error={errorField.catatanPublik}
-                />
+                <PesanErrorField id="promo-catatan-publik-error" error={errorField.catatanPublik} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -666,16 +600,11 @@ export function ManajemenPromo({
                     bersihkanErrorField("catatan");
                   }}
                   aria-invalid={Boolean(errorField.catatan)}
-                  aria-describedby={
-                    errorField.catatan ? "promo-catatan-error" : undefined
-                  }
+                  aria-describedby={errorField.catatan ? "promo-catatan-error" : undefined}
                   placeholder="Catatan sumber atau selisih periode internal"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="promo-catatan-error"
-                  error={errorField.catatan}
-                />
+                <PesanErrorField id="promo-catatan-error" error={errorField.catatan} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -700,9 +629,7 @@ export function ManajemenPromo({
               </div>
             </div>
 
-            {errorForm ? (
-              <PesanErrorField id="promo-form-error" error={errorForm} />
-            ) : null}
+            {errorForm ? <PesanErrorField id="promo-form-error" error={errorForm} /> : null}
 
             <div className={styles["aksi-form"]}>
               <button
@@ -713,21 +640,14 @@ export function ManajemenPromo({
               >
                 Batal
               </button>
-              <button
-                type="submit"
-                disabled={sedangMenyimpan}
-                className={styles["tombol-simpan"]}
-              >
+              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Promo"}</span>
               </button>
             </div>
           </form>
 
-          <aside
-            aria-label="Pratinjau langsung kartu promo"
-            className={styles["kolom-preview"]}
-          >
+          <aside aria-label="Pratinjau langsung kartu promo" className={styles["kolom-preview"]}>
             <div className={styles["kartu-wadah-preview"]}>
               <div className={styles["kepala-preview"]}>
                 <h2 className={styles["judul-preview"]}>Live Preview Kartu Promo</h2>
@@ -761,9 +681,7 @@ export function ManajemenPromo({
                 </p>
 
                 {form.catatanPublik.trim() ? (
-                  <p className={styles["catatan-promo-preview"]}>
-                    {form.catatanPublik.trim()}
-                  </p>
+                  <p className={styles["catatan-promo-preview"]}>{form.catatanPublik.trim()}</p>
                 ) : null}
 
                 <span className={styles["tombol-preview-nonaktif"]}>
@@ -783,11 +701,7 @@ export function ManajemenPromo({
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Promo</span>
               </button>
@@ -836,10 +750,7 @@ export function ManajemenPromo({
                   <tbody>
                     {promoHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 5 : 4}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 5 : 4} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada promo yang cocok dengan filter pencarian.
                         </td>
                       </tr>
@@ -848,19 +759,13 @@ export function ManajemenPromo({
                         <tr key={item.id}>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.nama}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.nama}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                             </div>
                           </td>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.periode}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.periode}</span>
                               <div className={styles["baris-lencana"]}>
                                 {item.periodeMulai || item.periodeSelesai ? (
                                   <span className={styles["teks-sekunder"]}>
@@ -868,9 +773,7 @@ export function ManajemenPromo({
                                     {item.periodeSelesai ?? "Seterusnya"}
                                   </span>
                                 ) : null}
-                                <LencanaStatusPromo
-                                  periodeSelesai={item.periodeSelesai}
-                                />
+                                <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
                               </div>
                             </div>
                           </td>
@@ -878,17 +781,13 @@ export function ManajemenPromo({
                             <span
                               className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                             >
-                              {item.gambarUrl
-                                ? "Gambar Khusus"
-                                : "Poster Editorial"}
+                              {item.gambarUrl ? "Gambar Khusus" : "Poster Editorial"}
                             </span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

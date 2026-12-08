@@ -9,7 +9,9 @@ export async function GET(request: NextRequest) {
 
   if (!parsed.success) {
     const kode =
-      mentah.trim().length === 0 ? KODE_ERROR.LOKASI_WAJIB_DIISI : KODE_ERROR.LOKASI_TERLALU_PANJANG;
+      mentah.trim().length === 0
+        ? KODE_ERROR.LOKASI_WAJIB_DIISI
+        : KODE_ERROR.LOKASI_TERLALU_PANJANG;
     return NextResponse.json(buatResponsError(kode), { status: 400 });
   }
 

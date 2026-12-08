@@ -2,11 +2,7 @@
 
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   UKURAN_FILE_MAKS_BYTE,
   deteksiTipeGambarMagicBytes,
@@ -17,8 +13,7 @@ import {
 } from "@/lib/validasi/magic-bytes";
 
 export type ResponsAksiMedia<T> =
-  | { sukses: true; data: T }
-  | { sukses: false; error: ResponsError };
+  { sukses: true; data: T } | { sukses: false; error: ResponsError };
 
 export interface MasukanSignedUploadMedia {
   folder: FolderMediaResmi;
@@ -195,9 +190,7 @@ export async function verifikasiUploadMedia(
       };
     }
 
-    const { data: publik } = supabaseService.storage
-      .from("media")
-      .getPublicUrl(pathFile);
+    const { data: publik } = supabaseService.storage.from("media").getPublicUrl(pathFile);
 
     return {
       sukses: true,

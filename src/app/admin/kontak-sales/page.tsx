@@ -17,8 +17,7 @@ async function KontenKontakSales() {
   }
 
   const mfaDinonaktifkanUntukUji =
-    process.env.NONAKTIFKAN_MFA_E2E === "true" &&
-    process.env.NODE_ENV !== "production";
+    process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
 
   let mfaTerverifikasi = mfaDinonaktifkanUntukUji;
   if (!mfaTerverifikasi && sesi.peran === "admin") {

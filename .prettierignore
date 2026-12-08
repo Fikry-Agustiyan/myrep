@@ -1,0 +1,13 @@
+.next
+node_modules
+coverage
+playwright-report
+test-results
+.lighthouseci
+.agent
+.ai
+data
+db/migrations
+next.config.ts
+eslint.config.mjs
+package-lock.json

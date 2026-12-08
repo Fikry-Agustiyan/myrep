@@ -3,14 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { and, count, eq } from "drizzle-orm";
 import { MessageCircle } from "lucide-react";
-import {
-  areaKota,
-  channelOtt,
-  channelTv,
-  kontakSales,
-  paket,
-  promo,
-} from "@/db/schema";
+import { areaKota, channelOtt, channelTv, kontakSales, paket, promo } from "@/db/schema";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
@@ -32,22 +25,13 @@ async function KontenDashboardAdmin() {
     barisKotaTerjangkau,
     barisKontakSales,
   ] = await Promise.all([
-    db
-      .select({ total: count() })
-      .from(paket)
-      .where(eq(paket.sudahTerbit, true)),
+    db.select({ total: count() }).from(paket).where(eq(paket.sudahTerbit, true)),
     db
       .select({ periodeSelesai: promo.periodeSelesai })
       .from(promo)
       .where(eq(promo.sudahTerbit, true)),
-    db
-      .select({ total: count() })
-      .from(channelTv)
-      .where(eq(channelTv.sudahTerbit, true)),
-    db
-      .select({ total: count() })
-      .from(channelOtt)
-      .where(eq(channelOtt.sudahTerbit, true)),
+    db.select({ total: count() }).from(channelTv).where(eq(channelTv.sudahTerbit, true)),
+    db.select({ total: count() }).from(channelOtt).where(eq(channelOtt.sudahTerbit, true)),
     db
       .select({ total: count() })
       .from(areaKota)
@@ -91,17 +75,13 @@ async function KontenDashboardAdmin() {
         <article className={styles["kartu-kpi"]}>
           <h2 className={styles["label-kpi"]}>Paket Terbit</h2>
           <p className={styles["angka-kpi"]}>{jumlahPaketTerbit}</p>
-          <p className={styles["keterangan-kpi"]}>
-            Paket aktif tampil di katalog publik
-          </p>
+          <p className={styles["keterangan-kpi"]}>Paket aktif tampil di katalog publik</p>
         </article>
 
         <article className={styles["kartu-kpi"]}>
           <h2 className={styles["label-kpi"]}>Promo Aktif</h2>
           <p className={styles["angka-kpi"]}>{jumlahPromoAktif}</p>
-          <p className={styles["keterangan-kpi"]}>
-            Promo terbit yang masih berlaku hari ini
-          </p>
+          <p className={styles["keterangan-kpi"]}>Promo terbit yang masih berlaku hari ini</p>
         </article>
 
         <article className={styles["kartu-kpi"]}>
@@ -115,24 +95,17 @@ async function KontenDashboardAdmin() {
         <article className={styles["kartu-kpi"]}>
           <h2 className={styles["label-kpi"]}>Kota Terjangkau</h2>
           <p className={styles["angka-kpi"]}>{jumlahKotaTerjangkau}</p>
-          <p className={styles["keterangan-kpi"]}>
-            Area kota dan kabupaten terjangkau Fiber
-          </p>
+          <p className={styles["keterangan-kpi"]}>Area kota dan kabupaten terjangkau Fiber</p>
         </article>
       </section>
 
-      <section
-        aria-label="Kontak WhatsApp Sales Aktif"
-        className={styles["kartu-kontak-sales"]}
-      >
+      <section aria-label="Kontak WhatsApp Sales Aktif" className={styles["kartu-kontak-sales"]}>
         <div className={styles["kepala-kontak"]}>
           <div className={styles["blok-judul-kontak"]}>
             <span className={styles["ikon-kontak"]}>
               <MessageCircle size={20} aria-hidden="true" />
             </span>
-            <h2 className={styles["judul-kontak"]}>
-              Kontak WhatsApp Sales Aktif
-            </h2>
+            <h2 className={styles["judul-kontak"]}>Kontak WhatsApp Sales Aktif</h2>
           </div>
 
           {sesi.peran === "admin" ? (
@@ -157,9 +130,7 @@ async function KontenDashboardAdmin() {
 
           <div className={styles["item-detail"]}>
             <dt className={styles["label-detail"]}>Pesan Pembuka Umum</dt>
-            <dd className={styles["nilai-detail"]}>
-              {kontakAktif.pesanPembukaUmum}
-            </dd>
+            <dd className={styles["nilai-detail"]}>{kontakAktif.pesanPembukaUmum}</dd>
           </div>
 
           <div className={styles["item-detail"]}>

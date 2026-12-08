@@ -34,25 +34,21 @@ const PLATFORM_STREAMING_RESMI = [
 ] as const;
 
 export default async function ChannelOttPage() {
-  const [daftarChannelOtt, daftarChannelTv, daftarPaketStreaming] =
-    await Promise.all([
-      ambilChannelOttTerbit(),
-      ambilChannelTvTerbit(),
-      ambilPaketTerbit("internet_streaming"),
-    ]);
+  const [daftarChannelOtt, daftarChannelTv, daftarPaketStreaming] = await Promise.all([
+    ambilChannelOttTerbit(),
+    ambilChannelTvTerbit(),
+    ambilPaketTerbit("internet_streaming"),
+  ]);
 
-  const hargaStreamingTermurah = daftarPaketStreaming.reduce<number | null>(
-    (terendah, item) => {
-      if (item.hargaBulananIdr === null) {
-        return terendah;
-      }
-      if (terendah === null || item.hargaBulananIdr < terendah) {
-        return item.hargaBulananIdr;
-      }
+  const hargaStreamingTermurah = daftarPaketStreaming.reduce<number | null>((terendah, item) => {
+    if (item.hargaBulananIdr === null) {
       return terendah;
-    },
-    null
-  );
+    }
+    if (terendah === null || item.hargaBulananIdr < terendah) {
+      return item.hargaBulananIdr;
+    }
+    return terendah;
+  }, null);
 
   return (
     <div className={styles["halaman-channel-ott"]}>
@@ -70,20 +66,16 @@ export default async function ChannelOttPage() {
             </ol>
           </nav>
 
-          <h1 className={styles["judul-halaman"]}>
-            Channel TV & Platform Streaming OTT
-          </h1>
+          <h1 className={styles["judul-halaman"]}>Channel TV & Platform Streaming OTT</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Nikmati hiburan lengkap dengan {daftarChannelTv.length} channel TV
-            serta dukungan {PLATFORM_STREAMING_RESMI.length} platform streaming
-            resmi untuk keluarga dan penggemar olahraga.
+            Nikmati hiburan lengkap dengan {daftarChannelTv.length} channel TV serta dukungan{" "}
+            {PLATFORM_STREAMING_RESMI.length} platform streaming resmi untuk keluarga dan penggemar
+            olahraga.
           </p>
 
           <div className={styles["baris-ringkasan"]}>
             <div className={styles["kartu-ringkasan"]}>
-              <span className={styles["angka-ringkasan"]}>
-                {daftarChannelTv.length} channel TV
-              </span>
+              <span className={styles["angka-ringkasan"]}>{daftarChannelTv.length} channel TV</span>
               <span className={styles["label-ringkasan"]}>
                 Tersedia untuk pencarian nama dan kelompok nomor
               </span>
@@ -112,24 +104,18 @@ export default async function ChannelOttPage() {
 
       <RailOtt daftarOtt={daftarChannelOtt} />
 
-      <section
-        aria-labelledby="judul-platform-resmi"
-        className={styles["section-platform"]}
-      >
+      <section aria-labelledby="judul-platform-resmi" className={styles["section-platform"]}>
         <div className={styles["kepala-section"]}>
           <div className={styles["blok-judul"]}>
             <h2 id="judul-platform-resmi" className={styles["judul-section"]}>
               6 Platform Streaming Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Nikmati akses platform streaming populer dalam bundel paket
-              Internet + Streaming MyRepublic.
+              Nikmati akses platform streaming populer dalam bundel paket Internet + Streaming
+              MyRepublic.
             </p>
           </div>
-          <Link
-            href="/paket?kategori=internet_streaming"
-            className={styles["tombol-streaming"]}
-          >
+          <Link href="/paket?kategori=internet_streaming" className={styles["tombol-streaming"]}>
             <span>Lihat Paket Internet + Streaming</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -138,28 +124,21 @@ export default async function ChannelOttPage() {
         <div className={styles["grid-platform"]}>
           {PLATFORM_STREAMING_RESMI.map((platform) => (
             <div key={platform} className={styles["kartu-platform"]}>
-              <Tv
-                size={18}
-                aria-hidden="true"
-                className={styles["ikon-platform"]}
-              />
+              <Tv size={18} aria-hidden="true" className={styles["ikon-platform"]} />
               <span className={styles["nama-platform"]}>{platform}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section
-        aria-labelledby="judul-direktori-tv"
-        className={styles["section-direktori"]}
-      >
+      <section aria-labelledby="judul-direktori-tv" className={styles["section-direktori"]}>
         <div className={styles["blok-judul"]}>
           <h2 id="judul-direktori-tv" className={styles["judul-section"]}>
             Direktori {daftarChannelTv.length} channel TV
           </h2>
           <p className={styles["subjudul-section"]}>
-            Cari channel favorit berdasarkan nama atau nomor saluran, lalu
-            saring cepat menggunakan kelompok nomor.
+            Cari channel favorit berdasarkan nama atau nomor saluran, lalu saring cepat menggunakan
+            kelompok nomor.
           </p>
         </div>
 

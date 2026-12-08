@@ -51,10 +51,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
       if (!kueri) {
         return true;
       }
-      return (
-        item.nama.toLowerCase().includes(kueri) ||
-        String(item.nomor).includes(kueri)
-      );
+      return item.nama.toLowerCase().includes(kueri) || String(item.nomor).includes(kueri);
     });
   }, [daftarChannel, kataKunci, kelompokTerpilih]);
 
@@ -110,9 +107,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                   type="button"
                   aria-pressed={aktif}
                   onClick={() => setKelompokId(item.id)}
-                  className={`${styles["chip-nomor"]} ${
-                    aktif ? styles["chip-nomor-aktif"] : ""
-                  }`}
+                  className={`${styles["chip-nomor"]} ${aktif ? styles["chip-nomor-aktif"] : ""}`}
                 >
                   {item.label}
                 </button>
@@ -154,11 +149,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
           <p className={styles["deskripsi-kosong"]}>
             Tidak ada channel yang sesuai dengan kata kunci atau kelompok nomor terpilih.
           </p>
-          <button
-            type="button"
-            onClick={resetFilter}
-            className={styles["tombol-reset"]}
-          >
+          <button type="button" onClick={resetFilter} className={styles["tombol-reset"]}>
             Reset Filter
           </button>
         </div>

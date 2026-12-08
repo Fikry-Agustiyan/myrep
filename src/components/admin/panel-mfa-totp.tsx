@@ -6,11 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, KeyRound, RefreshCw, ShieldCheck } from "lucide-react";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { buatKlienSupabaseBrowser } from "@/lib/supabase/klien-browser";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import styles from "./panel-mfa-totp.module.css";
 
 export interface PropsPanelMfaTotp {
@@ -19,11 +15,7 @@ export interface PropsPanelMfaTotp {
   onTerverifikasi?: () => void;
 }
 
-type StatusPanelMfa =
-  | "memuat"
-  | "perlu_enroll"
-  | "siap_verifikasi"
-  | "terverifikasi";
+type StatusPanelMfa = "memuat" | "perlu_enroll" | "siap_verifikasi" | "terverifikasi";
 
 interface DataEnrollTotp {
   factorId: string;
@@ -63,10 +55,7 @@ export function PanelMfaTotp({
 
       if (error) {
         setErrorMfa(
-          buatResponsError(
-            KODE_ERROR.KESALAHAN_SERVER,
-            "Gagal memuat status faktor 2FA Anda"
-          )
+          buatResponsError(KODE_ERROR.KESALAHAN_SERVER, "Gagal memuat status faktor 2FA Anda")
         );
         setStatus("perlu_enroll");
         return;
@@ -148,8 +137,7 @@ export function PanelMfaTotp({
         }
 
         const faktorBelumVerifikasi = (daftarFaktor?.all ?? []).filter(
-          (faktor) =>
-            faktor.factor_type === "totp" && faktor.status === "unverified"
+          (faktor) => faktor.factor_type === "totp" && faktor.status === "unverified"
         );
 
         if (faktorBelumVerifikasi.length > 0) {
@@ -166,10 +154,7 @@ export function PanelMfaTotp({
 
       if (hasilEnroll.error || !hasilEnroll.data) {
         setErrorMfa(
-          buatResponsError(
-            KODE_ERROR.KESALAHAN_SERVER,
-            "Gagal mengaktifkan autentikator TOTP baru"
-          )
+          buatResponsError(KODE_ERROR.KESALAHAN_SERVER, "Gagal mengaktifkan autentikator TOTP baru")
         );
         return;
       }
@@ -226,10 +211,7 @@ export function PanelMfaTotp({
 
       if (error) {
         setErrorMfa(
-          buatResponsError(
-            KODE_ERROR.MFA_DIPERLUKAN,
-            "Kode OTP tidak cocok atau sudah kedaluwarsa"
-          )
+          buatResponsError(KODE_ERROR.MFA_DIPERLUKAN, "Kode OTP tidak cocok atau sudah kedaluwarsa")
         );
         return;
       }
@@ -250,9 +232,7 @@ export function PanelMfaTotp({
     return (
       <section role="status" aria-live="polite" className={styles["kartu-mfa-sukses"]}>
         <CheckCircle2 size={20} aria-hidden="true" />
-        <span>
-          Verifikasi 2FA berhasil (AAL2 aktif). Memuat ulang izin sesi admin...
-        </span>
+        <span>Verifikasi 2FA berhasil (AAL2 aktif). Memuat ulang izin sesi admin...</span>
       </section>
     );
   }
@@ -261,11 +241,7 @@ export function PanelMfaTotp({
     <section aria-labelledby="judul-panel-mfa" className={styles["kartu-mfa"]}>
       <div className={styles["kepala-mfa"]}>
         <div className={styles["grup-judul-mfa"]}>
-          <ShieldCheck
-            size={22}
-            aria-hidden="true"
-            className={styles["ikon-judul"]}
-          />
+          <ShieldCheck size={22} aria-hidden="true" className={styles["ikon-judul"]} />
           <div>
             <h2 id="judul-panel-mfa" className={styles["judul-mfa"]}>
               {judul}
@@ -286,9 +262,8 @@ export function PanelMfaTotp({
         {status === "perlu_enroll" ? (
           <>
             <p className={styles["teks-status"]}>
-              Akun admin Anda belum memiliki faktor autentikator TOTP yang
-              terverifikasi. Daftarkan aplikasi autentikator terlebih dahulu
-              untuk meningkatkan sesi ke AAL2.
+              Akun admin Anda belum memiliki faktor autentikator TOTP yang terverifikasi. Daftarkan
+              aplikasi autentikator terlebih dahulu untuk meningkatkan sesi ke AAL2.
             </p>
             <div className={styles["baris-aksi"]}>
               <button
@@ -298,11 +273,7 @@ export function PanelMfaTotp({
                 className={styles["tombol-utama"]}
               >
                 <KeyRound size={16} aria-hidden="true" />
-                <span>
-                  {sedangMemproses
-                    ? "Menyiapkan TOTP..."
-                    : "Aktifkan Autentikator TOTP"}
-                </span>
+                <span>{sedangMemproses ? "Menyiapkan TOTP..." : "Aktifkan Autentikator TOTP"}</span>
               </button>
 
               <button
@@ -334,30 +305,23 @@ export function PanelMfaTotp({
                 </div>
                 <div className={styles["info-rahasia"]}>
                   <p className={styles["teks-status"]}>
-                    Pindai kode QR di samping menggunakan aplikasi autentikator
-                    (Google Authenticator, 1Password, atau Authy), lalu masukkan
-                    6 digit kode verifikasi.
+                    Pindai kode QR di samping menggunakan aplikasi autentikator (Google
+                    Authenticator, 1Password, atau Authy), lalu masukkan 6 digit kode verifikasi.
                   </p>
                   <span className={styles["label-kecil"]}>
                     Kunci manual jika tidak dapat memindai QR:
                   </span>
-                  <code className={styles["kode-rahasia"]}>
-                    {enrollData.secret}
-                  </code>
+                  <code className={styles["kode-rahasia"]}>{enrollData.secret}</code>
                 </div>
               </div>
             ) : (
               <p className={styles["teks-status"]}>
-                Faktor TOTP sudah terdaftar pada akun ini. Masukkan 6 digit kode
-                dari aplikasi autentikator Anda untuk mengaktifkan sesi AAL2.
+                Faktor TOTP sudah terdaftar pada akun ini. Masukkan 6 digit kode dari aplikasi
+                autentikator Anda untuk mengaktifkan sesi AAL2.
               </p>
             )}
 
-            <form
-              noValidate
-              onSubmit={tanganiVerifikasiOtp}
-              className={styles["formulir-otp"]}
-            >
+            <form noValidate onSubmit={tanganiVerifikasiOtp} className={styles["formulir-otp"]}>
               <div className={styles["baris-input-otp"]}>
                 <div className={styles["grup-kode"]}>
                   <label htmlFor="mfa-totp-kode" className={styles["label-otp"]}>
@@ -392,11 +356,7 @@ export function PanelMfaTotp({
                     className={styles["tombol-utama"]}
                   >
                     <ShieldCheck size={16} aria-hidden="true" />
-                    <span>
-                      {sedangMemproses
-                        ? "Memverifikasi..."
-                        : "Verifikasi Kode 2FA"}
-                    </span>
+                    <span>{sedangMemproses ? "Memverifikasi..." : "Verifikasi Kode 2FA"}</span>
                   </button>
 
                   <button
@@ -414,9 +374,7 @@ export function PanelMfaTotp({
           </>
         ) : null}
 
-        {errorMfa ? (
-          <PesanErrorField id="mfa-totp-error" error={errorMfa} />
-        ) : null}
+        {errorMfa ? <PesanErrorField id="mfa-totp-error" error={errorMfa} /> : null}
       </div>
     </section>
   );

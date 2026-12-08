@@ -74,11 +74,7 @@ export default async function BerandaPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {daftarPaketInternetOnly.map((paket) => (
-              <KartuPaket
-                key={paket.id}
-                paket={paket}
-                nomorWaSales={kontakSales.nomorWa}
-              />
+              <KartuPaket key={paket.id} paket={paket} nomorWaSales={kontakSales.nomorWa} />
             ))}
           </div>
         </div>
@@ -132,9 +128,7 @@ export default async function BerandaPage() {
                 <p className="text-sm font-medium text-placeholder">{item.periode}</p>
 
                 {item.catatanPublik ? (
-                  <p className="text-sm leading-relaxed text-base-ink">
-                    {item.catatanPublik}
-                  </p>
+                  <p className="text-sm leading-relaxed text-base-ink">{item.catatanPublik}</p>
                 ) : null}
 
                 <div className="mt-auto">

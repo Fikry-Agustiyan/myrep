@@ -22,10 +22,7 @@ export function HeaderPublik() {
 
   useEffect(() => {
     function tanganiKlikLuar(event: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setDropdownTerbuka(false);
       }
     }

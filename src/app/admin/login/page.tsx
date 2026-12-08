@@ -18,21 +18,13 @@ type SearchParamsLogin = Promise<{
   next?: string;
 }>;
 
-async function KontenLoginAdmin({
-  searchParams,
-}: {
-  searchParams: SearchParamsLogin;
-}) {
+async function KontenLoginAdmin({ searchParams }: { searchParams: SearchParamsLogin }) {
   const params = await searchParams;
   const nextAman = validasiNextAdmin(params.next);
   return <FormLoginAdmin nextPath={nextAman} />;
 }
 
-export default function LoginAdminPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsLogin;
-}) {
+export default function LoginAdminPage({ searchParams }: { searchParams: SearchParamsLogin }) {
   return (
     <main className={styles["halaman-login"]}>
       <div className={styles["logo-atas"]}>
@@ -46,18 +38,13 @@ export default function LoginAdminPage({
             Masuk ke Panel Admin
           </h1>
           <p className={styles["deskripsi-login"]}>
-            Gunakan akun administrator, editor, atau viewer yang terdaftar di
-            MyRepublic Indonesia.
+            Gunakan akun administrator, editor, atau viewer yang terdaftar di MyRepublic Indonesia.
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div
-              role="status"
-              aria-live="polite"
-              className={styles["skeleton-form"]}
-            >
+            <div role="status" aria-live="polite" className={styles["skeleton-form"]}>
               Memuat formulir masuk...
             </div>
           }

@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
-import {
-  ambilCabangTerbit,
-  ambilStatistikArea,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilCabangTerbit, ambilStatistikArea } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./cabang-page.module.css";
 
 export const metadata: Metadata = {
@@ -43,8 +40,8 @@ export default async function CabangPage() {
               Jangkauan Nasional & Kontak Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pendaftaran maupun pengaduan tetap dapat dilakukan secara daring dari
-              wilayah cakupan mana pun di Indonesia.
+              Pendaftaran maupun pengaduan tetap dapat dilakukan secara daring dari wilayah cakupan
+              mana pun di Indonesia.
             </p>
           </div>
 
@@ -58,8 +55,8 @@ export default async function CabangPage() {
                 {statistikArea.kota} kota &amp; {statistikArea.kabupaten} kabupaten
               </p>
               <p className={styles["teks-kartu"]}>
-                Total {statistikArea.totalKotaKabupaten} kota/kabupaten di Indonesia
-                tercatat dalam cakupan jaringan layanan MyRepublic.
+                Total {statistikArea.totalKotaKabupaten} kota/kabupaten di Indonesia tercatat dalam
+                cakupan jaringan layanan MyRepublic.
               </p>
             </article>
 
@@ -70,8 +67,8 @@ export default async function CabangPage() {
               </div>
               <p className={styles["nilai-sorotan"]}>1500-818</p>
               <p className={styles["teks-kartu"]}>
-                Hubungi layanan pelanggan resmi MyRepublic untuk informasi cakupan,
-                instalasi, dan dukungan teknis.
+                Hubungi layanan pelanggan resmi MyRepublic untuk informasi cakupan, instalasi, dan
+                dukungan teknis.
               </p>
               <div className={styles["blok-aksi-kartu"]}>
                 <a href="tel:1500818" className={styles["tautan-kartu"]}>
@@ -88,14 +85,11 @@ export default async function CabangPage() {
               </div>
               <p className={styles["nilai-sorotan"]}>info@myrepublic.co.id</p>
               <p className={styles["teks-kartu"]}>
-                Saluran korespondensi resmi untuk pertanyaan layanan maupun tindak
-                lanjut pelanggan MyRepublic Indonesia.
+                Saluran korespondensi resmi untuk pertanyaan layanan maupun tindak lanjut pelanggan
+                MyRepublic Indonesia.
               </p>
               <div className={styles["blok-aksi-kartu"]}>
-                <a
-                  href="mailto:info@myrepublic.co.id"
-                  className={styles["tautan-kartu"]}
-                >
+                <a href="mailto:info@myrepublic.co.id" className={styles["tautan-kartu"]}>
                   <span>Kirim Email</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </a>
@@ -110,8 +104,7 @@ export default async function CabangPage() {
               Daftar Kantor Cabang Terdaftar
             </h2>
             <p className={styles["subjudul-section"]}>
-              Alamat kantor cabang fisik resmi yang diterbitkan pada sistem MyRepublic
-              Indonesia.
+              Alamat kantor cabang fisik resmi yang diterbitkan pada sistem MyRepublic Indonesia.
             </p>
           </div>
 
@@ -120,19 +113,11 @@ export default async function CabangPage() {
               {daftarCabang.map((item) => (
                 <article key={item.id} className={styles["kartu-cabang"]}>
                   <div className={styles["kepala-kartu"]}>
-                    <Building2
-                      size={20}
-                      aria-hidden="true"
-                      className={styles["ikon-aksen"]}
-                    />
+                    <Building2 size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
                     <h3 className={styles["judul-cabang"]}>{item.nama}</h3>
                   </div>
                   <div className={styles["baris-alamat"]}>
-                    <MapPin
-                      size={18}
-                      aria-hidden="true"
-                      className={styles["ikon-alamat"]}
-                    />
+                    <MapPin size={18} aria-hidden="true" className={styles["ikon-alamat"]} />
                     <p className={styles["teks-alamat"]}>{item.alamat}</p>
                   </div>
                 </article>
@@ -151,8 +136,8 @@ export default async function CabangPage() {
               Periksa Ketersediaan Alamat Anda Sekarang
             </h2>
             <p className={styles["teks-cta"]}>
-              Cek jangkauan jaringan fiber dan MyRepublic Air di kecamatan Anda atau
-              ajukan pendaftaran paket internet secara langsung.
+              Cek jangkauan jaringan fiber dan MyRepublic Air di kecamatan Anda atau ajukan
+              pendaftaran paket internet secara langsung.
             </p>
           </div>
           <div className={styles["aksi-cta"]}>

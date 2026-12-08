@@ -34,10 +34,7 @@ async function KontenManajemenTestimoni() {
       judulHalaman="Manajemen Testimoni"
       deskripsiHalaman="Kelola ulasan dan testimoni pelanggan, segmen, kategori layanan, foto pelanggan, dan status terbit."
     >
-      <ManajemenTestimoni
-        daftarTestimoniAwal={daftarTestimoni}
-        peran={sesi.peran}
-      />
+      <ManajemenTestimoni daftarTestimoniAwal={daftarTestimoni} peran={sesi.peran} />
     </KerangkaAdmin>
   );
 }

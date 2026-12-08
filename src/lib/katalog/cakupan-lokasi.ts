@@ -122,11 +122,7 @@ export function formatNamaAddonDariSlug(
 export function ambilRincianHargaTampil(
   paket: Pick<
     PaketPublik,
-    | "kategori"
-    | "hargaBulananIdr"
-    | "hargaTermasukPpn"
-    | "hargaCoretIdr"
-    | "sumberSekunder"
+    "kategori" | "hargaBulananIdr" | "hargaTermasukPpn" | "hargaCoretIdr" | "sumberSekunder"
   >,
   modePpn: ModePpn
 ): RincianHargaTampil {
@@ -149,8 +145,7 @@ export function ambilRincianHargaTampil(
       hargaCoretTampil: paket.hargaCoretIdr,
       diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
       akhiranPeriode,
-      labelPpn:
-        "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business",
+      labelPpn: "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business",
     };
   }
 
@@ -170,10 +165,7 @@ export function ambilRincianHargaTampil(
     hargaCoretTampil,
     diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
     akhiranPeriode,
-    labelPpn:
-      termasukPpn || paket.hargaTermasukPpn
-        ? "Termasuk PPN 11%"
-        : "Belum termasuk PPN 11%",
+    labelPpn: termasukPpn || paket.hargaTermasukPpn ? "Termasuk PPN 11%" : "Belum termasuk PPN 11%",
   };
 }
 
@@ -346,10 +338,7 @@ export interface KontakSalesPublik {
 }
 
 export type StatusCakupan =
-  | "terjangkau"
-  | "belum_terjangkau_air"
-  | "belum_terjangkau"
-  | "tidak_ditemukan";
+  "terjangkau" | "belum_terjangkau_air" | "belum_terjangkau" | "tidak_ditemukan";
 
 export interface HasilCakupanLokasi {
   status: StatusCakupan;
@@ -488,27 +477,19 @@ export function hitungRingkasanAddonDanTagihan(
   }));
 
   const daftarAddonUntukHitung = semuaAddonKomponen.filter(
-    (addon) =>
-      setAddonDipilihManual.has(addon.slug) || setAddonGratisPaket.has(addon.slug)
+    (addon) => setAddonDipilihManual.has(addon.slug) || setAddonGratisPaket.has(addon.slug)
   );
 
   const hasilEstimasi = paketTerpilih
     ? hitungEstimasiTagihan(paketTerpilih, daftarAddonUntukHitung)
     : null;
 
-  const setAddonGratisTerdeteksi = new Set(
-    hasilEstimasi?.slugAddonGratisTerdeteksi ?? []
-  );
-  const setAddonGratis = new Set([
-    ...setAddonGratisPaket,
-    ...setAddonGratisTerdeteksi,
-  ]);
+  const setAddonGratisTerdeteksi = new Set(hasilEstimasi?.slugAddonGratisTerdeteksi ?? []);
+  const setAddonGratis = new Set([...setAddonGratisPaket, ...setAddonGratisTerdeteksi]);
   const addonDipilihEfektif = Array.from(
     new Set([...(paketTerpilih?.addonGratis ?? []), ...addonManualSlugs])
   );
-  const addonBerbayarSlugs = addonManualSlugs.filter(
-    (slug) => !setAddonGratis.has(slug)
-  );
+  const addonBerbayarSlugs = addonManualSlugs.filter((slug) => !setAddonGratis.has(slug));
 
   return {
     hasilEstimasi,

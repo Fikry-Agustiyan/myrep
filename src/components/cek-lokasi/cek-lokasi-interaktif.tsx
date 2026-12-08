@@ -21,10 +21,7 @@ import {
   buatResponsError,
   type ResponsError,
 } from "@/lib/validasi/kode-error";
-import {
-  normalisasiSlugLokasi,
-  skemaQueryCekLokasi,
-} from "@/lib/validasi/url-dan-formulir";
+import { normalisasiSlugLokasi, skemaQueryCekLokasi } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./cek-lokasi-interaktif.module.css";
 
@@ -52,11 +49,7 @@ function cariEntitasLokasiAwal<T extends { slug: string; nama: string }>(
   }
   const slugCari = normalisasiSlugLokasi(bersih);
   const kecil = bersih.toLowerCase();
-  return (
-    daftar.find(
-      (item) => item.slug === slugCari || item.nama.toLowerCase() === kecil
-    ) ?? null
-  );
+  return daftar.find((item) => item.slug === slugCari || item.nama.toLowerCase() === kecil) ?? null;
 }
 
 function validasiQueryLokasi(
@@ -87,9 +80,7 @@ export function CekLokasiInteraktif({
   const kotaInit = cariEntitasLokasiAwal(daftarKota, kotaAwal);
   const provinsiInit =
     cariEntitasLokasiAwal(daftarProvinsi, provinsiAwal) ??
-    (kotaInit
-      ? daftarProvinsi.find((item) => item.id === kotaInit.provinsiId) ?? null
-      : null);
+    (kotaInit ? (daftarProvinsi.find((item) => item.id === kotaInit.provinsiId) ?? null) : null);
 
   const [kueriCepat, setKueriCepat] = useState(qAwal);
   const [errorCariCepat, setErrorCariCepat] = useState<ResponsError | null>(null);
@@ -118,13 +109,7 @@ export function CekLokasiInteraktif({
 
   const [hasil, setHasil] = useState<HasilCakupanLokasi | null>(() => {
     if (qAwal.trim()) {
-      return evaluasiCakupanLokasi(
-        qAwal,
-        daftarKota,
-        daftarProvinsi,
-        daftarKecamatan,
-        daftarPaket
-      );
+      return evaluasiCakupanLokasi(qAwal, daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket);
     }
     if (kotaInit) {
       return evaluasiCakupanLokasi(
@@ -151,8 +136,7 @@ export function CekLokasiInteraktif({
   }, [daftarKota, provinsiId]);
 
   const butuhInputKotaManual =
-    Boolean(provinsiTerpilih) &&
-    (kotaDalamProvinsi.length === 0 || kotaSelect === NILAI_LAINNYA);
+    Boolean(provinsiTerpilih) && (kotaDalamProvinsi.length === 0 || kotaSelect === NILAI_LAINNYA);
 
   const kotaTerpilihDariDaftar = useMemo(() => {
     if (!kotaSelect || kotaSelect === NILAI_LAINNYA) {
@@ -165,19 +149,14 @@ export function CekLokasiInteraktif({
     if (!kotaTerpilihDariDaftar) {
       return [];
     }
-    return daftarKecamatan.filter(
-      (item) => item.kotaId === kotaTerpilihDariDaftar.id
-    );
+    return daftarKecamatan.filter((item) => item.kotaId === kotaTerpilihDariDaftar.id);
   }, [daftarKecamatan, kotaTerpilihDariDaftar]);
 
-  const kotaSudahSiap =
-    Boolean(kotaTerpilihDariDaftar) || butuhInputKotaManual;
+  const kotaSudahSiap = Boolean(kotaTerpilihDariDaftar) || butuhInputKotaManual;
 
   const tampilkanInputAlamatManual =
     kotaSudahSiap &&
-    (kecamatanDalamKota.length === 0 ||
-      kecamatanSelect === NILAI_LAINNYA ||
-      butuhInputKotaManual);
+    (kecamatanDalamKota.length === 0 || kecamatanSelect === NILAI_LAINNYA || butuhInputKotaManual);
 
   async function tanganiSubmitCepat(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -193,10 +172,9 @@ export function CekLokasiInteraktif({
 
     let dataRespons: HasilCakupanLokasi | null = null;
     try {
-      const respons = await fetch(
-        `/api/cek-lokasi?q=${encodeURIComponent(hasilValidasi.data)}`,
-        { cache: "no-store" }
-      );
+      const respons = await fetch(`/api/cek-lokasi?q=${encodeURIComponent(hasilValidasi.data)}`, {
+        cache: "no-store",
+      });
       if (respons.ok) {
         dataRespons = (await respons.json()) as HasilCakupanLokasi;
       } else if (respons.status === 400) {
@@ -278,7 +256,7 @@ export function CekLokasiInteraktif({
     } else if (kotaTerpilihDariDaftar) {
       const kecamatanCocok =
         kecamatanSelect && kecamatanSelect !== NILAI_LAINNYA
-          ? kecamatanDalamKota.find((item) => item.id === kecamatanSelect) ?? null
+          ? (kecamatanDalamKota.find((item) => item.id === kecamatanSelect) ?? null)
           : null;
 
       if (kecamatanCocok) {
@@ -295,23 +273,14 @@ export function CekLokasiInteraktif({
     setErrorBerjenjang({});
     setLabelLokasiTampil(lokasiRingkas || kueriEvaluasi);
     setHasil(
-      evaluasiCakupanLokasi(
-        kueriEvaluasi,
-        daftarKota,
-        daftarProvinsi,
-        daftarKecamatan,
-        daftarPaket
-      )
+      evaluasiCakupanLokasi(kueriEvaluasi, daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket)
     );
   }
 
-  const teksLokasiUntukSales =
-    labelLokasiTampil || hasil?.kotaCocok?.nama || hasil?.kueri || "";
+  const teksLokasiUntukSales = labelLokasiTampil || hasil?.kotaCocok?.nama || hasil?.kueri || "";
 
   const tautanDaftarHubungiSales = `/daftar?mode=hubungi-sales${
-    teksLokasiUntukSales
-      ? `&lokasi=${encodeURIComponent(teksLokasiUntukSales)}`
-      : ""
+    teksLokasiUntukSales ? `&lokasi=${encodeURIComponent(teksLokasiUntukSales)}` : ""
   }`;
 
   const tautanWaSales = buatTautanWa(
@@ -333,17 +302,12 @@ export function CekLokasiInteraktif({
         </div>
         <div className={styles["kartu-statistik"]}>
           <span className={styles["label-statistik"]}>Cakupan Administratif</span>
-          <p className={styles["nilai-statistik"]}>
-            {daftarProvinsi.length} provinsi
-          </p>
+          <p className={styles["nilai-statistik"]}>{daftarProvinsi.length} provinsi</p>
         </div>
       </section>
 
       <div className={styles["grid-pencarian"]}>
-        <section
-          aria-labelledby="judul-pencarian-cepat"
-          className={styles["kartu-form"]}
-        >
+        <section aria-labelledby="judul-pencarian-cepat" className={styles["kartu-form"]}>
           <h2 id="judul-pencarian-cepat" className={styles["judul-kartu"]}>
             Pencarian Cepat Kota atau Kecamatan
           </h2>
@@ -373,11 +337,7 @@ export function CekLokasiInteraktif({
                   placeholder="Contoh: Jakarta Selatan, Medan, Kupang, atau Jayapura"
                   className={styles["input-teks"]}
                 />
-                <button
-                  type="submit"
-                  disabled={memuatCepat}
-                  className={styles["tombol-utama"]}
-                >
+                <button type="submit" disabled={memuatCepat} className={styles["tombol-utama"]}>
                   <Search size={18} aria-hidden="true" />
                   <span>{memuatCepat ? "Memeriksa..." : "Cek Lokasi"}</span>
                 </button>
@@ -389,15 +349,13 @@ export function CekLokasiInteraktif({
           </form>
         </section>
 
-        <section
-          aria-labelledby="judul-pemilihan-berjenjang"
-          className={styles["kartu-form"]}
-        >
+        <section aria-labelledby="judul-pemilihan-berjenjang" className={styles["kartu-form"]}>
           <h2 id="judul-pemilihan-berjenjang" className={styles["judul-kartu"]}>
             Pilih Provinsi, Kota, & Kecamatan
           </h2>
           <p className={styles["subjudul-kartu"]}>
-            Pilih wilayah secara berjenjang untuk melihat status layanan Fiber maupun MyRepublic Air.
+            Pilih wilayah secara berjenjang untuk melihat status layanan Fiber maupun MyRepublic
+            Air.
           </p>
 
           <form noValidate onSubmit={tanganiSubmitBerjenjang} className={styles["form-vertikal"]}>
@@ -410,9 +368,7 @@ export function CekLokasiInteraktif({
                 value={provinsiId}
                 onChange={(event) => tanganiUbahProvinsi(event.target.value)}
                 aria-invalid={Boolean(errorBerjenjang.provinsi)}
-                aria-describedby={
-                  errorBerjenjang.provinsi ? "error-pilih-provinsi" : undefined
-                }
+                aria-describedby={errorBerjenjang.provinsi ? "error-pilih-provinsi" : undefined}
                 className={styles["select-wilayah"]}
               >
                 <option value="">-- Pilih Provinsi --</option>
@@ -423,10 +379,7 @@ export function CekLokasiInteraktif({
                 ))}
               </select>
               {errorBerjenjang.provinsi ? (
-                <PesanErrorField
-                  id="error-pilih-provinsi"
-                  error={errorBerjenjang.provinsi}
-                />
+                <PesanErrorField id="error-pilih-provinsi" error={errorBerjenjang.provinsi} />
               ) : null}
             </div>
 
@@ -442,9 +395,7 @@ export function CekLokasiInteraktif({
                       value={kotaSelect}
                       onChange={(event) => tanganiUbahKotaSelect(event.target.value)}
                       aria-invalid={Boolean(errorBerjenjang.kota)}
-                      aria-describedby={
-                        errorBerjenjang.kota ? "error-pilih-kota" : undefined
-                      }
+                      aria-describedby={errorBerjenjang.kota ? "error-pilih-kota" : undefined}
                       className={styles["select-wilayah"]}
                     >
                       <option value="">-- Pilih Kota / Kabupaten --</option>
@@ -453,15 +404,10 @@ export function CekLokasiInteraktif({
                           {kota.nama}
                         </option>
                       ))}
-                      <option value={NILAI_LAINNYA}>
-                        Kota/Kabupaten Lainnya (Tulis Manual)
-                      </option>
+                      <option value={NILAI_LAINNYA}>Kota/Kabupaten Lainnya (Tulis Manual)</option>
                     </select>
                     {errorBerjenjang.kota ? (
-                      <PesanErrorField
-                        id="error-pilih-kota"
-                        error={errorBerjenjang.kota}
-                      />
+                      <PesanErrorField id="error-pilih-kota" error={errorBerjenjang.kota} />
                     ) : null}
                   </>
                 ) : null}
@@ -495,10 +441,7 @@ export function CekLokasiInteraktif({
                       className={styles["input-teks"]}
                     />
                     {errorBerjenjang.kotaManual ? (
-                      <PesanErrorField
-                        id="error-kota-manual"
-                        error={errorBerjenjang.kotaManual}
-                      />
+                      <PesanErrorField id="error-kota-manual" error={errorBerjenjang.kotaManual} />
                     ) : null}
                   </div>
                 ) : null}
@@ -529,9 +472,7 @@ export function CekLokasiInteraktif({
                           {kecamatan.nama}
                         </option>
                       ))}
-                      <option value={NILAI_LAINNYA}>
-                        Kecamatan Lainnya / Alamat Lengkap
-                      </option>
+                      <option value={NILAI_LAINNYA}>Kecamatan Lainnya / Alamat Lengkap</option>
                     </select>
                   </>
                 ) : null}
@@ -606,25 +547,22 @@ export function CekLokasiInteraktif({
 
             {hasil.status === "belum_terjangkau_air" ? (
               <p className={styles["deskripsi-status"]}>
-                Jaringan Fiber optik belum tersedia di kota ini, namun Anda dapat
-                memilih layanan MyRepublic Air (fixed wireless) di bawah atau
-                menghubungi Sales kami.
+                Jaringan Fiber optik belum tersedia di kota ini, namun Anda dapat memilih layanan
+                MyRepublic Air (fixed wireless) di bawah atau menghubungi Sales kami.
               </p>
             ) : null}
 
             {hasil.status === "belum_terjangkau" ? (
               <p className={styles["deskripsi-status"]}>
-                Saat ini area Anda belum terjangkau jaringan Fiber maupun
-                MyRepublic Air. Hubungi tim Sales untuk pencatatan minat ekspansi
-                wilayah.
+                Saat ini area Anda belum terjangkau jaringan Fiber maupun MyRepublic Air. Hubungi
+                tim Sales untuk pencatatan minat ekspansi wilayah.
               </p>
             ) : null}
 
             {hasil.status === "tidak_ditemukan" ? (
               <p className={styles["deskripsi-status"]}>
-                Lokasi tersebut belum terdata pada daftar cakupan cepat kami.
-                Silakan hubungi Sales untuk pengecekan titik koordinat lebih
-                lanjut.
+                Lokasi tersebut belum terdata pada daftar cakupan cepat kami. Silakan hubungi Sales
+                untuk pengecekan titik koordinat lebih lanjut.
               </p>
             ) : null}
 
@@ -637,10 +575,7 @@ export function CekLokasiInteraktif({
                   Daftar di Lokasi Ini
                 </Link>
               ) : (
-                <Link
-                  href={tautanDaftarHubungiSales}
-                  className={styles["tombol-daftar"]}
-                >
+                <Link href={tautanDaftarHubungiSales} className={styles["tombol-daftar"]}>
                   Hubungi Sales
                 </Link>
               )}
@@ -657,8 +592,7 @@ export function CekLokasiInteraktif({
             </div>
           </div>
 
-          {(hasil.status === "terjangkau" ||
-            hasil.status === "belum_terjangkau_air") &&
+          {(hasil.status === "terjangkau" || hasil.status === "belum_terjangkau_air") &&
           hasil.daftarPaket.length > 0 ? (
             <div className={styles["blok-paket-hasil"]}>
               <h3 className={styles["judul-paket-hasil"]}>

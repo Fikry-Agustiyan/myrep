@@ -1,17 +1,9 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { asc } from "drizzle-orm";
-import {
-  areaKecamatan,
-  areaKota,
-  provinsi,
-  statistikArea,
-} from "@/db/schema";
+import { areaKecamatan, areaKota, provinsi, statistikArea } from "@/db/schema";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
-import {
-  ManajemenArea,
-  type DataStatistikAreaAwal,
-} from "@/components/admin/manajemen-area";
+import { ManajemenArea, type DataStatistikAreaAwal } from "@/components/admin/manajemen-area";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
@@ -23,55 +15,54 @@ async function KontenManajemenArea() {
   }
 
   const db = getDb();
-  const [daftarProvinsi, daftarKota, daftarKecamatan, barisStatistik] =
-    await Promise.all([
-      db
-        .select({
-          id: provinsi.id,
-          slug: provinsi.slug,
-          nama: provinsi.nama,
-          urutan: provinsi.urutan,
-          wilayahAir: provinsi.wilayahAir,
-          sumber: provinsi.sumber,
-        })
-        .from(provinsi)
-        .orderBy(asc(provinsi.urutan)),
-      db
-        .select({
-          id: areaKota.id,
-          slug: areaKota.slug,
-          nama: areaKota.nama,
-          jenis: areaKota.jenis,
-          provinsiId: areaKota.provinsiId,
-          terjangkau: areaKota.terjangkau,
-          sudahTerbit: areaKota.sudahTerbit,
-          sumber: areaKota.sumber,
-        })
-        .from(areaKota)
-        .orderBy(asc(areaKota.nama)),
-      db
-        .select({
-          id: areaKecamatan.id,
-          slug: areaKecamatan.slug,
-          nama: areaKecamatan.nama,
-          kotaId: areaKecamatan.kotaId,
-          sudahTerbit: areaKecamatan.sudahTerbit,
-          catatan: areaKecamatan.catatan,
-        })
-        .from(areaKecamatan)
-        .orderBy(asc(areaKecamatan.nama)),
-      db
-        .select({
-          id: statistikArea.id,
-          kode: statistikArea.kode,
-          kota: statistikArea.kota,
-          kabupaten: statistikArea.kabupaten,
-          totalKotaKabupaten: statistikArea.totalKotaKabupaten,
-          sumber: statistikArea.sumber,
-        })
-        .from(statistikArea)
-        .limit(1),
-    ]);
+  const [daftarProvinsi, daftarKota, daftarKecamatan, barisStatistik] = await Promise.all([
+    db
+      .select({
+        id: provinsi.id,
+        slug: provinsi.slug,
+        nama: provinsi.nama,
+        urutan: provinsi.urutan,
+        wilayahAir: provinsi.wilayahAir,
+        sumber: provinsi.sumber,
+      })
+      .from(provinsi)
+      .orderBy(asc(provinsi.urutan)),
+    db
+      .select({
+        id: areaKota.id,
+        slug: areaKota.slug,
+        nama: areaKota.nama,
+        jenis: areaKota.jenis,
+        provinsiId: areaKota.provinsiId,
+        terjangkau: areaKota.terjangkau,
+        sudahTerbit: areaKota.sudahTerbit,
+        sumber: areaKota.sumber,
+      })
+      .from(areaKota)
+      .orderBy(asc(areaKota.nama)),
+    db
+      .select({
+        id: areaKecamatan.id,
+        slug: areaKecamatan.slug,
+        nama: areaKecamatan.nama,
+        kotaId: areaKecamatan.kotaId,
+        sudahTerbit: areaKecamatan.sudahTerbit,
+        catatan: areaKecamatan.catatan,
+      })
+      .from(areaKecamatan)
+      .orderBy(asc(areaKecamatan.nama)),
+    db
+      .select({
+        id: statistikArea.id,
+        kode: statistikArea.kode,
+        kota: statistikArea.kota,
+        kabupaten: statistikArea.kabupaten,
+        totalKotaKabupaten: statistikArea.totalKotaKabupaten,
+        sumber: statistikArea.sumber,
+      })
+      .from(statistikArea)
+      .limit(1),
+  ]);
 
   const statistikAwal: DataStatistikAreaAwal = barisStatistik[0] ?? {
     kode: "nasional",

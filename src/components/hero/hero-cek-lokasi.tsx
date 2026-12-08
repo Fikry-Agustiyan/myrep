@@ -9,11 +9,7 @@ import type {
   KontakSalesPublik,
   PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import styles from "./hero-cek-lokasi.module.css";
 
 export interface PropsHeroCekLokasi {
@@ -95,10 +91,9 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
     setMemuat(true);
 
     try {
-      const respons = await fetch(
-        `/api/cek-lokasi?q=${encodeURIComponent(bersih)}`,
-        { cache: "no-store" }
-      );
+      const respons = await fetch(`/api/cek-lokasi?q=${encodeURIComponent(bersih)}`, {
+        cache: "no-store",
+      });
       const data = await respons.json();
       if (!respons.ok) {
         setError(data as ResponsError);
@@ -196,11 +191,7 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
 
         <nav aria-label="Pintasan Layanan" className={styles["pintasan-nav"]}>
           {PINTASAN_LAYANAN.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={styles["pintasan-item"]}
-            >
+            <Link key={item.href} href={item.href} className={styles["pintasan-item"]}>
               {item.label}
             </Link>
           ))}
@@ -228,9 +219,7 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
                   {hasil.provinsiCocok ? `, ${hasil.provinsiCocok.nama}` : ""}
                 </p>
               ) : (
-                <p className={styles["subteks-status"]}>
-                  Pencarian: {hasil.kueri}
-                </p>
+                <p className={styles["subteks-status"]}>Pencarian: {hasil.kueri}</p>
               )}
 
               {hasil.status === "terjangkau" && hasil.daftarPaket.length > 0 ? (
@@ -259,8 +248,7 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
               ) : null}
             </div>
 
-            {(hasil.status === "terjangkau" ||
-              hasil.status === "belum_terjangkau_air") &&
+            {(hasil.status === "terjangkau" || hasil.status === "belum_terjangkau_air") &&
             paketDitampilkan.length > 0 ? (
               <div className={styles["grid-hasil-paket"]}>
                 {paketDitampilkan.map((paket) => (

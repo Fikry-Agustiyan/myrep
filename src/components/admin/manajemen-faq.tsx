@@ -2,16 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Pencil,
-  Plus,
-  Save,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from "lucide-react";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
@@ -31,15 +22,8 @@ import {
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
-import {
-  petakanErrorSkemaAdmin,
-  skemaFaqAdmin,
-} from "@/lib/validasi/skema-admin";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { petakanErrorSkemaAdmin, skemaFaqAdmin } from "@/lib/validasi/skema-admin";
 import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
@@ -61,13 +45,7 @@ interface StateFormFaq {
   sudahTerbit: boolean;
 }
 
-type KunciFieldFaq =
-  | "topik"
-  | "urutan"
-  | "pertanyaan"
-  | "slug"
-  | "jawaban"
-  | "sumber";
+type KunciFieldFaq = "topik" | "urutan" | "pertanyaan" | "slug" | "jawaban" | "sumber";
 
 function buatSlugAman(teks: string): string {
   return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
@@ -120,9 +98,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
   const [form, setForm] = useState<StateFormFaq>(() => buatFormKosongFaq(1));
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldFaq, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldFaq, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -181,10 +157,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
     [faqTersaring, halaman]
   );
 
-  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldFaq>(
-    setErrorField,
-    setErrorForm
-  );
+  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldFaq>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
     if (!bolehUbah) {
@@ -240,9 +213,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
     const validasiKlien = skemaFaqAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldFaq>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldFaq>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -297,21 +268,14 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
       }
 
       setDaftarFaq((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
-        hasil.data.sudahTerbit
-          ? "FAQ berhasil diterbitkan."
-          : "FAQ diubah menjadi draf."
+        hasil.data.sudahTerbit ? "FAQ berhasil diterbitkan." : "FAQ diubah menjadi draf."
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -334,20 +298,14 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
       const sisa = daftarFaq.filter((baris) => baris.id !== hasil.data.id);
       setDaftarFaq(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
       tampilkanToast("FAQ berhasil dihapus.");
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -359,18 +317,14 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus FAQ dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus FAQ dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
-        <form
-          noValidate
-          onSubmit={tanganiSimpanForm}
-          className={styles["kartu-form"]}
-        >
+        <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
           <div className={styles["kepala-form"]}>
             <h2 className={styles["judul-form"]}>
               {modeForm === "edit" ? "Ubah Data FAQ" : "Tambah FAQ Baru"}
@@ -437,9 +391,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                   bersihkanErrorField("urutan");
                 }}
                 aria-invalid={Boolean(errorField.urutan)}
-                aria-describedby={
-                  errorField.urutan ? "faq-urutan-error" : undefined
-                }
+                aria-describedby={errorField.urutan ? "faq-urutan-error" : undefined}
                 placeholder="Contoh: 1"
                 className={styles["input-teks"]}
               />
@@ -460,23 +412,16 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                   setForm((sebelum) => ({
                     ...sebelum,
                     pertanyaan: pertanyaanBaru,
-                    slug: slugManual
-                      ? sebelum.slug
-                      : buatSlugAman(pertanyaanBaru),
+                    slug: slugManual ? sebelum.slug : buatSlugAman(pertanyaanBaru),
                   }));
                   bersihkanErrorField("pertanyaan");
                 }}
                 aria-invalid={Boolean(errorField.pertanyaan)}
-                aria-describedby={
-                  errorField.pertanyaan ? "faq-pertanyaan-error" : undefined
-                }
+                aria-describedby={errorField.pertanyaan ? "faq-pertanyaan-error" : undefined}
                 placeholder="Contoh: Bagaimana cara berlangganan MyRepublic?"
                 className={styles["input-teks"]}
               />
-              <PesanErrorField
-                id="faq-pertanyaan-error"
-                error={errorField.pertanyaan}
-              />
+              <PesanErrorField id="faq-pertanyaan-error" error={errorField.pertanyaan} />
             </div>
 
             <div className={styles["grup-field"]}>
@@ -521,9 +466,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                   bersihkanErrorField("sumber");
                 }}
                 aria-invalid={Boolean(errorField.sumber)}
-                aria-describedby={
-                  errorField.sumber ? "faq-sumber-error" : undefined
-                }
+                aria-describedby={errorField.sumber ? "faq-sumber-error" : undefined}
                 placeholder="Admin CMS"
                 className={styles["input-teks"]}
               />
@@ -546,16 +489,11 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                   bersihkanErrorField("jawaban");
                 }}
                 aria-invalid={Boolean(errorField.jawaban)}
-                aria-describedby={
-                  errorField.jawaban ? "faq-jawaban-error" : undefined
-                }
+                aria-describedby={errorField.jawaban ? "faq-jawaban-error" : undefined}
                 placeholder="Tuliskan jawaban lengkap untuk pertanyaan pelanggan"
                 className={styles["input-textarea"]}
               />
-              <PesanErrorField
-                id="faq-jawaban-error"
-                error={errorField.jawaban}
-              />
+              <PesanErrorField id="faq-jawaban-error" error={errorField.jawaban} />
             </div>
 
             <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -580,9 +518,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             </div>
           </div>
 
-          {errorForm ? (
-            <PesanErrorField id="faq-form-error" error={errorForm} />
-          ) : null}
+          {errorForm ? <PesanErrorField id="faq-form-error" error={errorForm} /> : null}
 
           <div className={styles["aksi-form"]}>
             <button
@@ -593,11 +529,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             >
               Batal
             </button>
-            <button
-              type="submit"
-              disabled={sedangMenyimpan}
-              className={styles["tombol-simpan"]}
-            >
+            <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
               <Save size={16} aria-hidden="true" />
               <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan FAQ"}</span>
             </button>
@@ -612,22 +544,14 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah FAQ</span>
               </button>
             ) : null}
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter status terbit FAQ"
-            className={styles["baris-tab"]}
-          >
+          <div role="group" aria-label="Filter status terbit FAQ" className={styles["baris-tab"]}>
             {(
               [
                 { value: "", label: "Semua Status" },
@@ -695,10 +619,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                   <tbody>
                     {faqHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 6 : 5}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 6 : 5} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada FAQ yang cocok dengan filter pencarian.
                         </td>
                       </tr>
@@ -706,18 +627,12 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                       faqHalaman.map((item) => (
                         <tr key={item.id}>
                           <td className={styles["sel-angka"]}>
-                            <span className={styles["teks-primer"]}>
-                              {item.urutan}
-                            </span>
+                            <span className={styles["teks-primer"]}>{item.urutan}</span>
                           </td>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.pertanyaan}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.pertanyaan}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                             </div>
                           </td>
                           <td>
@@ -728,16 +643,12 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                             </span>
                           </td>
                           <td>
-                            <span className={styles["teks-sekunder"]}>
-                              {item.sumber}
-                            </span>
+                            <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                           </td>
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

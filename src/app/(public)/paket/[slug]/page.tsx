@@ -29,17 +29,12 @@ function pilihPaketTerkait(
   paketSaatIni: PaketPublik
 ): PaketPublik[] {
   const kandidat = semuaPaket.filter(
-    (item) =>
-      item.kategori === paketSaatIni.kategori && item.slug !== paketSaatIni.slug
+    (item) => item.kategori === paketSaatIni.kategori && item.slug !== paketSaatIni.slug
   );
 
   if (paketSaatIni.subTab) {
-    const samaSubTab = kandidat.filter(
-      (item) => item.subTab === paketSaatIni.subTab
-    );
-    const bedaSubTab = kandidat.filter(
-      (item) => item.subTab !== paketSaatIni.subTab
-    );
+    const samaSubTab = kandidat.filter((item) => item.subTab === paketSaatIni.subTab);
+    const bedaSubTab = kandidat.filter((item) => item.subTab !== paketSaatIni.subTab);
     return [...samaSubTab, ...bedaSubTab].slice(0, 3);
   }
 
@@ -100,9 +95,7 @@ export async function generateMetadata({
       };
     }
     const subTabSeed =
-      "sub_tab" in dariSeed && typeof dariSeed.sub_tab === "string"
-        ? dariSeed.sub_tab
-        : null;
+      "sub_tab" in dariSeed && typeof dariSeed.sub_tab === "string" ? dariSeed.sub_tab : null;
     const namaLengkap = formatNamaPaketLengkap({
       nama: dariSeed.nama,
       kategori: dariSeed.kategori as KategoriPaket,
@@ -116,20 +109,10 @@ export async function generateMetadata({
   }
 }
 
-async function KontenDetailPaket({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const [
-    paket,
-    kontakSales,
-    semuaPaket,
-    daftarAddonPerangkat,
-    daftarAddonOtt,
-  ] = await Promise.all([
+  const [paket, kontakSales, semuaPaket, daftarAddonPerangkat, daftarAddonOtt] = await Promise.all([
     ambilPaketBySlug(slug),
     ambilKontakSalesAktif(),
     ambilPaketTerbit(),
@@ -149,9 +132,7 @@ async function KontenDetailPaket({
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
   const teksIdealPerangkat =
     paket.idealPerangkat ??
-    (paket.maksPerangkat !== null
-      ? `Hingga ${paket.maksPerangkat} perangkat`
-      : "Sesuai kebutuhan");
+    (paket.maksPerangkat !== null ? `Hingga ${paket.maksPerangkat} perangkat` : "Sesuai kebutuhan");
   const paketTerkait = pilihPaketTerkait(semuaPaket, paket);
 
   return (
@@ -179,21 +160,15 @@ async function KontenDetailPaket({
           <div className={styles["baris-badge"]}>
             <span
               className={
-                isBusiness
-                  ? styles["badge-segmen-business"]
-                  : styles["badge-segmen-residensial"]
+                isBusiness ? styles["badge-segmen-business"] : styles["badge-segmen-residensial"]
               }
             >
               {isBusiness ? "Business" : "Residensial"}
             </span>
             <span className={styles["badge-kategori"]}>{labelKategori}</span>
-            {paket.subTab ? (
-              <span className={styles["badge-kategori"]}>{paket.subTab}</span>
-            ) : null}
+            {paket.subTab ? <span className={styles["badge-kategori"]}>{paket.subTab}</span> : null}
             {paket.labelUnggulan ? (
-              <span className={styles["badge-unggulan"]}>
-                {paket.labelUnggulan}
-              </span>
+              <span className={styles["badge-unggulan"]}>{paket.labelUnggulan}</span>
             ) : null}
           </div>
 
@@ -203,8 +178,7 @@ async function KontenDetailPaket({
             <span className={styles["nilai-kecepatan"]}>{kecepatanTeks}</span>
             {paket.kecepatanBoosterMbps ? (
               <span className={styles["pill-booster"]}>
-                Booster {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps}{" "}
-                Mbps
+                Booster {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps
               </span>
             ) : null}
           </div>
@@ -214,10 +188,7 @@ async function KontenDetailPaket({
       <div className={styles["wadah-konten"]}>
         <div className={styles["grid-utama"]}>
           <div className={styles["kolom-informasi"]}>
-            <section
-              aria-labelledby="judul-spesifikasi"
-              className={styles["kartu-info"]}
-            >
+            <section aria-labelledby="judul-spesifikasi" className={styles["kartu-info"]}>
               <h2 id="judul-spesifikasi" className={styles["judul-blok"]}>
                 Ringkasan Spesifikasi
               </h2>
@@ -232,12 +203,8 @@ async function KontenDetailPaket({
                   </span>
                 </div>
                 <div className={styles["item-spesifikasi"]}>
-                  <span className={styles["label-spesifikasi"]}>
-                    Ideal Perangkat
-                  </span>
-                  <span className={styles["nilai-spesifikasi"]}>
-                    {teksIdealPerangkat}
-                  </span>
+                  <span className={styles["label-spesifikasi"]}>Ideal Perangkat</span>
+                  <span className={styles["nilai-spesifikasi"]}>{teksIdealPerangkat}</span>
                 </div>
                 <div className={styles["item-spesifikasi"]}>
                   <span className={styles["label-spesifikasi"]}>Segmen</span>
@@ -248,18 +215,13 @@ async function KontenDetailPaket({
                 <div className={styles["item-spesifikasi"]}>
                   <span className={styles["label-spesifikasi"]}>Kategori</span>
                   <span className={styles["nilai-spesifikasi"]}>
-                    {paket.subTab
-                      ? `${labelKategori} · ${paket.subTab}`
-                      : labelKategori}
+                    {paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori}
                   </span>
                 </div>
               </div>
             </section>
 
-            <section
-              aria-labelledby="judul-addon-gratis"
-              className={styles["kartu-info"]}
-            >
+            <section aria-labelledby="judul-addon-gratis" className={styles["kartu-info"]}>
               <h2 id="judul-addon-gratis" className={styles["judul-blok"]}>
                 Add-on Gratis Termasuk Paket
               </h2>
@@ -268,36 +230,26 @@ async function KontenDetailPaket({
                   {paket.addonGratis.map((slugAddon) => (
                     <span key={slugAddon} className={styles["badge-addon-gratis"]}>
                       <Gift size={14} aria-hidden="true" />
-                      <span>
-                        {formatNamaAddonDariSlug(slugAddon, petaNamaAddon)}
-                      </span>
+                      <span>{formatNamaAddonDariSlug(slugAddon, petaNamaAddon)}</span>
                     </span>
                   ))}
                 </div>
               ) : (
                 <p className={styles["teks-muted"]}>
-                  Tidak ada add-on tambahan otomatis pada paket ini. Anda dapat
-                  menambahkan perangkat atau layanan streaming OTT melalui
-                  Estimator Tagihan.
+                  Tidak ada add-on tambahan otomatis pada paket ini. Anda dapat menambahkan
+                  perangkat atau layanan streaming OTT melalui Estimator Tagihan.
                 </p>
               )}
             </section>
 
-            <section
-              aria-labelledby="judul-benefit-paket"
-              className={styles["kartu-info"]}
-            >
+            <section aria-labelledby="judul-benefit-paket" className={styles["kartu-info"]}>
               <h2 id="judul-benefit-paket" className={styles["judul-blok"]}>
                 Benefit & Keunggulan Paket
               </h2>
               <ul className={styles["daftar-benefit"]}>
                 {paket.benefit.map((item) => (
                   <li key={item} className={styles["item-benefit"]}>
-                    <Check
-                      size={18}
-                      aria-hidden="true"
-                      className={styles["ikon-centang"]}
-                    />
+                    <Check size={18} aria-hidden="true" className={styles["ikon-centang"]} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -312,9 +264,7 @@ async function KontenDetailPaket({
                 <h2 id="judul-catatan-publik" className={styles["judul-blok"]}>
                   Catatan Penting
                 </h2>
-                <p className={styles["teks-catatan-publik"]}>
-                  {paket.catatanPublik}
-                </p>
+                <p className={styles["teks-catatan-publik"]}>{paket.catatanPublik}</p>
               </section>
             ) : null}
           </div>
@@ -325,18 +275,12 @@ async function KontenDetailPaket({
         </div>
 
         {paketTerkait.length > 0 ? (
-          <section
-            aria-labelledby="judul-paket-terkait"
-            className={styles["section-terkait"]}
-          >
+          <section aria-labelledby="judul-paket-terkait" className={styles["section-terkait"]}>
             <div className={styles["kepala-terkait"]}>
               <h2 id="judul-paket-terkait" className={styles["judul-terkait"]}>
                 Paket {labelKategori} Lainnya
               </h2>
-              <Link
-                href={`/paket?kategori=${paket.kategori}`}
-                className={styles["tautan-semua"]}
-              >
+              <Link href={`/paket?kategori=${paket.kategori}`} className={styles["tautan-semua"]}>
                 <span>Lihat Semua {labelKategori}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -359,11 +303,7 @@ async function KontenDetailPaket({
   );
 }
 
-export default function DetailPaketPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function DetailPaketPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <Suspense
       fallback={

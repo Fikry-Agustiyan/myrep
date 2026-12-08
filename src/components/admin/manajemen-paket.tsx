@@ -27,11 +27,7 @@ import {
   type PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
 import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   DAFTAR_KATEGORI_PAKET_ADMIN,
   parseDaftarBaris,
@@ -131,8 +127,7 @@ function buatFormDariBaris(item: BarisPaketAdmin): StateFormPaket {
     kecepatanMbps: String(item.kecepatanMbps),
     kecepatanBoosterMbps:
       item.kecepatanBoosterMbps !== null ? String(item.kecepatanBoosterMbps) : "",
-    hargaBulananIdr:
-      item.hargaBulananIdr !== null ? String(item.hargaBulananIdr) : "",
+    hargaBulananIdr: item.hargaBulananIdr !== null ? String(item.hargaBulananIdr) : "",
     hargaCoretIdr: item.hargaCoretIdr !== null ? String(item.hargaCoretIdr) : "",
     hargaTermasukPpn: item.hargaTermasukPpn,
     idealPerangkat: item.idealPerangkat ?? "",
@@ -184,16 +179,11 @@ function parseAngkaPreviewOpsional(nilai: string): number | null {
   return Number.isFinite(angka) && angka > 0 ? Math.round(angka) : null;
 }
 
-export function ManajemenPaket({
-  daftarPaketAwal,
-  nomorWaSales,
-  peran,
-}: PropsManajemenPaket) {
+export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsManajemenPaket) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
-  const [daftarPaket, setDaftarPaket] =
-    useState<BarisPaketAdmin[]>(daftarPaketAwal);
+  const [daftarPaket, setDaftarPaket] = useState<BarisPaketAdmin[]>(daftarPaketAwal);
   const [kataKunci, setKataKunci] = useState("");
   const [filterKategori, setFilterKategori] = useState("");
   const [halaman, setHalaman] = useState(1);
@@ -201,9 +191,7 @@ export function ManajemenPaket({
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
   const [form, setForm] = useState<StateFormPaket>(() => buatFormKosongPaket());
   const [slugManual, setSlugManual] = useState(false);
-  const [errorField, setErrorField] = useState<
-    Partial<Record<KunciFieldPaket, ResponsError>>
-  >({});
+  const [errorField, setErrorField] = useState<Partial<Record<KunciFieldPaket, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
@@ -261,10 +249,7 @@ export function ManajemenPaket({
     sumberSekunder: form.sumberSekunder,
   };
 
-  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPaket>(
-    setErrorField,
-    setErrorForm
-  );
+  const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPaket>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
     if (!bolehUbah) {
@@ -328,9 +313,7 @@ export function ManajemenPaket({
 
     const validasiKlien = skemaPaketAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorField(
-        petakanErrorSkemaAdmin<KunciFieldPaket>(validasiKlien.error.issues)
-      );
+      setErrorField(petakanErrorSkemaAdmin<KunciFieldPaket>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -385,9 +368,7 @@ export function ManajemenPaket({
       }
 
       setDaftarPaket((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -419,10 +400,7 @@ export function ManajemenPaket({
       const sisa = daftarPaket.filter((baris) => baris.id !== hasil.data.id);
       setDaftarPaket(sisa);
       setTargetHapus(null);
-      const totalHalamanBaru = Math.max(
-        1,
-        Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-      );
+      const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
       if (halaman > totalHalamanBaru) {
         setHalaman(totalHalamanBaru);
       }
@@ -441,19 +419,15 @@ export function ManajemenPaket({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus data dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus data dinonaktifkan.
           </span>
         </div>
       ) : null}
 
       {modeForm ? (
         <div className={styles["layout-form-preview"]}>
-          <form
-            noValidate
-            onSubmit={tanganiSimpanForm}
-            className={styles["kartu-form"]}
-          >
+          <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
               <h2 className={styles["judul-form"]}>
                 {modeForm === "edit" ? "Ubah Data Paket" : "Tambah Paket Baru"}
@@ -551,9 +525,7 @@ export function ManajemenPaket({
                     bersihkanErrorField("kategori");
                   }}
                   aria-invalid={Boolean(errorField.kategori)}
-                  aria-describedby={
-                    errorField.kategori ? "paket-kategori-error" : undefined
-                  }
+                  aria-describedby={errorField.kategori ? "paket-kategori-error" : undefined}
                   className={styles["input-select"]}
                 >
                   {DAFTAR_KATEGORI_PAKET_ADMIN.map((kategori) => (
@@ -562,10 +534,7 @@ export function ManajemenPaket({
                     </option>
                   ))}
                 </select>
-                <PesanErrorField
-                  id="paket-kategori-error"
-                  error={errorField.kategori}
-                />
+                <PesanErrorField id="paket-kategori-error" error={errorField.kategori} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -585,9 +554,7 @@ export function ManajemenPaket({
                     bersihkanErrorField("subTab");
                   }}
                   aria-invalid={Boolean(errorField.subTab)}
-                  aria-describedby={
-                    errorField.subTab ? "paket-subtab-error" : undefined
-                  }
+                  aria-describedby={errorField.subTab ? "paket-subtab-error" : undefined}
                   placeholder="Contoh: Star Movie, Planet Movie"
                   className={styles["input-teks"]}
                 />
@@ -613,16 +580,11 @@ export function ManajemenPaket({
                     bersihkanErrorField("kecepatanMbps");
                   }}
                   aria-invalid={Boolean(errorField.kecepatanMbps)}
-                  aria-describedby={
-                    errorField.kecepatanMbps ? "paket-kecepatan-error" : undefined
-                  }
+                  aria-describedby={errorField.kecepatanMbps ? "paket-kecepatan-error" : undefined}
                   placeholder="150"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-kecepatan-error"
-                  error={errorField.kecepatanMbps}
-                />
+                <PesanErrorField id="paket-kecepatan-error" error={errorField.kecepatanMbps} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -645,17 +607,12 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.kecepatanBoosterMbps)}
                   aria-describedby={
-                    errorField.kecepatanBoosterMbps
-                      ? "paket-booster-error"
-                      : undefined
+                    errorField.kecepatanBoosterMbps ? "paket-booster-error" : undefined
                   }
                   placeholder="Kosongkan jika tidak ada"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-booster-error"
-                  error={errorField.kecepatanBoosterMbps}
-                />
+                <PesanErrorField id="paket-booster-error" error={errorField.kecepatanBoosterMbps} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -677,16 +634,11 @@ export function ManajemenPaket({
                     bersihkanErrorField("hargaBulananIdr");
                   }}
                   aria-invalid={Boolean(errorField.hargaBulananIdr)}
-                  aria-describedby={
-                    errorField.hargaBulananIdr ? "paket-harga-error" : undefined
-                  }
+                  aria-describedby={errorField.hargaBulananIdr ? "paket-harga-error" : undefined}
                   placeholder="Kosongkan jika Hubungi Sales"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-harga-error"
-                  error={errorField.hargaBulananIdr}
-                />
+                <PesanErrorField id="paket-harga-error" error={errorField.hargaBulananIdr} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -709,24 +661,16 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.hargaCoretIdr)}
                   aria-describedby={
-                    errorField.hargaCoretIdr
-                      ? "paket-harga-coret-error"
-                      : undefined
+                    errorField.hargaCoretIdr ? "paket-harga-coret-error" : undefined
                   }
                   placeholder="Kosongkan jika tidak ada"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-harga-coret-error"
-                  error={errorField.hargaCoretIdr}
-                />
+                <PesanErrorField id="paket-harga-coret-error" error={errorField.hargaCoretIdr} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="paket-ideal-perangkat"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="paket-ideal-perangkat" className={styles["label-field"]}>
                   Ideal Perangkat (Opsional)
                 </label>
                 <input
@@ -743,9 +687,7 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.idealPerangkat)}
                   aria-describedby={
-                    errorField.idealPerangkat
-                      ? "paket-ideal-perangkat-error"
-                      : undefined
+                    errorField.idealPerangkat ? "paket-ideal-perangkat-error" : undefined
                   }
                   placeholder="Contoh: 1-8 device"
                   className={styles["input-teks"]}
@@ -757,10 +699,7 @@ export function ManajemenPaket({
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="paket-maks-perangkat"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="paket-maks-perangkat" className={styles["label-field"]}>
                   Maksimal Perangkat (Opsional)
                 </label>
                 <input
@@ -779,24 +718,16 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.maksPerangkat)}
                   aria-describedby={
-                    errorField.maksPerangkat
-                      ? "paket-maks-perangkat-error"
-                      : undefined
+                    errorField.maksPerangkat ? "paket-maks-perangkat-error" : undefined
                   }
                   placeholder="8"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-maks-perangkat-error"
-                  error={errorField.maksPerangkat}
-                />
+                <PesanErrorField id="paket-maks-perangkat-error" error={errorField.maksPerangkat} />
               </div>
 
               <div className={styles["grup-field"]}>
-                <label
-                  htmlFor="paket-label-unggulan"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="paket-label-unggulan" className={styles["label-field"]}>
                   Label Unggulan (Opsional)
                 </label>
                 <input
@@ -813,17 +744,12 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.labelUnggulan)}
                   aria-describedby={
-                    errorField.labelUnggulan
-                      ? "paket-label-unggulan-error"
-                      : undefined
+                    errorField.labelUnggulan ? "paket-label-unggulan-error" : undefined
                   }
                   placeholder="Contoh: Paling Populer"
                   className={styles["input-teks"]}
                 />
-                <PesanErrorField
-                  id="paket-label-unggulan-error"
-                  error={errorField.labelUnggulan}
-                />
+                <PesanErrorField id="paket-label-unggulan-error" error={errorField.labelUnggulan} />
               </div>
 
               <div className={styles["grup-field"]}>
@@ -843,9 +769,7 @@ export function ManajemenPaket({
                     bersihkanErrorField("sumber");
                   }}
                   aria-invalid={Boolean(errorField.sumber)}
-                  aria-describedby={
-                    errorField.sumber ? "paket-sumber-error" : undefined
-                  }
+                  aria-describedby={errorField.sumber ? "paket-sumber-error" : undefined}
                   placeholder="Admin CMS"
                   className={styles["input-teks"]}
                 />
@@ -868,23 +792,15 @@ export function ManajemenPaket({
                     bersihkanErrorField("benefit");
                   }}
                   aria-invalid={Boolean(errorField.benefit)}
-                  aria-describedby={
-                    errorField.benefit ? "paket-benefit-error" : undefined
-                  }
+                  aria-describedby={errorField.benefit ? "paket-benefit-error" : undefined}
                   placeholder="Internet UNLIMITED Tanpa FUP&#10;Include ONT/Modem"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="paket-benefit-error"
-                  error={errorField.benefit}
-                />
+                <PesanErrorField id="paket-benefit-error" error={errorField.benefit} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <label
-                  htmlFor="paket-addon-gratis"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="paket-addon-gratis" className={styles["label-field"]}>
                   Slug Add-on Gratis (1 slug per baris, opsional)
                 </label>
                 <textarea
@@ -899,25 +815,15 @@ export function ManajemenPaket({
                     bersihkanErrorField("addonGratis");
                   }}
                   aria-invalid={Boolean(errorField.addonGratis)}
-                  aria-describedby={
-                    errorField.addonGratis
-                      ? "paket-addon-gratis-error"
-                      : undefined
-                  }
+                  aria-describedby={errorField.addonGratis ? "paket-addon-gratis-error" : undefined}
                   placeholder="vidio-platinum&#10;genflix"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="paket-addon-gratis-error"
-                  error={errorField.addonGratis}
-                />
+                <PesanErrorField id="paket-addon-gratis-error" error={errorField.addonGratis} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                <label
-                  htmlFor="paket-catatan-publik"
-                  className={styles["label-field"]}
-                >
+                <label htmlFor="paket-catatan-publik" className={styles["label-field"]}>
                   Catatan Publik (Tampil di kartu publik, opsional)
                 </label>
                 <textarea
@@ -933,17 +839,12 @@ export function ManajemenPaket({
                   }}
                   aria-invalid={Boolean(errorField.catatanPublik)}
                   aria-describedby={
-                    errorField.catatanPublik
-                      ? "paket-catatan-publik-error"
-                      : undefined
+                    errorField.catatanPublik ? "paket-catatan-publik-error" : undefined
                   }
                   placeholder="Contoh: Hanya tersedia di area tertentu."
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="paket-catatan-publik-error"
-                  error={errorField.catatanPublik}
-                />
+                <PesanErrorField id="paket-catatan-publik-error" error={errorField.catatanPublik} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -962,16 +863,11 @@ export function ManajemenPaket({
                     bersihkanErrorField("catatan");
                   }}
                   aria-invalid={Boolean(errorField.catatan)}
-                  aria-describedby={
-                    errorField.catatan ? "paket-catatan-error" : undefined
-                  }
+                  aria-describedby={errorField.catatan ? "paket-catatan-error" : undefined}
                   placeholder="Catatan verifikasi harga atau promo internal"
                   className={styles["input-textarea"]}
                 />
-                <PesanErrorField
-                  id="paket-catatan-error"
-                  error={errorField.catatan}
-                />
+                <PesanErrorField id="paket-catatan-error" error={errorField.catatan} />
               </div>
 
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -1028,9 +924,7 @@ export function ManajemenPaket({
               </div>
             </div>
 
-            {errorForm ? (
-              <PesanErrorField id="paket-form-error" error={errorForm} />
-            ) : null}
+            {errorForm ? <PesanErrorField id="paket-form-error" error={errorForm} /> : null}
 
             <div className={styles["aksi-form"]}>
               <button
@@ -1041,21 +935,14 @@ export function ManajemenPaket({
               >
                 Batal
               </button>
-              <button
-                type="submit"
-                disabled={sedangMenyimpan}
-                className={styles["tombol-simpan"]}
-              >
+              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Paket"}</span>
               </button>
             </div>
           </form>
 
-          <aside
-            aria-label="Pratinjau langsung kartu paket"
-            className={styles["kolom-preview"]}
-          >
+          <aside aria-label="Pratinjau langsung kartu paket" className={styles["kolom-preview"]}>
             <div className={styles["kartu-wadah-preview"]}>
               <div className={styles["kepala-preview"]}>
                 <h2 className={styles["judul-preview"]}>Live Preview Kartu Paket</h2>
@@ -1080,11 +967,7 @@ export function ManajemenPaket({
             </p>
 
             {bolehUbah ? (
-              <button
-                type="button"
-                onClick={bukaFormTambah}
-                className={styles["tombol-tambah"]}
-              >
+              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Paket</span>
               </button>
@@ -1134,10 +1017,7 @@ export function ManajemenPaket({
                   <tbody>
                     {paketHalaman.length === 0 ? (
                       <tr>
-                        <td
-                          colSpan={bolehUbah ? 6 : 5}
-                          className={styles["keadaan-kosong-tabel"]}
-                        >
+                        <td colSpan={bolehUbah ? 6 : 5} className={styles["keadaan-kosong-tabel"]}>
                           Tidak ada paket yang cocok dengan filter pencarian.
                         </td>
                       </tr>
@@ -1146,12 +1026,8 @@ export function ManajemenPaket({
                         <tr key={item.id}>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>
-                                {item.nama}
-                              </span>
-                              <span className={styles["teks-sekunder"]}>
-                                {item.slug}
-                              </span>
+                              <span className={styles["teks-primer"]}>{item.nama}</span>
+                              <span className={styles["teks-sekunder"]}>{item.slug}</span>
                               {item.sumberSekunder ? (
                                 <span
                                   className={`${styles["lencana-status"]} ${styles["status-sekunder"]}`}
@@ -1167,9 +1043,7 @@ export function ManajemenPaket({
                                 {LABEL_KATEGORI_PAKET[item.kategori]}
                               </span>
                               {item.subTab ? (
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.subTab}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.subTab}</span>
                               ) : null}
                             </div>
                           </td>
@@ -1204,9 +1078,7 @@ export function ManajemenPaket({
                           <td>
                             <span
                               className={`${styles["lencana-status"]} ${
-                                item.sudahTerbit
-                                  ? styles["status-terbit"]
-                                  : styles["status-draf"]
+                                item.sudahTerbit ? styles["status-terbit"] : styles["status-draf"]
                               }`}
                             >
                               {item.sudahTerbit ? "Terbit" : "Draf"}

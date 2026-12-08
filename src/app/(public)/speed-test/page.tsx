@@ -69,8 +69,8 @@ export default function SpeedTestPage() {
               Layanan Uji Kecepatan Eksternal
             </h2>
             <p className={styles["subjudul-section"]}>
-              Gunakan salah satu platform pengukuran independen berikut di tab baru
-              setelah menyiapkan perangkat Anda.
+              Gunakan salah satu platform pengukuran independen berikut di tab baru setelah
+              menyiapkan perangkat Anda.
             </p>
           </div>
 
@@ -81,8 +81,8 @@ export default function SpeedTestPage() {
                 <h3 className={styles["judul-kartu"]}>Speedtest by Ookla</h3>
               </div>
               <p className={styles["teks-kartu"]}>
-                Mengukur kecepatan unduh (download), kecepatan unggah (upload), serta
-                latensi (ping) terhadap server pengujian terdekat secara menyeluruh.
+                Mengukur kecepatan unduh (download), kecepatan unggah (upload), serta latensi (ping)
+                terhadap server pengujian terdekat secara menyeluruh.
               </p>
               <div className={styles["blok-aksi"]}>
                 <a
@@ -103,9 +103,8 @@ export default function SpeedTestPage() {
                 <h3 className={styles["judul-kartu"]}>Fast.com</h3>
               </div>
               <p className={styles["teks-kartu"]}>
-                Mengukur performa kecepatan unduh koneksi internet langsung dari
-                peramban secara ringkas untuk melihat respons koneksi terhadap layanan
-                streaming.
+                Mengukur performa kecepatan unduh koneksi internet langsung dari peramban secara
+                ringkas untuk melihat respons koneksi terhadap layanan streaming.
               </p>
               <div className={styles["blok-aksi"]}>
                 <a
@@ -128,17 +127,15 @@ export default function SpeedTestPage() {
               4 Langkah Persiapan Pengukuran Akurat
             </h2>
             <p className={styles["subjudul-section"]}>
-              Kondisi perangkat, jenis antarmuka jaringan, dan beban trafik aktif
-              sangat memengaruhi hasil pengujian kecepatan.
+              Kondisi perangkat, jenis antarmuka jaringan, dan beban trafik aktif sangat memengaruhi
+              hasil pengujian kecepatan.
             </p>
           </div>
 
           <ol className={styles["grid-langkah"]}>
             {LANGKAH_PERSIAPAN.map((langkah) => (
               <li key={langkah.nomor} className={styles["kartu-langkah"]}>
-                <span className={styles["nomor-langkah"]}>
-                  Langkah {langkah.nomor}
-                </span>
+                <span className={styles["nomor-langkah"]}>Langkah {langkah.nomor}</span>
                 <h3 className={styles["judul-langkah"]}>{langkah.judul}</h3>
                 <p className={styles["teks-langkah"]}>{langkah.deskripsi}</p>
               </li>
@@ -152,8 +149,8 @@ export default function SpeedTestPage() {
               Parameter yang Diukur Saat Uji Kecepatan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pahami tiga metrik utama yang ditampilkan oleh layanan uji kecepatan
-              untuk mengevaluasi kualitas koneksi fiber Anda.
+              Pahami tiga metrik utama yang ditampilkan oleh layanan uji kecepatan untuk
+              mengevaluasi kualitas koneksi fiber Anda.
             </p>
           </div>
 
@@ -162,8 +159,8 @@ export default function SpeedTestPage() {
               <Router size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-kartu"]}>Kecepatan Unduh (Download)</h3>
               <p className={styles["teks-kartu"]}>
-                Menunjukkan laju penerimaan data dari server internet ke perangkat
-                Anda saat membuka halaman web, mengunduh berkas, atau menonton video.
+                Menunjukkan laju penerimaan data dari server internet ke perangkat Anda saat membuka
+                halaman web, mengunduh berkas, atau menonton video.
               </p>
             </article>
 
@@ -171,8 +168,8 @@ export default function SpeedTestPage() {
               <Router size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-kartu"]}>Kecepatan Unggah (Upload)</h3>
               <p className={styles["teks-kartu"]}>
-                Menunjukkan laju pengiriman data dari perangkat Anda ke internet saat
-                panggilan video, siaran langsung, atau pencadangan berkas cloud.
+                Menunjukkan laju pengiriman data dari perangkat Anda ke internet saat panggilan
+                video, siaran langsung, atau pencadangan berkas cloud.
               </p>
             </article>
 
@@ -180,9 +177,8 @@ export default function SpeedTestPage() {
               <Gauge size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-kartu"]}>Latensi (Ping)</h3>
               <p className={styles["teks-kartu"]}>
-                Menunjukkan waktu respons paket data pulang-pergi antara perangkat dan
-                server pengujian yang berpengaruh pada kelancaran gim daring dan
-                konferensi video.
+                Menunjukkan waktu respons paket data pulang-pergi antara perangkat dan server
+                pengujian yang berpengaruh pada kelancaran gim daring dan konferensi video.
               </p>
             </article>
           </div>
@@ -194,9 +190,9 @@ export default function SpeedTestPage() {
               Hasil Pengujian Tidak Sesuai atau Koneksi Bermasalah?
             </h2>
             <p className={styles["teks-cta"]}>
-              Bila kecepatan turun drastis atau koneksi terputus meski sudah diuji
-              langsung dengan kabel LAN, laporkan kendala Anda melalui layanan
-              pengaduan 24/7 atau buka Pusat Bantuan.
+              Bila kecepatan turun drastis atau koneksi terputus meski sudah diuji langsung dengan
+              kabel LAN, laporkan kendala Anda melalui layanan pengaduan 24/7 atau buka Pusat
+              Bantuan.
             </p>
           </div>
 

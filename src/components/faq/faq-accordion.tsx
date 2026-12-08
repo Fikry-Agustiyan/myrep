@@ -11,10 +11,7 @@ export interface PropsFaqAccordion {
   tampilkanTautanSemua?: boolean;
 }
 
-export function FaqAccordion({
-  daftarFaq,
-  tampilkanTautanSemua = true,
-}: PropsFaqAccordion) {
+export function FaqAccordion({ daftarFaq, tampilkanTautanSemua = true }: PropsFaqAccordion) {
   const [indeksTerbuka, setIndeksTerbuka] = useState<number | null>(null);
 
   return (
@@ -43,9 +40,7 @@ export function FaqAccordion({
                   aria-expanded={terbuka}
                   aria-controls={idJawaban}
                   onClick={() =>
-                    setIndeksTerbuka((sebelum) =>
-                      sebelum === indeks ? null : indeks
-                    )
+                    setIndeksTerbuka((sebelum) => (sebelum === indeks ? null : indeks))
                   }
                   className={styles["tombol-pertanyaan"]}
                 >
@@ -58,11 +53,7 @@ export function FaqAccordion({
                     }`}
                   />
                 </button>
-                <div
-                  id={idJawaban}
-                  hidden={!terbuka}
-                  className={styles["panel-jawaban"]}
-                >
+                <div id={idJawaban} hidden={!terbuka} className={styles["panel-jawaban"]}>
                   {item.jawaban}
                 </div>
               </div>

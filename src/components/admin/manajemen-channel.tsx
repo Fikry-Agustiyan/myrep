@@ -2,16 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Pencil,
-  Plus,
-  Save,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from "lucide-react";
 import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
@@ -37,11 +28,7 @@ import {
   type MasukanChannelTvAdmin,
 } from "@/lib/admin/aksi-channel";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   petakanErrorSkemaAdmin,
   skemaChannelOttAdmin,
@@ -142,10 +129,7 @@ function parseAngkaWajib(nilai: string): number {
 
 function ambilUrlGambarAman(gambarUrl: string | null): string | null {
   const bersih = gambarUrl?.trim() ?? "";
-  if (
-    bersih.length > 0 &&
-    (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))
-  ) {
+  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
     return bersih;
   }
   return null;
@@ -170,12 +154,8 @@ export function ManajemenChannel({
   const [halaman, setHalaman] = useState(1);
 
   const [modeForm, setModeForm] = useState<"tambah" | "edit" | null>(null);
-  const [formTv, setFormTv] = useState<StateFormChannelTv>(() =>
-    buatFormKosongTv()
-  );
-  const [formOtt, setFormOtt] = useState<StateFormChannelOtt>(() =>
-    buatFormKosongOtt()
-  );
+  const [formTv, setFormTv] = useState<StateFormChannelTv>(() => buatFormKosongTv());
+  const [formOtt, setFormOtt] = useState<StateFormChannelOtt>(() => buatFormKosongOtt());
   const [slugManualOtt, setSlugManualOtt] = useState(false);
 
   const [errorFieldTv, setErrorFieldTv] = useState<
@@ -207,10 +187,7 @@ export function ManajemenChannel({
       if (!kueri) {
         return true;
       }
-      return (
-        item.nama.toLowerCase().includes(kueri) ||
-        String(item.nomor).includes(kueri)
-      );
+      return item.nama.toLowerCase().includes(kueri) || String(item.nomor).includes(kueri);
     });
   }, [daftarChannelTv, kataKunci, filterStatus]);
 
@@ -226,10 +203,7 @@ export function ManajemenChannel({
       if (!kueri) {
         return true;
       }
-      return [item.nama, item.slug, item.tipe]
-        .join(" ")
-        .toLowerCase()
-        .includes(kueri);
+      return [item.nama, item.slug, item.tipe].join(" ").toLowerCase().includes(kueri);
     });
   }, [daftarChannelOtt, kataKunci, filterStatus]);
 
@@ -337,9 +311,7 @@ export function ManajemenChannel({
 
     const validasiKlien = skemaChannelTvAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorFieldTv(
-        petakanErrorSkemaAdmin<KunciFieldChannelTv>(validasiKlien.error.issues)
-      );
+      setErrorFieldTv(petakanErrorSkemaAdmin<KunciFieldChannelTv>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -399,9 +371,7 @@ export function ManajemenChannel({
 
     const validasiKlien = skemaChannelOttAdmin.safeParse(payload);
     if (!validasiKlien.success) {
-      setErrorFieldOtt(
-        petakanErrorSkemaAdmin<KunciFieldChannelOtt>(validasiKlien.error.issues)
-      );
+      setErrorFieldOtt(petakanErrorSkemaAdmin<KunciFieldChannelOtt>(validasiKlien.error.issues));
       setErrorForm(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -456,9 +426,7 @@ export function ManajemenChannel({
       }
 
       setDaftarChannelTv((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -467,10 +435,7 @@ export function ManajemenChannel({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -491,9 +456,7 @@ export function ManajemenChannel({
       }
 
       setDaftarChannelOtt((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       tampilkanToast(
         hasil.data.sudahTerbit
@@ -502,10 +465,7 @@ export function ManajemenChannel({
       );
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangToggleId(null);
     }
@@ -526,15 +486,10 @@ export function ManajemenChannel({
           return;
         }
 
-        const sisa = daftarChannelTv.filter(
-          (baris) => baris.id !== hasil.data.id
-        );
+        const sisa = daftarChannelTv.filter((baris) => baris.id !== hasil.data.id);
         setDaftarChannelTv(sisa);
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
@@ -546,15 +501,10 @@ export function ManajemenChannel({
           return;
         }
 
-        const sisa = daftarChannelOtt.filter(
-          (baris) => baris.id !== hasil.data.id
-        );
+        const sisa = daftarChannelOtt.filter((baris) => baris.id !== hasil.data.id);
         setDaftarChannelOtt(sisa);
         setTargetHapus(null);
-        const totalHalamanBaru = Math.max(
-          1,
-          Math.ceil(sisa.length / BARIS_PER_HALAMAN)
-        );
+        const totalHalamanBaru = Math.max(1, Math.ceil(sisa.length / BARIS_PER_HALAMAN));
         if (halaman > totalHalamanBaru) {
           setHalaman(totalHalamanBaru);
         }
@@ -563,10 +513,7 @@ export function ManajemenChannel({
 
       router.refresh();
     } catch {
-      tampilkanToast(
-        buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan,
-        "error"
-      );
+      tampilkanToast(buatResponsError(KODE_ERROR.KESALAHAN_SERVER).pesan, "error");
     } finally {
       setSedangMenghapus(false);
     }
@@ -586,17 +533,13 @@ export function ManajemenChannel({
         <div role="note" className={styles["info-mode-baca"]}>
           <ShieldAlert size={18} aria-hidden="true" />
           <span>
-            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah,
-            penerbitan, dan hapus channel dinonaktifkan.
+            Anda masuk dengan peran Viewer (hanya baca). Tindakan tambah, ubah, penerbitan, dan
+            hapus channel dinonaktifkan.
           </span>
         </div>
       ) : null}
 
-      <div
-        role="tablist"
-        aria-label="Pilih kategori channel"
-        className={styles["baris-tab"]}
-      >
+      <div role="tablist" aria-label="Pilih kategori channel" className={styles["baris-tab"]}>
         <button
           type="button"
           role="tab"
@@ -635,16 +578,10 @@ export function ManajemenChannel({
         >
           {modeForm ? (
             <div className={styles["layout-form-preview"]}>
-              <form
-                noValidate
-                onSubmit={tanganiSimpanTv}
-                className={styles["kartu-form"]}
-              >
+              <form noValidate onSubmit={tanganiSimpanTv} className={styles["kartu-form"]}>
                 <div className={styles["kepala-form"]}>
                   <h2 className={styles["judul-form"]}>
-                    {modeForm === "edit"
-                      ? "Ubah Channel TV"
-                      : "Tambah Channel TV Baru"}
+                    {modeForm === "edit" ? "Ubah Channel TV" : "Tambah Channel TV Baru"}
                   </h2>
                   <button
                     type="button"
@@ -659,10 +596,7 @@ export function ManajemenChannel({
 
                 <div className={styles["grid-form-2-kolom"]}>
                   <div className={styles["grup-field"]}>
-                    <label
-                      htmlFor="channel-tv-nomor"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-tv-nomor" className={styles["label-field"]}>
                       Nomor Channel
                     </label>
                     <input
@@ -681,23 +615,15 @@ export function ManajemenChannel({
                         bersihkanErrorTv("nomor");
                       }}
                       aria-invalid={Boolean(errorFieldTv.nomor)}
-                      aria-describedby={
-                        errorFieldTv.nomor ? "channel-tv-nomor-error" : undefined
-                      }
+                      aria-describedby={errorFieldTv.nomor ? "channel-tv-nomor-error" : undefined}
                       placeholder="Contoh: 146"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-tv-nomor-error"
-                      error={errorFieldTv.nomor}
-                    />
+                    <PesanErrorField id="channel-tv-nomor-error" error={errorFieldTv.nomor} />
                   </div>
 
                   <div className={styles["grup-field"]}>
-                    <label
-                      htmlFor="channel-tv-nama"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-tv-nama" className={styles["label-field"]}>
                       Nama Channel TV
                     </label>
                     <input
@@ -713,23 +639,15 @@ export function ManajemenChannel({
                         bersihkanErrorTv("nama");
                       }}
                       aria-invalid={Boolean(errorFieldTv.nama)}
-                      aria-describedby={
-                        errorFieldTv.nama ? "channel-tv-nama-error" : undefined
-                      }
+                      aria-describedby={errorFieldTv.nama ? "channel-tv-nama-error" : undefined}
                       placeholder="Contoh: Indosiar"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-tv-nama-error"
-                      error={errorFieldTv.nama}
-                    />
+                    <PesanErrorField id="channel-tv-nama-error" error={errorFieldTv.nama} />
                   </div>
 
                   <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                    <label
-                      htmlFor="channel-tv-sumber"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-tv-sumber" className={styles["label-field"]}>
                       Sumber Data
                     </label>
                     <input
@@ -745,16 +663,11 @@ export function ManajemenChannel({
                         bersihkanErrorTv("sumber");
                       }}
                       aria-invalid={Boolean(errorFieldTv.sumber)}
-                      aria-describedby={
-                        errorFieldTv.sumber ? "channel-tv-sumber-error" : undefined
-                      }
+                      aria-describedby={errorFieldTv.sumber ? "channel-tv-sumber-error" : undefined}
                       placeholder="Admin CMS"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-tv-sumber-error"
-                      error={errorFieldTv.sumber}
-                    />
+                    <PesanErrorField id="channel-tv-sumber-error" error={errorFieldTv.sumber} />
                   </div>
 
                   <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -822,9 +735,7 @@ export function ManajemenChannel({
                     className={styles["tombol-simpan"]}
                   >
                     <Save size={16} aria-hidden="true" />
-                    <span>
-                      {sedangMenyimpan ? "Menyimpan..." : "Simpan Channel TV"}
-                    </span>
+                    <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Channel TV"}</span>
                   </button>
                 </div>
               </form>
@@ -835,9 +746,7 @@ export function ManajemenChannel({
               >
                 <div className={styles["kartu-wadah-preview"]}>
                   <div className={styles["kepala-preview"]}>
-                    <h2 className={styles["judul-preview"]}>
-                      Live Preview Channel TV
-                    </h2>
+                    <h2 className={styles["judul-preview"]}>Live Preview Channel TV</h2>
                     <span className={styles["badge-preview"]}>Langsung</span>
                   </div>
 
@@ -848,9 +757,7 @@ export function ManajemenChannel({
                     kategori="channel"
                     labelKategori="Channel TV"
                     nomorChannel={nomorPreviewTv}
-                    sublabel={
-                      nomorPreviewTv ? `Nomor Channel ${nomorPreviewTv}` : undefined
-                    }
+                    sublabel={nomorPreviewTv ? `Nomor Channel ${nomorPreviewTv}` : undefined}
                     rasio="kartu"
                   />
                 </div>
@@ -861,8 +768,7 @@ export function ManajemenChannel({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarChannelTv.length} channel TV terdaftar (
-                  {daftarChannelTv.filter((item) => item.sudahTerbit).length}{" "}
-                  terbit)
+                  {daftarChannelTv.filter((item) => item.sudahTerbit).length} terbit)
                 </p>
 
                 {bolehUbah ? (
@@ -931,30 +837,22 @@ export function ManajemenChannel({
                           channelTvHalaman.map((item) => (
                             <tr key={item.id}>
                               <td className={styles["sel-angka"]}>
-                                <span className={styles["teks-primer"]}>
-                                  {item.nomor}
-                                </span>
+                                <span className={styles["teks-primer"]}>{item.nomor}</span>
                               </td>
                               <td>
                                 <div className={styles["sel-utama"]}>
-                                  <span className={styles["teks-primer"]}>
-                                    {item.nama}
-                                  </span>
+                                  <span className={styles["teks-primer"]}>{item.nama}</span>
                                 </div>
                               </td>
                               <td>
                                 <span
                                   className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                                 >
-                                  {item.gambarUrl
-                                    ? "Logo Khusus"
-                                    : "Poster Otomatis"}
+                                  {item.gambarUrl ? "Logo Khusus" : "Poster Otomatis"}
                                 </span>
                               </td>
                               <td>
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.sumber}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                               </td>
                               <td>
                                 <span
@@ -1046,16 +944,10 @@ export function ManajemenChannel({
         >
           {modeForm ? (
             <div className={styles["layout-form-preview"]}>
-              <form
-                noValidate
-                onSubmit={tanganiSimpanOtt}
-                className={styles["kartu-form"]}
-              >
+              <form noValidate onSubmit={tanganiSimpanOtt} className={styles["kartu-form"]}>
                 <div className={styles["kepala-form"]}>
                   <h2 className={styles["judul-form"]}>
-                    {modeForm === "edit"
-                      ? "Ubah Platform OTT"
-                      : "Tambah Platform OTT Baru"}
+                    {modeForm === "edit" ? "Ubah Platform OTT" : "Tambah Platform OTT Baru"}
                   </h2>
                   <button
                     type="button"
@@ -1070,10 +962,7 @@ export function ManajemenChannel({
 
                 <div className={styles["grid-form-2-kolom"]}>
                   <div className={styles["grup-field"]}>
-                    <label
-                      htmlFor="channel-ott-nama"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-ott-nama" className={styles["label-field"]}>
                       Nama Platform OTT
                     </label>
                     <input
@@ -1086,30 +975,20 @@ export function ManajemenChannel({
                         setFormOtt((sebelum) => ({
                           ...sebelum,
                           nama: namaBaru,
-                          slug: slugManualOtt
-                            ? sebelum.slug
-                            : normalisasiSlugLokasi(namaBaru),
+                          slug: slugManualOtt ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
                         }));
                         bersihkanErrorOtt("nama");
                       }}
                       aria-invalid={Boolean(errorFieldOtt.nama)}
-                      aria-describedby={
-                        errorFieldOtt.nama ? "channel-ott-nama-error" : undefined
-                      }
+                      aria-describedby={errorFieldOtt.nama ? "channel-ott-nama-error" : undefined}
                       placeholder="Contoh: Vidio"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-ott-nama-error"
-                      error={errorFieldOtt.nama}
-                    />
+                    <PesanErrorField id="channel-ott-nama-error" error={errorFieldOtt.nama} />
                   </div>
 
                   <div className={styles["grup-field"]}>
-                    <label
-                      htmlFor="channel-ott-slug"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-ott-slug" className={styles["label-field"]}>
                       Slug Platform OTT
                     </label>
                     <input
@@ -1126,23 +1005,15 @@ export function ManajemenChannel({
                         bersihkanErrorOtt("slug");
                       }}
                       aria-invalid={Boolean(errorFieldOtt.slug)}
-                      aria-describedby={
-                        errorFieldOtt.slug ? "channel-ott-slug-error" : undefined
-                      }
+                      aria-describedby={errorFieldOtt.slug ? "channel-ott-slug-error" : undefined}
                       placeholder="vidio"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-ott-slug-error"
-                      error={errorFieldOtt.slug}
-                    />
+                    <PesanErrorField id="channel-ott-slug-error" error={errorFieldOtt.slug} />
                   </div>
 
                   <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
-                    <label
-                      htmlFor="channel-ott-sumber"
-                      className={styles["label-field"]}
-                    >
+                    <label htmlFor="channel-ott-sumber" className={styles["label-field"]}>
                       Sumber Data
                     </label>
                     <input
@@ -1164,10 +1035,7 @@ export function ManajemenChannel({
                       placeholder="Admin CMS"
                       className={styles["input-teks"]}
                     />
-                    <PesanErrorField
-                      id="channel-ott-sumber-error"
-                      error={errorFieldOtt.sumber}
-                    />
+                    <PesanErrorField id="channel-ott-sumber-error" error={errorFieldOtt.sumber} />
                   </div>
 
                   <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
@@ -1235,9 +1103,7 @@ export function ManajemenChannel({
                     className={styles["tombol-simpan"]}
                   >
                     <Save size={16} aria-hidden="true" />
-                    <span>
-                      {sedangMenyimpan ? "Menyimpan..." : "Simpan Platform OTT"}
-                    </span>
+                    <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Platform OTT"}</span>
                   </button>
                 </div>
               </form>
@@ -1248,9 +1114,7 @@ export function ManajemenChannel({
               >
                 <div className={styles["kartu-wadah-preview"]}>
                   <div className={styles["kepala-preview"]}>
-                    <h2 className={styles["judul-preview"]}>
-                      Live Preview Platform OTT
-                    </h2>
+                    <h2 className={styles["judul-preview"]}>Live Preview Platform OTT</h2>
                     <span className={styles["badge-preview"]}>Langsung</span>
                   </div>
 
@@ -1271,8 +1135,7 @@ export function ManajemenChannel({
               <div className={styles["baris-kepala-aksi"]}>
                 <p className={styles["ringkasan-baris"]}>
                   Total {daftarChannelOtt.length} platform OTT terdaftar (
-                  {daftarChannelOtt.filter((item) => item.sudahTerbit).length}{" "}
-                  terbit)
+                  {daftarChannelOtt.filter((item) => item.sudahTerbit).length} terbit)
                 </p>
 
                 {bolehUbah ? (
@@ -1342,12 +1205,8 @@ export function ManajemenChannel({
                             <tr key={item.id}>
                               <td>
                                 <div className={styles["sel-utama"]}>
-                                  <span className={styles["teks-primer"]}>
-                                    {item.nama}
-                                  </span>
-                                  <span className={styles["teks-sekunder"]}>
-                                    {item.slug}
-                                  </span>
+                                  <span className={styles["teks-primer"]}>{item.nama}</span>
+                                  <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                 </div>
                               </td>
                               <td>
@@ -1361,15 +1220,11 @@ export function ManajemenChannel({
                                 <span
                                   className={`${styles["lencana-status"]} ${styles["status-kategori"]}`}
                                 >
-                                  {item.gambarUrl
-                                    ? "Logo Khusus"
-                                    : "Poster Otomatis"}
+                                  {item.gambarUrl ? "Logo Khusus" : "Poster Otomatis"}
                                 </span>
                               </td>
                               <td>
-                                <span className={styles["teks-sekunder"]}>
-                                  {item.sumber}
-                                </span>
+                                <span className={styles["teks-sekunder"]}>{item.sumber}</span>
                               </td>
                               <td>
                                 <span
@@ -1457,11 +1312,7 @@ export function ManajemenChannel({
       {bolehUbah ? (
         <ModalKonfirmasiHapus
           terbuka={Boolean(targetHapus)}
-          judul={
-            targetHapus?.tipe === "ott"
-              ? "Hapus Platform OTT"
-              : "Hapus Channel TV"
-          }
+          judul={targetHapus?.tipe === "ott" ? "Hapus Platform OTT" : "Hapus Channel TV"}
           namaEntitas={targetHapus?.nama ?? ""}
           sedangMenghapus={sedangMenghapus}
           onBatal={() => setTargetHapus(null)}

@@ -15,11 +15,7 @@ import {
   type BarisPenggunaAdmin,
 } from "@/lib/admin/aksi-pengguna";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   petakanErrorSkemaAdmin,
   skemaTambahPenggunaAdmin,
@@ -75,8 +71,7 @@ export function ManajemenPengguna({
   mfaTerverifikasi,
 }: PropsManajemenPengguna) {
   const router = useRouter();
-  const [daftarPengguna, setDaftarPengguna] =
-    useState<BarisPenggunaAdmin[]>(daftarPenggunaAwal);
+  const [daftarPengguna, setDaftarPengguna] = useState<BarisPenggunaAdmin[]>(daftarPenggunaAwal);
   const [formTambah, setFormTambah] = useState<MasukanTambahPenggunaAdmin>({
     email: "",
     kataSandi: "",
@@ -85,17 +80,11 @@ export function ManajemenPengguna({
   const [errorFieldTambah, setErrorFieldTambah] = useState<
     Partial<Record<KunciFieldTambah, ResponsError>>
   >({});
-  const [errorFormTambah, setErrorFormTambah] = useState<ResponsError | null>(
-    null
-  );
+  const [errorFormTambah, setErrorFormTambah] = useState<ResponsError | null>(null);
   const [sedangMenambah, setSedangMenambah] = useState(false);
 
-  const [peranDipilih, setPeranDipilih] = useState<Record<string, PeranAdmin>>(
-    {}
-  );
-  const [sedangUbahPeranId, setSedangUbahPeranId] = useState<string | null>(
-    null
-  );
+  const [peranDipilih, setPeranDipilih] = useState<Record<string, PeranAdmin>>({});
+  const [sedangUbahPeranId, setSedangUbahPeranId] = useState<string | null>(null);
   const [sedangResetId, setSedangResetId] = useState<string | null>(null);
   const [errorTabel, setErrorTabel] = useState<ResponsError | null>(null);
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
@@ -112,9 +101,7 @@ export function ManajemenPengguna({
 
     const validasiKlien = skemaTambahPenggunaAdmin.safeParse(formTambah);
     if (!validasiKlien.success) {
-      setErrorFieldTambah(
-        petakanErrorSkemaAdmin<KunciFieldTambah>(validasiKlien.error.issues)
-      );
+      setErrorFieldTambah(petakanErrorSkemaAdmin<KunciFieldTambah>(validasiKlien.error.issues));
       setErrorFormTambah(buatResponsError(KODE_ERROR.DATA_TIDAK_VALID));
       return;
     }
@@ -170,9 +157,7 @@ export function ManajemenPengguna({
       }
 
       setDaftarPengguna((sebelum) =>
-        sebelum.map((baris) =>
-          baris.id === hasil.data.id ? hasil.data : baris
-        )
+        sebelum.map((baris) => (baris.id === hasil.data.id ? hasil.data : baris))
       );
       setPeranDipilih((sebelum) => ({
         ...sebelum,
@@ -203,9 +188,7 @@ export function ManajemenPengguna({
         return;
       }
 
-      tampilkanToast(
-        `Tautan reset kata sandi telah dikirim ke "${hasil.data.email}".`
-      );
+      tampilkanToast(`Tautan reset kata sandi telah dikirim ke "${hasil.data.email}".`);
     } catch {
       const errorServer = buatResponsError(KODE_ERROR.KESALAHAN_SERVER);
       setErrorTabel(errorServer);
@@ -219,11 +202,7 @@ export function ManajemenPengguna({
     <div className={styles["wadah-manajemen"]}>
       {!mfaTerverifikasi ? <PanelMfaTotp /> : null}
 
-      <form
-        noValidate
-        onSubmit={tanganiTambahPengguna}
-        className={styles["kartu-form"]}
-      >
+      <form noValidate onSubmit={tanganiTambahPengguna} className={styles["kartu-form"]}>
         <div className={styles["kepala-form"]}>
           <h2 className={styles["judul-form"]}>Tambah Pengguna Admin Baru</h2>
           <p className={styles["ringkasan-baris"]}>
@@ -251,16 +230,11 @@ export function ManajemenPengguna({
                 bersihkanErrorTambah("email");
               }}
               aria-invalid={Boolean(errorFieldTambah.email)}
-              aria-describedby={
-                errorFieldTambah.email ? "pengguna-email-error" : undefined
-              }
+              aria-describedby={errorFieldTambah.email ? "pengguna-email-error" : undefined}
               placeholder="editor@myrepublic.co.id"
               className={styles["input-teks"]}
             />
-            <PesanErrorField
-              id="pengguna-email-error"
-              error={errorFieldTambah.email}
-            />
+            <PesanErrorField id="pengguna-email-error" error={errorFieldTambah.email} />
           </div>
 
           <div className={styles["grup-field"]}>
@@ -287,13 +261,9 @@ export function ManajemenPengguna({
               className={styles["input-teks"]}
             />
             <p id="pengguna-sandi-petunjuk" className={styles["petunjuk-field"]}>
-              Minimal 8 karakter; pengguna dapat memperbaruinya melalui tautan
-              reset kata sandi.
+              Minimal 8 karakter; pengguna dapat memperbaruinya melalui tautan reset kata sandi.
             </p>
-            <PesanErrorField
-              id="pengguna-sandi-error"
-              error={errorFieldTambah.kataSandi}
-            />
+            <PesanErrorField id="pengguna-sandi-error" error={errorFieldTambah.kataSandi} />
           </div>
 
           <div className={styles["grup-field"]}>
@@ -313,9 +283,7 @@ export function ManajemenPengguna({
                 bersihkanErrorTambah("peran");
               }}
               aria-invalid={Boolean(errorFieldTambah.peran)}
-              aria-describedby={
-                errorFieldTambah.peran ? "pengguna-peran-error" : undefined
-              }
+              aria-describedby={errorFieldTambah.peran ? "pengguna-peran-error" : undefined}
               className={styles["input-select"]}
             >
               {OPSI_PERAN.map((opsi) => (
@@ -324,10 +292,7 @@ export function ManajemenPengguna({
                 </option>
               ))}
             </select>
-            <PesanErrorField
-              id="pengguna-peran-error"
-              error={errorFieldTambah.peran}
-            />
+            <PesanErrorField id="pengguna-peran-error" error={errorFieldTambah.peran} />
           </div>
         </div>
 
@@ -336,22 +301,14 @@ export function ManajemenPengguna({
         ) : null}
 
         <div className={styles["aksi-form"]}>
-          <button
-            type="submit"
-            disabled={sedangMenambah}
-            className={styles["tombol-simpan"]}
-          >
+          <button type="submit" disabled={sedangMenambah} className={styles["tombol-simpan"]}>
             <UserPlus size={16} aria-hidden="true" />
-            <span>
-              {sedangMenambah ? "Menambahkan..." : "Tambah Pengguna"}
-            </span>
+            <span>{sedangMenambah ? "Menambahkan..." : "Tambah Pengguna"}</span>
           </button>
         </div>
       </form>
 
-      {errorTabel ? (
-        <PesanErrorField id="pengguna-tabel-error" error={errorTabel} />
-      ) : null}
+      {errorTabel ? <PesanErrorField id="pengguna-tabel-error" error={errorTabel} /> : null}
 
       <div className={styles["kartu-tabel"]}>
         <div
@@ -387,13 +344,9 @@ export function ManajemenPengguna({
                     <tr key={item.id}>
                       <td>
                         <div className={styles["sel-utama"]}>
-                          <span className={styles["teks-primer"]}>
-                            {item.email}
-                          </span>
+                          <span className={styles["teks-primer"]}>{item.email}</span>
                           {item.id === idPenggunaSaatIni ? (
-                            <span className={styles["teks-sekunder"]}>
-                              Akun sesi Anda saat ini
-                            </span>
+                            <span className={styles["teks-sekunder"]}>Akun sesi Anda saat ini</span>
                           ) : null}
                         </div>
                       </td>
@@ -438,9 +391,7 @@ export function ManajemenPengguna({
                           >
                             <Save size={15} aria-hidden="true" />
                             <span>
-                              {sedangUbahPeranId === item.id
-                                ? "Menyimpan..."
-                                : "Simpan Peran"}
+                              {sedangUbahPeranId === item.id ? "Menyimpan..." : "Simpan Peran"}
                             </span>
                           </button>
                         </div>
@@ -460,9 +411,7 @@ export function ManajemenPengguna({
                         >
                           <KeyRound size={15} aria-hidden="true" />
                           <span>
-                            {sedangResetId === item.id
-                              ? "Mengirim..."
-                              : "Kirim Reset Sandi"}
+                            {sedangResetId === item.id ? "Mengirim..." : "Kirim Reset Sandi"}
                           </span>
                         </button>
                       </td>

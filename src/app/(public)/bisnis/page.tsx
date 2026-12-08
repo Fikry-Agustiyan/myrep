@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, ExternalLink, Info, MessageCircle } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import {
-  ambilKontakSalesAktif,
-  ambilPaketTerbit,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bisnis-page.module.css";
 
@@ -54,13 +51,10 @@ export default async function BisnisPage() {
             <span>MyRepublic Business · Terintegrasi dengan Moratelindo</span>
           </span>
 
-          <h1 className={styles["judul-halaman"]}>
-            Solusi Internet MyRepublic Business
-          </h1>
+          <h1 className={styles["judul-halaman"]}>Solusi Internet MyRepublic Business</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Konektivitas untuk usaha dan korporasi yang kini terintegrasi
-            bersama Moratelindo dengan dukungan CS prioritas 24 jam dan Dynamic
-            Private IP.
+            Konektivitas untuk usaha dan korporasi yang kini terintegrasi bersama Moratelindo dengan
+            dukungan CS prioritas 24 jam dan Dynamic Private IP.
           </p>
 
           <div className={styles["baris-cta-hero"]}>
@@ -93,39 +87,32 @@ export default async function BisnisPage() {
         >
           <div className={styles["kepala-transparansi"]}>
             <Info size={20} aria-hidden="true" />
-            <h2
-              id="judul-transparansi-bisnis"
-              className={styles["judul-transparansi"]}
-            >
+            <h2 id="judul-transparansi-bisnis" className={styles["judul-transparansi"]}>
               Transparansi Sumber Data & Integrasi Moratelindo
             </h2>
           </div>
 
           <p className={styles["teks-transparansi"]}>
-            MyRepublic for Business saat ini telah terintegrasi bersama
-            Moratelindo untuk menghadirkan layanan korporasi yang lebih luas.
-            Karena halaman bisnis resmi tidak mencantumkan tabel harga publik,
-            daftar {daftarPaketBisnis.length} paket Business di bawah berasal
-            dari referensi sumber sekunder sebagai estimasi awal termasuk PPN.
+            MyRepublic for Business saat ini telah terintegrasi bersama Moratelindo untuk
+            menghadirkan layanan korporasi yang lebih luas. Karena halaman bisnis resmi tidak
+            mencantumkan tabel harga publik, daftar {daftarPaketBisnis.length} paket Business di
+            bawah berasal dari referensi sumber sekunder sebagai estimasi awal termasuk PPN.
           </p>
           <p className={styles["teks-transparansi"]}>
-            Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya
-            instalasi, serta ketersediaan area langsung melalui Sales Business
-            MyRepublic sebelum melakukan pemesanan.
+            Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta
+            ketersediaan area langsung melalui Sales Business MyRepublic sebelum melakukan
+            pemesanan.
           </p>
         </section>
 
-        <section
-          aria-labelledby="judul-katalog-bisnis"
-          className={styles["section-blok"]}
-        >
+        <section aria-labelledby="judul-katalog-bisnis" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-katalog-bisnis" className={styles["judul-section"]}>
               Estimasi Paket Business ({daftarPaketBisnis.length} Paket)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Seluruh tarif pada kartu berikut merupakan estimasi termasuk PPN.
-              Klik Hubungi Sales pada masing-masing paket untuk penawaran resmi.
+              Seluruh tarif pada kartu berikut merupakan estimasi termasuk PPN. Klik Hubungi Sales
+              pada masing-masing paket untuk penawaran resmi.
             </p>
           </div>
 

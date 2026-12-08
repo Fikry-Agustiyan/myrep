@@ -13,15 +13,9 @@ import {
 } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
-import {
-  ambilFaqTerbit,
-  ambilKontakSalesAktif,
-} from "@/lib/katalog/ambil-konten-terbit";
+import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
-import {
-  buatTautanWa,
-  formatNomorWaLokal,
-} from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bantuan-page.module.css";
 
 export const metadata: Metadata = {
@@ -41,8 +35,7 @@ const PINTASAN_BANTUAN = [
   {
     href: "/pengaduan",
     judul: "Pengaduan 24/7",
-    deskripsi:
-      "Kirim laporan gangguan koneksi, tagihan, atau jadwal instalasi via WhatsApp resmi.",
+    deskripsi: "Kirim laporan gangguan koneksi, tagihan, atau jadwal instalasi via WhatsApp resmi.",
     labelTombol: "Buat Pengaduan",
     ikon: "pengaduan",
   },
@@ -57,24 +50,21 @@ const PINTASAN_BANTUAN = [
   {
     href: "/cek-lokasi",
     judul: "Cek Lokasi Jangkauan",
-    deskripsi:
-      "Periksa ketersediaan jaringan 100% Fiber Optic dan MyRepublic Air di wilayah Anda.",
+    deskripsi: "Periksa ketersediaan jaringan 100% Fiber Optic dan MyRepublic Air di wilayah Anda.",
     labelTombol: "Cek Alamat",
     ikon: "cek-lokasi",
   },
   {
     href: "/cabang",
     judul: "Informasi Cabang",
-    deskripsi:
-      "Lihat alamat kantor cabang terdaftar serta ringkasan cakupan layanan nasional.",
+    deskripsi: "Lihat alamat kantor cabang terdaftar serta ringkasan cakupan layanan nasional.",
     labelTombol: "Lihat Cabang",
     ikon: "cabang",
   },
   {
     href: "/faq",
     judul: "Daftar FAQ Lengkap",
-    deskripsi:
-      "Telusuri seluruh pertanyaan yang sering diajukan seputar layanan MyRepublic.",
+    deskripsi: "Telusuri seluruh pertanyaan yang sering diajukan seputar layanan MyRepublic.",
     labelTombol: "Lihat Semua FAQ",
     ikon: "faq",
   },
@@ -97,16 +87,10 @@ function IkonPintasan({ jenis }: { jenis: (typeof PINTASAN_BANTUAN)[number]["iko
 }
 
 export default async function BantuanPage() {
-  const [daftarFaq, kontakSales] = await Promise.all([
-    ambilFaqTerbit(),
-    ambilKontakSalesAktif(),
-  ]);
+  const [daftarFaq, kontakSales] = await Promise.all([ambilFaqTerbit(), ambilKontakSalesAktif()]);
 
   const nomorWaLokal = formatNomorWaLokal(kontakSales.nomorWa);
-  const tautanWaUmum = buatTautanWa(
-    kontakSales.nomorWa,
-    kontakSales.pesanPembukaUmum
-  );
+  const tautanWaUmum = buatTautanWa(kontakSales.nomorWa, kontakSales.pesanPembukaUmum);
 
   return (
     <div className={styles["halaman-bantuan"]}>
@@ -124,27 +108,21 @@ export default async function BantuanPage() {
               Saluran Layanan &amp; Kontak Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pilih kanal komunikasi resmi MyRepublic Indonesia sesuai kebutuhan
-              pendaftaran maupun bantuan pelanggan Anda.
+              Pilih kanal komunikasi resmi MyRepublic Indonesia sesuai kebutuhan pendaftaran maupun
+              bantuan pelanggan Anda.
             </p>
           </div>
 
           <div className={styles["grid-kontak"]}>
             <article className={styles["kartu-kontak-wa"]}>
               <div className={styles["kepala-kartu"]}>
-                <MessageCircle
-                  size={20}
-                  aria-hidden="true"
-                  className={styles["ikon-wa"]}
-                />
-                <h3 className={styles["judul-kartu-gelap"]}>
-                  {kontakSales.namaKontak}
-                </h3>
+                <MessageCircle size={20} aria-hidden="true" className={styles["ikon-wa"]} />
+                <h3 className={styles["judul-kartu-gelap"]}>{kontakSales.namaKontak}</h3>
               </div>
               <p className={styles["nilai-kontak-gelap"]}>{nomorWaLokal}</p>
               <p className={styles["teks-kartu-gelap"]}>
-                Konsultasi paket, promo, dan layanan pelanggan melalui WhatsApp resmi
-                MyRepublic Indonesia.
+                Konsultasi paket, promo, dan layanan pelanggan melalui WhatsApp resmi MyRepublic
+                Indonesia.
               </p>
               <div className={styles["blok-aksi"]}>
                 <a
@@ -166,8 +144,8 @@ export default async function BantuanPage() {
               </div>
               <p className={styles["nilai-kontak"]}>1500-818</p>
               <p className={styles["teks-kartu"]}>
-                Layanan telepon resmi 24 jam untuk dukungan teknis, gangguan
-                jaringan, serta pertanyaan akun pelanggan.
+                Layanan telepon resmi 24 jam untuk dukungan teknis, gangguan jaringan, serta
+                pertanyaan akun pelanggan.
               </p>
               <div className={styles["blok-aksi"]}>
                 <a href="tel:1500818" className={styles["tombol-outline"]}>
@@ -184,14 +162,11 @@ export default async function BantuanPage() {
               </div>
               <p className={styles["nilai-kontak"]}>info@myrepublic.co.id</p>
               <p className={styles["teks-kartu"]}>
-                Kirim pertanyaan tertulis mengenai layanan, penawaran, maupun
-                kebutuhan informasi pelanggan MyRepublic.
+                Kirim pertanyaan tertulis mengenai layanan, penawaran, maupun kebutuhan informasi
+                pelanggan MyRepublic.
               </p>
               <div className={styles["blok-aksi"]}>
-                <a
-                  href="mailto:info@myrepublic.co.id"
-                  className={styles["tombol-outline"]}
-                >
+                <a href="mailto:info@myrepublic.co.id" className={styles["tombol-outline"]}>
                   <Mail size={16} aria-hidden="true" />
                   <span>Kirim Email</span>
                 </a>
@@ -206,19 +181,15 @@ export default async function BantuanPage() {
               Topik Bantuan Pelanggan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Enam topik layanan resmi yang mencakup kebutuhan berlangganan,
-              instalasi, hingga perangkat dan TV kabel.
+              Enam topik layanan resmi yang mencakup kebutuhan berlangganan, instalasi, hingga
+              perangkat dan TV kabel.
             </p>
           </div>
 
           <ul className={styles["grid-topik"]}>
             {DAFTAR_TOPIK_BANTUAN.map((topik) => (
               <li key={topik} className={styles["kartu-topik"]}>
-                <BookOpen
-                  size={18}
-                  aria-hidden="true"
-                  className={styles["ikon-aksen"]}
-                />
+                <BookOpen size={18} aria-hidden="true" className={styles["ikon-aksen"]} />
                 <span className={styles["nama-topik"]}>{topik}</span>
               </li>
             ))}
@@ -235,8 +206,8 @@ export default async function BantuanPage() {
               Pintasan Layanan Mandiri
             </h2>
             <p className={styles["subjudul-section"]}>
-              Akses cepat ke formulir pengaduan, panduan uji kecepatan, cek jangkauan
-              area, kantor cabang, dan halaman FAQ lengkap.
+              Akses cepat ke formulir pengaduan, panduan uji kecepatan, cek jangkauan area, kantor
+              cabang, dan halaman FAQ lengkap.
             </p>
           </div>
 

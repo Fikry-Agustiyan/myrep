@@ -46,18 +46,8 @@
   pointer-events: none;
   opacity: 0.35;
   background-image:
-    linear-gradient(
-      135deg,
-      transparent 34%,
-      rgba(0, 171, 199, 0.35) 34.4%,
-      transparent 34.8%
-    ),
-    linear-gradient(
-      135deg,
-      transparent 62%,
-      rgba(173, 246, 255, 0.25) 62.4%,
-      transparent 62.8%
-    );
+    linear-gradient(135deg, transparent 34%, rgba(0, 171, 199, 0.35) 34.4%, transparent 34.8%),
+    linear-gradient(135deg, transparent 62%, rgba(173, 246, 255, 0.25) 62.4%, transparent 62.8%);
 }
 
 .poster::after {

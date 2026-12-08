@@ -4,11 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { masukAdmin } from "@/lib/admin/aksi-auth";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import styles from "./form-login-admin.module.css";
 
 export interface PropsFormLoginAdmin {
@@ -107,9 +103,7 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
           <button
             type="button"
             onClick={() => setTampilkanSandi((sebelum) => !sebelum)}
-            aria-label={
-              tampilkanSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"
-            }
+            aria-label={tampilkanSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
             aria-pressed={tampilkanSandi}
             className={styles["tombol-toggle-sandi"]}
           >
@@ -122,15 +116,9 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
         </div>
       </div>
 
-      {errorForm ? (
-        <PesanErrorField id="error-login-admin" error={errorForm} />
-      ) : null}
+      {errorForm ? <PesanErrorField id="error-login-admin" error={errorForm} /> : null}
 
-      <button
-        type="submit"
-        disabled={sedangMemproses}
-        className={styles["tombol-masuk"]}
-      >
+      <button type="submit" disabled={sedangMemproses} className={styles["tombol-masuk"]}>
         <LogIn size={18} aria-hidden="true" />
         <span>{sedangMemproses ? "Memeriksa kredensial..." : "Masuk"}</span>
       </button>

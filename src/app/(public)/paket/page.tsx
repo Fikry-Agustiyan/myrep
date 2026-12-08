@@ -35,11 +35,7 @@ type SearchParamsPaket = Promise<{
   kecepatan?: string;
 }>;
 
-async function KontenKatalogPaket({
-  searchParams,
-}: {
-  searchParams: SearchParamsPaket;
-}) {
+async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParamsPaket }) {
   const [params, daftarPaket, daftarAddonPerangkat, daftarAddonOtt, kontakSales] =
     await Promise.all([
       searchParams,
@@ -87,11 +83,7 @@ async function KontenKatalogPaket({
   );
 }
 
-export default function PaketPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsPaket;
-}) {
+export default function PaketPage({ searchParams }: { searchParams: SearchParamsPaket }) {
   return (
     <div className={styles["halaman-paket"]}>
       <header className={styles["header-halaman"]}>
@@ -107,13 +99,10 @@ export default function PaketPage({
               <li aria-current="page">Paket</li>
             </ol>
           </nav>
-          <h1 className={styles["judul-halaman"]}>
-            Katalog Paket Internet MyRepublic
-          </h1>
+          <h1 className={styles["judul-halaman"]}>Katalog Paket Internet MyRepublic</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Pilih paket internet 100% Fiber Optic simetris 1:1 dan unlimited tanpa FUP,
-            bandingkan hingga 3 paket sekaligus, serta hitung simulasi tagihan termasuk
-            add-on dan PPN 11%.
+            Pilih paket internet 100% Fiber Optic simetris 1:1 dan unlimited tanpa FUP, bandingkan
+            hingga 3 paket sekaligus, serta hitung simulasi tagihan termasuk add-on dan PPN 11%.
           </p>
         </div>
       </header>

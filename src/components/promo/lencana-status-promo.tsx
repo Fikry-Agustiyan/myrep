@@ -1,10 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import {
-  ambilTanggalHariIniJakarta,
-  isPromoAktif,
-} from "@/lib/validasi/promo";
+import { ambilTanggalHariIniJakarta, isPromoAktif } from "@/lib/validasi/promo";
 
 export interface PropsLencanaStatusPromo {
   periodeSelesai: string | null;

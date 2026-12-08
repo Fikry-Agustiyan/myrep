@@ -20,13 +20,8 @@ export interface PropsDetailPaketAksi {
 export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
   const [modePpn, setModePpn] = useState(false);
 
-  const {
-    hargaTampil,
-    hargaCoretTampil,
-    diskonPersen,
-    akhiranPeriode,
-    labelPpn,
-  } = ambilRincianHargaTampil(paket, modePpn);
+  const { hargaTampil, hargaCoretTampil, diskonPersen, akhiranPeriode, labelPpn } =
+    ambilRincianHargaTampil(paket, modePpn);
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
 
   return (
@@ -38,8 +33,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
           <>
             <span className={styles["teks-hubungi-sales"]}>{labelPpn}</span>
             <p className={styles["keterangan-harga"]}>
-              Informasi harga resmi untuk paket ini tersedia melalui tim Sales
-              MyRepublic.
+              Informasi harga resmi untuk paket ini tersedia melalui tim Sales MyRepublic.
             </p>
           </>
         ) : (
@@ -55,9 +49,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
             ) : null}
 
             <div className={styles["baris-harga"]}>
-              <span className={styles["nilai-harga"]}>
-                {formatRupiah(hargaTampil)}
-              </span>
+              <span className={styles["nilai-harga"]}>{formatRupiah(hargaTampil)}</span>
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
 
@@ -67,11 +59,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
       </div>
 
       {paket.hargaBulananIdr !== null && !paket.sumberSekunder ? (
-        <TogglePpn
-          modePpn={modePpn}
-          onChange={setModePpn}
-          ariaLabel="Pilih tampilan harga PPN"
-        />
+        <TogglePpn modePpn={modePpn} onChange={setModePpn} ariaLabel="Pilih tampilan harga PPN" />
       ) : null}
 
       <div className={styles["daftar-tombol"]}>
@@ -111,10 +99,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
           </>
         ) : (
           <>
-            <Link
-              href={`/daftar?paket=${paket.slug}`}
-              className={styles["tombol-primary"]}
-            >
+            <Link href={`/daftar?paket=${paket.slug}`} className={styles["tombol-primary"]}>
               Langganan Sekarang
             </Link>
             <Link

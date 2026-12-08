@@ -8,7 +8,12 @@
   padding: 24px var(--container-padding-mobile);
   background:
     radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 171, 199, 0.18), transparent 70%),
-    linear-gradient(135deg, var(--rds-teal-25) 0%, var(--rds-primary-25) 60%, var(--rds-ocean-100) 100%);
+    linear-gradient(
+      135deg,
+      var(--rds-teal-25) 0%,
+      var(--rds-primary-25) 60%,
+      var(--rds-ocean-100) 100%
+    );
   color: var(--base-white);
 }
 

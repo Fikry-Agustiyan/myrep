@@ -17,6 +17,7 @@ import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
   buatPembersihErrorForm,
+  parseAngkaWajib,
   potongDataHalaman,
   type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
@@ -186,15 +187,6 @@ function buatFormStatistikDariData(data: DataStatistikAreaAwal): StateFormStatis
     totalKotaKabupaten: String(data.totalKotaKabupaten),
     sumber: data.sumber,
   };
-}
-
-function parseAngkaWajib(nilai: string): number {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return NaN;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
 }
 
 export function ManajemenArea({

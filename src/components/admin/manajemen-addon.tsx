@@ -6,9 +6,12 @@ import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from 
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
   buatPembersihErrorForm,
+  buatSlugAman,
+  parseAngkaOpsional,
+  parseAngkaWajib,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -34,7 +37,6 @@ import {
   skemaAddonOttAdmin,
   skemaAddonPerangkatAdmin,
 } from "@/lib/validasi/skema-admin";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenAddon {
@@ -75,16 +77,6 @@ type KunciFieldAddonPerangkat =
 
 type KunciFieldAddonOtt =
   "nama" | "slug" | "hargaBulananIdr" | "hargaCoretIdr" | "catatan" | "sumber";
-
-const OPSI_FILTER_STATUS_ADDON: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
-
-function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
-}
 
 function buatFormKosongPerangkat(): StateFormAddonPerangkat {
   return {
@@ -140,24 +132,6 @@ function buatFormOttDariBaris(item: BarisAddonOttAdmin): StateFormAddonOtt {
     sumber: item.sumber,
     sudahTerbit: item.sudahTerbit,
   };
-}
-
-function parseAngkaWajib(nilai: string): number {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return NaN;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
-}
-
-function parseAngkaOpsional(nilai: string): number | null {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return null;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
 }
 
 export function ManajemenAddon({
@@ -935,7 +909,7 @@ export function ManajemenAddon({
                   setFilterStatus(nilai);
                   setHalaman(1);
                 }}
-                opsiFilter={OPSI_FILTER_STATUS_ADDON}
+                opsiFilter={OPSI_FILTER_STATUS}
                 labelFilter="Filter status add-on perangkat"
                 totalTampil={perangkatTersaring.length}
                 totalSemua={daftarPerangkat.length}
@@ -1366,7 +1340,7 @@ export function ManajemenAddon({
                   setFilterStatus(nilai);
                   setHalaman(1);
                 }}
-                opsiFilter={OPSI_FILTER_STATUS_ADDON}
+                opsiFilter={OPSI_FILTER_STATUS}
                 labelFilter="Filter status add-on OTT"
                 totalTampil={ottTersaring.length}
                 totalSemua={daftarOtt.length}

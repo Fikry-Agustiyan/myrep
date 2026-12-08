@@ -6,9 +6,8 @@ import { FormKontakSales } from "@/components/admin/form-kontak-sales";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import type { BarisKontakSalesAdmin } from "@/lib/admin/aksi-kontak-sales";
-import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
+import { ambilSesiAdminSaatIni, cekStatusMfaAal2 } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
-import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 
 async function KontenKontakSales() {
   const sesi = await ambilSesiAdminSaatIni();
@@ -16,30 +15,22 @@ async function KontenKontakSales() {
     redirect("/admin/login");
   }
 
-  const mfaDinonaktifkanUntukUji =
-    process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
-
-  let mfaTerverifikasi = mfaDinonaktifkanUntukUji;
-  if (!mfaTerverifikasi && sesi.peran === "admin") {
-    const supabase = await buatKlienSupabaseServer();
-    const { data: dataAal, error: errorAal } =
-      await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    mfaTerverifikasi = !errorAal && dataAal?.currentLevel === "aal2";
-  }
-
-  const [baris] = await getDb()
-    .select({
-      id: kontakSales.id,
-      kode: kontakSales.kode,
-      namaKontak: kontakSales.namaKontak,
-      nomorWa: kontakSales.nomorWa,
-      pesanPembukaUmum: kontakSales.pesanPembukaUmum,
-      diubahOleh: kontakSales.diubahOleh,
-      updatedAt: kontakSales.updatedAt,
-    })
-    .from(kontakSales)
-    .where(eq(kontakSales.kode, "utama"))
-    .limit(1);
+  const [mfaTerverifikasi, [baris]] = await Promise.all([
+    sesi.peran === "admin" ? cekStatusMfaAal2() : Promise.resolve(false),
+    getDb()
+      .select({
+        id: kontakSales.id,
+        kode: kontakSales.kode,
+        namaKontak: kontakSales.namaKontak,
+        nomorWa: kontakSales.nomorWa,
+        pesanPembukaUmum: kontakSales.pesanPembukaUmum,
+        diubahOleh: kontakSales.diubahOleh,
+        updatedAt: kontakSales.updatedAt,
+      })
+      .from(kontakSales)
+      .where(eq(kontakSales.kode, "utama"))
+      .limit(1),
+  ]);
 
   const kontakAwal: BarisKontakSalesAdmin = baris
     ? {

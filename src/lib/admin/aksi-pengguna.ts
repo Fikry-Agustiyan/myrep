@@ -3,7 +3,11 @@
 import { eq } from "drizzle-orm";
 import { adminUser } from "@/db/schema";
 import { verifikasiAksesAdmin, type PeranAdmin } from "@/lib/admin/rbac";
-import { tanganiErrorDatabaseAdmin, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
+import {
+  catatLogErrorServer,
+  tanganiErrorDatabaseAdmin,
+  type ResponsAksiAdmin,
+} from "@/lib/admin/util-aksi";
 import { getDb, jalankanTransaksiDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
@@ -70,16 +74,6 @@ function isErrorEmailDuplikat(error: { code?: string; message?: string }): boole
   );
 }
 
-function catatErrorServerAuth(konteks: string): void {
-  console.error(
-    JSON.stringify({
-      waktu: new Date().toISOString(),
-      kode: KODE_ERROR.KESALAHAN_SERVER,
-      konteks,
-    })
-  );
-}
-
 export async function tambahPenggunaAdmin(
   masukan: MasukanTambahPenggunaAdmin
 ): Promise<ResponsAksiAdmin<BarisPenggunaAdmin>> {
@@ -124,7 +118,7 @@ export async function tambahPenggunaAdmin(
           error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID, detailValidasiAuth),
         };
       }
-      catatErrorServerAuth("tambahPenggunaAdmin:createUser");
+      catatLogErrorServer("tambahPenggunaAdmin:createUser");
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
@@ -133,7 +127,7 @@ export async function tambahPenggunaAdmin(
 
     idPenggunaAuth = hasilAuth.user.id;
   } catch {
-    catatErrorServerAuth("tambahPenggunaAdmin:createUserException");
+    catatLogErrorServer("tambahPenggunaAdmin:createUserException");
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
@@ -284,7 +278,7 @@ export async function kirimTautanResetSandiAdmin(
     });
 
     if (error) {
-      catatErrorServerAuth("kirimTautanResetSandiAdmin");
+      catatLogErrorServer("kirimTautanResetSandiAdmin");
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),

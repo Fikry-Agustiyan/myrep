@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound, Save, UserPlus } from "lucide-react";
-import { buatPembersihErrorForm } from "@/components/admin/kontrol-tabel-admin";
+import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
 import { PanelMfaTotp } from "@/components/admin/panel-mfa-totp";
 import shellAdminStyles from "@/components/admin/shell-admin.module.css";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -48,18 +48,6 @@ const KELAS_PERAN: Record<PeranAdmin, string> = {
   editor: shellAdminStyles["peran-editor"],
   viewer: shellAdminStyles["peran-viewer"],
 };
-
-function formatTanggalWib(iso: string): string {
-  const tanggal = new Date(iso);
-  if (Number.isNaN(tanggal.getTime())) {
-    return "-";
-  }
-  return new Intl.DateTimeFormat("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Jakarta",
-  }).format(tanggal);
-}
 
 function gabungPesanError(error: ResponsError): string {
   return error.detail ? `${error.pesan}: ${error.detail}` : error.pesan;

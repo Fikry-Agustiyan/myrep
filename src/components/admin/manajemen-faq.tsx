@@ -7,6 +7,8 @@ import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
   buatPembersihErrorForm,
+  buatSlugAman,
+  parseAngkaWajib,
   potongDataHalaman,
   type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
@@ -24,7 +26,6 @@ import type { PeranAdmin } from "@/lib/admin/rbac";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorSkemaAdmin, skemaFaqAdmin } from "@/lib/validasi/skema-admin";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenFaq {
@@ -46,10 +47,6 @@ interface StateFormFaq {
 }
 
 type KunciFieldFaq = "topik" | "urutan" | "pertanyaan" | "slug" | "jawaban" | "sumber";
-
-function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
-}
 
 function buatFormKosongFaq(urutanBerikutnya: number): StateFormFaq {
   return {
@@ -74,15 +71,6 @@ function buatFormDariBaris(item: BarisFaqAdmin): StateFormFaq {
     sumber: item.sumber,
     sudahTerbit: item.sudahTerbit,
   };
-}
-
-function parseAngkaWajib(nilai: string): number {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return NaN;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
 }
 
 export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {

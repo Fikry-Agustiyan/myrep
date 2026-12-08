@@ -31,6 +31,16 @@ function ambilKodeErrorPostgres(error: unknown): string | null {
   return null;
 }
 
+export function catatLogErrorServer(konteks: string): void {
+  console.error(
+    JSON.stringify({
+      waktu: new Date().toISOString(),
+      kode: KODE_ERROR.KESALAHAN_SERVER,
+      konteks,
+    })
+  );
+}
+
 export function tanganiErrorDatabaseAdmin(error: unknown, konteks: string): ResponsError {
   const kodePostgres = ambilKodeErrorPostgres(error);
 
@@ -42,13 +52,7 @@ export function tanganiErrorDatabaseAdmin(error: unknown, konteks: string): Resp
     return buatResponsError(KODE_ERROR.DATA_TIDAK_VALID);
   }
 
-  console.error(
-    JSON.stringify({
-      waktu: new Date().toISOString(),
-      kode: KODE_ERROR.KESALAHAN_SERVER,
-      konteks,
-    })
-  );
+  catatLogErrorServer(konteks);
 
   return buatResponsError(KODE_ERROR.KESALAHAN_SERVER);
 }

@@ -6,9 +6,10 @@ import { ArrowLeft, Eye, EyeOff, Pencil, Plus, Save, ShieldAlert, Trash2 } from 
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
   buatPembersihErrorForm,
+  buatSlugAman,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -23,7 +24,6 @@ import {
 import type { PeranAdmin } from "@/lib/admin/rbac";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorSkemaAdmin, skemaCabangAdmin } from "@/lib/validasi/skema-admin";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenCabang {
@@ -41,16 +41,6 @@ interface StateFormCabang {
 }
 
 type KunciFieldCabang = "nama" | "slug" | "alamat" | "sumber";
-
-const OPSI_FILTER_STATUS_CABANG: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
-
-function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
-}
 
 function buatFormKosongCabang(): StateFormCabang {
   return {
@@ -463,7 +453,7 @@ export function ManajemenCabang({ daftarCabangAwal, peran }: PropsManajemenCaban
               setFilterStatus(nilai);
               setHalaman(1);
             }}
-            opsiFilter={OPSI_FILTER_STATUS_CABANG}
+            opsiFilter={OPSI_FILTER_STATUS}
             labelFilter="Filter status cabang"
             totalTampil={cabangTersaring.length}
             totalSemua={daftarCabang.length}

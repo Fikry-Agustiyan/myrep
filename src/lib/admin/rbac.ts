@@ -51,6 +51,26 @@ export const ambilSesiAdminSaatIni = cache(async (): Promise<SesiAdmin | null> =
   };
 });
 
+export function isMfaE2eDinonaktifkan(): boolean {
+  return process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
+}
+
+export async function cekStatusMfaAal2(
+  supabase?: Awaited<ReturnType<typeof buatKlienSupabaseServer>>
+): Promise<boolean> {
+  if (isMfaE2eDinonaktifkan()) {
+    return true;
+  }
+
+  let klien = supabase;
+  if (!klien) {
+    klien = await buatKlienSupabaseServer();
+  }
+
+  const { data, error } = await klien.auth.mfa.getAuthenticatorAssuranceLevel();
+  return !error && data?.currentLevel === "aal2";
+}
+
 export async function verifikasiAksesAdmin(
   peranDiizinkan: readonly PeranAdmin[],
   opsi?: { wajibMfaAal2?: boolean }
@@ -86,19 +106,12 @@ export async function verifikasiAksesAdmin(
   }
 
   if (opsi?.wajibMfaAal2) {
-    const mfaDinonaktifkanUntukUji =
-      process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
-
-    if (!mfaDinonaktifkanUntukUji) {
-      const { data: dataAal, error: errorAal } =
-        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-
-      if (errorAal || dataAal?.currentLevel !== "aal2") {
-        return {
-          sukses: false,
-          error: buatResponsError(KODE_ERROR.MFA_DIPERLUKAN),
-        };
-      }
+    const mfaTerverifikasi = await cekStatusMfaAal2(supabase);
+    if (!mfaTerverifikasi) {
+      return {
+        sukses: false,
+        error: buatResponsError(KODE_ERROR.MFA_DIPERLUKAN),
+      };
     }
   }
 

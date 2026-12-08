@@ -7,6 +7,8 @@ import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
   buatPembersihErrorForm,
+  parseAngkaOpsional,
+  parseAngkaWajib,
   potongDataHalaman,
   type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
@@ -141,24 +143,6 @@ function buatFormDariBaris(item: BarisPaketAdmin): StateFormPaket {
     sudahTerbit: item.sudahTerbit,
     sumberSekunder: item.sumberSekunder,
   };
-}
-
-function parseAngkaWajib(nilai: string): number {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return NaN;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
-}
-
-function parseAngkaOpsional(nilai: string): number | null {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return null;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
 }
 
 function parseAngkaPreviewPositif(nilai: string, fallback: number): number {

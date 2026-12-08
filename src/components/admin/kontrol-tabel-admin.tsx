@@ -3,6 +3,11 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import type { ResponsError } from "@/lib/validasi/kode-error";
+import {
+  isUrlGambarLangsungValid,
+  isUrlStorageMediaProyek,
+  normalisasiSlugLokasi,
+} from "@/lib/validasi/url-dan-formulir";
 import styles from "./kontrol-tabel-admin.module.css";
 
 export const BARIS_PER_HALAMAN = 20;
@@ -11,6 +16,12 @@ export interface OpsiFilterTabel {
   value: string;
   label: string;
 }
+
+export const OPSI_FILTER_STATUS: readonly OpsiFilterTabel[] = [
+  { value: "", label: "Semua Status" },
+  { value: "terbit", label: "Terbit" },
+  { value: "draf", label: "Draf" },
+];
 
 export interface PropsToolbarTabelAdmin {
   kataKunci: string;
@@ -51,6 +62,51 @@ export function buatPembersihErrorForm<K extends string>(
     });
     setErrorForm((sebelum) => (sebelum ? null : sebelum));
   };
+}
+
+export function buatSlugAman(teks: string): string {
+  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
+}
+
+export function parseAngkaWajib(nilai: string): number {
+  const bersih = nilai.trim();
+  if (!bersih) {
+    return NaN;
+  }
+  const angka = Number(bersih);
+  return Number.isFinite(angka) ? angka : NaN;
+}
+
+export function parseAngkaOpsional(nilai: string): number | null {
+  const bersih = nilai.trim();
+  if (!bersih) {
+    return null;
+  }
+  const angka = Number(bersih);
+  return Number.isFinite(angka) ? angka : NaN;
+}
+
+export function ambilUrlGambarAman(gambarUrl: string | null): string | null {
+  const bersih = gambarUrl?.trim() ?? "";
+  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
+    return bersih;
+  }
+  return null;
+}
+
+export function formatTanggalWib(iso: string, teksFallback: string = "-"): string {
+  if (!iso) {
+    return teksFallback;
+  }
+  const tanggal = new Date(iso);
+  if (Number.isNaN(tanggal.getTime())) {
+    return teksFallback;
+  }
+  return new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Jakarta",
+  }).format(tanggal);
 }
 
 export function potongDataHalaman<T>(

@@ -17,9 +17,9 @@ import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
   buatPembersihErrorForm,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -77,12 +77,6 @@ type KunciFieldPromo =
   | "catatanPublik"
   | "catatan"
   | "sumber";
-
-const OPSI_FILTER_STATUS_PROMO: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
 
 const REGEX_TANGGAL_ISO_SEDERHANA = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -721,7 +715,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
               setFilterStatus(nilai);
               setHalaman(1);
             }}
-            opsiFilter={OPSI_FILTER_STATUS_PROMO}
+            opsiFilter={OPSI_FILTER_STATUS}
             labelFilter="Filter status promo"
             totalTampil={promoTersaring.length}
             totalSemua={daftarPromo.length}

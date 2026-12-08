@@ -17,9 +17,11 @@ import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
+  ambilUrlGambarAman,
   buatPembersihErrorForm,
+  buatSlugAman,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -35,12 +37,7 @@ import {
 import type { PeranAdmin } from "@/lib/admin/rbac";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorSkemaAdmin, skemaArtikelAdmin } from "@/lib/validasi/skema-admin";
-import {
-  isUrlArtikelResmiValid,
-  isUrlGambarLangsungValid,
-  isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
-} from "@/lib/validasi/url-dan-formulir";
+import { isUrlArtikelResmiValid } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenArtikel {
@@ -59,16 +56,6 @@ interface StateFormArtikel {
 }
 
 type KunciFieldArtikel = "judul" | "slug" | "url" | "gambarUrl" | "sumber";
-
-const OPSI_FILTER_STATUS_ARTIKEL: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
-
-function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
-}
 
 function buatFormKosongArtikel(): StateFormArtikel {
   return {
@@ -91,14 +78,6 @@ function buatFormDariBaris(item: BarisArtikelAdmin): StateFormArtikel {
     sumber: item.sumber,
     sudahTerbit: item.sudahTerbit,
   };
-}
-
-function ambilUrlGambarAman(gambarUrl: string | null): string | null {
-  const bersih = gambarUrl?.trim() ?? "";
-  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
-    return bersih;
-  }
-  return null;
 }
 
 export function ManajemenArtikel({ daftarArtikelAwal, peran }: PropsManajemenArtikel) {
@@ -564,7 +543,7 @@ export function ManajemenArtikel({ daftarArtikelAwal, peran }: PropsManajemenArt
               setFilterStatus(nilai);
               setHalaman(1);
             }}
-            opsiFilter={OPSI_FILTER_STATUS_ARTIKEL}
+            opsiFilter={OPSI_FILTER_STATUS}
             labelFilter="Filter status artikel"
             totalTampil={artikelTersaring.length}
             totalSemua={daftarArtikel.length}

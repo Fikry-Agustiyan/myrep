@@ -1,8 +1,9 @@
 "use server";
 
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
+import { catatLogErrorServer, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
-import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
 import {
   UKURAN_FILE_MAKS_BYTE,
   deteksiTipeGambarMagicBytes,
@@ -11,9 +12,6 @@ import {
   type FolderMediaResmi,
   type MimeGambarDidukung,
 } from "@/lib/validasi/magic-bytes";
-
-export type ResponsAksiMedia<T> =
-  { sukses: true; data: T } | { sukses: false; error: ResponsError };
 
 export interface MasukanSignedUploadMedia {
   folder: FolderMediaResmi;
@@ -59,7 +57,7 @@ function isPathMediaAman(pathFile: string): boolean {
 
 export async function buatSignedUploadMedia(
   masukan: MasukanSignedUploadMedia
-): Promise<ResponsAksiMedia<HasilSignedUploadMedia>> {
+): Promise<ResponsAksiAdmin<HasilSignedUploadMedia>> {
   const akses = await verifikasiAksesAdmin(["admin", "editor"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
@@ -107,13 +105,7 @@ export async function buatSignedUploadMedia(
       .createSignedUploadUrl(pathFile);
 
     if (error || !data) {
-      console.error(
-        JSON.stringify({
-          waktu: new Date().toISOString(),
-          kode: KODE_ERROR.KESALAHAN_SERVER,
-          konteks: "buatSignedUploadMedia",
-        })
-      );
+      catatLogErrorServer("buatSignedUploadMedia");
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
@@ -129,13 +121,7 @@ export async function buatSignedUploadMedia(
       },
     };
   } catch {
-    console.error(
-      JSON.stringify({
-        waktu: new Date().toISOString(),
-        kode: KODE_ERROR.KESALAHAN_SERVER,
-        konteks: "buatSignedUploadMedia",
-      })
-    );
+    catatLogErrorServer("buatSignedUploadMedia");
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
@@ -145,7 +131,7 @@ export async function buatSignedUploadMedia(
 
 export async function verifikasiUploadMedia(
   pathFile: string
-): Promise<ResponsAksiMedia<HasilVerifikasiMedia>> {
+): Promise<ResponsAksiAdmin<HasilVerifikasiMedia>> {
   const akses = await verifikasiAksesAdmin(["admin", "editor"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
@@ -201,13 +187,7 @@ export async function verifikasiUploadMedia(
       },
     };
   } catch {
-    console.error(
-      JSON.stringify({
-        waktu: new Date().toISOString(),
-        kode: KODE_ERROR.KESALAHAN_SERVER,
-        konteks: "verifikasiUploadMedia",
-      })
-    );
+    catatLogErrorServer("verifikasiUploadMedia");
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, MessageCircle, Save, ShieldAlert } from "lucide-react";
-import { buatPembersihErrorForm } from "@/components/admin/kontrol-tabel-admin";
+import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
 import { PanelMfaTotp } from "@/components/admin/panel-mfa-totp";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
@@ -21,21 +21,6 @@ export interface PropsFormKontakSales {
 }
 
 type KunciFieldKontak = "nama_kontak" | "nomor_wa" | "pesan_pembuka_umum";
-
-function formatTanggalWib(iso: string): string {
-  if (!iso) {
-    return "Belum pernah diperbarui";
-  }
-  const tanggal = new Date(iso);
-  if (Number.isNaN(tanggal.getTime())) {
-    return "Belum pernah diperbarui";
-  }
-  return new Intl.DateTimeFormat("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Jakarta",
-  }).format(tanggal);
-}
 
 export function FormKontakSales({ kontakAwal, bisaUbah, mfaTerverifikasi }: PropsFormKontakSales) {
   const router = useRouter();
@@ -280,7 +265,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah, mfaTerverifikasi }: Prop
               <div className={styles["kotak-angka-statistik"]}>
                 <span className={styles["label-angka-statistik"]}>Pembaruan Terakhir (WIB)</span>
                 <span className={styles["teks-primer"]}>
-                  {formatTanggalWib(kontakTersimpan.updatedAtIso)}
+                  {formatTanggalWib(kontakTersimpan.updatedAtIso, "Belum pernah diperbarui")}
                 </span>
               </div>
             </div>

@@ -7,9 +7,11 @@ import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
+  ambilUrlGambarAman,
   buatPembersihErrorForm,
+  parseAngkaWajib,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -34,11 +36,7 @@ import {
   skemaChannelOttAdmin,
   skemaChannelTvAdmin,
 } from "@/lib/validasi/skema-admin";
-import {
-  isUrlGambarLangsungValid,
-  isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
-} from "@/lib/validasi/url-dan-formulir";
+import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenChannel {
@@ -69,12 +67,6 @@ interface StateFormChannelOtt {
 
 type KunciFieldChannelTv = "nomor" | "nama" | "gambarUrl" | "sumber";
 type KunciFieldChannelOtt = "nama" | "slug" | "gambarUrl" | "sumber";
-
-const OPSI_FILTER_STATUS: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
 
 function buatFormKosongTv(): StateFormChannelTv {
   return {
@@ -116,23 +108,6 @@ function buatFormOttDariBaris(item: BarisChannelOttAdmin): StateFormChannelOtt {
     sumber: item.sumber,
     sudahTerbit: item.sudahTerbit,
   };
-}
-
-function parseAngkaWajib(nilai: string): number {
-  const bersih = nilai.trim();
-  if (!bersih) {
-    return NaN;
-  }
-  const angka = Number(bersih);
-  return Number.isFinite(angka) ? angka : NaN;
-}
-
-function ambilUrlGambarAman(gambarUrl: string | null): string | null {
-  const bersih = gambarUrl?.trim() ?? "";
-  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
-    return bersih;
-  }
-  return null;
 }
 
 export function ManajemenChannel({

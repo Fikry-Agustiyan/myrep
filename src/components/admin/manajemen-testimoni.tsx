@@ -7,9 +7,11 @@ import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import {
   BARIS_PER_HALAMAN,
   KontrolTabelAdmin,
+  OPSI_FILTER_STATUS,
+  ambilUrlGambarAman,
   buatPembersihErrorForm,
+  buatSlugAman,
   potongDataHalaman,
-  type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -25,11 +27,6 @@ import {
 import type { PeranAdmin } from "@/lib/admin/rbac";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorSkemaAdmin, skemaTestimoniAdmin } from "@/lib/validasi/skema-admin";
-import {
-  isUrlGambarLangsungValid,
-  isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
-} from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenTestimoni {
@@ -51,16 +48,6 @@ interface StateFormTestimoni {
 
 type KunciFieldTestimoni =
   "nama" | "slug" | "segmen" | "kategori" | "teks" | "gambarUrl" | "sumber";
-
-const OPSI_FILTER_STATUS_TESTIMONI: readonly OpsiFilterTabel[] = [
-  { value: "", label: "Semua Status" },
-  { value: "terbit", label: "Terbit" },
-  { value: "draf", label: "Draf" },
-];
-
-function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
-}
 
 function buatFormKosongTestimoni(): StateFormTestimoni {
   return {
@@ -87,14 +74,6 @@ function buatFormDariBaris(item: BarisTestimoniAdmin): StateFormTestimoni {
     sumber: item.sumber,
     sudahTerbit: item.sudahTerbit,
   };
-}
-
-function ambilUrlGambarAman(gambarUrl: string | null): string | null {
-  const bersih = gambarUrl?.trim() ?? "";
-  if (bersih.length > 0 && (isUrlGambarLangsungValid(bersih) || isUrlStorageMediaProyek(bersih))) {
-    return bersih;
-  }
-  return null;
 }
 
 export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajemenTestimoni) {
@@ -615,7 +594,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
               setFilterStatus(nilai);
               setHalaman(1);
             }}
-            opsiFilter={OPSI_FILTER_STATUS_TESTIMONI}
+            opsiFilter={OPSI_FILTER_STATUS}
             labelFilter="Filter status testimoni"
             totalTampil={testimoniTersaring.length}
             totalSemua={daftarTestimoni.length}

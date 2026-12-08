@@ -6,9 +6,8 @@ import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import { ManajemenPengguna } from "@/components/admin/manajemen-pengguna";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import type { BarisPenggunaAdmin } from "@/lib/admin/aksi-pengguna";
-import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
+import { ambilSesiAdminSaatIni, cekStatusMfaAal2 } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
-import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 
 async function KontenManajemenPengguna() {
   const sesi = await ambilSesiAdminSaatIni();
@@ -16,30 +15,25 @@ async function KontenManajemenPengguna() {
     redirect("/admin/login");
   }
 
-  const mfaDinonaktifkanUntukUji =
-    process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
-
-  let mfaTerverifikasi = mfaDinonaktifkanUntukUji;
-  if (!mfaTerverifikasi && sesi.peran === "admin") {
-    const supabase = await buatKlienSupabaseServer();
-    const { data: dataAal, error: errorAal } =
-      await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    mfaTerverifikasi = !errorAal && dataAal?.currentLevel === "aal2";
-  }
-
+  let mfaTerverifikasi = false;
   let daftarPenggunaAwal: BarisPenggunaAdmin[] = [];
-  if (sesi.peran === "admin") {
-    const barisPengguna = await getDb()
-      .select({
-        id: adminUser.id,
-        email: adminUser.email,
-        peran: adminUser.peran,
-        createdAt: adminUser.createdAt,
-        updatedAt: adminUser.updatedAt,
-      })
-      .from(adminUser)
-      .orderBy(asc(adminUser.createdAt), asc(adminUser.email));
 
+  if (sesi.peran === "admin") {
+    const [statusMfa, barisPengguna] = await Promise.all([
+      cekStatusMfaAal2(),
+      getDb()
+        .select({
+          id: adminUser.id,
+          email: adminUser.email,
+          peran: adminUser.peran,
+          createdAt: adminUser.createdAt,
+          updatedAt: adminUser.updatedAt,
+        })
+        .from(adminUser)
+        .orderBy(asc(adminUser.createdAt), asc(adminUser.email)),
+    ]);
+
+    mfaTerverifikasi = statusMfa;
     daftarPenggunaAwal = barisPengguna.map((item) => ({
       id: item.id,
       email: item.email,

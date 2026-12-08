@@ -20,7 +20,11 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
       return;
     }
     const jarak = Math.round(kontainer.clientWidth * 0.8) * arah;
-    kontainer.scrollBy({ left: jarak, behavior: "smooth" });
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    kontainer.scrollBy({ left: jarak, behavior: prefersReduced ? "auto" : "smooth" });
   }
 
   return (

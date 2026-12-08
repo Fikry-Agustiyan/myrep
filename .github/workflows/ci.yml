@@ -9,14 +9,54 @@ on:
 jobs:
   verifikasi:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_URL_MIGRASI: ${{ secrets.DATABASE_URL_MIGRASI }}
+      ADMIN_AWAL_EMAIL: ${{ secrets.ADMIN_AWAL_EMAIL }}
+      ADMIN_AWAL_PASSWORD: ${{ secrets.ADMIN_AWAL_PASSWORD }}
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "26.x"
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npm run build
+      - name: Pasang dependensi
+        run: npm ci
+      - name: Periksa format kode
+        run: npm run format:check
+      - name: Periksa lint ESLint
+        run: npm run lint
+      - name: Periksa tipe TypeScript
+        run: npm run typecheck
+      - name: Jalankan unit test Vitest
+        run: npm run test
+      - name: Bangun aplikasi produksi
+        run: npm run build
+      - name: Pasang browser Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Jalankan E2E Playwright
+        run: npx playwright test
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+          NONAKTIFKAN_MFA_E2E: "true"
+      - name: Jalankan gerbang Lighthouse CI
+        run: npx lhci autorun
+      - name: Unggah laporan Playwright saat gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+      - name: Unggah laporan Lighthouse CI saat gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouseci-report
+          path: .lighthouseci/
+          if-no-files-found: ignore

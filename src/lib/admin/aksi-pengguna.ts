@@ -3,11 +3,8 @@
 import { eq } from "drizzle-orm";
 import { adminUser } from "@/db/schema";
 import { verifikasiAksesAdmin, type PeranAdmin } from "@/lib/admin/rbac";
-import {
-  tanganiErrorDatabaseAdmin,
-  type ResponsAksiAdmin,
-} from "@/lib/admin/util-aksi";
-import { getDb } from "@/lib/drizzle";
+import { tanganiErrorDatabaseAdmin, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
+import { getDb, jalankanTransaksiDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
@@ -59,10 +56,7 @@ const PESAN_VALIDASI_AUTH: ReadonlyMap<string, string> = new Map([
   ["validation_failed", "Data pengguna tidak memenuhi ketentuan autentikasi"],
 ]);
 
-function isErrorEmailDuplikat(error: {
-  code?: string;
-  message?: string;
-}): boolean {
+function isErrorEmailDuplikat(error: { code?: string; message?: string }): boolean {
   const kode = error.code?.toLowerCase() ?? "";
   if (kode === "email_exists" || kode === "user_already_exists") {
     return true;
@@ -108,12 +102,11 @@ export async function tambahPenggunaAdmin(
 
   let idPenggunaAuth: string;
   try {
-    const { data: hasilAuth, error: errorAuth } =
-      await supabaseService.auth.admin.createUser({
-        email: data.email,
-        password: data.kataSandi,
-        email_confirm: true,
-      });
+    const { data: hasilAuth, error: errorAuth } = await supabaseService.auth.admin.createUser({
+      email: data.email,
+      password: data.kataSandi,
+      email_confirm: true,
+    });
 
     if (errorAuth || !hasilAuth.user) {
       if (errorAuth && isErrorEmailDuplikat(errorAuth)) {
@@ -128,10 +121,7 @@ export async function tambahPenggunaAdmin(
       if (detailValidasiAuth) {
         return {
           sukses: false,
-          error: buatResponsError(
-            KODE_ERROR.DATA_TIDAK_VALID,
-            detailValidasiAuth
-          ),
+          error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID, detailValidasiAuth),
         };
       }
       catatErrorServerAuth("tambahPenggunaAdmin:createUser");
@@ -161,9 +151,7 @@ export async function tambahPenggunaAdmin(
       .returning(KOLOM_PENGGUNA_ADMIN);
 
     if (!dibuat) {
-      await supabaseService.auth.admin
-        .deleteUser(idPenggunaAuth)
-        .catch(() => undefined);
+      await supabaseService.auth.admin.deleteUser(idPenggunaAuth).catch(() => undefined);
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
@@ -175,9 +163,7 @@ export async function tambahPenggunaAdmin(
       data: petakanBarisPengguna(dibuat),
     };
   } catch (error) {
-    await supabaseService.auth.admin
-      .deleteUser(idPenggunaAuth)
-      .catch(() => undefined);
+    await supabaseService.auth.admin.deleteUser(idPenggunaAuth).catch(() => undefined);
     return {
       sukses: false,
       error: tanganiErrorDatabaseAdmin(error, "tambahPenggunaAdmin"),
@@ -205,7 +191,7 @@ export async function ubahPeranPenggunaAdmin(
   const data = hasilValidasi.data;
 
   try {
-    return await getDb().transaction(async (tx) => {
+    return await jalankanTransaksiDb(async (tx) => {
       const daftarAdminAktif = await tx
         .select({ id: adminUser.id })
         .from(adminUser)
@@ -225,16 +211,10 @@ export async function ubahPeranPenggunaAdmin(
         };
       }
 
-      if (
-        target.peran === "admin" &&
-        data.peran !== "admin" &&
-        daftarAdminAktif.length <= 1
-      ) {
+      if (target.peran === "admin" && data.peran !== "admin" && daftarAdminAktif.length <= 1) {
         return {
           sukses: false,
-          error: buatResponsError(
-            KODE_ERROR.ADMIN_TERAKHIR_TIDAK_BISA_DITURUNKAN
-          ),
+          error: buatResponsError(KODE_ERROR.ADMIN_TERAKHIR_TIDAK_BISA_DITURUNKAN),
         };
       }
 
@@ -299,12 +279,9 @@ export async function kirimTautanResetSandiAdmin(
     }
 
     const origin = getEnvPublik().NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
-    const { error } = await buatKlienSupabaseService().auth.resetPasswordForEmail(
-      target.email,
-      {
-        redirectTo: `${origin}/admin/login`,
-      }
-    );
+    const { error } = await buatKlienSupabaseService().auth.resetPasswordForEmail(target.email, {
+      redirectTo: `${origin}/admin/login`,
+    });
 
     if (error) {
       catatErrorServerAuth("kirimTautanResetSandiAdmin");

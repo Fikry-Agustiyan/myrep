@@ -1,14 +1,11 @@
 import "server-only";
 import { cache } from "react";
+import { io } from "next/cache";
 import { eq } from "drizzle-orm";
 import { adminUser } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
-import {
-  KODE_ERROR,
-  buatResponsError,
-  type ResponsError,
-} from "@/lib/validasi/kode-error";
+import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 
 export type PeranAdmin = "admin" | "editor" | "viewer";
 
@@ -19,10 +16,10 @@ export interface SesiAdmin {
 }
 
 export type HasilVerifikasiAkses =
-  | { sukses: true; sesi: SesiAdmin }
-  | { sukses: false; error: ResponsError };
+  { sukses: true; sesi: SesiAdmin } | { sukses: false; error: ResponsError };
 
 export const ambilSesiAdminSaatIni = cache(async (): Promise<SesiAdmin | null> => {
+  await io();
   const supabase = await buatKlienSupabaseServer();
   const {
     data: { user },
@@ -90,8 +87,7 @@ export async function verifikasiAksesAdmin(
 
   if (opsi?.wajibMfaAal2) {
     const mfaDinonaktifkanUntukUji =
-      process.env.NONAKTIFKAN_MFA_E2E === "true" &&
-      process.env.NODE_ENV !== "production";
+      process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
 
     if (!mfaDinonaktifkanUntukUji) {
       const { data: dataAal, error: errorAal } =

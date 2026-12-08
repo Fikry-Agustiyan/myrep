@@ -1,0 +1,213 @@
+.wadah-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-mode {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-light);
+  align-self: flex-start;
+}
+
+.tombol-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-mode:hover:not(:disabled) {
+  background: var(--base-white);
+}
+
+.tombol-mode:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol-mode:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-mode-aktif {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.tombol-mode-aktif:hover:not(:disabled) {
+  background: var(--rds-primary-300);
+}
+
+.panel-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.baris-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-file-tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.label-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.label-upload:hover {
+  background: var(--surface-light-muted);
+}
+
+.label-upload:active {
+  transform: scale(0.97);
+}
+
+.input-file-tersembunyi:focus-visible + .label-upload {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.label-upload-nonaktif {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-link {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.input-link::placeholder {
+  color: var(--placeholder);
+}
+
+.input-link[aria-invalid="true"] {
+  border-color: var(--error-500);
+}
+
+.input-link:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.keterangan-media {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.tombol-hapus-gambar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--base-white);
+  color: var(--error-700);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-hapus-gambar:hover {
+  background: var(--surface-light-muted);
+}
+
+.tombol-hapus-gambar:active {
+  transform: scale(0.97);
+}
+
+.tombol-hapus-gambar:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.blok-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.judul-preview {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--base-ink);
+}
+
+.url-tersimpan {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--placeholder);
+  overflow-wrap: anywhere;
+}

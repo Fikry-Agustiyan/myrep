@@ -1,0 +1,125 @@
+.formulir {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-field {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--base-ink);
+}
+
+.wadah-sandi {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-teks {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.input-sandi {
+  padding-right: 50px;
+}
+
+.input-teks::placeholder {
+  color: var(--placeholder);
+}
+
+.input-teks[aria-invalid="true"] {
+  border-color: var(--error-500);
+}
+
+.input-teks:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-toggle-sandi {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--placeholder);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-toggle-sandi:hover {
+  color: var(--base-ink);
+}
+
+.tombol-toggle-sandi:active {
+  transform: scale(0.97);
+}
+
+.tombol-toggle-sandi:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-masuk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-masuk:hover:not(:disabled) {
+  background: var(--rds-primary-300);
+}
+
+.tombol-masuk:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol-masuk:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.tombol-masuk:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}

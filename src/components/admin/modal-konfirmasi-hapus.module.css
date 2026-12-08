@@ -1,0 +1,111 @@
+.wadah-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 27, 30, 0.72);
+}
+
+.dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  color: var(--base-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.judul {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.deskripsi {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tombol-batal,
+.tombol-hapus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-batal {
+  border: 1px solid var(--border-light);
+  background: var(--base-white);
+  color: var(--base-ink);
+}
+
+.tombol-batal:hover {
+  background: var(--surface-light-muted);
+}
+
+.tombol-hapus {
+  border: 0;
+  background: var(--error-700);
+  color: var(--base-white);
+}
+
+.tombol-hapus:hover:not(:disabled) {
+  background: var(--error-700);
+  filter: brightness(0.9);
+}
+
+.tombol-batal:active:not(:disabled),
+.tombol-hapus:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol-batal:disabled,
+.tombol-hapus:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tombol-batal:focus-visible,
+.tombol-hapus:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}

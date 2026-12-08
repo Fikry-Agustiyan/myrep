@@ -1,0 +1,115 @@
+.halaman-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px var(--container-padding-mobile);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 171, 199, 0.18), transparent 70%),
+    linear-gradient(135deg, var(--rds-teal-25) 0%, var(--rds-primary-25) 60%, var(--rds-ocean-100) 100%);
+  color: var(--base-white);
+}
+
+.logo-atas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-portal {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--rds-teal-100);
+  border: 1px solid var(--border-specular);
+  color: var(--rds-ocean-700);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kartu-login {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 24px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  color: var(--base-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kepala-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.judul-login {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.deskripsi-login {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.skeleton-form {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-light-muted);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--placeholder);
+  text-align: center;
+}
+
+.tautan-beranda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  color: var(--rds-ocean-700);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tautan-beranda:hover {
+  text-decoration: underline;
+}
+
+.tautan-beranda:active {
+  transform: scale(0.97);
+}
+
+.tautan-beranda:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .kartu-login {
+    padding: 32px;
+  }
+}

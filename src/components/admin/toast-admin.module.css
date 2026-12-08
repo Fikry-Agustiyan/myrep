@@ -1,0 +1,82 @@
+.wadah-toast {
+  position: fixed;
+  right: 16px;
+  left: 16px;
+  bottom: 16px;
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.kartu-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-specular);
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  box-shadow: var(--shadow-specular-inset);
+}
+
+.ikon-sukses {
+  flex-shrink: 0;
+  color: var(--rds-ocean-700);
+}
+
+.ikon-error {
+  flex-shrink: 0;
+  color: var(--rds-ocean-700);
+}
+
+.pesan-toast {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--base-white);
+  overflow-wrap: anywhere;
+}
+
+.tombol-tutup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--base-white);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-tutup:hover {
+  background: var(--rds-teal-300);
+}
+
+.tombol-tutup:active {
+  transform: scale(0.97);
+}
+
+.tombol-tutup:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .wadah-toast {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+  }
+}

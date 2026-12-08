@@ -53,6 +53,24 @@ export function isUrlGambarLangsungValid(rawUrl: string): boolean {
   return true;
 }
 
+export function isUrlStorageMediaProyek(rawUrl: string): boolean {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl) {
+    return false;
+  }
+  try {
+    const target = new URL(rawUrl);
+    const sumber = new URL(supabaseUrl);
+    return (
+      target.protocol === "https:" &&
+      target.hostname === sumber.hostname &&
+      target.pathname.startsWith("/storage/v1/object/public/media/")
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function isUrlArtikelResmiValid(rawUrl: string): boolean {
   let url: URL;
   try {

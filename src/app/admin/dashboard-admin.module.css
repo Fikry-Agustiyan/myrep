@@ -1,0 +1,203 @@
+.grid-kpi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+.kartu-kpi {
+  padding: var(--card-padding);
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--rds-primary-200);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-kpi {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--base-ink);
+}
+
+.angka-kpi {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+}
+
+.keterangan-kpi {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--placeholder);
+  font-variant-numeric: tabular-nums;
+}
+
+.kartu-kontak-sales {
+  padding: var(--card-padding);
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kepala-kontak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blok-judul-kontak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ikon-kontak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--rds-teal-100);
+  color: var(--rds-ocean-700);
+  flex-shrink: 0;
+}
+
+.judul-kontak {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.tombol-ubah-nomor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-ubah-nomor:hover {
+  background: var(--rds-primary-300);
+}
+
+.tombol-ubah-nomor:active {
+  transform: scale(0.97);
+}
+
+.tombol-ubah-nomor:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.grid-detail-kontak {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.item-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.label-detail {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--placeholder);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nilai-detail {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}
+
+.nomor-wa-utama {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton-dashboard {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 24px var(--container-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeleton-grid-kpi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+.skeleton-kartu {
+  height: 132px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+}
+
+@media (min-width: 640px) {
+  .grid-kpi,
+  .skeleton-grid-kpi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-detail-kontak {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-kpi,
+  .skeleton-grid-kpi {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

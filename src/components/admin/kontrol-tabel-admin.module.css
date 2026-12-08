@@ -1,0 +1,196 @@
+.wadah-kontrol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+}
+
+.baris-input {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grup-cari {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ikon-cari {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: var(--placeholder);
+}
+
+.input-cari {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--touch-target-min);
+  padding: 8px 14px 8px 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.input-cari::placeholder {
+  color: var(--placeholder);
+}
+
+.input-cari:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.select-filter {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--touch-target-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-input);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.select-filter:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.ringkasan-jumlah {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--placeholder);
+  font-variant-numeric: tabular-nums;
+}
+
+.baris-paginasi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+}
+
+.info-halaman {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--placeholder);
+  font-variant-numeric: tabular-nums;
+}
+
+.daftar-tombol-halaman {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tombol-halaman,
+.tombol-nav-halaman {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-halaman:hover:not(:disabled),
+.tombol-nav-halaman:hover:not(:disabled) {
+  background: var(--surface-light-muted);
+  border-color: var(--border-input);
+}
+
+.tombol-halaman:active:not(:disabled),
+.tombol-nav-halaman:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol-halaman:disabled,
+.tombol-nav-halaman:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tombol-halaman:focus-visible,
+.tombol-nav-halaman:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-halaman-aktif {
+  border-color: var(--rds-primary-200);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.tombol-halaman-aktif:hover:not(:disabled) {
+  border-color: var(--rds-primary-300);
+  background: var(--rds-primary-300);
+}
+
+.titik-halaman {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--placeholder);
+}
+
+@media (min-width: 640px) {
+  .baris-input {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .select-filter {
+    width: auto;
+    min-width: 220px;
+  }
+}

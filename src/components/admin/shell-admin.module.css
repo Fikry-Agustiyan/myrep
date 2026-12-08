@@ -1,0 +1,509 @@
+.lewati-konten {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: var(--z-modal);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lewati-konten:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.wadah-admin {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--surface-light-muted);
+  color: var(--base-ink);
+}
+
+.topbar-mobile {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 64px;
+  padding: 10px var(--container-padding-mobile);
+  background: var(--rds-teal-25);
+  color: var(--base-white);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.topbar-kiri {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tombol-menu-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-menu-mobile:hover {
+  background: var(--rds-teal-300);
+}
+
+.tombol-menu-mobile:active {
+  transform: scale(0.97);
+}
+
+.tombol-menu-mobile:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.tautan-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-sm);
+}
+
+.tautan-logo:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.sidebar-desktop {
+  display: none;
+}
+
+.drawer-wadah {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-mobile-drawer);
+  display: flex;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 27, 30, 0.72);
+}
+
+.drawer-panel {
+  position: relative;
+  z-index: 1;
+  width: min(300px, 86vw);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--rds-teal-25);
+  color: var(--base-white);
+  border-right: 1px solid var(--border-dark);
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.label-brand-admin {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rds-ocean-700);
+}
+
+.blok-sesi {
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--rds-teal-100);
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.email-sesi {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--base-white);
+  overflow-wrap: anywhere;
+}
+
+.badge-peran {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.peran-admin {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.peran-editor {
+  background: var(--rds-ocean-100);
+  color: var(--base-white);
+}
+
+.peran-viewer {
+  background: var(--rds-ocean-700);
+  color: var(--base-ink);
+}
+
+.daftar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tautan-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-target-min);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tautan-nav:hover {
+  background: var(--rds-teal-300);
+}
+
+.tautan-nav:active {
+  transform: scale(0.97);
+}
+
+.tautan-nav:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.tautan-nav-aktif {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-weight: 600;
+}
+
+.tautan-nav-aktif:hover {
+  background: var(--rds-primary-300);
+}
+
+.kaki-sidebar {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tautan-publik {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  background: var(--rds-teal-100);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tautan-publik:hover {
+  background: var(--rds-teal-300);
+}
+
+.tautan-publik:active {
+  transform: scale(0.97);
+}
+
+.tautan-publik:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.tombol-keluar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  background: var(--rds-primary-25);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tombol-keluar:hover {
+  background: var(--rds-primary-50);
+}
+
+.tombol-keluar:active {
+  transform: scale(0.97);
+}
+
+.tombol-keluar:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.area-utama {
+  flex: 1;
+  min-width: 0;
+}
+
+.wadah-konten {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 20px var(--container-padding-mobile) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header-konten {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.kepala-judul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.judul-halaman {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.deskripsi-halaman {
+  margin: 6px 0 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.info-pengguna-atas {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+}
+
+.email-pengguna-atas {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}
+
+.kartu-akses-ditolak {
+  max-width: 560px;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kode-ditolak {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--error-700);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.kepala-ditolak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--error-700);
+}
+
+.judul-ditolak {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.pesan-ditolak {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--base-ink);
+}
+
+.tautan-kembali-dashboard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.tautan-kembali-dashboard:hover {
+  background: var(--rds-primary-300);
+}
+
+.tautan-kembali-dashboard:active {
+  transform: scale(0.97);
+}
+
+.tautan-kembali-dashboard:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .wadah-konten {
+    padding: 24px var(--container-padding-desktop) 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wadah-admin {
+    flex-direction: row;
+  }
+
+  .topbar-mobile {
+    display: none;
+  }
+
+  .sidebar-desktop {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    width: 240px;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--rds-teal-25);
+    color: var(--base-white);
+    border-right: 1px solid var(--border-dark);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .kepala-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .wadah-konten {
+    padding: 28px var(--container-padding-desktop) 64px;
+  }
+
+  .judul-halaman {
+    font-size: 28px;
+  }
+}

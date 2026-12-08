@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { isUrlGambarLangsungValid } from "@/lib/validasi/url-dan-formulir";
+import {
+  isUrlGambarLangsungValid,
+  isUrlStorageMediaProyek,
+} from "@/lib/validasi/url-dan-formulir";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -14,24 +17,6 @@ export interface PropsGambarKonten {
   sublabel?: string;
   nomorChannel?: number;
   rasio?: "poster" | "kartu" | "persegi";
-}
-
-function cekUrlSupabaseMedia(rawUrl: string): boolean {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!supabaseUrl) {
-    return false;
-  }
-  try {
-    const target = new URL(rawUrl);
-    const sumber = new URL(supabaseUrl);
-    return (
-      target.protocol === "https:" &&
-      target.hostname === sumber.hostname &&
-      target.pathname.startsWith("/storage/v1/object/public/media/")
-    );
-  } catch {
-    return false;
-  }
 }
 
 function buatInisial(judul: string): string {
@@ -60,7 +45,7 @@ export function GambarKonten({
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
   const pakaiSupabaseImage =
-    gambarUrl !== null && !gagalMuat && cekUrlSupabaseMedia(gambarUrl);
+    gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
   const pakaiGambarEksternal =
     gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && isUrlGambarLangsungValid(gambarUrl);
 

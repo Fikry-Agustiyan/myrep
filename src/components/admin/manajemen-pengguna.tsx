@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound, Save, UserPlus } from "lucide-react";
 import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
-import { PanelMfaTotp } from "@/components/admin/panel-mfa-totp";
 import shellAdminStyles from "@/components/admin/shell-admin.module.css";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
@@ -26,7 +25,6 @@ import styles from "./manajemen-tabel.module.css";
 export interface PropsManajemenPengguna {
   daftarPenggunaAwal: BarisPenggunaAdmin[];
   idPenggunaSaatIni?: string;
-  mfaTerverifikasi: boolean;
 }
 
 type KunciFieldTambah = "email" | "kataSandi" | "peran";
@@ -56,7 +54,6 @@ function gabungPesanError(error: ResponsError): string {
 export function ManajemenPengguna({
   daftarPenggunaAwal,
   idPenggunaSaatIni,
-  mfaTerverifikasi,
 }: PropsManajemenPengguna) {
   const router = useRouter();
   const [daftarPengguna, setDaftarPengguna] = useState<BarisPenggunaAdmin[]>(daftarPenggunaAwal);
@@ -188,8 +185,6 @@ export function ManajemenPengguna({
 
   return (
     <div className={styles["wadah-manajemen"]}>
-      {!mfaTerverifikasi ? <PanelMfaTotp /> : null}
-
       <form noValidate onSubmit={tanganiTambahPengguna} className={styles["kartu-form"]}>
         <div className={styles["kepala-form"]}>
           <h2 className={styles["judul-form"]}>Tambah Pengguna Admin Baru</h2>

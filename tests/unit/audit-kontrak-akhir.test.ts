@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as rbac from "@/lib/admin/rbac";
 import { buatSignedUploadMedia, verifikasiUploadMedia } from "@/lib/admin/aksi-media";
 import { ambilRincianHargaTampil } from "@/lib/katalog/cakupan-lokasi";
-import type { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
+import { getDb } from "@/lib/drizzle";
+import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
 import { KODE_ERROR } from "@/lib/validasi/kode-error";
 import { isUrlGambarLangsungValid } from "@/lib/validasi/url-dan-formulir";
@@ -12,58 +13,78 @@ vi.mock("@/lib/drizzle", () => ({ getDb: vi.fn() }));
 vi.mock("@/lib/supabase/klien-server", () => ({ buatKlienSupabaseServer: vi.fn() }));
 vi.mock("@/lib/supabase/klien-service", () => ({ buatKlienSupabaseService: vi.fn() }));
 
-type KlienServer = Awaited<ReturnType<typeof buatKlienSupabaseServer>>;
-
-type HasilMfa = {
-  data: { currentLevel: "aal1" | "aal2" | null } | null;
-  error: Error | null;
-};
-
-function buatMockKlienMfa(hasil: HasilMfa): KlienServer {
-  return {
-    auth: {
-      mfa: {
-        getAuthenticatorAssuranceLevel: vi.fn().mockResolvedValue(hasil),
-      },
-    },
-  } as unknown as KlienServer;
-}
-
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
 
-describe("Helper MFA AAL2 dan proteksi non-produksi (F19-C4, F27-C1)", () => {
-  it("harus mengizinkan bypass MFA uji ketika NONAKTIFKAN_MFA_E2E aktif di non-produksi (F19-C4, F27-C1)", async () => {
-    vi.stubEnv("NODE_ENV", "test");
-    vi.stubEnv("NONAKTIFKAN_MFA_E2E", "true");
+function siapkanSesiAdmin(
+  pengguna: { id: string; email: string } | null,
+  barisAdmin: { id: string; email: string; peran: rbac.PeranAdmin } | null
+) {
+  vi.mocked(buatKlienSupabaseServer).mockResolvedValue({
+    auth: {
+      getUser: vi.fn().mockResolvedValue({
+        data: { user: pengguna },
+        error: pengguna ? null : new Error("sesi kosong"),
+      }),
+    },
+  } as unknown as Awaited<ReturnType<typeof buatKlienSupabaseServer>>);
 
-    expect(rbac.isMfaE2eDinonaktifkan()).toBe(true);
-    await expect(rbac.cekStatusMfaAal2()).resolves.toBe(true);
+  const limit = vi.fn().mockResolvedValue(barisAdmin ? [barisAdmin] : []);
+  const where = vi.fn().mockReturnValue({ limit });
+  const from = vi.fn().mockReturnValue({ where });
+  const select = vi.fn().mockReturnValue({ from });
+  vi.mocked(getDb).mockReturnValue({ select } as unknown as ReturnType<typeof getDb>);
+}
+
+describe("Verifikasi akses admin berbasis sesi dan peran", () => {
+  it("harus menerima pengguna ketika perannya termasuk peran yang diizinkan", async () => {
+    siapkanSesiAdmin(
+      { id: "admin-1", email: "admin@myrepublic.test" },
+      { id: "admin-1", email: "admin@myrepublic.test", peran: "editor" }
+    );
+
+    await expect(rbac.verifikasiAksesAdmin(["admin", "editor"])).resolves.toEqual({
+      sukses: true,
+      sesi: { id: "admin-1", email: "admin@myrepublic.test", peran: "editor" },
+    });
   });
 
-  it("harus tetap mewajibkan AAL2 ketika berada di production meskipun NONAKTIFKAN_MFA_E2E bernilai true (F19-C4, F27-C1)", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("NONAKTIFKAN_MFA_E2E", "true");
+  it("harus menolak pengguna ketika perannya tidak termasuk peran yang diizinkan", async () => {
+    siapkanSesiAdmin(
+      { id: "viewer-1", email: "viewer@myrepublic.test" },
+      { id: "viewer-1", email: "viewer@myrepublic.test", peran: "viewer" }
+    );
 
-    const mockKlienAal1 = buatMockKlienMfa({ data: { currentLevel: "aal1" }, error: null });
+    const hasil = await rbac.verifikasiAksesAdmin(["admin"]);
 
-    expect(rbac.isMfaE2eDinonaktifkan()).toBe(false);
-    await expect(rbac.cekStatusMfaAal2(mockKlienAal1)).resolves.toBe(false);
+    expect(hasil.sukses).toBe(false);
+    if (!hasil.sukses) {
+      expect(hasil.error.kode).toBe(KODE_ERROR.AKSES_DITOLAK);
+    }
   });
 
-  it("harus menerima sesi aal2 dan menolak gagal-aman ketika error atau level bukan aal2 (F19-C4, F27-C1)", async () => {
-    vi.stubEnv("NODE_ENV", "test");
-    vi.stubEnv("NONAKTIFKAN_MFA_E2E", "false");
+  it("harus menolak akses ketika sesi pengguna kosong", async () => {
+    siapkanSesiAdmin(null, null);
 
-    const mockKlienAal2 = buatMockKlienMfa({ data: { currentLevel: "aal2" }, error: null });
-    const mockKlienAal1 = buatMockKlienMfa({ data: { currentLevel: "aal1" }, error: null });
-    const mockKlienError = buatMockKlienMfa({ data: null, error: new Error("auth error") });
+    const hasil = await rbac.verifikasiAksesAdmin(["admin"]);
 
-    await expect(rbac.cekStatusMfaAal2(mockKlienAal2)).resolves.toBe(true);
-    await expect(rbac.cekStatusMfaAal2(mockKlienAal1)).resolves.toBe(false);
-    await expect(rbac.cekStatusMfaAal2(mockKlienError)).resolves.toBe(false);
+    expect(hasil.sukses).toBe(false);
+    if (!hasil.sukses) {
+      expect(hasil.error.kode).toBe(KODE_ERROR.BELUM_TERAUTENTIKASI);
+    }
+  });
+
+  it("harus menolak pengguna Auth ketika tidak terdaftar pada admin_user", async () => {
+    siapkanSesiAdmin({ id: "pengguna-1", email: "pengguna@myrepublic.test" }, null);
+
+    const hasil = await rbac.verifikasiAksesAdmin(["admin", "editor", "viewer"]);
+
+    expect(hasil.sukses).toBe(false);
+    if (!hasil.sukses) {
+      expect(hasil.error.kode).toBe(KODE_ERROR.AKSES_DITOLAK);
+    }
   });
 });
 

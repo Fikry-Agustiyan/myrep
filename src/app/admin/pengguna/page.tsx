@@ -6,7 +6,7 @@ import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import { ManajemenPengguna } from "@/components/admin/manajemen-pengguna";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import type { BarisPenggunaAdmin } from "@/lib/admin/aksi-pengguna";
-import { ambilSesiAdminSaatIni, cekStatusMfaAal2 } from "@/lib/admin/rbac";
+import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
 
 async function KontenManajemenPengguna() {
@@ -15,25 +15,19 @@ async function KontenManajemenPengguna() {
     redirect("/admin/login");
   }
 
-  let mfaTerverifikasi = false;
   let daftarPenggunaAwal: BarisPenggunaAdmin[] = [];
 
   if (sesi.peran === "admin") {
-    const [statusMfa, barisPengguna] = await Promise.all([
-      cekStatusMfaAal2(),
-      getDb()
-        .select({
-          id: adminUser.id,
-          email: adminUser.email,
-          peran: adminUser.peran,
-          createdAt: adminUser.createdAt,
-          updatedAt: adminUser.updatedAt,
-        })
-        .from(adminUser)
-        .orderBy(asc(adminUser.createdAt), asc(adminUser.email)),
-    ]);
-
-    mfaTerverifikasi = statusMfa;
+    const barisPengguna = await getDb()
+      .select({
+        id: adminUser.id,
+        email: adminUser.email,
+        peran: adminUser.peran,
+        createdAt: adminUser.createdAt,
+        updatedAt: adminUser.updatedAt,
+      })
+      .from(adminUser)
+      .orderBy(asc(adminUser.createdAt), asc(adminUser.email));
     daftarPenggunaAwal = barisPengguna.map((item) => ({
       id: item.id,
       email: item.email,
@@ -52,7 +46,6 @@ async function KontenManajemenPengguna() {
       <ManajemenPengguna
         daftarPenggunaAwal={daftarPenggunaAwal}
         idPenggunaSaatIni={sesi.peran === "admin" ? sesi.id : undefined}
-        mfaTerverifikasi={mfaTerverifikasi}
       />
     </KerangkaAdmin>
   );

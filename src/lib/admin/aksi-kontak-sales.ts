@@ -26,7 +26,7 @@ export type MasukanKontakSalesAdmin = z.input<typeof skemaKontakSales>;
 export async function simpanKontakSalesAdmin(
   masukan: MasukanKontakSalesAdmin
 ): Promise<ResponsAksiAdmin<BarisKontakSalesAdmin>> {
-  const akses = await verifikasiAksesAdmin(["admin"], { wajibMfaAal2: true });
+  const akses = await verifikasiAksesAdmin(["admin"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }

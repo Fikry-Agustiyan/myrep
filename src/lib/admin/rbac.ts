@@ -51,29 +51,8 @@ export const ambilSesiAdminSaatIni = cache(async (): Promise<SesiAdmin | null> =
   };
 });
 
-export function isMfaE2eDinonaktifkan(): boolean {
-  return process.env.NONAKTIFKAN_MFA_E2E === "true" && process.env.NODE_ENV !== "production";
-}
-
-export async function cekStatusMfaAal2(
-  supabase?: Awaited<ReturnType<typeof buatKlienSupabaseServer>>
-): Promise<boolean> {
-  if (isMfaE2eDinonaktifkan()) {
-    return true;
-  }
-
-  let klien = supabase;
-  if (!klien) {
-    klien = await buatKlienSupabaseServer();
-  }
-
-  const { data, error } = await klien.auth.mfa.getAuthenticatorAssuranceLevel();
-  return !error && data?.currentLevel === "aal2";
-}
-
 export async function verifikasiAksesAdmin(
-  peranDiizinkan: readonly PeranAdmin[],
-  opsi?: { wajibMfaAal2?: boolean }
+  peranDiizinkan: readonly PeranAdmin[]
 ): Promise<HasilVerifikasiAkses> {
   const supabase = await buatKlienSupabaseServer();
   const {
@@ -103,16 +82,6 @@ export async function verifikasiAksesAdmin(
       sukses: false,
       error: buatResponsError(KODE_ERROR.AKSES_DITOLAK),
     };
-  }
-
-  if (opsi?.wajibMfaAal2) {
-    const mfaTerverifikasi = await cekStatusMfaAal2(supabase);
-    if (!mfaTerverifikasi) {
-      return {
-        sukses: false,
-        error: buatResponsError(KODE_ERROR.MFA_DIPERLUKAN),
-      };
-    }
   }
 
   return {

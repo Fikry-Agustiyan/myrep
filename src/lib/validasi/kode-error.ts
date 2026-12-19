@@ -6,7 +6,6 @@ export const PESAN_ERROR = {
   ADMIN_TERAKHIR_TIDAK_BISA_DITURUNKAN: "Admin terakhir tidak dapat diturunkan perannya",
   NOMOR_WA_TIDAK_VALID: "Format nomor WhatsApp tidak valid",
   BELUM_TERAUTENTIKASI: "Sesi Anda telah berakhir, silakan masuk kembali",
-  MFA_DIPERLUKAN: "Verifikasi autentikasi dua faktor diperlukan untuk tindakan ini",
   LOKASI_WAJIB_DIISI: "Masukkan nama kota atau kecamatan terlebih dahulu",
   LOKASI_TERLALU_PANJANG: "Panjang teks lokasi melebihi batas maksimal",
   NAMA_WAJIB_DIISI: "Nama lengkap wajib diisi",

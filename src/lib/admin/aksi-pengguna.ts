@@ -77,7 +77,7 @@ function isErrorEmailDuplikat(error: { code?: string; message?: string }): boole
 export async function tambahPenggunaAdmin(
   masukan: MasukanTambahPenggunaAdmin
 ): Promise<ResponsAksiAdmin<BarisPenggunaAdmin>> {
-  const akses = await verifikasiAksesAdmin(["admin"], { wajibMfaAal2: true });
+  const akses = await verifikasiAksesAdmin(["admin"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }
@@ -168,7 +168,7 @@ export async function tambahPenggunaAdmin(
 export async function ubahPeranPenggunaAdmin(
   masukan: MasukanUbahPeranPenggunaAdmin
 ): Promise<ResponsAksiAdmin<BarisPenggunaAdmin>> {
-  const akses = await verifikasiAksesAdmin(["admin"], { wajibMfaAal2: true });
+  const akses = await verifikasiAksesAdmin(["admin"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }
@@ -244,7 +244,7 @@ export async function ubahPeranPenggunaAdmin(
 export async function kirimTautanResetSandiAdmin(
   masukan: MasukanResetSandiPenggunaAdmin
 ): Promise<ResponsAksiAdmin<{ id: string; email: string }>> {
-  const akses = await verifikasiAksesAdmin(["admin"], { wajibMfaAal2: true });
+  const akses = await verifikasiAksesAdmin(["admin"]);
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }

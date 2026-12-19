@@ -6,7 +6,7 @@ import { FormKontakSales } from "@/components/admin/form-kontak-sales";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import type { BarisKontakSalesAdmin } from "@/lib/admin/aksi-kontak-sales";
-import { ambilSesiAdminSaatIni, cekStatusMfaAal2 } from "@/lib/admin/rbac";
+import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
 
 async function KontenKontakSales() {
@@ -15,22 +15,19 @@ async function KontenKontakSales() {
     redirect("/admin/login");
   }
 
-  const [mfaTerverifikasi, [baris]] = await Promise.all([
-    sesi.peran === "admin" ? cekStatusMfaAal2() : Promise.resolve(false),
-    getDb()
-      .select({
-        id: kontakSales.id,
-        kode: kontakSales.kode,
-        namaKontak: kontakSales.namaKontak,
-        nomorWa: kontakSales.nomorWa,
-        pesanPembukaUmum: kontakSales.pesanPembukaUmum,
-        diubahOleh: kontakSales.diubahOleh,
-        updatedAt: kontakSales.updatedAt,
-      })
-      .from(kontakSales)
-      .where(eq(kontakSales.kode, "utama"))
-      .limit(1),
-  ]);
+  const [baris] = await getDb()
+    .select({
+      id: kontakSales.id,
+      kode: kontakSales.kode,
+      namaKontak: kontakSales.namaKontak,
+      nomorWa: kontakSales.nomorWa,
+      pesanPembukaUmum: kontakSales.pesanPembukaUmum,
+      diubahOleh: kontakSales.diubahOleh,
+      updatedAt: kontakSales.updatedAt,
+    })
+    .from(kontakSales)
+    .where(eq(kontakSales.kode, "utama"))
+    .limit(1);
 
   const kontakAwal: BarisKontakSalesAdmin = baris
     ? {
@@ -58,11 +55,7 @@ async function KontenKontakSales() {
       judulHalaman="Kontak WhatsApp Sales"
       deskripsiHalaman="Kelola nomor WhatsApp aktif dan pesan pembuka umum untuk seluruh formulir dan tautan sales di situs publik."
     >
-      <FormKontakSales
-        kontakAwal={kontakAwal}
-        bisaUbah={sesi.peran === "admin"}
-        mfaTerverifikasi={mfaTerverifikasi}
-      />
+      <FormKontakSales kontakAwal={kontakAwal} bisaUbah={sesi.peran === "admin"} />
     </KerangkaAdmin>
   );
 }

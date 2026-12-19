@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, MessageCircle, Save, ShieldAlert } from "lucide-react";
 import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
-import { PanelMfaTotp } from "@/components/admin/panel-mfa-totp";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import elemenFormulirStyles from "@/components/formulir/elemen-formulir.module.css";
@@ -17,12 +16,11 @@ import styles from "./manajemen-tabel.module.css";
 export interface PropsFormKontakSales {
   kontakAwal: BarisKontakSalesAdmin;
   bisaUbah: boolean;
-  mfaTerverifikasi: boolean;
 }
 
 type KunciFieldKontak = "nama_kontak" | "nomor_wa" | "pesan_pembuka_umum";
 
-export function FormKontakSales({ kontakAwal, bisaUbah, mfaTerverifikasi }: PropsFormKontakSales) {
+export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) {
   const router = useRouter();
   const [kontakTersimpan, setKontakTersimpan] = useState<BarisKontakSalesAdmin>(kontakAwal);
   const [form, setForm] = useState({
@@ -100,8 +98,6 @@ export function FormKontakSales({ kontakAwal, bisaUbah, mfaTerverifikasi }: Prop
           </span>
         </div>
       ) : null}
-
-      {bisaUbah && !mfaTerverifikasi ? <PanelMfaTotp /> : null}
 
       <div className={styles["layout-form-preview"]}>
         <form noValidate onSubmit={tanganiSubmit} className={styles["kartu-form"]}>

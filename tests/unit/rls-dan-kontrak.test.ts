@@ -308,9 +308,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
         pesan: PESAN_ERROR.AKSES_DITOLAK,
       },
     });
-    expect(mockVerifikasiAksesAdmin).toHaveBeenCalledWith(["admin"], {
-      wajibMfaAal2: true,
-    });
+    expect(mockVerifikasiAksesAdmin).toHaveBeenCalledWith(["admin"]);
 
     const hasilUbahPeran = await ubahPeranPenggunaAdmin({
       id: "00000000-0000-4000-8000-000000000001",
@@ -324,9 +322,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
         pesan: PESAN_ERROR.AKSES_DITOLAK,
       },
     });
-    expect(mockVerifikasiAksesAdmin).toHaveBeenLastCalledWith(["admin"], {
-      wajibMfaAal2: true,
-    });
+    expect(mockVerifikasiAksesAdmin).toHaveBeenLastCalledWith(["admin"]);
 
     expect(mockGetDb).not.toHaveBeenCalled();
     expect(mockJalankanTransaksiDb).not.toHaveBeenCalled();

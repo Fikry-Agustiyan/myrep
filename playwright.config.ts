@@ -38,10 +38,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command:
-      process.env.CI && process.env.NONAKTIFKAN_MFA_E2E !== "true"
-        ? "npm run start"
-        : "npm run dev",
+    command: process.env.CI ? "npm run start" : "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

@@ -1,0 +1,21 @@
+.permukaan-logo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border-specular);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--base-white), var(--surface-light-muted));
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.gambar-logo {
+  display: block;
+  width: clamp(124px, 38vw, 156px);
+  height: auto;
+  aspect-ratio: 1920 / 379;
+  object-fit: contain;
+}

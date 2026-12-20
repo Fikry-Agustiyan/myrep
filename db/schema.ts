@@ -151,6 +151,29 @@ export const promo = pgTable(
   ]
 ).enableRLS();
 
+export const bannerBeranda = pgTable(
+  "banner_beranda",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    judul: text("judul").notNull(),
+    alt: text("alt").notNull(),
+    gambarUrl: text("gambar_url").notNull(),
+    tautanTujuan: text("tautan_tujuan").notNull(),
+    urutan: integer("urutan").notNull(),
+    sudahTerbit: boolean("sudah_terbit").notNull().default(false),
+    ...kolomWaktu(),
+  },
+  (tabel) => [
+    index("idx_banner_beranda_sudah_terbit_urutan").on(tabel.sudahTerbit, tabel.urutan),
+    pgPolicy("banner_beranda_baca_anon_terbit", {
+      for: "select",
+      to: anonRole,
+      using: sql`sudah_terbit = true`,
+    }),
+  ]
+).enableRLS();
+
 export const channelOtt = pgTable(
   "channel_ott",
   {

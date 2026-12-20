@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { and, eq, inArray, like, ne } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { buatKlienSkrip } from "../../db/klien-skrip";
 import {
   addonOtt,
@@ -18,12 +18,14 @@ import {
   testimoni,
 } from "../../db/schema";
 import { getEnvAdminAwal } from "../../src/lib/env-skrip";
+import { pastikanEnvMutasiE2eAdminLokal } from "./helper-supabase-lokal";
 
 export type PeranAdminUji = "admin" | "editor" | "viewer";
 
 export const SANDI_UJI_E2E = "UjiE2eSementara9!";
 
 function buatKlienSupabaseServiceSkrip() {
+  pastikanEnvMutasiE2eAdminLokal();
   const { NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = getEnvAdminAwal();
   return createClient(NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     auth: {
@@ -90,6 +92,7 @@ export async function pastikanAkunUji(
   peran: PeranAdminUji,
   sandi: string = SANDI_UJI_E2E
 ): Promise<string> {
+  pastikanEnvMutasiE2eAdminLokal();
   const emailBersih = email.trim().toLowerCase();
   const supabase = buatKlienSupabaseServiceSkrip();
   const { db, tutup } = buatKlienSkrip();
@@ -148,66 +151,151 @@ export async function pastikanAkunUji(
   }
 }
 
-export async function bersihkanDataUjiAdmin(): Promise<void> {
+export async function bersihkanAkunUji(daftarEmail: readonly string[]): Promise<void> {
+  pastikanEnvMutasiE2eAdminLokal();
+  const emailBersih = daftarEmail.map((email) => email.trim().toLowerCase());
+  if (emailBersih.length === 0) {
+    return;
+  }
   const supabase = buatKlienSupabaseServiceSkrip();
   const { db, tutup } = buatKlienSkrip();
+  const daftarError: unknown[] = [];
+  const idUntukHapusAuth = new Set<string>();
+  let penggunaAuthSebelum = new Map<string, string | undefined>();
+  const jalankanCleanup = async (cleanup: () => Promise<void>) => {
+    try {
+      await cleanup();
+    } catch (error) {
+      daftarError.push(error);
+    }
+  };
 
   try {
-    const barisAdminUji = await db
-      .select({ id: adminUser.id, email: adminUser.email })
-      .from(adminUser)
-      .where(like(adminUser.email, "%@example.test"));
-
-    const idUntukHapusAuth = new Set<string>(barisAdminUji.map((item) => item.id));
-
-    if (barisAdminUji.length > 0) {
-      await db.delete(adminUser).where(like(adminUser.email, "%@example.test"));
-    }
-
-    const semuaPenggunaAuth = await daftarSemuaPenggunaAuth(supabase);
-    for (const item of semuaPenggunaAuth) {
-      if (item.email?.toLowerCase().endsWith("@example.test")) {
+    await jalankanCleanup(async () => {
+      const barisAdminUji = await db
+        .select({ id: adminUser.id })
+        .from(adminUser)
+        .where(inArray(adminUser.email, emailBersih));
+      for (const item of barisAdminUji) {
         idUntukHapusAuth.add(item.id);
       }
-    }
-
+    });
+    await jalankanCleanup(async () => {
+      await db.delete(adminUser).where(inArray(adminUser.email, emailBersih));
+    });
+    await jalankanCleanup(async () => {
+      const semuaPenggunaAuth = await daftarSemuaPenggunaAuth(supabase);
+      penggunaAuthSebelum = new Map(
+        semuaPenggunaAuth.map((item) => [item.id, item.email?.toLowerCase()])
+      );
+      for (const item of semuaPenggunaAuth) {
+        if (item.email && emailBersih.includes(item.email.toLowerCase())) {
+          idUntukHapusAuth.add(item.id);
+        }
+      }
+    });
     for (const idPengguna of idUntukHapusAuth) {
-      await supabase.auth.admin.deleteUser(idPengguna).catch(() => undefined);
+      if (!penggunaAuthSebelum.has(idPengguna)) {
+        continue;
+      }
+      await jalankanCleanup(async () => {
+        const { error } = await supabase.auth.admin.deleteUser(idPengguna);
+        if (error) {
+          throw new Error(
+            `Gagal menghapus akun uji ${penggunaAuthSebelum.get(idPengguna) ?? idPengguna}: ${error.message}`
+          );
+        }
+      });
     }
-
-    await db.delete(paket).where(eq(paket.slug, "paket-uji"));
-    await db.delete(promo).where(eq(promo.slug, "promo-uji"));
-    await db.delete(channelTv).where(eq(channelTv.nomor, 999));
-    await db.delete(areaKecamatan).where(inArray(areaKecamatan.slug, ["kecamatan-uji"]));
-    await db.delete(areaKota).where(inArray(areaKota.slug, ["kota-uji", "kota-uji-2"]));
-    await db.delete(faq).where(inArray(faq.slug, ["pertanyaan-uji"]));
-    await db.delete(cabang).where(inArray(cabang.slug, ["cabang-uji"]));
-    await db.delete(artikel).where(inArray(artikel.slug, ["artikel-uji", "artikel-uji-2"]));
-    await db.delete(testimoni).where(inArray(testimoni.slug, ["penguji"]));
-    await db.delete(addonPerangkat).where(inArray(addonPerangkat.slug, ["add-on-uji"]));
-
-    await db
-      .update(paket)
-      .set({ hargaBulananIdr: 250000, updatedAt: new Date() })
-      .where(eq(paket.slug, "velo-internet-only"));
-
-    await db
-      .update(addonOtt)
-      .set({ hargaBulananIdr: 19000, updatedAt: new Date() })
-      .where(eq(addonOtt.slug, "genflix"));
-
-    await db
-      .update(kontakSales)
-      .set({
-        namaKontak: "Sales & Layanan MyRepublic",
-        nomorWa: "6288981500818",
-        pesanPembukaUmum:
-          "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
-        diubahOleh: null,
-        updatedAt: new Date(),
-      })
-      .where(eq(kontakSales.kode, "utama"));
+    await jalankanCleanup(async () => {
+      const sisaBarisAdmin = await db
+        .select({ email: adminUser.email })
+        .from(adminUser)
+        .where(inArray(adminUser.email, emailBersih));
+      if (sisaBarisAdmin.length > 0) {
+        throw new Error(
+          `Baris admin akun uji masih ada setelah cleanup: ${sisaBarisAdmin.map((item) => item.email).join(", ")}`
+        );
+      }
+    });
+    await jalankanCleanup(async () => {
+      const sisaPenggunaAuth = (await daftarSemuaPenggunaAuth(supabase)).filter(
+        (item) =>
+          idUntukHapusAuth.has(item.id) ||
+          (item.email !== undefined && emailBersih.includes(item.email.toLowerCase()))
+      );
+      if (sisaPenggunaAuth.length > 0) {
+        throw new Error(
+          `Akun Auth uji masih ada setelah cleanup: ${sisaPenggunaAuth.map((item) => item.email ?? item.id).join(", ")}`
+        );
+      }
+    });
   } finally {
     await tutup();
+  }
+  if (daftarError.length > 0) {
+    throw new AggregateError(daftarError, "Cleanup akun uji gagal sebagian");
+  }
+}
+
+export async function bersihkanDataUjiAdmin(
+  daftarEmailAkunUji: readonly string[] = []
+): Promise<void> {
+  pastikanEnvMutasiE2eAdminLokal();
+  const daftarError: unknown[] = [];
+  try {
+    await bersihkanAkunUji(daftarEmailAkunUji);
+  } catch (error) {
+    daftarError.push(error);
+  }
+  const { db, tutup } = buatKlienSkrip();
+  const daftarCleanup: Array<() => Promise<unknown>> = [
+    () => db.delete(paket).where(eq(paket.slug, "paket-uji")),
+    () => db.delete(promo).where(eq(promo.slug, "promo-uji")),
+    () => db.delete(channelTv).where(eq(channelTv.nomor, 999)),
+    () => db.delete(areaKecamatan).where(inArray(areaKecamatan.slug, ["kecamatan-uji"])),
+    () => db.delete(areaKota).where(inArray(areaKota.slug, ["kota-uji", "kota-uji-2"])),
+    () => db.delete(faq).where(inArray(faq.slug, ["pertanyaan-uji"])),
+    () => db.delete(cabang).where(inArray(cabang.slug, ["cabang-uji"])),
+    () => db.delete(artikel).where(inArray(artikel.slug, ["artikel-uji", "artikel-uji-2"])),
+    () => db.delete(testimoni).where(inArray(testimoni.slug, ["penguji"])),
+    () => db.delete(addonPerangkat).where(inArray(addonPerangkat.slug, ["add-on-uji"])),
+    () =>
+      db
+        .update(paket)
+        .set({ hargaBulananIdr: 250000, updatedAt: new Date() })
+        .where(eq(paket.slug, "velo-internet-only")),
+    () =>
+      db
+        .update(addonOtt)
+        .set({ hargaBulananIdr: 19000, updatedAt: new Date() })
+        .where(eq(addonOtt.slug, "genflix")),
+    () =>
+      db
+        .update(kontakSales)
+        .set({
+          namaKontak: "Sales & Layanan MyRepublic",
+          nomorWa: "6288981500818",
+          pesanPembukaUmum:
+            "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
+          diubahOleh: null,
+          updatedAt: new Date(),
+        })
+        .where(eq(kontakSales.kode, "utama")),
+  ];
+
+  try {
+    for (const cleanup of daftarCleanup) {
+      try {
+        await cleanup();
+      } catch (error) {
+        daftarError.push(error);
+      }
+    }
+  } finally {
+    await tutup();
+  }
+  if (daftarError.length > 0) {
+    throw new AggregateError(daftarError, "Cleanup data uji admin gagal sebagian");
   }
 }

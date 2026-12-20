@@ -220,6 +220,16 @@ export interface PromoPublik {
   gambarUrl: string | null;
 }
 
+export interface BannerBerandaPublik {
+  id: string;
+  slug: string;
+  judul: string;
+  alt: string;
+  gambarUrl: string;
+  tautanTujuan: string;
+  urutan: number;
+}
+
 export interface ChannelOttPublik {
   id: string;
   slug: string;

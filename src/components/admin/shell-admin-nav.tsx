@@ -7,6 +7,7 @@ import {
   Building2,
   ExternalLink,
   HelpCircle,
+  Images,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -30,6 +31,7 @@ export type KunciIkonAdmin =
   | "dashboard"
   | "paket"
   | "promo"
+  | "banner"
   | "channel"
   | "area"
   | "faq"
@@ -74,6 +76,8 @@ function IkonMenuAdmin({ kunci }: { kunci: KunciIkonAdmin }) {
       return <Package size={18} aria-hidden="true" />;
     case "promo":
       return <Tag size={18} aria-hidden="true" />;
+    case "banner":
+      return <Images size={18} aria-hidden="true" />;
     case "channel":
       return <Tv size={18} aria-hidden="true" />;
     case "area":

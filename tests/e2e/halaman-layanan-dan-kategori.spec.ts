@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixture";
 import {
   bacaTeksWhatsApp,
   pantauErrorHalaman,
@@ -248,14 +248,14 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 5 promo dengan catatan selisih tanggal GASPOL 11.11, lencana Berakhir, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
+  test("harus menampilkan 9 promo dengan catatan selisih tanggal GASPOL 11.11, lencana Berakhir, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/promo");
 
     const kartuPromo = page.locator("#konten-utama article");
-    await expect(kartuPromo).toHaveCount(5);
+    await expect(kartuPromo).toHaveCount(9);
 
     const kartuGaspol = kartuPromo.filter({ hasText: "GASPOL 11.11" });
     await expect(kartuGaspol).toContainText("10-30 Nov 2026");

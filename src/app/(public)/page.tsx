@@ -3,11 +3,13 @@ import { ArrowRight } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { HeroCekLokasi } from "@/components/hero/hero-cek-lokasi";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilChannelOttTerbit,
+  ambilBannerBerandaTerbit,
   ambilFaqTerbit,
   ambilKontakSalesAktif,
   ambilPaketTerbit,
@@ -15,13 +17,14 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 
 export default async function BerandaPage() {
-  const [daftarPaketInternetOnly, daftarOtt, daftarPromo, daftarFaq, kontakSales] =
+  const [daftarPaketInternetOnly, daftarOtt, daftarPromo, daftarFaq, kontakSales, daftarBanner] =
     await Promise.all([
       ambilPaketTerbit("internet_only"),
       ambilChannelOttTerbit(),
       ambilPromoTerbit(),
       ambilFaqTerbit(),
       ambilKontakSalesAktif(),
+      ambilBannerBerandaTerbit(),
     ]);
 
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
@@ -45,6 +48,18 @@ export default async function BerandaPage() {
       />
 
       <HeroCekLokasi kontakSales={kontakSales} />
+
+      <CarouselBannerBeranda
+        daftarBanner={daftarBanner.map((banner) => ({
+          slug: banner.slug,
+          judul: banner.judul,
+          alt: banner.alt,
+          gambar_url: banner.gambarUrl,
+          tautan_tujuan: banner.tautanTujuan,
+          urutan: banner.urutan,
+          sudah_terbit: true,
+        }))}
+      />
 
       <section
         aria-labelledby="judul-katalog-beranda"

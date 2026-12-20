@@ -9,11 +9,12 @@ export interface PropsGambarKonten {
   gambarUrl: string | null;
   alt: string;
   judul: string;
-  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni";
+  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
   labelKategori: string;
   sublabel?: string;
   nomorChannel?: number;
-  rasio?: "poster" | "kartu" | "persegi";
+  rasio?: "poster" | "kartu" | "persegi" | "banner";
+  prioritas?: boolean;
   sizes?: string;
 }
 
@@ -37,6 +38,7 @@ export function GambarKonten({
   sublabel,
   nomorChannel,
   rasio = "kartu",
+  prioritas = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
@@ -61,7 +63,10 @@ export function GambarKonten({
       ? styles["rasio-poster"]
       : rasio === "persegi"
         ? styles["rasio-persegi"]
-        : styles["rasio-kartu"];
+        : rasio === "banner"
+          ? styles["rasio-banner"]
+          : styles["rasio-kartu"];
+  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""}`;
 
   const kelasKategori = styles[`kategori-${kategori}`];
 
@@ -73,7 +78,9 @@ export function GambarKonten({
           alt={alt}
           fill
           sizes={sizes}
-          className={styles["media-gambar"]}
+          className={kelasMedia}
+          draggable={false}
+          priority={prioritas}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : pakaiGambarEksternal && gambarUrl ? (
@@ -81,10 +88,12 @@ export function GambarKonten({
           ref={imgRef}
           src={gambarUrl}
           alt={alt}
-          loading="lazy"
+          loading={prioritas ? "eager" : "lazy"}
+          fetchPriority={prioritas ? "high" : "auto"}
           decoding="async"
           referrerPolicy="no-referrer"
-          className={styles["media-gambar"]}
+          draggable={false}
+          className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : (

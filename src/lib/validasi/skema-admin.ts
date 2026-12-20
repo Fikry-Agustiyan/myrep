@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { PESAN_ERROR } from "./kode-error";
 import {
+  isTautanTujuanBannerValid,
   isUrlArtikelResmiValid,
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
@@ -174,6 +175,42 @@ export const skemaPromoAdmin = z
       message: "Tanggal selesai tidak boleh lebih awal dari tanggal mulai",
     }
   );
+
+export const skemaBannerBerandaAdmin = z.object({
+  id: skemaIdUuidAdmin.optional(),
+  slug: buatSkemaSlug("Slug banner wajib diisi"),
+  judul: buatSkemaTeksWajib(160, "Judul banner wajib diisi"),
+  alt: buatSkemaTeksWajib(300, "Teks alternatif banner wajib diisi"),
+  gambarUrl: z
+    .string()
+    .trim()
+    .min(1, "Gambar banner wajib diisi")
+    .max(1000, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .refine(
+      (nilai) => isUrlGambarLangsungValid(nilai) || isUrlStorageMediaProyek(nilai),
+      PESAN_ERROR.URL_GAMBAR_TIDAK_VALID
+    ),
+  tautanTujuan: z
+    .string()
+    .trim()
+    .min(1, "Tautan tujuan banner wajib diisi")
+    .max(1000, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .refine(
+      isTautanTujuanBannerValid,
+      "Tautan tujuan harus berupa rute internal yang tersedia atau URL HTTPS publik yang valid"
+    ),
+  urutan: z
+    .number({ error: "Urutan banner harus berupa angka" })
+    .int("Urutan banner harus berupa bilangan bulat")
+    .min(1, "Urutan banner minimal 1")
+    .max(9999, "Urutan banner melebihi batas maksimal"),
+  sudahTerbit: z.boolean().default(false),
+});
+
+export const skemaPindahBannerBerandaAdmin = z.object({
+  id: skemaIdUuidAdmin,
+  arah: z.enum(["naik", "turun"], "Arah perpindahan banner tidak valid"),
+});
 
 export const skemaChannelTvAdmin = z.object({
   id: skemaIdUuidAdmin.optional(),
@@ -381,6 +418,8 @@ export type MasukanPaketAdmin = z.input<typeof skemaPaketAdmin>;
 export type DataPaketTervalidasi = z.output<typeof skemaPaketAdmin>;
 export type MasukanPromoAdmin = z.input<typeof skemaPromoAdmin>;
 export type DataPromoTervalidasi = z.output<typeof skemaPromoAdmin>;
+export type MasukanBannerBerandaAdmin = z.input<typeof skemaBannerBerandaAdmin>;
+export type DataBannerBerandaTervalidasi = z.output<typeof skemaBannerBerandaAdmin>;
 export type MasukanTambahPenggunaAdmin = z.input<typeof skemaTambahPenggunaAdmin>;
 export type DataTambahPenggunaAdmin = z.output<typeof skemaTambahPenggunaAdmin>;
 export type MasukanUbahPeranPenggunaAdmin = z.input<typeof skemaUbahPeranPenggunaAdmin>;

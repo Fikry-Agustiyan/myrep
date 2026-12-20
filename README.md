@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyRepublic Indonesia
 
-## Getting Started
+Website MyRepublic Indonesia: katalog paket internet, promo, channel TV dan OTT, cek lokasi, pendaftaran lewat WhatsApp, serta panel admin untuk mengelola konten.
 
-First, run the development server:
+## Teknologi
+
+- Next.js 16 (App Router) dan React 19
+- TypeScript
+- Tailwind CSS 4 dan CSS Modules
+- Supabase (PostgreSQL, Auth, Storage)
+- Drizzle ORM dan Zod
+- Vitest dan Playwright
+
+Butuh Node.js 26.x.
+
+## Menjalankan secara lokal
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Isi `.env.local` sesuai proyek Supabase yang dipakai. Daftar variabelnya ada di `.env.example`; nilai rahasia jangan pernah dimasukkan ke repo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Untuk menyiapkan database:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run db:migrate
+npm run db:seed
+```
 
-## Learn More
+## Perintah yang sering dipakai
 
-To learn more about Next.js, take a look at the following resources:
+| Perintah              | Keterangan                   |
+| --------------------- | ---------------------------- |
+| `npm run dev`         | Server pengembangan          |
+| `npm run build`       | Build produksi               |
+| `npm run start`       | Menjalankan hasil build      |
+| `npm run lint`        | ESLint                       |
+| `npm run typecheck`   | Pemeriksaan tipe TypeScript  |
+| `npm run format`      | Format kode dengan Prettier  |
+| `npm test`            | Unit test (Vitest)           |
+| `npm run test:e2e`    | Test end-to-end (Playwright) |
+| `npm run db:generate` | Membuat migration dari skema |
+| `npm run db:migrate`  | Menjalankan migration        |
+| `npm run db:seed`     | Mengisi data awal            |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Struktur folder
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/` — halaman publik dan panel admin
+- `src/components/` — komponen antarmuka
+- `src/lib/` — logika katalog, validasi, WhatsApp, dan admin
+- `db/` — skema Drizzle, migration, dan seed
+- `data/seed-data.json` — data awal katalog dan konten
+- `tests/unit/` — unit test
+- `tests/e2e/` — test end-to-end
+- `public/` — aset statis
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Panel admin ada di `/admin` dan hanya bisa diakses akun yang terdaftar sebagai admin, editor, atau viewer.

@@ -129,8 +129,12 @@ describe("Validasi Zod dan paritas magic bytes upload media admin (F21-C1)", () 
     });
 
     const bytesPng = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]);
+    const listMock = vi.fn().mockResolvedValue({
+      data: [{ name: "uji-palsu.jpg", metadata: { size: bytesPng.byteLength } }],
+      error: null,
+    });
     const downloadMock = vi.fn().mockResolvedValue({
-      data: { arrayBuffer: async () => bytesPng.buffer },
+      data: { size: bytesPng.byteLength, arrayBuffer: async () => bytesPng.buffer },
       error: null,
     });
     const removeMock = vi.fn().mockResolvedValue({ data: [], error: null });
@@ -138,6 +142,7 @@ describe("Validasi Zod dan paritas magic bytes upload media admin (F21-C1)", () 
       data: { publicUrl: "https://cdn.contoh.id/media/promo/uji-palsu.jpg" },
     });
     const fromMock = vi.fn().mockReturnValue({
+      list: listMock,
       download: downloadMock,
       remove: removeMock,
       getPublicUrl: getPublicUrlMock,

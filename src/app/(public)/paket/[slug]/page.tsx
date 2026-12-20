@@ -65,34 +65,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  try {
-    const paket = await ambilPaketBySlug(slug);
-    if (!paket) {
-      return {
-        title: "Paket Tidak Ditemukan | MyRepublic Indonesia",
-      };
-    }
+  let paket: Awaited<ReturnType<typeof ambilPaketBySlug>> = null;
 
-    const namaLengkap = formatNamaPaketLengkap(paket);
-    const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
-    return {
-      title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-      description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
-      openGraph: {
-        title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-        description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-        locale: "id_ID",
-        type: "website",
-      },
-    };
+  try {
+    paket = await ambilPaketBySlug(slug);
   } catch {
     const dariSeed = seedData.paket.find(
       (item) => item.sudah_terbit === true && item.slug === slug
     );
     if (!dariSeed) {
-      return {
-        title: "Paket Tidak Ditemukan | MyRepublic Indonesia",
-      };
+      notFound();
     }
     const subTabSeed =
       "sub_tab" in dariSeed && typeof dariSeed.sub_tab === "string" ? dariSeed.sub_tab : null;
@@ -113,6 +95,23 @@ export async function generateMetadata({
       },
     };
   }
+
+  if (!paket) {
+    notFound();
+  }
+
+  const namaLengkap = formatNamaPaketLengkap(paket);
+  const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
+  return {
+    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
+    openGraph: {
+      title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+      description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
+      locale: "id_ID",
+      type: "website",
+    },
+  };
 }
 
 async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }> }) {

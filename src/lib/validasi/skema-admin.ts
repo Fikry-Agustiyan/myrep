@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PESAN_ERROR } from "./kode-error";
+import { PANJANG_MAKSIMAL_SLUG, REGEX_SLUG } from "./slug";
 import {
   isTautanTujuanBannerValid,
   isUrlArtikelResmiValid,
@@ -7,7 +8,6 @@ import {
   isUrlStorageMediaProyek,
 } from "./url-dan-formulir";
 
-const REGEX_SLUG_ADMIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const REGEX_TANGGAL_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 export const DAFTAR_KATEGORI_PAKET_ADMIN = [
@@ -44,8 +44,8 @@ function buatSkemaSlug(pesanWajib: string) {
     .string()
     .trim()
     .min(1, pesanWajib)
-    .max(160, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .regex(REGEX_SLUG_ADMIN, "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung");
+    .max(PANJANG_MAKSIMAL_SLUG, PESAN_ERROR.TEKS_TERLALU_PANJANG)
+    .regex(REGEX_SLUG, "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung");
 }
 
 function buatSkemaTeksWajib(maks: number, pesanWajib: string) {

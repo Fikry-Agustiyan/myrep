@@ -1,4 +1,10 @@
+import { eq } from "drizzle-orm";
+import { buatKlienSkrip } from "../../db/klien-skrip";
+import { paket, promo } from "../../db/schema";
+import { getEnvAdminAwal } from "../../src/lib/env-skrip";
 import { expect, test } from "./fixture";
+import { keluarAdminDiBrowser, loginAdminDiBrowser } from "./helper-admin";
+import { isEnvMutasiE2eAdminLokal, pastikanEnvMutasiE2eAdminLokal } from "./helper-supabase-lokal";
 import {
   bacaTeksWhatsApp,
   pantauErrorHalaman,
@@ -369,6 +375,15 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
     );
     await verifikasiTanpaOverflowHorizontal(page);
 
+    for (const [rute, teks] of [
+      ["/promo/bebas-buffering-400-mbps", "400 Mbps Hanya 300 Ribu"],
+      ["/paket/velo-internet-only", "Velo"],
+    ] as const) {
+      const responValid = await page.goto(rute);
+      expect(responValid?.status(), rute).toBe(200);
+      await expect(page.locator("#konten-utama")).toContainText(teks);
+    }
+
     expect(ambilError()).toEqual([]);
 
     const daftarPageError: string[] = [];
@@ -376,14 +391,110 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
       daftarPageError.push(error.message);
     });
 
-    const respon404 = await page.goto("/halaman-tidak-ditemukan-uji");
-    expect(respon404?.status()).toBe(404);
-    await expect(page.locator("h1")).toContainText("Halaman Tidak Ditemukan");
-    await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute(
-      "href",
-      "/"
-    );
-    await verifikasiTanpaOverflowHorizontal(page);
+    for (const rute of [
+      "/promo/promo-tidak-ditemukan-uji",
+      "/paket/paket-tidak-ditemukan-uji",
+      "/halaman-tidak-ditemukan-uji",
+    ]) {
+      const respon404 = await page.goto(rute);
+      expect(respon404?.status(), rute).toBe(404);
+      await expect(page).toHaveTitle("Halaman Tidak Ditemukan | MyRepublic Indonesia");
+      await expect(page.locator("h1")).toContainText("Halaman Tidak Ditemukan");
+      await expect(page.locator("header")).toHaveCount(1);
+      await expect(page.locator("footer")).toHaveCount(1);
+      await expect(page.locator("#footer-publik")).toHaveCount(1);
+      await expect(page.locator("main")).toHaveCount(1);
+      await expect(page.locator("main#konten-utama")).toHaveCount(1);
+      await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute(
+        "href",
+        "/"
+      );
+      await expect(page.getByRole("link", { name: "Lihat Paket" })).toHaveAttribute(
+        "href",
+        "/paket"
+      );
+      await verifikasiTanpaOverflowHorizontal(page);
+    }
     expect(daftarPageError).toEqual([]);
+
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin/);
+    await expect(page.locator("#login-admin-email")).toBeVisible();
+  });
+  test("harus mengembalikan 404 tanpa membocorkan nama ketika slug promo dan paket masih draf di stack lokal", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      !isEnvMutasiE2eAdminLokal(),
+      "Pembuktian slug draf memerlukan stack Supabase dan database lokal yang sama"
+    );
+    pastikanEnvMutasiE2eAdminLokal();
+
+    const akhiranProyek = testInfo.project.name.replace(/[^a-z0-9]+/g, "-");
+    const slugPromoDraf = `promo-draf-404-${akhiranProyek}`;
+    const slugPaketDraf = `paket-draf-404-${akhiranProyek}`;
+    const namaPromoDraf = `Promo Draf Rahasia 404 ${akhiranProyek}`;
+    const namaPaketDraf = `Paket Draf Rahasia 404 ${akhiranProyek}`;
+    const { db, tutup } = buatKlienSkrip();
+
+    try {
+      await db.delete(promo).where(eq(promo.slug, slugPromoDraf));
+      await db.delete(paket).where(eq(paket.slug, slugPaketDraf));
+      await db.insert(promo).values({
+        slug: slugPromoDraf,
+        nama: namaPromoDraf,
+        periode: "Periode draf uji",
+        deskripsi: "Deskripsi draf yang tidak boleh tampil publik.",
+        sumber: "uji-e2e",
+        sudahTerbit: false,
+      });
+      await db.insert(paket).values({
+        slug: slugPaketDraf,
+        nama: namaPaketDraf,
+        kategori: "internet_only",
+        kecepatanMbps: 100,
+        sumber: "uji-e2e",
+        sudahTerbit: false,
+      });
+
+      for (const rute of [`/promo/${slugPromoDraf}`, `/paket/${slugPaketDraf}`]) {
+        const respon404 = await page.goto(rute);
+        expect(respon404?.status(), rute).toBe(404);
+        await expect(page).toHaveTitle("Halaman Tidak Ditemukan | MyRepublic Indonesia");
+        await expect(page.locator("header")).toHaveCount(1);
+        await expect(page.locator("footer")).toHaveCount(1);
+        await expect(page.locator("main")).toHaveCount(1);
+        await expect(page.locator("body")).not.toContainText(namaPromoDraf);
+        await expect(page.locator("body")).not.toContainText(namaPaketDraf);
+      }
+    } finally {
+      try {
+        await db.delete(promo).where(eq(promo.slug, slugPromoDraf));
+        await db.delete(paket).where(eq(paket.slug, slugPaketDraf));
+      } finally {
+        await tutup();
+      }
+    }
+  });
+
+  test("harus mempertahankan sesi admin ketika login dan membuka dashboard di stack lokal desktop", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop-1280",
+      "Pembuktian sesi admin 404 hanya dijalankan pada desktop-1280"
+    );
+    test.skip(
+      !isEnvMutasiE2eAdminLokal(),
+      "Pembuktian sesi admin memerlukan stack Supabase dan database lokal yang sama"
+    );
+    pastikanEnvMutasiE2eAdminLokal();
+
+    const { ADMIN_AWAL_EMAIL, ADMIN_AWAL_PASSWORD } = getEnvAdminAwal();
+    await loginAdminDiBrowser(page, ADMIN_AWAL_EMAIL, ADMIN_AWAL_PASSWORD, "/admin/login");
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page.getByRole("navigation", { name: "Navigasi Admin" })).toBeVisible();
+    await keluarAdminDiBrowser(page);
   });
 });

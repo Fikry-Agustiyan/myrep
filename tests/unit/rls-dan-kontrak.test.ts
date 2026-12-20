@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { cacheTag } from "next/cache";
 import * as skema from "@/db/schema";
 import { KODE_ERROR, PESAN_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
-import { isPromoAktif } from "@/lib/validasi/promo";
+import { isPromoAktif, isTeksPublikPromoAman } from "@/lib/validasi/promo";
 import nextConfig from "../../next.config";
 
 const {
@@ -187,6 +187,8 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       banner_beranda: Array<{ slug: string; gambar_url: string }>;
       promo: Array<{
         slug: string;
+        nama: string;
+        deskripsi: string;
         periode: string;
         periode_mulai: string | null;
         periode_selesai: string | null;
@@ -273,10 +275,29 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
 
     const hitungPromoAktif = (hariIniJakarta: string) =>
       isiMentah.promo.filter(
-        (item) => item.sudah_terbit && isPromoAktif(item.periode_selesai, hariIniJakarta)
+        (item) =>
+          item.sudah_terbit &&
+          isPromoAktif(item.periode_mulai, item.periode_selesai, hariIniJakarta)
       ).length;
-    expect(hitungPromoAktif("2026-12-20")).toBe(8);
-    expect(hitungPromoAktif("2027-01-01")).toBe(1);
+    expect(hitungPromoAktif("2026-12-20")).toBe(7);
+    expect(hitungPromoAktif("2027-01-01")).toBe(0);
+
+    for (const item of isiMentah.promo) {
+      expect(
+        [item.nama, item.periode, item.deskripsi, item.catatan_publik].every(isTeksPublikPromoAman)
+      ).toBe(true);
+    }
+    expect(promoBySlug.get("gaspol-11-11-gratis-speed-booster")).toMatchObject({
+      periode: "Sampai 30 Nov 2026",
+      periode_mulai: null,
+      periode_selesai: "2026-11-30",
+      catatan_publik: "Gratis Speed Booster selama 11 bulan untuk paket Fiber.",
+    });
+    expect(promoBySlug.get("gratis-internet-7-bulan-air")).toMatchObject({
+      periode: "Periode belum tercantum",
+      periode_mulai: null,
+      periode_selesai: null,
+    });
 
     const isiSeed = readFileSync(resolve(process.cwd(), "db/seed.ts"), "utf8");
     expect(isiSeed).toContain(".onConflictDoNothing({ target: promo.slug })");

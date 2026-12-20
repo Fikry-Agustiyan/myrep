@@ -65,7 +65,10 @@ export default async function PromoPage() {
                       {promo.nama}
                     </Link>
                   </h2>
-                  <LencanaStatusPromo periodeSelesai={promo.periodeSelesai} />
+                  <LencanaStatusPromo
+                    periodeMulai={promo.periodeMulai}
+                    periodeSelesai={promo.periodeSelesai}
+                  />
                 </div>
 
                 <p className={styles["periode-promo"]}>{promo.periode}</p>

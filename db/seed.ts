@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
+import { isTeksPublikPromoAman } from "../src/lib/validasi/promo";
 import { buatKlienSkrip } from "./klien-skrip";
 import {
   addonOtt,
@@ -79,20 +80,35 @@ const skemaSeedData = z.object({
     })
   ),
   promo: z.array(
-    z.object({
-      slug: z.string().min(1),
-      nama: z.string().min(1),
-      periode: z.string().min(1),
-      periode_mulai: z.string().nullable(),
-      periode_selesai: z.string().nullable(),
-      catatan: z.string().nullable(),
-      catatan_publik: z.string().nullable(),
-      deskripsi: z.string(),
-      gambar_url: z.string().nullable(),
-      gambar_url_catatan: z.string().nullable().optional(),
-      sumber: z.string(),
-      sudah_terbit: z.boolean(),
-    })
+    z
+      .object({
+        slug: z.string().min(1),
+        nama: z.string().min(1),
+        periode: z.string().min(1),
+        periode_mulai: z.string().nullable(),
+        periode_selesai: z.string().nullable(),
+        catatan: z.string().nullable(),
+        catatan_publik: z.string().nullable(),
+        deskripsi: z.string(),
+        gambar_url: z.string().nullable(),
+        gambar_url_catatan: z.string().nullable().optional(),
+        sumber: z.string(),
+        sudah_terbit: z.boolean(),
+      })
+      .refine(
+        (data) =>
+          data.periode_mulai === null ||
+          data.periode_selesai === null ||
+          data.periode_selesai >= data.periode_mulai,
+        { message: "Tanggal selesai promo seed tidak boleh lebih awal dari tanggal mulai" }
+      )
+      .refine(
+        (data) =>
+          [data.nama, data.periode, data.deskripsi, data.catatan_publik].every(
+            isTeksPublikPromoAman
+          ),
+        { message: "Teks publik promo seed tidak boleh memuat catatan internal" }
+      )
   ),
   banner_beranda: z.array(
     z.object({

@@ -20,6 +20,7 @@ import {
   testimoni,
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
+import { bersihkanPromoPublik } from "@/lib/validasi/promo";
 import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
 import {
   type AddonOttPublik,
@@ -115,7 +116,11 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
   cacheTag("promo");
   cacheLife("hours");
 
-  return getDb().select(kolomPromoPublik).from(promo).where(eq(promo.sudahTerbit, true));
+  const daftarPromo = await getDb()
+    .select(kolomPromoPublik)
+    .from(promo)
+    .where(eq(promo.sudahTerbit, true));
+  return daftarPromo.map(bersihkanPromoPublik);
 }
 
 export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null> {
@@ -129,7 +134,7 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
     .where(and(eq(promo.sudahTerbit, true), eq(promo.slug, slug)))
     .limit(1);
 
-  return baris ?? null;
+  return baris ? bersihkanPromoPublik(baris) : null;
 }
 
 async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[]> {

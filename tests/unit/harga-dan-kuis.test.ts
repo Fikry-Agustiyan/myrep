@@ -7,7 +7,14 @@ import {
   hitungHargaDenganPpn,
 } from "@/lib/validasi/harga-dan-ppn";
 import { type PaketKuisMasukan, rekomendasiPaketKuis } from "@/lib/validasi/kuis-paket";
-import { ambilTanggalHariIniJakarta, isPromoAktif } from "@/lib/validasi/promo";
+import {
+  ambilStatusPromo,
+  ambilTanggalHariIniJakarta,
+  bersihkanPromoPublik,
+  formatPeriodePromoPublik,
+  isPromoAktif,
+  isTeksPublikPromoAman,
+} from "@/lib/validasi/promo";
 
 describe("Helper harga dan PPN", () => {
   it("harus memformat nominal menjadi Rupiah tanpa spasi ketika nominal diberikan (F34)", () => {
@@ -113,11 +120,168 @@ describe("Helper promo Asia/Jakarta", () => {
     expect(ambilTanggalHariIniJakarta(tanggalUtc)).toBe("2026-12-08");
   });
 
-  it("harus menentukan promo aktif ketika periodeSelesai null atau belum melewati hari ini (F36-C1)", () => {
-    expect(isPromoAktif(null, "2026-12-07")).toBe(true);
-    expect(isPromoAktif("2026-12-31", "2026-12-07")).toBe(true);
-    expect(isPromoAktif("2026-12-07", "2026-12-07")).toBe(true);
-    expect(isPromoAktif("2026-11-30", "2026-12-07")).toBe(false);
+  it("harus menentukan status promo dari tanggal terstruktur Asia/Jakarta tanpa menganggap periode kosong aktif (F36-C1)", () => {
+    expect(isPromoAktif("2026-12-01", "2026-12-31", "2026-12-07")).toBe(true);
+    expect(isPromoAktif(null, "2026-12-07", "2026-12-07")).toBe(true);
+    expect(ambilStatusPromo(null, "2026-11-30", "2026-12-07")).toBe("berakhir");
+    expect(ambilStatusPromo("2027-01-01", "2027-01-31", "2026-12-07")).toBe("belum_dimulai");
+    expect(ambilStatusPromo(null, null, "2026-12-07")).toBe("periode_belum_tercantum");
+    expect(isPromoAktif(null, null, "2026-12-07")).toBe(false);
+  });
+
+  it("harus memformat periode publik bersih dan menyembunyikan teks internal data lama ketika render promo", () => {
+    expect(formatPeriodePromoPublik("2026-12-12", "2026-12-31")).toBe("12–31 Des 2026");
+    expect(formatPeriodePromoPublik("2026-08-06", "2026-12-31")).toBe("6 Agt–31 Des 2026");
+    expect(formatPeriodePromoPublik(null, null)).toBe("Periode belum tercantum");
+    expect(formatPeriodePromoPublik(null, null, "Selama persediaan masih ada")).toBe(
+      "Selama persediaan masih ada"
+    );
+    expect(formatPeriodePromoPublik("2026-12-01", null, "Mulai Desember 2026")).toBe(
+      "Mulai Desember 2026"
+    );
+    expect(formatPeriodePromoPublik(null, "2026-12-31", "Sampai akhir Desember 2026")).toBe(
+      "Sampai akhir Desember 2026"
+    );
+    expect(formatPeriodePromoPublik(null, null, "Tidak tercantum di hasil pencarian")).toBe(
+      "Periode belum tercantum"
+    );
+    expect(
+      formatPeriodePromoPublik(
+        "2026-10-01",
+        "2026-11-30",
+        "GASPOL 1 Okt 2026, ada selisih tanggal dan dicatat apa adanya"
+      )
+    ).toBe("Sampai 30 Nov 2026");
+    expect(
+      bersihkanPromoPublik({
+        nama: "Promo Pelanggan Baru",
+        periode: "Selama persediaan masih ada",
+        periodeMulai: null,
+        periodeSelesai: null,
+        catatanPublik: "Khusus pelanggan baru.",
+        deskripsi: "Promo untuk pelanggan baru.",
+      }).periode
+    ).toBe("Selama persediaan masih ada");
+    expect(
+      bersihkanPromoPublik({
+        nama: "Catatan audit internal",
+        periode: "Ada selisih tanggal dan dicatat apa adanya",
+        periodeMulai: "2026-10-01",
+        periodeSelesai: "2026-11-30",
+        catatanPublik: "Pendaftaran 1 Okt-30 Nov 2026.",
+        deskripsi: "Catatan audit internal",
+      })
+    ).toEqual({
+      nama: "Promo MyRepublic",
+      periode: "Sampai 30 Nov 2026",
+      periodeMulai: "2026-10-01",
+      periodeSelesai: "2026-11-30",
+      catatanPublik: null,
+      deskripsi: "Detail promo dapat dikonfirmasi kepada Sales MyRepublic.",
+    });
+    const promoGaspolLegacy = bersihkanPromoPublik({
+      nama: "GASPOL 11.11 - Gratis Speed Booster",
+      periode:
+        "10-30 Nov 2026 (info promo), S&K menyebut pendaftaran 1-31 Okt 2026, ada selisih tanggal di halaman asli dan dicatat apa adanya",
+      periodeMulai: "2026-10-01",
+      periodeSelesai: "2026-11-30",
+      catatanPublik:
+        "Gratis Speed Booster selama 11 bulan untuk paket Fiber. Pendaftaran 1 Okt-30 Nov 2026.",
+      deskripsi: "Gratis Speed Booster untuk paket Fiber.",
+    });
+    expect(promoGaspolLegacy.periode).toBe("Sampai 30 Nov 2026");
+    expect(promoGaspolLegacy.catatanPublik).toBe(
+      "Gratis Speed Booster selama 11 bulan untuk paket Fiber."
+    );
+    expect(promoGaspolLegacy.catatanPublik).not.toContain("1 Okt");
+    expect(
+      bersihkanPromoPublik({
+        nama: "Promo Angka Bertitik",
+        periode:
+          "10-30 Nov 2026 (info promo), S&K menyebut pendaftaran 1-31 Okt 2026, ada selisih tanggal di halaman asli dan dicatat apa adanya",
+        periodeMulai: "2026-10-01",
+        periodeSelesai: "2026-11-30",
+        catatanPublik:
+          "Harga Rp121.429 per bulan. Pendaftaran 1 Okt s.d. 30 Nov 2026. Promo 11.11 tetap berlaku s.d. akhir Desember.",
+        deskripsi: "Promo dengan angka bertitik.",
+      }).catatanPublik
+    ).toBe("Harga Rp121.429 per bulan. Promo 11.11 tetap berlaku s.d. akhir Desember.");
+    expect(
+      bersihkanPromoPublik({
+        nama: "Promo Periode Sah",
+        periode: "1 Okt-30 Nov 2026",
+        periodeMulai: "2026-10-01",
+        periodeSelesai: "2026-11-30",
+        catatanPublik: "Pendaftaran 1 Okt-30 Nov 2026.",
+        deskripsi: "Promo dengan periode sah.",
+      }).catatanPublik
+    ).toBe("Pendaftaran 1 Okt-30 Nov 2026.");
+    for (const deskripsiLegacy of [
+      "Kartu promo di halaman /promo, kategori Paket.",
+      "Partnership, khusus calon pelanggan.",
+    ]) {
+      expect(
+        bersihkanPromoPublik({
+          nama: "Promo Legacy",
+          periode: "6 Agt-31 Des 2026",
+          periodeMulai: "2026-08-06",
+          periodeSelesai: "2026-12-31",
+          catatanPublik: "Syarat promo lama.",
+          deskripsi: deskripsiLegacy,
+        })
+      ).toMatchObject({
+        catatanPublik: "Syarat promo lama.",
+        deskripsi: "Detail promo dapat dikonfirmasi kepada Sales MyRepublic.",
+      });
+    }
+    expect(
+      bersihkanPromoPublik({
+        nama: "Gratis Vidio Lite",
+        periode: "1 Feb-31 Des 2026",
+        periodeMulai: "2026-02-01",
+        periodeSelesai: "2026-12-31",
+        catatanPublik: "Khusus calon pelanggan.",
+        deskripsi: "Partnership dengan Vidio untuk calon pelanggan.",
+      }).deskripsi
+    ).toBe("Partnership dengan Vidio untuk calon pelanggan.");
+  });
+
+  it("harus meloloskan teks publik sah dan tetap menangkap frasa internal legacy ketika memvalidasi promo", () => {
+    for (const teksSah of [
+      "Audit keamanan jaringan untuk pelanggan baru.",
+      "DOM Entertainment untuk keluarga.",
+      "Lihat promo di halaman /promo untuk detailnya.",
+      "Hasil pencarian tercepat untuk cek lokasi.",
+    ]) {
+      expect(isTeksPublikPromoAman(teksSah)).toBe(true);
+    }
+    for (const teksLegacy of [
+      "Catatan audit internal",
+      "URL gambar promo ini tidak tampil di DOM /promo yang diperiksa",
+      "Tidak tercantum tanggal akhir di hasil pencarian",
+      "Sumber dari hasil pencarian myrepublic.co.id",
+      "Kartu promo di halaman /promo, kategori Paket.",
+      "Ada selisih tanggal di halaman asli dan dicatat apa adanya",
+    ]) {
+      expect(isTeksPublikPromoAman(teksLegacy)).toBe(false);
+    }
+    expect(
+      bersihkanPromoPublik({
+        nama: "Promo Audit Keamanan",
+        periode: "Mulai Desember 2026",
+        periodeMulai: "2026-12-01",
+        periodeSelesai: null,
+        catatanPublik: "Catatan audit internal",
+        deskripsi: "Audit keamanan dari DOM Entertainment, lihat promo di halaman /promo.",
+      })
+    ).toMatchObject({
+      nama: "Promo Audit Keamanan",
+      catatanPublik: null,
+      deskripsi: "Audit keamanan dari DOM Entertainment, lihat promo di halaman /promo.",
+    });
+    expect(formatPeriodePromoPublik("2026-12-01", null, "Tidak tercantum di hasil pencarian")).toBe(
+      "Mulai 1 Des 2026"
+    );
   });
 });
 

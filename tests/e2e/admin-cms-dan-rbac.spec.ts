@@ -22,11 +22,15 @@ let cookiesAdminUtama: Awaited<ReturnType<BrowserContext["cookies"]>> | null = n
 function hitungPromoAktifSeed(): number {
   const jalurSeed = resolve(process.cwd(), "data/seed-data.json");
   const isiMentah = JSON.parse(readFileSync(jalurSeed, "utf8")) as {
-    promo: Array<{ sudah_terbit: boolean; periode_selesai: string | null }>;
+    promo: Array<{
+      sudah_terbit: boolean;
+      periode_mulai: string | null;
+      periode_selesai: string | null;
+    }>;
   };
   const hariIni = ambilTanggalHariIniJakarta();
   return isiMentah.promo.filter(
-    (item) => item.sudah_terbit && isPromoAktif(item.periode_selesai, hariIni)
+    (item) => item.sudah_terbit && isPromoAktif(item.periode_mulai, item.periode_selesai, hariIni)
   ).length;
 }
 
@@ -404,20 +408,27 @@ test("harus memvalidasi URL gambar, menerbitkan, mengubah periode, dan menghapus
   await page.goto("/promo");
   const kartuPromo = page.locator("article", { hasText: "Promo Uji" }).first();
   await expect(kartuPromo).toBeVisible();
-  await expect(kartuPromo).toContainText("1 Jan-31 Jan 2027");
+  await expect(kartuPromo).toContainText("1–31 Jan 2027");
 
   await page.goto("/admin/promo");
   await page.getByRole("searchbox", { name: "Cari promo" }).fill("Promo Uji");
   await page.getByRole("button", { name: "Ubah promo Promo Uji" }).click();
-  await page.locator("#promo-periode").fill("1 Feb-28 Feb 2027");
+  await page.locator("#promo-periode").fill("Selama persediaan masih ada");
+  await page.locator("#promo-periode-mulai").fill("");
+  await page.locator("#promo-periode-selesai").fill("");
+  await expect(
+    page.getByLabel("Pratinjau langsung kartu promo").getByText("Selama persediaan masih ada")
+  ).toBeVisible();
   await page.getByRole("button", { name: "Simpan Promo" }).click();
   await expect(page.getByRole("searchbox", { name: "Cari promo" })).toBeVisible({ timeout: 15000 });
   await page.getByRole("searchbox", { name: "Cari promo" }).fill("Promo Uji");
-  await expect(page.getByRole("row", { name: /Promo Uji/i })).toContainText("1 Feb-28 Feb 2027");
+  await expect(page.getByRole("row", { name: /Promo Uji/i })).toContainText(
+    "Selama persediaan masih ada"
+  );
 
   await page.goto("/promo");
   await expect(page.locator("article", { hasText: "Promo Uji" }).first()).toContainText(
-    "1 Feb-28 Feb 2027"
+    "Selama persediaan masih ada"
   );
 
   await page.goto("/admin/promo");

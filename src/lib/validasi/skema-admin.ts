@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PESAN_ERROR } from "./kode-error";
+import { isTeksPublikPromoAman } from "./promo";
 import { PANJANG_MAKSIMAL_SLUG, REGEX_SLUG } from "./slug";
 import {
   isTautanTujuanBannerValid,
@@ -174,7 +175,18 @@ export const skemaPromoAdmin = z
       path: ["periodeSelesai"],
       message: "Tanggal selesai tidak boleh lebih awal dari tanggal mulai",
     }
-  );
+  )
+  .superRefine((data, konteks) => {
+    for (const field of ["nama", "periode", "deskripsi", "catatanPublik"] as const) {
+      if (!isTeksPublikPromoAman(data[field])) {
+        konteks.addIssue({
+          code: "custom",
+          path: [field],
+          message: "Teks publik promo tidak boleh memuat catatan internal",
+        });
+      }
+    }
+  });
 
 export const skemaBannerBerandaAdmin = z.object({
   id: skemaIdUuidAdmin.optional(),

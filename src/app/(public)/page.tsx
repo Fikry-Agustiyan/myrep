@@ -137,7 +137,10 @@ export default async function BerandaPage() {
                   <h3 className="font-display text-lg font-semibold leading-snug text-base-ink">
                     {item.nama}
                   </h3>
-                  <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
+                  <LencanaStatusPromo
+                    periodeMulai={item.periodeMulai}
+                    periodeSelesai={item.periodeSelesai}
+                  />
                 </div>
 
                 <p className="text-sm font-medium text-placeholder">{item.periode}</p>

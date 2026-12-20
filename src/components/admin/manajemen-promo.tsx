@@ -26,6 +26,7 @@ import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
+import { formatPeriodePromoPublik } from "@/lib/validasi/promo";
 import {
   hapusPromoAdmin,
   simpanPromoAdmin,
@@ -165,6 +166,9 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
       ? urlGambarBersih
       : null;
 
+  const periodeMulaiPreview = REGEX_TANGGAL_ISO_SEDERHANA.test(form.periodeMulai.trim())
+    ? form.periodeMulai.trim()
+    : null;
   const periodeSelesaiPreview = REGEX_TANGGAL_ISO_SEDERHANA.test(form.periodeSelesai.trim())
     ? form.periodeSelesai.trim()
     : null;
@@ -662,11 +666,18 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                   <h3 className={styles["judul-promo-preview"]}>
                     {form.nama.trim() || "Nama Promo"}
                   </h3>
-                  <LencanaStatusPromo periodeSelesai={periodeSelesaiPreview} />
+                  <LencanaStatusPromo
+                    periodeMulai={periodeMulaiPreview}
+                    periodeSelesai={periodeSelesaiPreview}
+                  />
                 </div>
 
                 <p className={styles["periode-promo-preview"]}>
-                  {form.periode.trim() || "Periode promo belum diisi"}
+                  {formatPeriodePromoPublik(
+                    periodeMulaiPreview,
+                    periodeSelesaiPreview,
+                    form.periode
+                  )}
                 </p>
 
                 <p className={styles["deskripsi-promo-preview"]}>
@@ -759,15 +770,24 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                           </td>
                           <td>
                             <div className={styles["sel-utama"]}>
-                              <span className={styles["teks-primer"]}>{item.periode}</span>
+                              <span className={styles["teks-primer"]}>
+                                {formatPeriodePromoPublik(
+                                  item.periodeMulai,
+                                  item.periodeSelesai,
+                                  item.periode
+                                )}
+                              </span>
                               <div className={styles["baris-lencana"]}>
                                 {item.periodeMulai || item.periodeSelesai ? (
                                   <span className={styles["teks-sekunder"]}>
                                     {item.periodeMulai ?? "?"} s.d.{" "}
-                                    {item.periodeSelesai ?? "Seterusnya"}
+                                    {item.periodeSelesai ?? "Belum tercantum"}
                                   </span>
                                 ) : null}
-                                <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
+                                <LencanaStatusPromo
+                                  periodeMulai={item.periodeMulai}
+                                  periodeSelesai={item.periodeSelesai}
+                                />
                               </div>
                             </div>
                           </td>

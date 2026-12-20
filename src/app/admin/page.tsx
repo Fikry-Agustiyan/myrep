@@ -27,7 +27,7 @@ async function KontenDashboardAdmin() {
   ] = await Promise.all([
     db.select({ total: count() }).from(paket).where(eq(paket.sudahTerbit, true)),
     db
-      .select({ periodeSelesai: promo.periodeSelesai })
+      .select({ periodeMulai: promo.periodeMulai, periodeSelesai: promo.periodeSelesai })
       .from(promo)
       .where(eq(promo.sudahTerbit, true)),
     db.select({ total: count() }).from(channelTv).where(eq(channelTv.sudahTerbit, true)),
@@ -51,7 +51,7 @@ async function KontenDashboardAdmin() {
   const hariIniJakarta = ambilTanggalHariIniJakarta();
   const jumlahPaketTerbit = Number(barisPaketTerbit[0]?.total ?? 0);
   const jumlahPromoAktif = daftarPromoTerbit.filter((item) =>
-    isPromoAktif(item.periodeSelesai, hariIniJakarta)
+    isPromoAktif(item.periodeMulai, item.periodeSelesai, hariIniJakarta)
   ).length;
   const jumlahChannelTv = Number(barisChannelTv[0]?.total ?? 0);
   const jumlahChannelOtt = Number(barisChannelOtt[0]?.total ?? 0);

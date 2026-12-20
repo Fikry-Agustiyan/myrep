@@ -445,6 +445,28 @@ describe("skemaPromoAdmin", () => {
     }
   });
 
+  it("harus menolak teks internal pada field publik promo ketika admin menyimpan promo", () => {
+    for (const [field, perubahan] of [
+      ["nama", { nama: "Catatan audit internal" }],
+      ["periode", { periode: "Tidak tercantum di hasil pencarian" }],
+      ["deskripsi", { deskripsi: "Kartu promo di halaman /promo, kategori Paket." }],
+      ["deskripsi", { deskripsi: "Partnership, khusus calon pelanggan." }],
+      ["catatanPublik", { catatanPublik: "Catatan audit internal" }],
+    ] as const) {
+      const hasil = skemaPromoAdmin.safeParse({ ...promoDasarValid, ...perubahan });
+      expect(hasil.success).toBe(false);
+      if (!hasil.success) {
+        expect(hasil.error.issues.map((issue) => issue.path)).toContainEqual([field]);
+      }
+    }
+    expect(
+      skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        catatan: "Ada selisih tanggal dan dicatat apa adanya",
+      }).success
+    ).toBe(true);
+  });
+
   it("harus menolak promo ketika tanggal tidak valid atau periodeSelesai lebih awal dari periodeMulai", () => {
     expect(
       skemaPromoAdmin.safeParse({

@@ -254,7 +254,7 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 9 promo dengan catatan selisih tanggal GASPOL 11.11, lencana Berakhir, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
+  test("harus menampilkan 9 promo bersih dengan GASPOL Berakhir, Air cek periode, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -264,9 +264,14 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
     await expect(kartuPromo).toHaveCount(9);
 
     const kartuGaspol = kartuPromo.filter({ hasText: "GASPOL 11.11" });
-    await expect(kartuGaspol).toContainText("10-30 Nov 2026");
-    await expect(kartuGaspol).toContainText("1-31 Okt 2026");
+    await expect(kartuGaspol).toContainText("Sampai 30 Nov 2026");
     await expect(kartuGaspol).toContainText("Berakhir");
+    await expect(kartuGaspol).not.toContainText(/selisih|dicatat apa adanya|hasil pencarian/i);
+    await expect(kartuGaspol).not.toContainText("1 Okt");
+    const kartuAir = kartuPromo.filter({ hasText: "Gratis Internet 7 Bulan" });
+    await expect(kartuAir).toContainText("Periode belum tercantum");
+    await expect(kartuAir).toContainText("Cek Periode");
+    await expect(kartuAir).not.toContainText(/hasil pencarian/i);
 
     await pusatkanDanKlik(page.getByRole("link", { name: /Bebas Buffering/ }).first());
     await expect(page).toHaveURL(/\/promo\/bebas-buffering-400-mbps$/, {
@@ -275,7 +280,7 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
 
     const kontenDetail = page.locator("#konten-utama");
     await expect(kontenDetail).toContainText("400 Mbps Hanya 300 Ribu");
-    await expect(kontenDetail).toContainText("6 Agt-31 Des 2026");
+    await expect(kontenDetail).toContainText("6 Agt–31 Des 2026");
 
     await verifikasiSemuaGambarTampil(page);
     expect(ambilError()).toEqual([]);

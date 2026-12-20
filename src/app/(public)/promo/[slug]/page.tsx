@@ -137,7 +137,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
 
           <div className={styles["baris-status"]}>
             <span className={styles["badge-promo"]}>Promo Resmi</span>
-            <LencanaStatusPromo periodeSelesai={promo.periodeSelesai} />
+            <LencanaStatusPromo
+              periodeMulai={promo.periodeMulai}
+              periodeSelesai={promo.periodeSelesai}
+            />
           </div>
 
           <h1 className={styles["judul-promo"]}>{promo.nama}</h1>
@@ -231,7 +234,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                   />
                   <div className={styles["kepala-kartu-lainnya"]}>
                     <h3 className={styles["judul-kartu-lainnya"]}>{item.nama}</h3>
-                    <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
+                    <LencanaStatusPromo
+                      periodeMulai={item.periodeMulai}
+                      periodeSelesai={item.periodeSelesai}
+                    />
                   </div>
                   <p className={styles["periode-kartu-lainnya"]}>{item.periode}</p>
                   {item.catatanPublik ? (

@@ -94,23 +94,6 @@
   align-items: flex-end;
 }
 
-.nomor-katalog {
-  position: absolute;
-  left: -6px;
-  bottom: 8px;
-  z-index: 2;
-  padding: 2px 8px;
-  border-radius: var(--radius-md);
-  background: var(--rds-teal-25);
-  border: 1px solid var(--rds-ocean-300);
-  font-family: var(--font-sora), sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  color: var(--rds-ocean-700);
-}
-
 .nama-ott {
   margin: 0;
   font-family: var(--font-sora), sans-serif;

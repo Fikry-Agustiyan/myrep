@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { HeroCekLokasi } from "@/components/hero/hero-cek-lokasi";
+import { hitungRingkasanHero } from "@/lib/katalog/ringkasan-hero";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
@@ -14,18 +15,29 @@ import {
   ambilKontakSalesAktif,
   ambilPaketTerbit,
   ambilPromoTerbit,
+  ambilTotalKotaKabupatenHero,
 } from "@/lib/katalog/ambil-konten-terbit";
 
 export default async function BerandaPage() {
-  const [daftarPaketInternetOnly, daftarOtt, daftarPromo, daftarFaq, kontakSales, daftarBanner] =
-    await Promise.all([
-      ambilPaketTerbit("internet_only"),
-      ambilChannelOttTerbit(),
-      ambilPromoTerbit(),
-      ambilFaqTerbit(),
-      ambilKontakSalesAktif(),
-      ambilBannerBerandaTerbit(),
-    ]);
+  const [
+    daftarPaketInternetOnly,
+    daftarOtt,
+    daftarPromo,
+    daftarFaq,
+    kontakSales,
+    daftarBanner,
+    totalKotaKabupatenHero,
+  ] = await Promise.all([
+    ambilPaketTerbit("internet_only"),
+    ambilChannelOttTerbit(),
+    ambilPromoTerbit(),
+    ambilFaqTerbit(),
+    ambilKontakSalesAktif(),
+    ambilBannerBerandaTerbit(),
+    ambilTotalKotaKabupatenHero(),
+  ]);
+
+  const ringkasanHero = hitungRingkasanHero(daftarPaketInternetOnly, totalKotaKabupatenHero);
 
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
   const jsonLdOrganisasi = {
@@ -47,7 +59,7 @@ export default async function BerandaPage() {
         }}
       />
 
-      <HeroCekLokasi kontakSales={kontakSales} />
+      <HeroCekLokasi kontakSales={kontakSales} ringkasan={ringkasanHero} />
 
       <CarouselBannerBeranda
         daftarBanner={daftarBanner.map((banner) => ({
@@ -75,7 +87,7 @@ export default async function BerandaPage() {
                 Paket Internet Fiber Ultra Cepat
               </h2>
               <p className="text-sm text-placeholder">
-                Semua harga sebelum PPN 11%, unlimited tanpa FUP, gratis instalasi.
+                Pilih kecepatan dan harga yang sesuai kebutuhan rumahmu.
               </p>
             </div>
             <Link

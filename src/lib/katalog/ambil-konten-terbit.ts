@@ -414,6 +414,20 @@ export async function ambilStatistikArea(): Promise<StatistikAreaPublik> {
   );
 }
 
+export async function ambilTotalKotaKabupatenHero(): Promise<number | null> {
+  "use cache";
+  cacheTag("area");
+  cacheLife("hours");
+
+  const [baris] = await getDb()
+    .select({ totalKotaKabupaten: statistikArea.totalKotaKabupaten })
+    .from(statistikArea)
+    .where(eq(statistikArea.kode, "nasional"))
+    .limit(1);
+
+  return baris?.totalKotaKabupaten ?? null;
+}
+
 export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   "use cache";
   cacheTag("kontak-sales");

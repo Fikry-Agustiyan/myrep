@@ -86,8 +86,8 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const h1 = page.locator("h1");
     await expect(h1).toHaveCount(1);
-    await expect(h1).toContainText("Nikmati Wifi Internet Rumah");
-    await expect(h1).toContainText("#WifiTerbaik");
+    await expect(h1).toContainText("Satu rumah, semua terhubung.");
+    await expect(h1).not.toContainText("#WifiTerbaik");
 
     const skripJsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     const jsonLdOrganisasi = skripJsonLd
@@ -100,13 +100,21 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
     await expect(sectionHero.locator("input")).toHaveCount(1);
     const inputHero = sectionHero.getByRole("textbox", {
-      name: "Masukkan kota atau kecamatan",
+      name: "Kota atau kecamatan",
     });
     const tombolCekHero = sectionHero.getByRole("button", {
       name: "Cek Jangkauan Lokasi",
     });
     await expect(inputHero).toBeVisible();
     await expect(tombolCekHero).toBeVisible();
+    await expect(sectionHero.getByText("Kota atau kecamatan", { exact: true })).toBeVisible();
+    await expect(sectionHero).toContainText(
+      "Cek jangkauan daerahmu berdasarkan kota atau kecamatan, lalu pilih paket untuk kebutuhan rumahmu."
+    );
+    await expect(sectionHero).toContainText(
+      "kecepatan dasar tertinggi paket Internet Only saat ini di area tertentu"
+    );
+    await expect(sectionHero).toContainText("Jangkauan MyRepublic");
 
     const boxInputHero = await inputHero.boundingBox();
     const boxTombolHero = await tombolCekHero.boundingBox();
@@ -127,7 +135,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await pusatkanDanKlik(tombolCekHero);
     const alertHero = sectionHero.locator('[role="alert"]');
     await expect(alertHero).toBeVisible();
-    await expect(alertHero).toContainText("LOKASI_WAJIB_DIISI");
+    await expect(alertHero).not.toContainText("LOKASI_WAJIB_DIISI");
     await expect(alertHero).toContainText("Masukkan nama kota atau kecamatan terlebih dahulu");
     expect(new URL(page.url()).pathname).toBe("/");
 
@@ -230,7 +238,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
     const inputHero = sectionHero.getByRole("textbox", {
-      name: "Masukkan kota atau kecamatan",
+      name: "Kota atau kecamatan",
     });
     const tombolCekHero = sectionHero.getByRole("button", {
       name: "Cek Jangkauan Lokasi",

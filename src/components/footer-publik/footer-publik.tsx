@@ -82,8 +82,7 @@ export function FooterPublik() {
         </nav>
 
         <p className={styles["catatan-bawah"]}>
-          MyRepublic Indonesia — Layanan Internet Fiber Ultra Cepat, 1:1 Simetris, dan 100%
-          Unlimited.
+          MyRepublic Indonesia — Layanan internet fiber untuk rumah dan bisnis.
         </p>
       </div>
     </footer>

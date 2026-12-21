@@ -59,12 +59,9 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
             role="region"
             aria-label="Daftar platform streaming OTT"
           >
-            {daftarOtt.map((item, indeks) => (
+            {daftarOtt.map((item) => (
               <article key={item.id} className={styles["kartu-ott"]}>
                 <div className={styles["baris-media"]}>
-                  <span className={styles["nomor-katalog"]} aria-hidden="true">
-                    {String(indeks + 1).padStart(2, "0")}
-                  </span>
                   <GambarKonten
                     gambarUrl={item.gambarUrl}
                     alt={item.nama}

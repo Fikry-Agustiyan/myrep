@@ -293,3 +293,62 @@
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
 }
+
+.persona-paket {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+.formula-harga {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}
+
+.benefit-lainnya summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  list-style: none;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rds-primary-200);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.benefit-lainnya summary:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.benefit-lainnya .daftar-benefit {
+  margin-top: 4px;
+}
+
+.benefit-lainnya summary::-webkit-details-marker {
+  display: none;
+}
+
+.ikon-chevron {
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.benefit-lainnya[open] .ikon-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ikon-chevron {
+    transition: none;
+  }
+}

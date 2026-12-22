@@ -753,7 +753,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(checkboxIpStatic).toBeChecked();
     await expect(checkboxIpStatic).toBeDisabled();
     await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp400.000");
-    await expect(nilaiBaris(/^Add-on Gratis/)).toHaveText("Rp0");
+    await expect(nilaiBaris(/^IP Public Static V4/)).toHaveText("Rp0");
     await expect(nilaiBaris(/^PPN 11%$/)).toHaveText("Rp44.000");
     await expect(nilaiBaris(/^Total\/bulan$/)).toHaveText("Rp444.000");
 

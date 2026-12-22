@@ -1022,7 +1022,8 @@
 
 .daftar-rincian {
   margin: 0;
-  padding: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--border-light);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1042,6 +1043,20 @@
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.baris-subtotal {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-light);
+  font-weight: 600;
+}
+
+.label-gratis-struk {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rds-primary-200);
 }
 
 .baris-total {

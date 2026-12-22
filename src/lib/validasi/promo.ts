@@ -175,3 +175,24 @@ export function bersihkanPromoPublik<
       : "Detail promo dapat dikonfirmasi kepada Sales MyRepublic.",
   };
 }
+
+const URUTAN_STATUS_PROMO: Record<StatusPromo, number> = {
+  aktif: 0,
+  belum_dimulai: 1,
+  periode_belum_tercantum: 2,
+  berakhir: 3,
+};
+
+export function urutkanPromoPublik<
+  T extends { periodeMulai: string | null; periodeSelesai: string | null },
+>(daftarPromo: T[], hariIniJakarta: string): T[] {
+  return [...daftarPromo].sort((a, b) => {
+    const selisihStatus =
+      URUTAN_STATUS_PROMO[ambilStatusPromo(a.periodeMulai, a.periodeSelesai, hariIniJakarta)] -
+      URUTAN_STATUS_PROMO[ambilStatusPromo(b.periodeMulai, b.periodeSelesai, hariIniJakarta)];
+    if (selisihStatus !== 0) {
+      return selisihStatus;
+    }
+    return (a.periodeSelesai ?? "9999-12-31").localeCompare(b.periodeSelesai ?? "9999-12-31");
+  });
+}

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
-import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { HeroCekLokasi } from "@/components/hero/hero-cek-lokasi";
 import { hitungRingkasanHero } from "@/lib/katalog/ringkasan-hero";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
+import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilChannelOttTerbit,
@@ -132,44 +131,7 @@ export default async function BerandaPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {daftarPromo.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col gap-4 rounded-2xl border border-border-light bg-base-white p-6"
-              >
-                <GambarKonten
-                  gambarUrl={item.gambarUrl}
-                  alt={item.nama}
-                  judul={item.nama}
-                  kategori="promo"
-                  labelKategori="Promo"
-                  rasio="kartu"
-                />
-
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-lg font-semibold leading-snug text-base-ink">
-                    {item.nama}
-                  </h3>
-                  <LencanaStatusPromo
-                    periodeMulai={item.periodeMulai}
-                    periodeSelesai={item.periodeSelesai}
-                  />
-                </div>
-
-                <p className="text-sm font-medium text-placeholder">{item.periode}</p>
-
-                {item.catatanPublik ? (
-                  <p className="text-sm leading-relaxed text-base-ink">{item.catatanPublik}</p>
-                ) : null}
-
-                <div className="mt-auto">
-                  <Link
-                    href={`/promo/${item.slug}`}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-rds-primary-200 px-4 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
-                  >
-                    Lihat Detail Promo
-                  </Link>
-                </div>
-              </article>
+              <KartuPromo key={item.id} promo={item} />
             ))}
           </div>
         </div>

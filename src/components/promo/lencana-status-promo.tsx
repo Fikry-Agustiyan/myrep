@@ -10,6 +10,7 @@ export interface PropsLencanaStatusPromo {
 
 const langgananKosong = () => () => {};
 const LABEL_STATUS_PROMO = {
+  aktif: "Aktif",
   berakhir: "Berakhir",
   belum_dimulai: "Belum Dimulai",
   periode_belum_tercantum: "Cek Periode",
@@ -26,12 +27,10 @@ export function LencanaStatusPromo({ periodeMulai, periodeSelesai }: PropsLencan
     return null;
   }
   const status = ambilStatusPromo(periodeMulai, periodeSelesai, tanggalKlien);
-  if (status === "aktif") {
-    return null;
-  }
-
   return (
-    <span className="inline-flex items-center rounded-full bg-rds-teal-100 px-3 py-1 text-xs font-semibold text-rds-ocean-700">
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-semibold ${status === "aktif" ? "bg-rds-teal-100 text-rds-ocean-700" : status === "berakhir" ? "bg-surface-light-muted text-placeholder" : "bg-rds-primary-25 text-base-white"}`}
+    >
       {LABEL_STATUS_PROMO[status]}
     </span>
   );

@@ -255,7 +255,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(isiQueryPublik).toContain("catatanPublik: promo.catatanPublik");
     expect(isiQueryPublik).not.toContain("catatan: promo.catatan");
     for (const jalurHalamanPromo of [
-      "src/app/(public)/promo/page.tsx",
+      "src/components/kartu-promo/kartu-promo.tsx",
       "src/app/(public)/promo/[slug]/page.tsx",
     ]) {
       const isiHalamanPromo = readFileSync(resolve(process.cwd(), jalurHalamanPromo), "utf8");

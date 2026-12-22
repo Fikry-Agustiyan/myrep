@@ -20,7 +20,11 @@ import {
   testimoni,
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
-import { bersihkanPromoPublik } from "@/lib/validasi/promo";
+import {
+  ambilTanggalHariIniJakarta,
+  bersihkanPromoPublik,
+  urutkanPromoPublik,
+} from "@/lib/validasi/promo";
 import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
 import {
   type AddonOttPublik,
@@ -120,7 +124,7 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
     .select(kolomPromoPublik)
     .from(promo)
     .where(eq(promo.sudahTerbit, true));
-  return daftarPromo.map(bersihkanPromoPublik);
+  return urutkanPromoPublik(daftarPromo.map(bersihkanPromoPublik), ambilTanggalHariIniJakarta());
 }
 
 export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null> {

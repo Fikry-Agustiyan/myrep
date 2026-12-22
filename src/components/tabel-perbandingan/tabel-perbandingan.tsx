@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import {
@@ -157,6 +158,8 @@ export function TabelPerbandingan({
   petaNamaAddon,
   modeTabel = "kolom",
 }: PropsTabelPerbandingan) {
+  const [hanyaPerbedaan, setHanyaPerbedaan] = useState(false);
+
   if (daftarPaket.length === 0) {
     return (
       <div className={styles["keadaan-kosong"]}>
@@ -244,146 +247,157 @@ export function TabelPerbandingan({
     );
   }
 
+  const barisAtribut: Array<{
+    label: string;
+    kunci: (paket: PaketPublik) => string;
+    sel: (paket: PaketPublik) => ReactNode;
+  }> = [
+    {
+      label: "Segmen",
+      kunci: (paket) => (paket.kategori === "business" ? "Business" : "Residensial"),
+      sel: (paket) => (
+        <span
+          className={
+            paket.kategori === "business"
+              ? styles["badge-segmen-business"]
+              : styles["badge-segmen-residensial"]
+          }
+        >
+          {paket.kategori === "business" ? "Business" : "Residensial"}
+        </span>
+      ),
+    },
+    {
+      label: "Kategori & Sub-Tab",
+      kunci: (paket) =>
+        paket.subTab
+          ? `${LABEL_KATEGORI_PAKET[paket.kategori]} · ${paket.subTab}`
+          : LABEL_KATEGORI_PAKET[paket.kategori],
+      sel: (paket) =>
+        paket.subTab
+          ? `${LABEL_KATEGORI_PAKET[paket.kategori]} · ${paket.subTab}`
+          : LABEL_KATEGORI_PAKET[paket.kategori],
+    },
+    {
+      label: "Kecepatan",
+      kunci: (paket) =>
+        `${paket.kecepatanMbps}|${paket.kecepatanBoosterMbps ? paket.kecepatanBoosterMbps : ""}`,
+      sel: (paket) => <SelKecepatanPaket paket={paket} />,
+    },
+    {
+      label: "Harga",
+      kunci: (paket) => {
+        const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(paket, modePpn);
+        return `${hargaTampil ?? ""}|${akhiranPeriode}|${labelPpn}`;
+      },
+      sel: (paket) => <SelHargaPaket paket={paket} modePpn={modePpn} />,
+    },
+    {
+      label: "Ideal Perangkat",
+      kunci: formatIdealPerangkat,
+      sel: formatIdealPerangkat,
+    },
+    {
+      label: "Add-on Gratis",
+      kunci: (paket) => [...paket.addonGratis].sort().join("|"),
+      sel: (paket) => <SelAddonGratisPaket paket={paket} petaNamaAddon={petaNamaAddon} />,
+    },
+    {
+      label: "Benefit",
+      kunci: (paket) => paket.benefit.join("\n"),
+      sel: (paket) => <SelBenefitPaket paket={paket} />,
+    },
+    ...(adaCatatanPublik
+      ? [
+          {
+            label: "Catatan",
+            kunci: (paket: PaketPublik) => paket.catatanPublik ?? "—",
+            sel: (paket: PaketPublik) =>
+              paket.catatanPublik ?? <span className={styles["teks-kosong"]}>—</span>,
+          },
+        ]
+      : []),
+  ];
+
+  const barisBerbeda = barisAtribut.filter(
+    (baris) => new Set(daftarPaket.map((paket) => baris.kunci(paket))).size > 1
+  );
+  const cukupPaket = daftarPaket.length >= 2;
+  const filterAktif = hanyaPerbedaan && cukupPaket;
+  const barisTampil = filterAktif ? barisBerbeda : barisAtribut;
+
   return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label="Tabel perbandingan paket terpilih, geser horizontal untuk melihat paket lain"
-      className={styles["pembungkus-tabel"]}
-    >
-      <table className={styles["tabel"]}>
-        <caption className="sr-only">
-          Tabel perbandingan spesifikasi dan harga paket MyRepublic
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" className={styles["kolom-atribut-header"]}>
-              Atribut
-            </th>
-            {daftarPaket.map((paket) => (
-              <th key={paket.id} scope="col" className={styles["kolom-paket-header"]}>
-                {formatNamaPaketLengkap(paket)}
+    <>
+      <div className={styles["bilah-perbedaan"]}>
+        <label className={styles["toggle-perbedaan"]}>
+          <input
+            type="checkbox"
+            checked={filterAktif}
+            disabled={!cukupPaket}
+            onChange={(event) => setHanyaPerbedaan(event.target.checked)}
+            className={styles["kotak-toggle-perbedaan"]}
+          />
+          Hanya perbedaan
+        </label>
+        <p aria-live="polite" className={styles["keterangan-perbedaan"]}>
+          {cukupPaket
+            ? `${barisBerbeda.length} dari ${barisAtribut.length} atribut berbeda`
+            : "Pilih minimal 2 paket untuk melihat perbedaan."}
+        </p>
+      </div>
+      {filterAktif && barisBerbeda.length === 0 ? (
+        <p role="status" className={styles["pesan-sama"]}>
+          Tidak ada perbedaan atribut antara paket terpilih.
+        </p>
+      ) : null}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Tabel perbandingan paket terpilih, geser horizontal untuk melihat paket lain"
+        className={styles["pembungkus-tabel"]}
+      >
+        <table className={styles["tabel"]}>
+          <caption className="sr-only">
+            Tabel perbandingan spesifikasi dan harga paket MyRepublic
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className={styles["kolom-atribut-header"]}>
+                Atribut
               </th>
+              {daftarPaket.map((paket) => (
+                <th key={paket.id} scope="col" className={styles["kolom-paket-header"]}>
+                  {formatNamaPaketLengkap(paket)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {barisTampil.map((baris) => (
+              <tr key={baris.label}>
+                <th scope="row" className={styles["kolom-atribut"]}>
+                  {baris.label}
+                </th>
+                {daftarPaket.map((paket) => (
+                  <td key={paket.id} className={styles["sel-nilai"]}>
+                    {baris.sel(paket)}
+                  </td>
+                ))}
+              </tr>
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Segmen
-            </th>
-            {daftarPaket.map((paket) => {
-              const isBusiness = paket.kategori === "business";
-              return (
-                <td key={paket.id} className={styles["sel-nilai"]}>
-                  <span
-                    className={
-                      isBusiness
-                        ? styles["badge-segmen-business"]
-                        : styles["badge-segmen-residensial"]
-                    }
-                  >
-                    {isBusiness ? "Business" : "Residensial"}
-                  </span>
-                </td>
-              );
-            })}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Kategori & Sub-Tab
-            </th>
-            {daftarPaket.map((paket) => {
-              const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
-              return (
-                <td key={paket.id} className={styles["sel-nilai"]}>
-                  {paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori}
-                </td>
-              );
-            })}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Kecepatan
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelKecepatanPaket paket={paket} />
-              </td>
-            ))}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Harga
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelHargaPaket paket={paket} modePpn={modePpn} />
-              </td>
-            ))}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Ideal Perangkat
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                {formatIdealPerangkat(paket)}
-              </td>
-            ))}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Add-on Gratis
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelAddonGratisPaket paket={paket} petaNamaAddon={petaNamaAddon} />
-              </td>
-            ))}
-          </tr>
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Benefit
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelBenefitPaket paket={paket} />
-              </td>
-            ))}
-          </tr>
-
-          {adaCatatanPublik ? (
             <tr>
               <th scope="row" className={styles["kolom-atribut"]}>
-                Catatan
+                Aksi
               </th>
               {daftarPaket.map((paket) => (
                 <td key={paket.id} className={styles["sel-nilai"]}>
-                  {paket.catatanPublik ?? <span className={styles["teks-kosong"]}>—</span>}
+                  <SelAksiPaket paket={paket} modePpn={modePpn} nomorWaSales={nomorWaSales} />
                 </td>
               ))}
             </tr>
-          ) : null}
-
-          <tr>
-            <th scope="row" className={styles["kolom-atribut"]}>
-              Aksi
-            </th>
-            {daftarPaket.map((paket) => (
-              <td key={paket.id} className={styles["sel-nilai"]}>
-                <SelAksiPaket paket={paket} modePpn={modePpn} nomorWaSales={nomorWaSales} />
-              </td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

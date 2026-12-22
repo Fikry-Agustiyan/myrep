@@ -1,3 +1,79 @@
+.bilah-perbedaan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.toggle-perbedaan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 8px 16px;
+  border: 1px solid var(--rds-primary-200);
+  border-radius: var(--radius-pill);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.toggle-perbedaan:not(:has(.kotak-toggle-perbedaan:disabled)):active {
+  transform: scale(0.97);
+}
+
+.toggle-perbedaan:has(.kotak-toggle-perbedaan:checked) {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.toggle-perbedaan:has(.kotak-toggle-perbedaan:disabled) {
+  background: var(--base-white);
+  border-color: var(--border-light);
+  color: var(--placeholder);
+  cursor: not-allowed;
+}
+
+.toggle-perbedaan:focus-within {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.kotak-toggle-perbedaan {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rds-primary-200);
+  flex-shrink: 0;
+}
+
+.toggle-perbedaan:has(.kotak-toggle-perbedaan:checked) .kotak-toggle-perbedaan {
+  accent-color: var(--base-white);
+}
+
+.keterangan-perbedaan {
+  margin: 0;
+  font-size: 13px;
+  color: var(--placeholder);
+  font-variant-numeric: tabular-nums;
+}
+
+.pesan-sama {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-light-muted);
+  color: var(--base-ink);
+  font-size: 14px;
+}
+
 .pembungkus-tabel {
   width: 100%;
   max-width: 100%;

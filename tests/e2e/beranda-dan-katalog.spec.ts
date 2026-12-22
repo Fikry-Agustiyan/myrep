@@ -948,6 +948,17 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(modal).toBeVisible();
     await expect(modal).toContainText("Perbandingan Paket (3 paket)");
     await expect(modal.locator("th", { hasText: "Kategori & Sub-Tab" })).toBeVisible();
+    await expect(modal).toContainText("atribut berbeda");
+
+    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).check();
+    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeHidden();
+    await expect(modal.locator("th", { hasText: "Segmen" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Kecepatan" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Harga" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Aksi" })).toBeVisible();
+
+    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).uncheck();
+    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeVisible();
 
     await modal.getByRole("button", { name: "Tutup tabel perbandingan" }).click();
     await expect(modal).toBeHidden();

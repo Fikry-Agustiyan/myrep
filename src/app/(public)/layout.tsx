@@ -16,7 +16,7 @@ export default function LayoutPublik({
         Lewati ke konten utama
       </a>
       <HeaderPublik />
-      <main id="konten-utama" className="flex-1">
+      <main id="konten-utama" tabIndex={-1} className="flex-1">
         {children}
       </main>
       <FooterPublik />

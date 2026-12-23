@@ -139,7 +139,7 @@ export function ambilRincianHargaTampil(
     };
   }
 
-  if (paket.sumberSekunder || paket.kategori === "business") {
+  if (paket.sumberSekunder) {
     return {
       hargaTampil: paket.hargaBulananIdr,
       hargaCoretTampil: paket.hargaCoretIdr,
@@ -218,6 +218,16 @@ export interface PromoPublik {
   catatanPublik: string | null;
   deskripsi: string;
   gambarUrl: string | null;
+}
+
+export interface BannerBerandaPublik {
+  id: string;
+  slug: string;
+  judul: string;
+  alt: string;
+  gambarUrl: string;
+  tautanTujuan: string;
+  urutan: number;
 }
 
 export interface ChannelOttPublik {
@@ -454,9 +464,78 @@ export interface RingkasanAddonDanTagihan {
   setAddonGratisPaket: Set<string>;
   setAddonGratisTerdeteksi: Set<string>;
   setAddonGratis: Set<string>;
+  petaDurasiAddonGratis: Map<string, string>;
   setAddonDipilihManual: Set<string>;
   addonDipilihEfektif: string[];
   addonBerbayarSlugs: string[];
+}
+
+const ALIAS_ADDON_GRATIS: Record<string, string> = {
+  wetv: "wetv-vip",
+  bilibili: "bstation-bilibili",
+};
+
+function normalisasiNamaAddon(teks: string): string {
+  return teks
+    .toLowerCase()
+    .replace("v+", "vision+")
+    .replace(/[^a-z0-9+]+/g, " ")
+    .trim();
+}
+
+function deteksiAddonGratisDariBenefit(
+  benefit: ReadonlyArray<string>,
+  daftarSlugAddon: ReadonlyArray<string>
+): Map<string, string | null> {
+  const petaNamaKeSlug = new Map<string, string>();
+  for (const slug of daftarSlugAddon) {
+    petaNamaKeSlug.set(normalisasiNamaAddon(slug.replace(/-/g, " ")), slug);
+    const namaBawaan = NAMA_ADDON_BAWAAN[slug];
+    if (namaBawaan) {
+      petaNamaKeSlug.set(normalisasiNamaAddon(namaBawaan), slug);
+    }
+  }
+  const hasil = new Map<string, string | null>();
+  for (const item of benefit) {
+    const durasi = item.match(/(\d+)\s*(bulan|bln|hari|tahun)\b/i);
+    const bersih = item
+      .replace(/^\s*(free|gratis)\s+/i, "")
+      .replace(/\b(selama\s+)?\d+\s*(bulan|bln|hari|tahun)\b/gi, " ")
+      .replace(/\s+(free|gratis)\s*$/i, "")
+      .trim();
+    if (bersih === item.trim()) {
+      continue;
+    }
+    const kunci = normalisasiNamaAddon(bersih);
+    const slug = petaNamaKeSlug.get(kunci) ?? ALIAS_ADDON_GRATIS[kunci.replace(/ /g, "")];
+    if (slug && daftarSlugAddon.includes(slug)) {
+      const labelDurasi = durasi
+        ? `${durasi[1]} ${durasi[2].toLowerCase() === "bln" ? "bulan" : durasi[2].toLowerCase()}`
+        : null;
+      if (!hasil.has(slug) || labelDurasi) {
+        hasil.set(slug, labelDurasi);
+      }
+    }
+  }
+  return hasil;
+}
+
+export function deteksiSlugAddonGratisDariBenefit(
+  benefit: ReadonlyArray<string>,
+  daftarSlugAddon: ReadonlyArray<string>
+): string[] {
+  return [...deteksiAddonGratisDariBenefit(benefit, daftarSlugAddon).keys()];
+}
+
+export function deteksiDurasiAddonGratisDariBenefit(
+  benefit: ReadonlyArray<string>,
+  daftarSlugAddon: ReadonlyArray<string>
+): Map<string, string> {
+  return new Map(
+    [...deteksiAddonGratisDariBenefit(benefit, daftarSlugAddon)].filter(
+      (item): item is [string, string] => item[1] !== null
+    )
+  );
 }
 
 export function hitungRingkasanAddonDanTagihan(
@@ -476,12 +555,29 @@ export function hitungRingkasanAddonDanTagihan(
     hargaTermasukPpn: item.hargaTermasukPpn,
   }));
 
+  const slugGratisDariBenefit = paketTerpilih
+    ? deteksiSlugAddonGratisDariBenefit(
+        paketTerpilih.benefit,
+        semuaAddonKomponen.map((addon) => addon.slug)
+      )
+    : [];
+  const petaDurasiAddonGratis = paketTerpilih
+    ? deteksiDurasiAddonGratisDariBenefit(
+        paketTerpilih.benefit,
+        semuaAddonKomponen.map((addon) => addon.slug)
+      )
+    : new Map<string, string>();
+  const setAddonGratisPaketEfektif = new Set([...setAddonGratisPaket, ...slugGratisDariBenefit]);
+
   const daftarAddonUntukHitung = semuaAddonKomponen.filter(
-    (addon) => setAddonDipilihManual.has(addon.slug) || setAddonGratisPaket.has(addon.slug)
+    (addon) => setAddonDipilihManual.has(addon.slug) || setAddonGratisPaketEfektif.has(addon.slug)
   );
 
   const hasilEstimasi = paketTerpilih
-    ? hitungEstimasiTagihan(paketTerpilih, daftarAddonUntukHitung)
+    ? hitungEstimasiTagihan(
+        { ...paketTerpilih, addonGratis: [...setAddonGratisPaketEfektif] },
+        daftarAddonUntukHitung
+      )
     : null;
 
   const setAddonGratisTerdeteksi = new Set(hasilEstimasi?.slugAddonGratisTerdeteksi ?? []);
@@ -496,6 +592,7 @@ export function hitungRingkasanAddonDanTagihan(
     setAddonGratisPaket,
     setAddonGratisTerdeteksi,
     setAddonGratis,
+    petaDurasiAddonGratis,
     setAddonDipilihManual,
     addonDipilihEfektif,
     addonBerbayarSlugs,

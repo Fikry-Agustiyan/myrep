@@ -9,34 +9,24 @@ export interface PropsGambarKonten {
   gambarUrl: string | null;
   alt: string;
   judul: string;
-  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni";
+  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
   labelKategori: string;
   sublabel?: string;
   nomorChannel?: number;
-  rasio?: "poster" | "kartu" | "persegi";
+  rasio?: "poster" | "kartu" | "persegi" | "banner";
+  prioritas?: boolean;
   sizes?: string;
-}
-
-function buatInisial(judul: string): string {
-  const kata = judul.trim().split(/\s+/).filter(Boolean);
-  if (kata.length === 0) {
-    return "MR";
-  }
-  if (kata.length === 1) {
-    return kata[0].slice(0, 2).toUpperCase();
-  }
-  return `${kata[0][0] ?? ""}${kata[1][0] ?? ""}`.toUpperCase();
 }
 
 export function GambarKonten({
   gambarUrl,
   alt,
   judul,
-  kategori,
   labelKategori,
   sublabel,
   nomorChannel,
   rasio = "kartu",
+  prioritas = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
@@ -61,9 +51,22 @@ export function GambarKonten({
       ? styles["rasio-poster"]
       : rasio === "persegi"
         ? styles["rasio-persegi"]
-        : styles["rasio-kartu"];
-
-  const kelasKategori = styles[`kategori-${kategori}`];
+        : rasio === "banner"
+          ? styles["rasio-banner"]
+          : styles["rasio-kartu"];
+  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""}`;
+  const judulTampil = judul.trim() || alt.trim() || labelKategori.trim() || "MyRepublic";
+  const labelTampil =
+    labelKategori.trim() && labelKategori.trim().toLowerCase() !== judulTampil.toLowerCase()
+      ? labelKategori.trim()
+      : null;
+  const sublabelTampil =
+    sublabel?.trim() &&
+    sublabel.trim().toLowerCase() !== judulTampil.toLowerCase() &&
+    sublabel.trim().toLowerCase() !== labelTampil?.toLowerCase()
+      ? sublabel.trim()
+      : null;
+  const altTampil = alt.trim() || judulTampil;
 
   return (
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
@@ -73,7 +76,9 @@ export function GambarKonten({
           alt={alt}
           fill
           sizes={sizes}
-          className={styles["media-gambar"]}
+          className={kelasMedia}
+          draggable={false}
+          priority={prioritas}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : pakaiGambarEksternal && gambarUrl ? (
@@ -81,29 +86,29 @@ export function GambarKonten({
           ref={imgRef}
           src={gambarUrl}
           alt={alt}
-          loading="lazy"
+          loading={prioritas ? "eager" : "lazy"}
+          fetchPriority={prioritas ? "high" : "auto"}
           decoding="async"
           referrerPolicy="no-referrer"
-          className={styles["media-gambar"]}
+          draggable={false}
+          className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : (
-        <div className={`${styles["poster"]} ${kelasKategori}`} role="img" aria-label={alt}>
-          <div className={styles["kepala-poster"]}>
-            {nomorChannel !== undefined ? (
+        <div className={styles["poster"]} role="img" aria-label={altTampil}>
+          {nomorChannel !== undefined ? (
+            <div className={styles["kepala-poster"]} aria-hidden="true">
               <span className={styles["nomor-channel"]} aria-hidden="true">
                 {String(nomorChannel).padStart(2, "0")}
               </span>
-            ) : (
-              <span className={styles["inisial-besar"]} aria-hidden="true">
-                {buatInisial(judul)}
-              </span>
-            )}
-          </div>
-          <div className={styles["konten-bawah"]}>
-            <span className={styles["label-kategori"]}>{labelKategori}</span>
-            <span className={styles["judul-poster"]}>{judul}</span>
-            {sublabel ? <span className={styles["sublabel-poster"]}>{sublabel}</span> : null}
+            </div>
+          ) : null}
+          <div className={styles["konten-bawah"]} aria-hidden="true">
+            {labelTampil ? <span className={styles["label-kategori"]}>{labelTampil}</span> : null}
+            <span className={styles["judul-poster"]}>{judulTampil}</span>
+            {sublabelTampil ? (
+              <span className={styles["sublabel-poster"]}>{sublabelTampil}</span>
+            ) : null}
           </div>
         </div>
       )}

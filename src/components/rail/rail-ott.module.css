@@ -60,12 +60,15 @@
 
 .pembungkus-rail {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .daftar-rail {
   display: flex;
   gap: var(--card-gap);
   overflow-x: auto;
+  max-width: 100%;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -77,6 +80,7 @@
 }
 
 .kartu-ott {
+  position: relative;
   flex: 0 0 72%;
   scroll-snap-align: start;
   display: flex;
@@ -92,23 +96,6 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-}
-
-.nomor-katalog {
-  position: absolute;
-  left: -6px;
-  bottom: 8px;
-  z-index: 2;
-  padding: 2px 8px;
-  border-radius: var(--radius-md);
-  background: var(--rds-teal-25);
-  border: 1px solid var(--rds-ocean-300);
-  font-family: var(--font-sora), sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  color: var(--rds-ocean-700);
 }
 
 .nama-ott {

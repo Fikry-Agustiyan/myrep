@@ -1,4 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "./fixture";
+import type { Locator } from "@playwright/test";
 import {
   bacaTeksWhatsApp,
   pantauErrorHalaman,
@@ -85,8 +86,8 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const h1 = page.locator("h1");
     await expect(h1).toHaveCount(1);
-    await expect(h1).toContainText("Nikmati Wifi Internet Rumah");
-    await expect(h1).toContainText("#WifiTerbaik");
+    await expect(h1).toContainText("Satu rumah, semua terhubung.");
+    await expect(h1).not.toContainText("#WifiTerbaik");
 
     const skripJsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     const jsonLdOrganisasi = skripJsonLd
@@ -99,13 +100,21 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
     await expect(sectionHero.locator("input")).toHaveCount(1);
     const inputHero = sectionHero.getByRole("textbox", {
-      name: "Masukkan kota atau kecamatan",
+      name: "Kota atau kecamatan",
     });
     const tombolCekHero = sectionHero.getByRole("button", {
       name: "Cek Jangkauan Lokasi",
     });
     await expect(inputHero).toBeVisible();
     await expect(tombolCekHero).toBeVisible();
+    await expect(sectionHero.getByText("Kota atau kecamatan", { exact: true })).toBeVisible();
+    await expect(sectionHero).toContainText(
+      "Cek jangkauan daerahmu berdasarkan kota atau kecamatan, lalu pilih paket untuk kebutuhan rumahmu."
+    );
+    await expect(sectionHero).toContainText(
+      "kecepatan dasar tertinggi paket Internet Only saat ini di area tertentu"
+    );
+    await expect(sectionHero).toContainText("Jangkauan MyRepublic");
 
     const boxInputHero = await inputHero.boundingBox();
     const boxTombolHero = await tombolCekHero.boundingBox();
@@ -126,11 +135,11 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await pusatkanDanKlik(tombolCekHero);
     const alertHero = sectionHero.locator('[role="alert"]');
     await expect(alertHero).toBeVisible();
-    await expect(alertHero).toContainText("LOKASI_WAJIB_DIISI");
+    await expect(alertHero).not.toContainText("LOKASI_WAJIB_DIISI");
     await expect(alertHero).toContainText("Masukkan nama kota atau kecamatan terlebih dahulu");
     expect(new URL(page.url()).pathname).toBe("/");
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("145 channel TV");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
     const railOtt = page.getByRole("region", {
       name: "Daftar platform streaming OTT",
     });
@@ -229,7 +238,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
     const inputHero = sectionHero.getByRole("textbox", {
-      name: "Masukkan kota atau kecamatan",
+      name: "Kota atau kecamatan",
     });
     const tombolCekHero = sectionHero.getByRole("button", {
       name: "Cek Jangkauan Lokasi",
@@ -618,7 +627,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menghitung PPN 11 persen pada katalog dan menjaga harga Business tetap inklusif ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
+  test("harus menghitung PPN 11 persen pada katalog dan menjaga Business 20 tanpa harga resmi ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -671,20 +680,20 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const kartuBusiness20 = sectionKatalog
       .locator("article")
       .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
-    await expect(kartuBusiness20).toContainText("Rp315.240");
-    await expect(kartuBusiness20).toContainText(
-      "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business"
-    );
+    await expect(kartuBusiness20).toContainText("Hubungi Sales untuk harga");
+    await expect(kartuBusiness20).not.toContainText("Rp0");
 
     await page.goto("/bisnis");
     const kartuBisnis = page
       .locator("article")
       .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
-    await expect(kartuBisnis).toContainText("Rp315.240");
-    await expect(kartuBisnis).toContainText(
-      "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business"
-    );
+    await expect(kartuBisnis).toContainText("Hubungi Sales untuk harga");
+    await expect(kartuBisnis).not.toContainText("Rp0");
     await verifikasiSemuaGambarTampil(page);
+
+    await page.goto("/paket/business-20");
+    await expect(page.locator("body")).toContainText("Hubungi Sales untuk harga");
+    await expect(page.locator("body")).not.toContainText(/Rp\s?0|NaN|null/);
 
     expect(ambilError()).toEqual([]);
   });
@@ -744,7 +753,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(checkboxIpStatic).toBeChecked();
     await expect(checkboxIpStatic).toBeDisabled();
     await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp400.000");
-    await expect(nilaiBaris(/^Add-on Gratis/)).toHaveText("Rp0");
+    await expect(nilaiBaris(/^IP Public Static V4/)).toHaveText("Rp0");
     await expect(nilaiBaris(/^PPN 11%$/)).toHaveText("Rp44.000");
     await expect(nilaiBaris(/^Total\/bulan$/)).toHaveText("Rp444.000");
 
@@ -939,6 +948,17 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(modal).toBeVisible();
     await expect(modal).toContainText("Perbandingan Paket (3 paket)");
     await expect(modal.locator("th", { hasText: "Kategori & Sub-Tab" })).toBeVisible();
+    await expect(modal).toContainText("atribut berbeda");
+
+    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).check();
+    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeHidden();
+    await expect(modal.locator("th", { hasText: "Segmen" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Kecepatan" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Harga" })).toBeVisible();
+    await expect(modal.locator("th", { hasText: "Aksi" })).toBeVisible();
+
+    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).uncheck();
+    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeVisible();
 
     await modal.getByRole("button", { name: "Tutup tabel perbandingan" }).click();
     await expect(modal).toBeHidden();
@@ -950,16 +970,15 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 6 platform streaming resmi dan menyaring direktori 145 channel TV ketika halaman /channel-ott dibuka dan dicari (F12-C2, F35-C4)", async ({
+  test("harus menampilkan platform streaming terbit dan menyaring direktori channel TV ketika halaman /channel-ott dibuka dan dicari (F12-C2, F35-C4)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/channel-ott");
 
-    const sectionPlatform = page.locator('section[aria-labelledby="judul-platform-resmi"]');
-    for (const platform of ["Vidio", "We TV", "Vision+", "Genflix", "Bilibili", "Viu"]) {
-      await expect(sectionPlatform.getByText(platform, { exact: true })).toBeVisible();
-    }
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    const railOtt = page.getByRole("region", { name: "Daftar platform streaming OTT" });
+    await expect(railOtt.locator("article")).toHaveCount(10);
 
     const inputCari = page.locator("#cari-channel-tv");
     const sectionDirektori = page.locator('section[aria-labelledby="judul-direktori-tv"]');

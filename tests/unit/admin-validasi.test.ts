@@ -14,6 +14,7 @@ import {
 } from "@/lib/validasi/magic-bytes";
 import {
   PETA_REVALIDASI_TAG,
+  ambilTagTerkait,
   ambilTargetRevalidasi,
   type TagRevalidasi,
 } from "@/lib/validasi/revalidasi-peta";
@@ -22,6 +23,7 @@ import {
   parseDaftarBaris,
   petakanErrorSkemaAdmin,
   skemaArtikelAdmin,
+  skemaBannerBerandaAdmin,
   skemaPaketAdmin,
   skemaPromoAdmin,
   skemaResetSandiPenggunaAdmin,
@@ -29,6 +31,7 @@ import {
   skemaUbahPeranPenggunaAdmin,
 } from "@/lib/validasi/skema-admin";
 import {
+  isTautanTujuanBannerValid,
   isUrlStorageMediaProyek,
   skemaKontakSales,
   validasiNextAdmin,
@@ -79,7 +82,7 @@ describe("deteksiTipeGambarMagicBytes dan validasi media", () => {
     expect(petakanEkstensiKeMime("svg")).toBeNull();
     expect(petakanEkstensiKeMime("gif")).toBeNull();
     expect(UKURAN_FILE_MAKS_BYTE).toBe(5 * 1024 * 1024);
-    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "artikel", "channel", "testimoni"]);
+    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "artikel", "channel", "testimoni", "banner"]);
   });
 });
 
@@ -88,6 +91,7 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     const semuaTag: TagRevalidasi[] = [
       "paket",
       "promo",
+      "banner",
       "channel",
       "area",
       "faq",
@@ -124,6 +128,10 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     ]);
   });
 
+  it("harus mengembalikan beranda ketika tag adalah banner", () => {
+    expect(ambilTargetRevalidasi("banner")).toEqual([{ path: "/" }]);
+  });
+
   it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, area, faq, cabang, artikel, testimoni, atau addon", () => {
     expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }, { path: "/" }]);
     expect(ambilTargetRevalidasi("area")).toEqual([
@@ -148,6 +156,13 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     ]);
   });
 
+  it("harus menginvalidasi cache banner secara terarah ketika promo, paket, atau banner berubah", () => {
+    expect(ambilTagTerkait("promo")).toEqual(["promo", "banner"]);
+    expect(ambilTagTerkait("paket")).toEqual(["paket", "banner"]);
+    expect(ambilTagTerkait("banner")).toEqual(["banner"]);
+    expect(ambilTagTerkait("faq")).toEqual(["faq"]);
+  });
+
   it("harus mengembalikan layout root ketika tag adalah kontak-sales", () => {
     expect(ambilTargetRevalidasi("kontak-sales")).toEqual([{ path: "/", type: "layout" }]);
   });
@@ -158,6 +173,21 @@ describe("isUrlStorageMediaProyek", () => {
 
   afterEach(() => {
     if (supabaseUrlAsli === undefined) {
+      process.env.NEXT_PUBLIC_SUPABASE_URL = "http://127.0.0.1:54321";
+      expect(
+        isUrlStorageMediaProyek(
+          "http://127.0.0.1:54321/storage/v1/object/public/media/banner/uji.png"
+        )
+      ).toBe(true);
+      expect(
+        isUrlStorageMediaProyek(
+          "http://127.0.0.1:9999/storage/v1/object/public/media/banner/uji.png"
+        )
+      ).toBe(false);
+      expect(
+        isUrlStorageMediaProyek("http://contoh.id/storage/v1/object/public/media/banner/uji.png")
+      ).toBe(false);
+
       delete process.env.NEXT_PUBLIC_SUPABASE_URL;
     } else {
       process.env.NEXT_PUBLIC_SUPABASE_URL = supabaseUrlAsli;
@@ -171,6 +201,28 @@ describe("isUrlStorageMediaProyek", () => {
         "https://proyek-resmi.supabase.co/storage/v1/object/public/media/promo/banner.webp"
       )
     ).toBe(true);
+  });
+
+  it("harus menormalisasi kurung IPv6 ketika validator Storage dan konfigurasi gambar memakai loopback lokal", async () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "http://[::1]:54321";
+    expect(
+      isUrlStorageMediaProyek("http://[::1]:54321/storage/v1/object/public/media/banner/uji.png")
+    ).toBe(true);
+    expect(
+      isUrlStorageMediaProyek("http://[::1]:9999/storage/v1/object/public/media/banner/uji.png")
+    ).toBe(false);
+
+    vi.resetModules();
+    const konfigurasi = (await import("../../next.config")).default;
+    expect(konfigurasi.images?.remotePatterns).toEqual([
+      {
+        protocol: "http",
+        hostname: "::1",
+        port: "54321",
+        pathname: "/storage/v1/object/public/media/**",
+      },
+    ]);
+    expect(konfigurasi.images?.dangerouslyAllowLocalIP).toBe(true);
   });
 
   it("harus mengembalikan false ketika hostname berbeda, protokol bukan HTTPS, atau env kosong", () => {
@@ -223,6 +275,63 @@ describe("parseDaftarBaris", () => {
       parseDaftarBaris("  Internet Unlimited \r\n\n  Include Modem \n   \r\nDL & UL 1:1 ")
     ).toEqual(["Internet Unlimited", "Include Modem", "DL & UL 1:1"]);
     expect(parseDaftarBaris("   \n  \r\n ")).toEqual([]);
+  });
+});
+
+describe("skemaBannerBerandaAdmin dan tautan tujuan banner", () => {
+  const bannerDasarValid = {
+    slug: "promo-mgm",
+    judul: "Promo MGM",
+    alt: "Promo MGM",
+    gambarUrl:
+      "https://sapi.myrepublic.net.id/uploads/MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
+    tautanTujuan: "https://www.myrepublic.co.id/roketinteman",
+    urutan: 1,
+    sudahTerbit: true,
+  };
+
+  it("harus menerima tujuan internal tersedia dan HTTPS publik ketika banner valid", () => {
+    expect(skemaBannerBerandaAdmin.safeParse(bannerDasarValid).success).toBe(true);
+    expect(isTautanTujuanBannerValid("/air")).toBe(true);
+    expect(isTautanTujuanBannerValid("/mygamer")).toBe(true);
+    expect(
+      isTautanTujuanBannerValid(
+        "/promo/12-12-pesta-promo-internet-berlangganan-3-bulan-bonus-1-bulan"
+      )
+    ).toBe(true);
+    expect(isTautanTujuanBannerValid("/paket/velo")).toBe(true);
+  });
+
+  it("harus menolak skrip, data, HTTP, localhost, IP, protocol-relative, admin, dan rute tidak dikenal ketika tujuan tidak aman", () => {
+    for (const tautan of [
+      "javascript:alert(1)",
+      "data:text/html,halo",
+      "http://www.myrepublic.co.id/roketinteman",
+      "https://localhost/banner",
+      "https://127.0.0.1/banner",
+      "https://[::1]/banner",
+      "//evil.example/banner",
+      "/admin",
+      "/admin/banner",
+      "/halaman-tidak-ada",
+      "/promo/Slug_Tidak_Valid",
+      "/promo/%2e%2e/admin",
+      "https://pengguna:sandi@www.myrepublic.co.id/roketinteman",
+    ]) {
+      expect(isTautanTujuanBannerValid(tautan), tautan).toBe(false);
+    }
+  });
+
+  it("harus menolak gambar kosong, urutan tidak positif, dan alt kosong ketika banner tidak lengkap", () => {
+    expect(skemaBannerBerandaAdmin.safeParse({ ...bannerDasarValid, gambarUrl: "" }).success).toBe(
+      false
+    );
+    expect(skemaBannerBerandaAdmin.safeParse({ ...bannerDasarValid, urutan: 0 }).success).toBe(
+      false
+    );
+    expect(skemaBannerBerandaAdmin.safeParse({ ...bannerDasarValid, alt: " " }).success).toBe(
+      false
+    );
   });
 });
 
@@ -334,6 +443,28 @@ describe("skemaPromoAdmin", () => {
         expect(hasil.error.issues[0]?.message).toBe(PESAN_ERROR.URL_GAMBAR_TIDAK_VALID);
       }
     }
+  });
+
+  it("harus menolak teks internal pada field publik promo ketika admin menyimpan promo", () => {
+    for (const [field, perubahan] of [
+      ["nama", { nama: "Catatan audit internal" }],
+      ["periode", { periode: "Tidak tercantum di hasil pencarian" }],
+      ["deskripsi", { deskripsi: "Kartu promo di halaman /promo, kategori Paket." }],
+      ["deskripsi", { deskripsi: "Partnership, khusus calon pelanggan." }],
+      ["catatanPublik", { catatanPublik: "Catatan audit internal" }],
+    ] as const) {
+      const hasil = skemaPromoAdmin.safeParse({ ...promoDasarValid, ...perubahan });
+      expect(hasil.success).toBe(false);
+      if (!hasil.success) {
+        expect(hasil.error.issues.map((issue) => issue.path)).toContainEqual([field]);
+      }
+    }
+    expect(
+      skemaPromoAdmin.safeParse({
+        ...promoDasarValid,
+        catatan: "Ada selisih tanggal dan dicatat apa adanya",
+      }).success
+    ).toBe(true);
   });
 
   it("harus menolak promo ketika tanggal tidak valid atau periodeSelesai lebih awal dari periodeMulai", () => {

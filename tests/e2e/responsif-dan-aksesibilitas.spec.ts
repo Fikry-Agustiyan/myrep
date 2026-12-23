@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./fixture";
+import type { Page } from "@playwright/test";
 import {
   pantauErrorHalaman,
   pusatkanDanKlik,

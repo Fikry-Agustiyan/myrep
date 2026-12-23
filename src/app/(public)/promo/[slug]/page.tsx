@@ -50,34 +50,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  try {
-    const promo = await ambilPromoBySlug(slug);
-    if (!promo) {
-      return {
-        title: "Promo Tidak Ditemukan | MyRepublic Indonesia",
-      };
-    }
+  let promo: Awaited<ReturnType<typeof ambilPromoBySlug>> = null;
 
-    const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
-    return {
-      title: `${promo.nama} | Promo MyRepublic Indonesia`,
-      description: promo.deskripsi,
-      openGraph: {
-        title: `${promo.nama} | Promo MyRepublic Indonesia`,
-        description: promo.deskripsi,
-        locale: "id_ID",
-        type: "website",
-        ...(images ? { images } : {}),
-      },
-    };
+  try {
+    promo = await ambilPromoBySlug(slug);
   } catch {
     const dariSeed = seedData.promo.find(
       (item) => item.sudah_terbit === true && item.slug === slug
     );
     if (!dariSeed) {
-      return {
-        title: "Promo Tidak Ditemukan | MyRepublic Indonesia",
-      };
+      notFound();
     }
 
     const images = ambilGambarOpenGraphAman(dariSeed.gambar_url, dariSeed.nama);
@@ -93,6 +75,23 @@ export async function generateMetadata({
       },
     };
   }
+
+  if (!promo) {
+    notFound();
+  }
+
+  const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
+  return {
+    title: `${promo.nama} | Promo MyRepublic Indonesia`,
+    description: promo.deskripsi,
+    openGraph: {
+      title: `${promo.nama} | Promo MyRepublic Indonesia`,
+      description: promo.deskripsi,
+      locale: "id_ID",
+      type: "website",
+      ...(images ? { images } : {}),
+    },
+  };
 }
 
 async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }> }) {
@@ -138,7 +137,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
 
           <div className={styles["baris-status"]}>
             <span className={styles["badge-promo"]}>Promo Resmi</span>
-            <LencanaStatusPromo periodeSelesai={promo.periodeSelesai} />
+            <LencanaStatusPromo
+              periodeMulai={promo.periodeMulai}
+              periodeSelesai={promo.periodeSelesai}
+            />
           </div>
 
           <h1 className={styles["judul-promo"]}>{promo.nama}</h1>
@@ -232,7 +234,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                   />
                   <div className={styles["kepala-kartu-lainnya"]}>
                     <h3 className={styles["judul-kartu-lainnya"]}>{item.nama}</h3>
-                    <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
+                    <LencanaStatusPromo
+                      periodeMulai={item.periodeMulai}
+                      periodeSelesai={item.periodeSelesai}
+                    />
                   </div>
                   <p className={styles["periode-kartu-lainnya"]}>{item.periode}</p>
                   {item.catatanPublik ? (

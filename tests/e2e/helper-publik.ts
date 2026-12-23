@@ -5,7 +5,10 @@ export function pantauErrorHalaman(page: Page): () => string[] {
 
   page.on("console", (pesan) => {
     if (pesan.type() === "error") {
-      daftarError.push(`console.error: ${pesan.text()}`);
+      const lokasi = pesan.location().url;
+      daftarError.push(
+        lokasi ? `console.error: ${pesan.text()} (${lokasi})` : `console.error: ${pesan.text()}`
+      );
     }
   });
 

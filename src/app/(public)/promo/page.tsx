@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
+import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import { ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./promo-page.module.css";
 
@@ -49,40 +47,7 @@ export default async function PromoPage() {
         {daftarPromo.length > 0 ? (
           <div className={styles["grid-promo"]}>
             {daftarPromo.map((promo) => (
-              <article key={promo.id} className={styles["kartu-promo"]}>
-                <GambarKonten
-                  gambarUrl={promo.gambarUrl}
-                  alt={promo.nama}
-                  judul={promo.nama}
-                  kategori="promo"
-                  labelKategori="Promo"
-                  rasio="kartu"
-                />
-
-                <div className={styles["kepala-kartu"]}>
-                  <h2 className={styles["judul-promo"]}>
-                    <Link href={`/promo/${promo.slug}`} className={styles["tautan-judul-promo"]}>
-                      {promo.nama}
-                    </Link>
-                  </h2>
-                  <LencanaStatusPromo periodeSelesai={promo.periodeSelesai} />
-                </div>
-
-                <p className={styles["periode-promo"]}>{promo.periode}</p>
-
-                <p className={styles["deskripsi-promo"]}>{promo.deskripsi}</p>
-
-                {promo.catatanPublik ? (
-                  <p className={styles["catatan-publik"]}>{promo.catatanPublik}</p>
-                ) : null}
-
-                <div className={styles["blok-aksi"]}>
-                  <Link href={`/promo/${promo.slug}`} className={styles["tombol-detail"]}>
-                    <span>Lihat Detail Promo</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+              <KartuPromo key={promo.id} promo={promo} tingkatJudul={2} />
             ))}
           </div>
         ) : (

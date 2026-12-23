@@ -5,7 +5,7 @@
 }
 
 .wadah-section {
-  max-width: var(--container-max-width);
+  max-width: 880px;
   margin: 0 auto;
   padding: 0 var(--container-padding-mobile);
   display: flex;
@@ -126,5 +126,89 @@
 @media (min-width: 1024px) {
   .section-faq {
     padding: var(--section-gap-desktop) 0;
+  }
+}
+
+.blok-pencarian {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label-pencarian {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--base-white);
+}
+.wadah-pencarian {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  background: var(--base-white);
+  color: var(--rds-teal-100);
+  border-radius: var(--radius-lg);
+}
+.input-pencarian {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rds-teal-100);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+}
+.wadah-pencarian:focus-within {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+.status-pencarian {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--base-white);
+}
+.label-topik {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rds-ocean-700);
+}
+.keadaan-kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--rds-teal-300);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-inter), sans-serif;
+  color: var(--base-white);
+}
+.tombol-reset {
+  min-height: var(--touch-target-min);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--rds-ocean-700);
+  color: var(--rds-teal-100);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tombol-reset:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ikon-plus,
+  .tombol-pertanyaan {
+    transition: none;
   }
 }

@@ -1,15 +1,20 @@
 import type { NextConfig } from "next";
 
-const supabaseRemotePattern: NonNullable<NextConfig["images"]>["remotePatterns"] =
-  process.env.NEXT_PUBLIC_SUPABASE_URL
-    ? [
-        {
-          protocol: "https" as const,
-          hostname: new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname,
-          pathname: "/storage/v1/object/public/media/**",
-        },
-      ]
-    : [];
+const urlSupabase = process.env.NEXT_PUBLIC_SUPABASE_URL
+  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  : null;
+const hostnameSupabase = urlSupabase?.hostname.replace(/^\[|\]$/g, "").toLowerCase() ?? "";
+
+const supabaseRemotePattern: NonNullable<NextConfig["images"]>["remotePatterns"] = urlSupabase
+  ? [
+      {
+        protocol: urlSupabase.protocol.replace(":", "") as "http" | "https",
+        hostname: hostnameSupabase,
+        port: urlSupabase.port,
+        pathname: "/storage/v1/object/public/media/**",
+      },
+    ]
+  : [];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -25,6 +30,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [...supabaseRemotePattern],
+    dangerouslyAllowLocalIP: ["127.0.0.1", "localhost", "::1"].includes(hostnameSupabase),
   },
   async headers() {
     return [

@@ -1,28 +1,42 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
-import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { HeroCekLokasi } from "@/components/hero/hero-cek-lokasi";
+import { hitungRingkasanHero } from "@/lib/katalog/ringkasan-hero";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
+import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilChannelOttTerbit,
+  ambilBannerBerandaTerbit,
   ambilFaqTerbit,
   ambilKontakSalesAktif,
   ambilPaketTerbit,
   ambilPromoTerbit,
+  ambilTotalKotaKabupatenHero,
 } from "@/lib/katalog/ambil-konten-terbit";
 
 export default async function BerandaPage() {
-  const [daftarPaketInternetOnly, daftarOtt, daftarPromo, daftarFaq, kontakSales] =
-    await Promise.all([
-      ambilPaketTerbit("internet_only"),
-      ambilChannelOttTerbit(),
-      ambilPromoTerbit(),
-      ambilFaqTerbit(),
-      ambilKontakSalesAktif(),
-    ]);
+  const [
+    daftarPaketInternetOnly,
+    daftarOtt,
+    daftarPromo,
+    daftarFaq,
+    kontakSales,
+    daftarBanner,
+    totalKotaKabupatenHero,
+  ] = await Promise.all([
+    ambilPaketTerbit("internet_only"),
+    ambilChannelOttTerbit(),
+    ambilPromoTerbit(),
+    ambilFaqTerbit(),
+    ambilKontakSalesAktif(),
+    ambilBannerBerandaTerbit(),
+    ambilTotalKotaKabupatenHero(),
+  ]);
+
+  const ringkasanHero = hitungRingkasanHero(daftarPaketInternetOnly, totalKotaKabupatenHero);
 
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
   const jsonLdOrganisasi = {
@@ -44,7 +58,19 @@ export default async function BerandaPage() {
         }}
       />
 
-      <HeroCekLokasi kontakSales={kontakSales} />
+      <HeroCekLokasi kontakSales={kontakSales} ringkasan={ringkasanHero} />
+
+      <CarouselBannerBeranda
+        daftarBanner={daftarBanner.map((banner) => ({
+          slug: banner.slug,
+          judul: banner.judul,
+          alt: banner.alt,
+          gambar_url: banner.gambarUrl,
+          tautan_tujuan: banner.tautanTujuan,
+          urutan: banner.urutan,
+          sudah_terbit: true,
+        }))}
+      />
 
       <section
         aria-labelledby="judul-katalog-beranda"
@@ -60,7 +86,7 @@ export default async function BerandaPage() {
                 Paket Internet Fiber Ultra Cepat
               </h2>
               <p className="text-sm text-placeholder">
-                Semua harga sebelum PPN 11%, unlimited tanpa FUP, gratis instalasi.
+                Pilih kecepatan dan harga yang sesuai kebutuhan rumahmu.
               </p>
             </div>
             <Link
@@ -105,41 +131,7 @@ export default async function BerandaPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {daftarPromo.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col gap-4 rounded-2xl border border-border-light bg-base-white p-6"
-              >
-                <GambarKonten
-                  gambarUrl={item.gambarUrl}
-                  alt={item.nama}
-                  judul={item.nama}
-                  kategori="promo"
-                  labelKategori="Promo"
-                  rasio="kartu"
-                />
-
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-lg font-semibold leading-snug text-base-ink">
-                    {item.nama}
-                  </h3>
-                  <LencanaStatusPromo periodeSelesai={item.periodeSelesai} />
-                </div>
-
-                <p className="text-sm font-medium text-placeholder">{item.periode}</p>
-
-                {item.catatanPublik ? (
-                  <p className="text-sm leading-relaxed text-base-ink">{item.catatanPublik}</p>
-                ) : null}
-
-                <div className="mt-auto">
-                  <Link
-                    href={`/promo/${item.slug}`}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-rds-primary-200 px-4 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
-                  >
-                    Lihat Detail Promo
-                  </Link>
-                </div>
-              </article>
+              <KartuPromo key={item.id} promo={item} />
             ))}
           </div>
         </div>

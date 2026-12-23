@@ -125,7 +125,11 @@ const KATEGORI_VALID = new Set<string>([
 const KECEPATAN_VALID = new Set<string>(["50", "100", "250", "500"]);
 
 function normalisasiKategoriAwal(kategoriAwal?: string, segmenAwal?: string): FilterKategori {
-  if (kategoriAwal && KATEGORI_VALID.has(kategoriAwal)) {
+  if (
+    kategoriAwal &&
+    KATEGORI_VALID.has(kategoriAwal) &&
+    !(kategoriAwal === "business" && (segmenAwal === "residensial" || segmenAwal === "apartemen"))
+  ) {
     return kategoriAwal as KategoriPaket;
   }
   if (segmenAwal === "bisnis" || segmenAwal === "business") {
@@ -152,11 +156,11 @@ function normalisasiSortAwal(sortAwal?: string): OpsiSort {
 }
 
 function normalisasiSegmenAwal(segmenAwal?: string, kategoriAwal?: string): FilterSegmen {
-  if (kategoriAwal && KATEGORI_VALID.has(kategoriAwal)) {
-    return "semua";
-  }
   if (segmenAwal === "residensial" || segmenAwal === "apartemen") {
     return segmenAwal;
+  }
+  if (kategoriAwal && KATEGORI_VALID.has(kategoriAwal)) {
+    return "semua";
   }
   return "semua";
 }
@@ -256,6 +260,7 @@ interface PropsGrupCheckboxAddon {
   daftarAddon: ReadonlyArray<ItemAddonCheckbox>;
   setAddonGratisPaket: ReadonlySet<string>;
   setAddonGratisTerdeteksi: ReadonlySet<string>;
+  petaDurasiAddonGratis: ReadonlyMap<string, string>;
   setAddonDipilihManual: ReadonlySet<string>;
   onToggleAddon: (slug: string) => void;
 }
@@ -265,6 +270,7 @@ function GrupCheckboxAddon({
   daftarAddon,
   setAddonGratisPaket,
   setAddonGratisTerdeteksi,
+  petaDurasiAddonGratis,
   setAddonDipilihManual,
   onToggleAddon,
 }: PropsGrupCheckboxAddon) {
@@ -313,7 +319,11 @@ function GrupCheckboxAddon({
                 {termasukGratis || diskon !== null ? (
                   <div className={styles["baris-badge-addon"]}>
                     {termasukGratis ? (
-                      <span className={styles["badge-gratis-paket"]}>Gratis (termasuk paket)</span>
+                      <span className={styles["badge-gratis-paket"]}>
+                        {petaDurasiAddonGratis.has(addon.slug)
+                          ? `Gratis ${petaDurasiAddonGratis.get(addon.slug)}`
+                          : "Gratis (termasuk paket)"}
+                      </span>
                     ) : null}
                     {!termasukGratis && diskon !== null ? (
                       <span className={styles["badge-diskon"]}>Hemat {diskon}%</span>
@@ -588,9 +598,22 @@ export function KatalogPaketInteraktif({
     modePpn,
   ]);
 
+  const tabPerbandinganTerlihat = TAB_KATEGORI_PERBANDINGAN.filter(
+    (tab) => segmenFilter === "semua" || tab.nilai !== "business"
+  );
+
+  const kategoriPerbandinganEfektif =
+    segmenFilter !== "semua" && kategoriPerbandingan === "business"
+      ? "internet_only"
+      : kategoriPerbandingan;
+
   const paketPerbandinganF9 = useMemo(() => {
-    return daftarPaket.filter((paket) => paket.kategori === kategoriPerbandingan);
-  }, [daftarPaket, kategoriPerbandingan]);
+    return daftarPaket.filter(
+      (paket) =>
+        paket.kategori === kategoriPerbandinganEfektif &&
+        (segmenFilter === "semua" || paket.kategori !== "business")
+    );
+  }, [daftarPaket, kategoriPerbandinganEfektif, segmenFilter]);
 
   const hasilKuis = useMemo(() => {
     if (
@@ -609,14 +632,27 @@ export function KatalogPaketInteraktif({
     });
   }, [daftarPaket, kuisSelesai, jumlahPerangkatKuis, aktivitasKuis, anggaranKuis]);
 
+  const daftarPaketEstimator = useMemo(
+    () =>
+      segmenFilter === "semua"
+        ? daftarPaket
+        : daftarPaket.filter((item) => item.kategori !== "business"),
+    [daftarPaket, segmenFilter]
+  );
+
   const paketTerpilihEstimator = useMemo(() => {
-    return daftarPaket.find((item) => item.slug === paketEstimatorSlug) ?? daftarPaket[0] ?? null;
-  }, [daftarPaket, paketEstimatorSlug]);
+    return (
+      daftarPaketEstimator.find((item) => item.slug === paketEstimatorSlug) ??
+      daftarPaketEstimator[0] ??
+      null
+    );
+  }, [daftarPaketEstimator, paketEstimatorSlug]);
 
   const {
     hasilEstimasi,
     setAddonGratisPaket,
     setAddonGratisTerdeteksi,
+    petaDurasiAddonGratis,
     setAddonDipilihManual,
     addonBerbayarSlugs: addonBerbayarUntukUrl,
   } = useMemo(
@@ -690,7 +726,7 @@ export function KatalogPaketInteraktif({
     event: ReactKeyboardEvent<HTMLButtonElement>,
     indeks: number
   ) {
-    const jumlah = TAB_KATEGORI_PERBANDINGAN.length;
+    const jumlah = tabPerbandinganTerlihat.length;
     let indeksBaru: number | null = null;
 
     if (event.key === "ArrowRight") {
@@ -705,7 +741,7 @@ export function KatalogPaketInteraktif({
 
     if (indeksBaru !== null) {
       event.preventDefault();
-      const tabBaru = TAB_KATEGORI_PERBANDINGAN[indeksBaru];
+      const tabBaru = tabPerbandinganTerlihat[indeksBaru];
       if (tabBaru) {
         setKategoriPerbandingan(tabBaru.nilai);
         tabBandingkanRef.current[indeksBaru]?.focus();
@@ -731,10 +767,6 @@ export function KatalogPaketInteraktif({
         ? [...SUB_TAB_KONKRET]
         : [subTabAktif]
       : [];
-
-  const subtotalAddonBerbayar =
-    hasilEstimasi?.addonBerbayar.reduce((akumulasi, item) => akumulasi + item.hargaBulananIdr, 0) ??
-    0;
 
   const tautanDaftarEstimator = paketTerpilihEstimator
     ? addonBerbayarUntukUrl.length > 0
@@ -1119,8 +1151,8 @@ export function KatalogPaketInteraktif({
 
           <p className={styles["catatan-ppn"]}>
             {modePpn
-              ? "Harga paket Residensial & MyRepublic Air ditampilkan setelah ditambah PPN 11%. Paket Business merupakan estimasi harga yang sudah termasuk PPN 11% dan memerlukan konfirmasi penawaran resmi via Sales Business."
-              : "Harga paket Residensial & MyRepublic Air ditampilkan sebelum PPN 11%. Khusus paket Business sudah menampilkan estimasi harga termasuk PPN 11% dari listing sekunder."}
+              ? "Harga paket Residensial & MyRepublic Air ditampilkan setelah ditambah PPN 11%. Paket Business ditampilkan setelah ditambah PPN 11% dari harga resmi; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."
+              : "Harga paket Residensial & MyRepublic Air ditampilkan sebelum PPN 11%. Paket Business menampilkan harga resmi belum termasuk PPN 11%; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."}
           </p>
 
           <div
@@ -1273,8 +1305,8 @@ export function KatalogPaketInteraktif({
           aria-label="Kategori tabel perbandingan paket"
           className={styles["daftar-kategori"]}
         >
-          {TAB_KATEGORI_PERBANDINGAN.map((tab, indeks) => {
-            const aktif = kategoriPerbandingan === tab.nilai;
+          {tabPerbandinganTerlihat.map((tab, indeks) => {
+            const aktif = kategoriPerbandinganEfektif === tab.nilai;
             return (
               <button
                 key={tab.nilai}
@@ -1302,7 +1334,7 @@ export function KatalogPaketInteraktif({
         <div
           id="panel-perbandingan-paket"
           role="tabpanel"
-          aria-labelledby={`tab-bandingkan-${kategoriPerbandingan}`}
+          aria-labelledby={`tab-bandingkan-${kategoriPerbandinganEfektif}`}
         >
           <TabelPerbandingan
             modeTabel="baris"
@@ -1342,7 +1374,7 @@ export function KatalogPaketInteraktif({
                   onChange={(event) => setPaketEstimatorSlug(event.target.value)}
                   className={styles["select-kontrol"]}
                 >
-                  {daftarPaket.map((paket) => {
+                  {daftarPaketEstimator.map((paket) => {
                     const teksHarga =
                       paket.hargaBulananIdr === null
                         ? "Hubungi Sales"
@@ -1364,6 +1396,7 @@ export function KatalogPaketInteraktif({
                 daftarAddon={daftarAddonPerangkat}
                 setAddonGratisPaket={setAddonGratisPaket}
                 setAddonGratisTerdeteksi={setAddonGratisTerdeteksi}
+                petaDurasiAddonGratis={petaDurasiAddonGratis}
                 setAddonDipilihManual={setAddonDipilihManual}
                 onToggleAddon={tanganiToggleAddon}
               />
@@ -1373,6 +1406,7 @@ export function KatalogPaketInteraktif({
                 daftarAddon={daftarAddonOtt}
                 setAddonGratisPaket={setAddonGratisPaket}
                 setAddonGratisTerdeteksi={setAddonGratisTerdeteksi}
+                petaDurasiAddonGratis={petaDurasiAddonGratis}
                 setAddonDipilihManual={setAddonDipilihManual}
                 onToggleAddon={tanganiToggleAddon}
               />
@@ -1393,9 +1427,37 @@ export function KatalogPaketInteraktif({
 
               {paketTerpilihEstimator.hargaBulananIdr === null ? (
                 <>
+                  <dl className={styles["daftar-rincian"]}>
+                    <div className={styles["baris-rincian"]}>
+                      <dt>Harga Paket</dt>
+                      <dd className={styles["nilai-rincian"]}>Hubungi Sales</dd>
+                    </div>
+                    {hasilEstimasi?.addonBerbayar.map((addon) => (
+                      <div key={addon.slug} className={styles["baris-rincian"]}>
+                        <dt>{formatNamaAddonDariSlug(addon.slug, petaNamaAddon)}</dt>
+                        <dd className={styles["nilai-rincian"]}>
+                          {formatRupiah(addon.hargaBulananIdr)}
+                        </dd>
+                      </div>
+                    ))}
+                    {hasilEstimasi?.slugAddonGratisTerdeteksi.map((slug) => (
+                      <div key={slug} className={styles["baris-rincian"]}>
+                        <dt>
+                          {formatNamaAddonDariSlug(slug, petaNamaAddon)}{" "}
+                          <span className={styles["label-gratis-struk"]}>
+                            {petaDurasiAddonGratis.has(slug)
+                              ? `gratis ${petaDurasiAddonGratis.get(slug)}`
+                              : "termasuk paket"}
+                          </span>
+                        </dt>
+                        <dd className={styles["nilai-rincian"]}>Rp0</dd>
+                      </div>
+                    ))}
+                  </dl>
                   <p className={styles["catatan-estimator"]}>
-                    Harga paket ini tersedia melalui konfirmasi Sales MyRepublic. Hubungi tim Sales
-                    kami untuk penawaran resmi beserta estimasi tagihan bulanan.
+                    Total belum dapat dihitung karena harga paket tersedia melalui konfirmasi Sales
+                    MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta estimasi
+                    tagihan bulanan.
                   </p>
                   <a
                     href={tautanWaEstimator}
@@ -1428,22 +1490,28 @@ export function KatalogPaketInteraktif({
                           {formatRupiah(paketTerpilihEstimator.hargaBulananIdr)}
                         </dd>
                       </div>
-                      <div className={styles["baris-rincian"]}>
-                        <dt>Add-on Berbayar ({hasilEstimasi.addonBerbayar.length} item)</dt>
-                        <dd className={styles["nilai-rincian"]}>
-                          {formatRupiah(subtotalAddonBerbayar)}
-                        </dd>
-                      </div>
-                      {hasilEstimasi.slugAddonGratisTerdeteksi.length > 0 ? (
-                        <div className={styles["baris-rincian"]}>
+                      {hasilEstimasi.addonBerbayar.map((addon) => (
+                        <div key={addon.slug} className={styles["baris-rincian"]}>
+                          <dt>{formatNamaAddonDariSlug(addon.slug, petaNamaAddon)}</dt>
+                          <dd className={styles["nilai-rincian"]}>
+                            {formatRupiah(addon.hargaBulananIdr)}
+                          </dd>
+                        </div>
+                      ))}
+                      {hasilEstimasi.slugAddonGratisTerdeteksi.map((slug) => (
+                        <div key={slug} className={styles["baris-rincian"]}>
                           <dt>
-                            Add-on Gratis ({hasilEstimasi.slugAddonGratisTerdeteksi.length} termasuk
-                            paket)
+                            {formatNamaAddonDariSlug(slug, petaNamaAddon)}{" "}
+                            <span className={styles["label-gratis-struk"]}>
+                              {petaDurasiAddonGratis.has(slug)
+                                ? `gratis ${petaDurasiAddonGratis.get(slug)}`
+                                : "termasuk paket"}
+                            </span>
                           </dt>
                           <dd className={styles["nilai-rincian"]}>Rp0</dd>
                         </div>
-                      ) : null}
-                      <div className={styles["baris-rincian"]}>
+                      ))}
+                      <div className={`${styles["baris-rincian"]} ${styles["baris-subtotal"]}`}>
                         <dt>Subtotal</dt>
                         <dd className={styles["nilai-rincian"]}>
                           {formatRupiah(hasilEstimasi.subtotal)}

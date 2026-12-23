@@ -9,11 +9,11 @@ import styles from "./bisnis-page.module.css";
 export const metadata: Metadata = {
   title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
   description:
-    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta estimasi paket Business 20 hingga BusinessPro 500 dan kontak Sales Business.",
+    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
   openGraph: {
     title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
     description:
-      "Daftar estimasi paket Business MyRepublic dengan CS prioritas 24 jam, Dynamic Private IP, dan konfirmasi penawaran resmi via Sales Business.",
+      "Daftar harga resmi paket Business MyRepublic dengan CS prioritas 24 jam, Dynamic Private IP, dan konfirmasi penawaran resmi via Sales Business.",
     locale: "id_ID",
     type: "website",
   },
@@ -94,9 +94,10 @@ export default async function BisnisPage() {
 
           <p className={styles["teks-transparansi"]}>
             MyRepublic for Business saat ini telah terintegrasi bersama Moratelindo untuk
-            menghadirkan layanan korporasi yang lebih luas. Karena halaman bisnis resmi tidak
-            mencantumkan tabel harga publik, daftar {daftarPaketBisnis.length} paket Business di
-            bawah berasal dari referensi sumber sekunder sebagai estimasi awal termasuk PPN.
+            menghadirkan layanan korporasi yang lebih luas. Harga resmi Business 50, Business 100,
+            Business 300, BusinessPro 150, dan BusinessPro 500 belum termasuk PPN 11%; tarif pada
+            kartu di bawah ditampilkan setelah ditambah PPN 11%. Business 20 tidak diterbitkan
+            harganya, sehingga ditampilkan Hubungi Sales tanpa estimasi.
           </p>
           <p className={styles["teks-transparansi"]}>
             Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta
@@ -108,11 +109,11 @@ export default async function BisnisPage() {
         <section aria-labelledby="judul-katalog-bisnis" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-katalog-bisnis" className={styles["judul-section"]}>
-              Estimasi Paket Business ({daftarPaketBisnis.length} Paket)
+              Harga Paket Business ({daftarPaketBisnis.length} Paket)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Seluruh tarif pada kartu berikut merupakan estimasi termasuk PPN. Klik Hubungi Sales
-              pada masing-masing paket untuk penawaran resmi.
+              Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi, kecuali paket tanpa harga
+              diterbitkan. Klik Hubungi Sales pada masing-masing paket untuk pemesanan.
             </p>
           </div>
 

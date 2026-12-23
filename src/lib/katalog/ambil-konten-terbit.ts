@@ -7,6 +7,7 @@ import {
   areaKecamatan,
   areaKota,
   artikel,
+  bannerBeranda,
   cabang,
   channelOtt,
   channelTv,
@@ -20,9 +21,16 @@ import {
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import {
+  ambilTanggalHariIniJakarta,
+  bersihkanPromoPublik,
+  urutkanPromoPublik,
+} from "@/lib/validasi/promo";
+import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
+import {
   type AddonOttPublik,
   type AddonPerangkatPublik,
   type ArtikelPublik,
+  type BannerBerandaPublik,
   type CabangPublik,
   type ChannelOttPublik,
   type ChannelTvPublik,
@@ -112,7 +120,11 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
   cacheTag("promo");
   cacheLife("hours");
 
-  return getDb().select(kolomPromoPublik).from(promo).where(eq(promo.sudahTerbit, true));
+  const daftarPromo = await getDb()
+    .select(kolomPromoPublik)
+    .from(promo)
+    .where(eq(promo.sudahTerbit, true));
+  return urutkanPromoPublik(daftarPromo.map(bersihkanPromoPublik), ambilTanggalHariIniJakarta());
 }
 
 export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null> {
@@ -126,7 +138,62 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
     .where(and(eq(promo.sudahTerbit, true), eq(promo.slug, slug)))
     .limit(1);
 
-  return baris ?? null;
+  return baris ? bersihkanPromoPublik(baris) : null;
+}
+
+async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[]> {
+  "use cache";
+  cacheTag("banner", "promo", "paket");
+  cacheLife("hours");
+
+  const db = getDb();
+  const [daftarBanner, daftarPromoTerbit, daftarPaketTerbit] = await Promise.all([
+    db
+      .select({
+        id: bannerBeranda.id,
+        slug: bannerBeranda.slug,
+        judul: bannerBeranda.judul,
+        alt: bannerBeranda.alt,
+        gambarUrl: bannerBeranda.gambarUrl,
+        tautanTujuan: bannerBeranda.tautanTujuan,
+        urutan: bannerBeranda.urutan,
+      })
+      .from(bannerBeranda)
+      .where(eq(bannerBeranda.sudahTerbit, true))
+      .orderBy(asc(bannerBeranda.urutan), asc(bannerBeranda.slug)),
+    db.select({ slug: promo.slug }).from(promo).where(eq(promo.sudahTerbit, true)),
+    db.select({ slug: paket.slug }).from(paket).where(eq(paket.sudahTerbit, true)),
+  ]);
+  const slugPromoTerbit = new Set(daftarPromoTerbit.map((item) => item.slug));
+  const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
+
+  return daftarBanner.filter((banner) => {
+    if (!isTautanTujuanBannerValid(banner.tautanTujuan)) {
+      return false;
+    }
+    const ruteDinamis = ambilRuteDinamisBanner(banner.tautanTujuan);
+    if (!ruteDinamis) {
+      return true;
+    }
+    return ruteDinamis.jenis === "promo"
+      ? slugPromoTerbit.has(ruteDinamis.slug)
+      : slugPaketTerbit.has(ruteDinamis.slug);
+  });
+}
+
+export async function ambilBannerBerandaTerbit(): Promise<BannerBerandaPublik[]> {
+  try {
+    return await ambilBannerBerandaTerbitTersimpan();
+  } catch {
+    console.error(
+      JSON.stringify({
+        waktu: new Date().toISOString(),
+        konteks: "ambilBannerBerandaTerbit",
+        pesan: "Banner beranda tidak dapat diambil; beranda ditampilkan tanpa banner",
+      })
+    );
+    return [];
+  }
 }
 
 export async function ambilChannelOttTerbit(): Promise<ChannelOttPublik[]> {
@@ -349,6 +416,20 @@ export async function ambilStatistikArea(): Promise<StatistikAreaPublik> {
       totalKotaKabupaten: 162,
     }
   );
+}
+
+export async function ambilTotalKotaKabupatenHero(): Promise<number | null> {
+  "use cache";
+  cacheTag("area");
+  cacheLife("hours");
+
+  const [baris] = await getDb()
+    .select({ totalKotaKabupaten: statistikArea.totalKotaKabupaten })
+    .from(statistikArea)
+    .where(eq(statistikArea.kode, "nasional"))
+    .limit(1);
+
+  return baris?.totalKotaKabupaten ?? null;
 }
 
 export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {

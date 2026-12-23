@@ -21,7 +21,7 @@ export interface PropsInputGambarMedia {
   nilai: string | null;
   onUbahNilai: (urlBaru: string | null) => void;
   judulPreview: string;
-  kategoriPreview: "ott" | "channel" | "artikel" | "promo" | "testimoni";
+  kategoriPreview: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
   labelKategoriPreview: string;
   disabled?: boolean;
   errorEksternal?: ResponsError | null;
@@ -249,7 +249,9 @@ export function InputGambarMedia({
 
       {errorAktif ? <PesanErrorField id={`${id}-error`} error={errorAktif} /> : null}
 
-      <div className={styles["blok-preview"]}>
+      <div
+        className={`${styles["blok-preview"]} ${kategoriPreview === "banner" ? styles["blok-preview-banner"] : ""}`}
+      >
         <span className={styles["judul-preview"]}>Pratinjau Gambar</span>
         <GambarKonten
           gambarUrl={urlPreviewAman}
@@ -257,7 +259,7 @@ export function InputGambarMedia({
           judul={judulPreview || "Pratinjau Konten"}
           kategori={kategoriPreview}
           labelKategori={labelKategoriPreview}
-          rasio="kartu"
+          rasio={kategoriPreview === "banner" ? "banner" : "kartu"}
         />
         {urlPreviewAman ? <p className={styles["url-tersimpan"]}>{urlPreviewAman}</p> : null}
       </div>

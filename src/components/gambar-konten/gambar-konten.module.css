@@ -127,3 +127,10 @@
   color: var(--base-white);
   opacity: 0.9;
 }
+
+.media-logo-tumpuk {
+  position: absolute;
+  inset: 0;
+  background: var(--base-white);
+  color: transparent;
+}

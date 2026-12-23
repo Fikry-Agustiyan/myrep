@@ -5,8 +5,8 @@ export function LogoMyRepublic() {
     <span className={styles["permukaan-logo"]}>
       <img
         src="/images/logo-myrepublic.webp"
-        width={1920}
-        height={379}
+        width={480}
+        height={95}
         alt="MyRepublic Indonesia"
         decoding="async"
         className={styles["gambar-logo"]}

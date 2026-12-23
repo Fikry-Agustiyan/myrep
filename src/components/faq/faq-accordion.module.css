@@ -212,3 +212,14 @@
     transition: none;
   }
 }
+
+summary.tombol-pertanyaan {
+  list-style: none;
+  cursor: pointer;
+}
+summary.tombol-pertanyaan::-webkit-details-marker {
+  display: none;
+}
+details[open] .ikon-plus {
+  transform: rotate(45deg);
+}

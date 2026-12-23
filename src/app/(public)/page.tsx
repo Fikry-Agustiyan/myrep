@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Briefcase, Gamepad2, MonitorPlay, Percent, Tv, Wifi } from "lucide-react";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
-import { FaqAccordion } from "@/components/faq/faq-accordion";
+import { FaqStatis } from "@/components/faq/faq-statis";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
+import { GridChannelStatis } from "@/components/channel/grid-channel-statis";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilBannerBerandaTerbit,
@@ -134,7 +134,7 @@ export default async function BerandaPage() {
               Seluruh channel TV MyRepublic, dari film, olahraga, hiburan, sampai anak.
             </p>
           </div>
-          <DirektoriChannelTv daftarChannel={daftarChannel} />
+          <GridChannelStatis daftarChannel={daftarChannel} />
         </div>
       </section>
 
@@ -170,7 +170,7 @@ export default async function BerandaPage() {
         </div>
       </section>
 
-      <FaqAccordion daftarFaq={daftarFaq.slice(0, 6)} />
+      <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
     </>
   );
 }

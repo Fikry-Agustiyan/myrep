@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Calculator, MapPin, MessageCircle, Router, Wifi } from "lucide-react";
 import { DaftarPaketDenganPpn } from "@/components/paket/daftar-paket-dengan-ppn";
@@ -9,6 +10,7 @@ import styles from "./air-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/air"),
   title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
   description:
     "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",

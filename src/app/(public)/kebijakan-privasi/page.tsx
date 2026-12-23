@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import { FileText, Lock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import styles from "./kebijakan-privasi.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/kebijakan-privasi"),
   title: "Kebijakan Privasi & Perlindungan Data Pribadi (UU PDP) | MyRepublic Indonesia",
   description:
     "Penjelasan pemrosesan data pribadi sesuai UU No. 27 Tahun 2022 (UU PDP) pada website MyRepublic Indonesia dan percakapan WhatsApp resmi.",

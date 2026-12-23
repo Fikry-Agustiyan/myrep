@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/tentang-kami"),
   title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
   description:
     "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",

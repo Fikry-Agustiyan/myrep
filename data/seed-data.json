@@ -8,6 +8,7 @@
     "tanggal_ekstraksi": "2026-12-07",
     "catatan_kejujuran": "Tidak ada Lorem Ipsum dan tidak ada harga yang dikarang. Harga yang tidak tampil di homepage dicatat harga_idr null dan dijelaskan di catatan. Harga Business 50/100/300 dan BusinessPro 150/500 berasal dari web resmi MyRepublic dan belum termasuk PPN; Business 20 tidak diterbitkan harganya sehingga null tanpa estimasi.",
     "tanggal_revisi": "2026-12-20",
+    "checkedAt": "2026-12-23",
     "revisi": "Banner beranda dan promo Desember (20 Des 2026): 10 banner awal memakai tautan gambar langsung dan dapat diganti melalui Admin CMS; 4 promo Desember diterbitkan dengan gambar banner yang sama; skema 17 tabel, 16 tabel di-seed.",
     "catatan_bisnis_resmi": "Harga Business 50/100/300 dan BusinessPro 150/500 resmi belum termasuk PPN; Business 20 tidak diterbitkan sehingga harga null tanpa estimasi. Harga booster tidak diterbitkan sehingga tidak diestimasi.",
     "gambar_url_sumber": "Gambar banner beranda awal dan 4 promo Desember memakai tautan langsung sesuai registry banner dan dapat diganti melalui Admin CMS dengan unggahan Supabase Storage bucket media atau tautan langsung. Gambar konten lain yang belum tersedia bernilai null di seed-data; kartu tanpa gambar memakai Bespoke Editorial Poster Card otomatis.",

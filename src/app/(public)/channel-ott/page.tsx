@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
 import { RailOtt } from "@/components/rail/rail-ott";
@@ -11,6 +12,7 @@ import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./channel-ott.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/channel-ott"),
   title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
   description:
     "Jelajahi direktori channel TV dan platform streaming MyRepublic Indonesia lengkap dengan pencarian serta filter kelompok nomor.",

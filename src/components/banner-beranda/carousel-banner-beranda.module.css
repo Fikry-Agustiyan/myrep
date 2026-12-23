@@ -18,7 +18,9 @@
 .trek-banner {
   display: flex;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y pinch-zoom;
   scrollbar-width: none;
   border: 1px solid var(--border-specular);
   border-radius: var(--radius-xl);

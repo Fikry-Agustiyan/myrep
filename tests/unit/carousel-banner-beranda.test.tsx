@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -38,7 +40,7 @@ const daftarBanner: BannerBeranda[] = [
 
 function tembakPointer(
   trek: HTMLDivElement,
-  jenis: "pointerdown" | "pointerup",
+  jenis: "pointerdown" | "pointerup" | "pointercancel",
   opsi: { isPrimary?: boolean; button?: number; pointerId?: number; pointerType?: string } = {}
 ) {
   const event = new Event(jenis, { bubbles: true });
@@ -730,5 +732,134 @@ describe("CarouselBannerBeranda", () => {
         .getByRole("button", { name: "Tampilkan banner 1: Promo Pertama" })
         .getAttribute("aria-current")
     ).toBe("true");
+  });
+
+  it("harus menunggu semua jari pinch zoom terangkat sebelum finalisasi geser manual", () => {
+    vi.useFakeTimers();
+    const css = readFileSync(
+      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-beranda.module.css"),
+      "utf8"
+    );
+    expect(css).toContain("touch-action: pan-x pan-y pinch-zoom;");
+    const { container } = render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
+    const trek = container.querySelector('[class*="trek-banner"]') as HTMLDivElement;
+    Object.defineProperty(trek, "clientWidth", { configurable: true, value: 390 });
+    let posisiGeser = 0;
+    Object.defineProperty(trek, "scrollLeft", {
+      configurable: true,
+      get: () => posisiGeser,
+    });
+    const geser = trek.scrollTo as ReturnType<typeof vi.fn>;
+    geser.mockClear();
+
+    fireEvent.touchStart(trek, { touches: [{ identifier: 1 }] });
+    tembakPointer(trek, "pointerdown", {
+      isPrimary: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    fireEvent.touchStart(trek, { touches: [{ identifier: 1 }, { identifier: 2 }] });
+    posisiGeser = 260;
+    fireEvent.scroll(trek);
+    tembakPointer(trek, "pointercancel", {
+      isPrimary: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    fireEvent.touchEnd(trek, { touches: [{ identifier: 2 }] });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(geser).not.toHaveBeenCalledWith({ left: 390, behavior: "smooth" });
+
+    fireEvent.touchEnd(trek, { touches: [] });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(geser).toHaveBeenCalledWith({ left: 390, behavior: "smooth" });
+  });
+
+  it("harus mengakhiri timer sentuh ketika jendela blur tanpa touchEnd", () => {
+    vi.useFakeTimers();
+    const { container } = render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
+    const trek = container.querySelector('[class*="trek-banner"]') as HTMLDivElement;
+    Object.defineProperty(trek, "clientWidth", { configurable: true, value: 390 });
+    let posisiGeser = 0;
+    Object.defineProperty(trek, "scrollLeft", {
+      configurable: true,
+      get: () => posisiGeser,
+    });
+    const geser = trek.scrollTo as ReturnType<typeof vi.fn>;
+    geser.mockClear();
+
+    fireEvent.touchStart(trek, { touches: [{ identifier: 1 }] });
+    tembakPointer(trek, "pointerdown", {
+      isPrimary: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    posisiGeser = 260;
+    fireEvent.scroll(trek);
+    fireEvent.blur(window);
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+
+    expect(geser).toHaveBeenCalledWith({ left: 390, behavior: "smooth" });
+    expect(vi.getTimerCount()).toBeLessThanOrEqual(2);
+  });
+
+  it("harus membatalkan timer snap ketika carousel dilepas dari DOM", () => {
+    vi.useFakeTimers();
+    const { container, unmount } = render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
+    const trek = container.querySelector('[class*="trek-banner"]') as HTMLDivElement;
+    Object.defineProperty(trek, "clientWidth", { configurable: true, value: 390 });
+    let posisiGeser = 0;
+    Object.defineProperty(trek, "scrollLeft", {
+      configurable: true,
+      get: () => posisiGeser,
+    });
+    const geser = trek.scrollTo as ReturnType<typeof vi.fn>;
+    geser.mockClear();
+
+    posisiGeser = 80;
+    fireEvent.scroll(trek);
+    unmount();
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    expect(geser).not.toHaveBeenCalled();
+  });
+
+  it("harus menahan timer snap selama touchStart sampai sentuhan berakhir", () => {
+    vi.useFakeTimers();
+    const { container } = render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
+    const trek = container.querySelector('[class*="trek-banner"]') as HTMLDivElement;
+    Object.defineProperty(trek, "clientWidth", { configurable: true, value: 390 });
+    let posisiGeser = 0;
+    Object.defineProperty(trek, "scrollLeft", {
+      configurable: true,
+      get: () => posisiGeser,
+    });
+    const geser = trek.scrollTo as ReturnType<typeof vi.fn>;
+    geser.mockClear();
+
+    posisiGeser = 80;
+    fireEvent.scroll(trek);
+    fireEvent.touchStart(trek, { touches: [{ identifier: 1 }] });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(geser).not.toHaveBeenCalled();
+
+    fireEvent.touchEnd(trek, { touches: [] });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(geser).toHaveBeenCalledWith({ left: 0, behavior: "smooth" });
   });
 });

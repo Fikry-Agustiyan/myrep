@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
+  type TouchEvent,
   type WheelEvent,
 } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -71,6 +72,9 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const sedangGeserManualRef = useRef(false);
   const pointerManualRef = useRef<number | null>(null);
   const pewaktuAkhirGeserManualRef = useRef<number | null>(null);
+  const waktuGeserTerakhirRef = useRef(0);
+  const pewaktuSnapGeserRef = useRef<number | null>(null);
+  const sentuhAktifRef = useRef(false);
   const geserProgramatisRef = useRef<((indeks: number) => void) | null>(null);
   const akhiriGeserManualRef = useRef<((pointerId?: number) => void) | null>(null);
   const batalkanGeserProgramatisRef = useRef<(() => void) | null>(null);
@@ -149,6 +153,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       }
     };
     const akhiriDariBlur = () => {
+      sentuhAktifRef.current = false;
       if (sedangGeserManualRef.current) {
         akhiriGeserManualRef.current?.();
       }
@@ -168,6 +173,9 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       batalkanGeserProgramatisRef.current?.();
       if (pewaktuAkhirGeserManualRef.current !== null) {
         window.clearTimeout(pewaktuAkhirGeserManualRef.current);
+      }
+      if (pewaktuSnapGeserRef.current !== null) {
+        window.clearTimeout(pewaktuSnapGeserRef.current);
       }
     },
     []
@@ -249,7 +257,36 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
     );
   }
 
+  function batalkanPewaktuSnapGeser() {
+    if (pewaktuSnapGeserRef.current !== null) {
+      window.clearTimeout(pewaktuSnapGeserRef.current);
+      pewaktuSnapGeserRef.current = null;
+    }
+  }
+
+  function jadwalkanSnapGeser() {
+    batalkanPewaktuSnapGeser();
+    pewaktuSnapGeserRef.current = window.setTimeout(() => {
+      pewaktuSnapGeserRef.current = null;
+      if (sentuhAktifRef.current) {
+        jadwalkanSnapGeser();
+        return;
+      }
+      if (
+        !sedangGeserManualRef.current &&
+        tujuanGeserProgramatisRef.current === null &&
+        Date.now() - waktuGeserTerakhirRef.current >= JEDA_AKHIR_GESER_MANUAL_MS
+      ) {
+        const indeks = sinkronkanIndeksDariPosisi();
+        if (indeks !== null) {
+          geserProgramatisKe(indeks);
+        }
+      }
+    }, JEDA_AKHIR_GESER_MANUAL_MS);
+  }
+
   function geserProgramatisKe(indeks: number, percobaan = 0) {
+    batalkanPewaktuSnapGeser();
     const trek = trekRef.current;
     if (!trek || trek.clientWidth === 0 || bannerTerbit.length === 0) {
       return;
@@ -282,6 +319,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   }
 
   function batalkanGeserManual() {
+    batalkanPewaktuSnapGeser();
     sedangGeserManualRef.current = false;
     pointerManualRef.current = null;
     setSedangGeserManual(false);
@@ -320,6 +358,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
 
   function mulaiGeserManual(pointerId: number | null = null) {
     const trek = trekRef.current;
+    batalkanPewaktuSnapGeser();
     batalkanGeserProgramatis();
     sedangGeserManualRef.current = true;
     pointerManualRef.current = pointerId;
@@ -333,6 +372,13 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
 
   function finalisasiGeserManual() {
     if (!sedangGeserManualRef.current) {
+      return;
+    }
+    if (
+      sentuhAktifRef.current ||
+      Date.now() - waktuGeserTerakhirRef.current < JEDA_AKHIR_GESER_MANUAL_MS
+    ) {
+      jadwalkanAkhirGeserManual();
       return;
     }
     batalkanGeserManual();
@@ -401,9 +447,14 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       }
       return;
     }
+    waktuGeserTerakhirRef.current = Date.now();
     sinkronkanIndeksDariPosisi();
-    if (sedangGeserManualRef.current && pewaktuAkhirGeserManualRef.current !== null) {
-      jadwalkanAkhirGeserManual();
+    if (sedangGeserManualRef.current) {
+      if (pewaktuAkhirGeserManualRef.current !== null) {
+        jadwalkanAkhirGeserManual();
+      }
+    } else if (!sentuhAktifRef.current) {
+      jadwalkanSnapGeser();
     }
   }
 
@@ -432,6 +483,30 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
           onPointerCancel={(event) => akhiriGeserManual(event.pointerId)}
           onLostPointerCapture={(event) => akhiriGeserManual(event.pointerId)}
           onWheel={tanganiRodaGeser}
+          onTouchStart={(event: TouchEvent<HTMLDivElement>) => {
+            sentuhAktifRef.current = event.touches.length > 0;
+            batalkanPewaktuSnapGeser();
+          }}
+          onTouchEnd={(event: TouchEvent<HTMLDivElement>) => {
+            sentuhAktifRef.current = event.touches.length > 0;
+            if (!sentuhAktifRef.current) {
+              if (sedangGeserManualRef.current) {
+                akhiriGeserManual();
+              } else {
+                jadwalkanSnapGeser();
+              }
+            }
+          }}
+          onTouchCancel={(event: TouchEvent<HTMLDivElement>) => {
+            sentuhAktifRef.current = event.touches.length > 0;
+            if (!sentuhAktifRef.current) {
+              if (sedangGeserManualRef.current) {
+                akhiriGeserManual();
+              } else {
+                jadwalkanSnapGeser();
+              }
+            }
+          }}
         >
           {bannerTerbit.map((banner, indeks) => {
             const aktif = indeks === indeksAman;

@@ -13,6 +13,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
+import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import seedData from "../../../../data/seed-data.json";
@@ -193,6 +194,7 @@ export default async function TentangKamiPage() {
           </div>
         </section>
       </div>
+      <StripPenghargaan />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -83,6 +84,46 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
               <span>info@myrepublic.co.id</span>
             </a>
           </div>
+        </div>
+
+        <div className={styles["blok-aplikasi"]}>
+          <div className={styles["daftar-badge"]}>
+            <GambarResmi
+              src="/images/badge/app-store.webp"
+              alt="Unduh aplikasi MyRepublic di App Store"
+              width={160}
+              height={48}
+              className={styles["badge-toko"]}
+            />
+            <GambarResmi
+              src="/images/badge/play-store.webp"
+              alt="Unduh aplikasi MyRepublic di Google Play Store"
+              width={160}
+              height={48}
+              className={styles["badge-toko"]}
+            />
+          </div>
+          <ul className={styles["daftar-sosial"]} aria-label="Media sosial MyRepublic">
+            {[
+              ["Facebook", "/images/sosial/facebook.svg"],
+              ["Instagram", "/images/sosial/instagram.svg"],
+              ["X", "/images/sosial/x-twitter.svg"],
+              ["YouTube", "/images/sosial/youtube.svg"],
+              ["LinkedIn", "/images/sosial/linkedin.svg"],
+              ["Telegram", "/images/sosial/telegram.svg"],
+              ["TikTok", "/images/sosial/tiktok.svg"],
+            ].map(([nama, src]) => (
+              <li key={nama}>
+                <GambarResmi
+                  src={src}
+                  alt={`MyRepublic di ${nama}`}
+                  width={28}
+                  height={28}
+                  className={styles["ikon-sosial"]}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Navigasi Footer" className={styles["grid-kolom"]}>

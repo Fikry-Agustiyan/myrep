@@ -3,10 +3,12 @@ import { ArrowRight, Briefcase, Gamepad2, MonitorPlay, Percent, Tv, Wifi } from 
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
+import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilBannerBerandaTerbit,
   ambilChannelOttTerbit,
+  ambilChannelTvTerbit,
   ambilFaqTerbit,
   ambilKontakSalesAktif,
   ambilPaketTerbit,
@@ -23,13 +25,15 @@ const SHORTCUT = [
 ];
 
 export default async function BerandaPage() {
-  const [daftarPaket, daftarOtt, daftarFaq, kontakSales, daftarBanner] = await Promise.all([
-    ambilPaketTerbit("internet_only"),
-    ambilChannelOttTerbit(),
-    ambilFaqTerbit(),
-    ambilKontakSalesAktif(),
-    ambilBannerBerandaTerbit(),
-  ]);
+  const [daftarPaket, daftarOtt, daftarChannel, daftarFaq, kontakSales, daftarBanner] =
+    await Promise.all([
+      ambilPaketTerbit("internet_only"),
+      ambilChannelOttTerbit(),
+      ambilChannelTvTerbit(),
+      ambilFaqTerbit(),
+      ambilKontakSalesAktif(),
+      ambilBannerBerandaTerbit(),
+    ]);
   const tautanKetersediaan = buatTautanWa(
     kontakSales.nomorWa,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
@@ -119,6 +123,20 @@ export default async function BerandaPage() {
       </section>
 
       <RailOtt daftarOtt={daftarOtt} />
+
+      <section aria-labelledby="judul-channel-beranda" className="bg-base-white py-12 lg:py-16">
+        <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
+          <div>
+            <h2 id="judul-channel-beranda" className="text-xl font-bold text-base-ink sm:text-2xl">
+              {daftarChannel.length} Channel TV
+            </h2>
+            <p className="mt-1 text-sm text-placeholder">
+              Seluruh channel TV MyRepublic, dari film, olahraga, hiburan, sampai anak.
+            </p>
+          </div>
+          <DirektoriChannelTv daftarChannel={daftarChannel} />
+        </div>
+      </section>
 
       <section aria-labelledby="judul-bisnis-beranda" className="bg-surface-light-muted py-12">
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">

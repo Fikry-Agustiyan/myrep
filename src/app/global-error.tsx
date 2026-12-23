@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
-import { inter, sora } from "@/styles/fonts";
+import { sora } from "@/styles/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -27,7 +27,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="id" className={`${sora.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="id" className={`${sora.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-base-white text-base-ink">
         <header className="sticky top-0 z-50 border-b border-border-dark bg-rds-teal-100 text-base-white">
           <div className="mx-auto flex max-w-[var(--container-max-width)] items-center justify-between px-4 py-3 sm:px-6">

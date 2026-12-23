@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
+import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
 import type { ChannelTvPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./direktori-channel-tv.module.css";
 
@@ -127,11 +127,10 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
         <div className={styles["grid-channel"]}>
           {daftarTersaring.map((item) => (
             <article key={item.id} className={styles["kartu-channel"]}>
-              <GambarKonten
+              <GambarLogo
                 gambarUrl={item.gambarUrl}
                 alt={`Channel ${item.nomor} ${item.nama}`}
                 judul={item.nama}
-                kategori="channel"
                 labelKategori="Channel TV"
                 nomorChannel={item.nomor}
                 rasio="kartu"

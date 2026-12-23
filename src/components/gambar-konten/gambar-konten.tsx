@@ -103,7 +103,7 @@ export function GambarKonten({
           fill
           sizes={sizes}
           className={kelasMedia}
-          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
           onLoad={() => setUrlMuat(gambarUrl)}
@@ -115,11 +115,11 @@ export function GambarKonten({
           src={urlCadangan ?? gambarUrl}
           alt={alt}
           loading={prioritas ? "eager" : "lazy"}
-          fetchPriority={prioritas ? "high" : "auto"}
+          fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
-          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           onLoad={() => setUrlMuat(gambarUrl)}
           className={kelasMedia}
           onError={() => {
@@ -137,11 +137,11 @@ export function GambarKonten({
           src={gambarUrl}
           alt={alt}
           loading={prioritas ? "eager" : "lazy"}
-          fetchPriority={prioritas ? "high" : "auto"}
+          fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
-          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           onLoad={() => setUrlMuat(gambarUrl)}
           className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}

@@ -1,9 +1,7 @@
-"use client";
-
 import Link from "next/link";
-import { useRef } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
+import { ArrowRight } from "lucide-react";
+import { GeserRail } from "./geser-rail";
+import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
 import type { ChannelOttPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./rail-ott.module.css";
 
@@ -13,21 +11,6 @@ export interface PropsRailOtt {
 }
 
 export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRailOtt) {
-  const railRef = useRef<HTMLDivElement | null>(null);
-
-  function geserRail(arah: -1 | 1) {
-    const kontainer = railRef.current;
-    if (!kontainer) {
-      return;
-    }
-    const jarak = Math.round(kontainer.clientWidth * 0.8) * arah;
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    kontainer.scrollBy({ left: jarak, behavior: prefersReduced ? "auto" : "smooth" });
-  }
-
   return (
     <section aria-labelledby="judul-rail-ott" className={styles["section-rail"]}>
       <div className={styles["wadah-section"]}>
@@ -42,54 +25,22 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
             </Link>
           ) : null}
         </div>
-
-        <div className={styles["pembungkus-rail"]}>
-          <button
-            type="button"
-            aria-label="Geser daftar OTT ke kiri"
-            onClick={() => geserRail(-1)}
-            className={`${styles["tombol-panah"]} ${styles["panah-kiri"]}`}
-          >
-            <span className={styles["pil-panah"]}>
-              <ChevronLeft size={18} aria-hidden="true" />
-            </span>
-          </button>
-
-          <div
-            ref={railRef}
-            tabIndex={0}
-            className={styles["daftar-rail"]}
-            role="region"
-            aria-label="Daftar platform streaming OTT"
-          >
-            {daftarOtt.map((item) => (
-              <article key={item.id} className={styles["kartu-ott"]}>
-                <div className={styles["baris-media"]}>
-                  <GambarKonten
-                    gambarUrl={item.gambarUrl}
-                    alt={item.nama}
-                    judul={item.nama}
-                    kategori="ott"
-                    labelKategori="Platform OTT"
-                    rasio="poster"
-                  />
-                </div>
-                <h3 className={item.gambarUrl ? styles["nama-ott"] : "sr-only"}>{item.nama}</h3>
-              </article>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            aria-label="Geser daftar OTT ke kanan"
-            onClick={() => geserRail(1)}
-            className={`${styles["tombol-panah"]} ${styles["panah-kanan"]}`}
-          >
-            <span className={styles["pil-panah"]}>
-              <ChevronRight size={18} aria-hidden="true" />
-            </span>
-          </button>
-        </div>
+        <GeserRail>
+          {daftarOtt.map((item) => (
+            <article key={item.id} className={styles["kartu-ott"]}>
+              <div className={styles["baris-media"]}>
+                <GambarLogo
+                  gambarUrl={item.gambarUrl}
+                  alt={item.nama}
+                  judul={item.nama}
+                  labelKategori="Platform OTT"
+                  rasio="poster"
+                />
+              </div>
+              <h3 className={item.gambarUrl ? styles["nama-ott"] : "sr-only"}>{item.nama}</h3>
+            </article>
+          ))}
+        </GeserRail>
       </div>
     </section>
   );

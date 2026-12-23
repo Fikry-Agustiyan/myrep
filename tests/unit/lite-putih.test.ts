@@ -51,11 +51,10 @@ describe("kontrak lite putih", () => {
     expect(buatTautanWa("081234567890", "Halo")).toContain("https://wa.me/6281234567890");
   });
 
-  it("harus mengisolasi nomor WhatsApp preview dari CMS", () => {
+  it("harus memakai nomor WhatsApp CMS perusahaan di semua lingkungan", () => {
     const isi = readFileSync(resolve(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"), "utf8");
-    expect(isi).toContain('process.env.SITE_ENV === "official-prod"');
-    expect(isi).toContain("WA_UJI_PREVIEW");
-    expect(isi).toContain("6280000000000");
+    expect(isi).not.toContain("WA_UJI_PREVIEW");
+    expect(isi).not.toMatch(/6280000000000|6281111111111/);
   });
 
   it("harus melarang semua crawler ketika bukan official-prod", () => {

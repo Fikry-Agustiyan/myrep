@@ -14,7 +14,12 @@ import {
   testimoni,
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
-import { GAMBAR_CHANNEL_RESMI, GAMBAR_OTT_RESMI, GAMBAR_PROMO_RESMI } from "./gambar-resmi";
+import {
+  gambarChannelResmi,
+  gambarOttResmi,
+  gambarPromoResmi,
+  pilihGambarUrl,
+} from "./gambar-resmi";
 import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
@@ -115,7 +120,7 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
     daftarPromo.map((promo) =>
       bersihkanPromoPublik({
         ...promo,
-        gambarUrl: promo.gambarUrl ?? GAMBAR_PROMO_RESMI[promo.slug] ?? null,
+        gambarUrl: pilihGambarUrl(promo.gambarUrl, gambarPromoResmi(promo.slug, promo.nama)),
       })
     ),
     ambilTanggalHariIniJakarta()
@@ -136,7 +141,7 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
   return baris
     ? bersihkanPromoPublik({
         ...baris,
-        gambarUrl: baris.gambarUrl ?? GAMBAR_PROMO_RESMI[baris.slug] ?? null,
+        gambarUrl: pilihGambarUrl(baris.gambarUrl, gambarPromoResmi(baris.slug, baris.nama)),
       })
     : null;
 }
@@ -213,7 +218,7 @@ export async function ambilChannelOttTerbit(): Promise<ChannelOttPublik[]> {
     .where(eq(channelOtt.sudahTerbit, true));
   return daftar.map((item) => ({
     ...item,
-    gambarUrl: item.gambarUrl ?? GAMBAR_OTT_RESMI[item.slug] ?? null,
+    gambarUrl: pilihGambarUrl(item.gambarUrl, gambarOttResmi(item.slug, item.nama)),
   }));
 }
 
@@ -234,7 +239,7 @@ export async function ambilChannelTvTerbit(): Promise<ChannelTvPublik[]> {
     .orderBy(asc(channelTv.nomor));
   return daftar.map((item) => ({
     ...item,
-    gambarUrl: item.gambarUrl ?? GAMBAR_CHANNEL_RESMI[item.nomor] ?? null,
+    gambarUrl: pilihGambarUrl(item.gambarUrl, gambarChannelResmi(item.nomor, item.nama)),
   }));
 }
 

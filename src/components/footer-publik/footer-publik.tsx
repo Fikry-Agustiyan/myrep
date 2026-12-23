@@ -51,7 +51,9 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
     <footer id="footer-publik" className={styles["footer-publik"]}>
       <div className={styles["wadah-dalam"]}>
         <div className={styles["blok-brand"]}>
-          <LogoMyRepublic />
+          <span className={styles["plakat-logo"]}>
+            <LogoMyRepublic />
+          </span>
           <p className={styles["nama-perusahaan"]}>PT Eka Mas Republik</p>
           <div className={styles["daftar-kontak"]}>
             <a

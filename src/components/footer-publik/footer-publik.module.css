@@ -200,3 +200,12 @@
   height: 28px;
   object-fit: contain;
 }
+
+.plakat-logo {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--base-white);
+}

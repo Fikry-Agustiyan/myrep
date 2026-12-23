@@ -8,6 +8,12 @@ export const GAMBAR_OTT_RESMI: Record<string, string> = {
   bstation: "/images/ott/bstation.webp",
   genflix: "/images/ott/genflix.webp",
   myplay: "/images/ott/myplay.webp",
+  iqiyi: "/images/ott/iqiyi.svg",
+  catchplay: "/images/ott/catchplay.png",
+  netflix: "/images/ott/netflix.svg",
+  "prime-video": "/images/ott/prime-video.svg",
+  "disney-hotstar": "/images/ott/disney-hotstar.svg",
+  viu: "/images/ott/viu.svg",
 };
 
 export const GAMBAR_CHANNEL_RESMI: Record<number, string> = {
@@ -220,12 +226,163 @@ export const DAFTAR_PENGHARGAAN = [
 export const GAMBAR_PROMO_RESMI: Record<string, string> = {
   "bebas-buffering-400-mbps":
     "https://sapi.myrepublic.net.id/uploads/Web_Banner_FIN_02_e74831f2f1.jpg",
+  "android-entertainment-box-85-ribu":
+    "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
   "gratis-vidio-lite": "/images/ott/vidio.webp",
   "gratis-internet-7-bulan-air":
     "https://sapi.myrepublic.net.id/uploads/Web_Banner_My_Republic_Air_jpg_6a02fd75a2.jpeg",
+  "12-12-pesta-promo-internet-berlangganan-3-bulan-bonus-1-bulan":
+    "https://sapi.myrepublic.net.id/uploads/PROMO_12_12_GRATIS_1_BLN_WEB_BANNER_1_f2ddaabfcb.jpg",
+  "12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2":
+    "https://sapi.myrepublic.net.id/uploads/PROMO_Rp121_226_WEB_BANNER_21bd2f2147.jpg",
+  "road-to-12-12-bayar-3-dapat-4":
+    "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_3_GET_4_WEB_BANNER_238effaee7.jpg",
+  "road-to-12-12-bayar-12-dapat-24":
+    "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_12_GET_24_WEB_BANNER_650fda3b1b.jpg",
 };
 
+function slugNama(nama: string): string {
+  return nama
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\+/g, "plus")
+    .replace(/&/g, " dan ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function pilihGambarUrl(
+  gambarUrl: string | null | undefined,
+  cadangan: string | null | undefined
+): string | null {
+  const url = gambarUrl?.trim();
+  if (
+    url &&
+    !url.endsWith("/images/image-x.png") &&
+    url !== "/channel-ott" &&
+    !url.endsWith("myrepublic.co.id/channel-ott")
+  ) {
+    return url;
+  }
+  return cadangan?.trim() || null;
+}
+
+export function gambarOttResmi(slug: string, nama: string): string | null {
+  const kunciSlug = slugNama(slug);
+  const kunciNama = slugNama(nama);
+  if (GAMBAR_OTT_RESMI[kunciSlug]) return GAMBAR_OTT_RESMI[kunciSlug];
+  if (kunciNama.startsWith("vidio")) return GAMBAR_OTT_RESMI.vidio;
+  if (kunciNama.startsWith("vision")) return GAMBAR_OTT_RESMI.visionplus;
+  if (kunciNama.startsWith("we-tv") || kunciNama.startsWith("wetv")) return GAMBAR_OTT_RESMI.wetv;
+  if (kunciNama.includes("bilibili") || kunciNama.includes("bstation")) {
+    return GAMBAR_OTT_RESMI.bstation;
+  }
+  if (kunciNama.includes("genflix")) return GAMBAR_OTT_RESMI.genflix;
+  if (kunciNama.includes("myplay") || kunciNama.includes("my-play")) {
+    return GAMBAR_OTT_RESMI.myplay;
+  }
+  if (kunciNama.includes("iqiyi")) return GAMBAR_OTT_RESMI.iqiyi;
+  if (kunciNama.includes("catchplay")) return GAMBAR_OTT_RESMI.catchplay;
+  if (kunciNama.includes("netflix")) return GAMBAR_OTT_RESMI.netflix;
+  if (kunciNama.includes("prime-video") || kunciNama.includes("prime")) {
+    return GAMBAR_OTT_RESMI["prime-video"];
+  }
+  if (kunciNama.includes("disney") || kunciNama.includes("hotstar")) {
+    return GAMBAR_OTT_RESMI["disney-hotstar"];
+  }
+  if (kunciNama === "viu" || kunciNama.startsWith("viu-")) return GAMBAR_OTT_RESMI.viu;
+  return GAMBAR_OTT_RESMI[kunciNama] ?? null;
+}
+
+const ALIAS_CHANNEL: Record<string, string> = {
+  "bloomberg-tv": "bloomberg",
+  "crime-dan-investigation": "crime-investigation",
+  "drive-plus-speed": "drive-speed",
+  "heritage-plus": "heritage",
+  "kung-fu-plus": "kung-fu",
+  "s-plus": "s",
+  "the-explorers": "the-explorers-english",
+};
+
+export function gambarChannelResmi(nomor: number, nama: string): string | null {
+  const slug = slugNama(nama);
+  const champions = slug.match(/^champions-tv-([1-6])$/);
+  if (champions) return `/images/channel/champions-tv-${champions[1]}.png`;
+  const bein = slug.match(/^bein-sports-([1-3])$/);
+  if (bein) return `/images/channel/bein-sports-${bein[1]}.svg`;
+  if (slug === "hbo-family") return "/images/channel/hbo-family.svg";
+  if (slug.startsWith("hbo")) return "/images/channel/hbo.png";
+  if (slug.startsWith("tvn")) return "/images/channel/tvn.svg";
+  if (slug === "cinemax") return "/images/channel/cinemax.png";
+  if (GAMBAR_CHANNEL_RESMI[nomor]) return GAMBAR_CHANNEL_RESMI[nomor];
+  const berkas = `/images/channel/${ALIAS_CHANNEL[slug] ?? slug}.webp`;
+  return GAMBAR_CADANGAN_RESMI[berkas] ? berkas : null;
+}
+
+export function gambarPromoResmi(slug: string, nama: string): string | null {
+  const kunci = `${slugNama(slug)} ${slugNama(nama)}`;
+  if (GAMBAR_PROMO_RESMI[slug]) return GAMBAR_PROMO_RESMI[slug];
+  if (kunci.includes("vidio")) return GAMBAR_PROMO_RESMI["gratis-vidio-lite"];
+  if (kunci.includes("myrepublic-air") || kunci.includes("internet-7-bulan"))
+    return GAMBAR_PROMO_RESMI["gratis-internet-7-bulan-air"];
+  if (kunci.includes("android") || kunci.includes("entertainment-box")) {
+    return GAMBAR_PROMO_RESMI["android-entertainment-box-85-ribu"];
+  }
+  if (kunci.includes("121-226") || kunci.includes("121226")) {
+    return GAMBAR_PROMO_RESMI["12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2"];
+  }
+  if (kunci.includes("bayar-12") || kunci.includes("dapat-24")) {
+    return GAMBAR_PROMO_RESMI["road-to-12-12-bayar-12-dapat-24"];
+  }
+  if (kunci.includes("bonus-1-bulan") || kunci.includes("berlangganan-3-bulan")) {
+    return GAMBAR_PROMO_RESMI["12-12-pesta-promo-internet-berlangganan-3-bulan-bonus-1-bulan"];
+  }
+  if (kunci.includes("bayar-3") || kunci.includes("dapat-4")) {
+    return GAMBAR_PROMO_RESMI["road-to-12-12-bayar-3-dapat-4"];
+  }
+  if (kunci.includes("400-mbps") || kunci.includes("bebas-buffering")) {
+    return GAMBAR_PROMO_RESMI["bebas-buffering-400-mbps"];
+  }
+  return null;
+}
+
 export const GAMBAR_CADANGAN_RESMI: Record<string, string> = {
+  "/images/ott/iqiyi.svg":
+    "https://upload.wikimedia.org/wikipedia/commons/0/0f/IQIYI_logo_%282022%29.svg",
+  "/images/ott/viu.svg": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Viu_logo.svg",
+  "/images/ott/netflix.svg": "https://cdn.simpleicons.org/netflix",
+  "/images/ott/prime-video.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Prime%20Video%20logo%20(2024).svg",
+  "/images/ott/disney-hotstar.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Disney%2B%20Hotstar%202024.svg",
+  "/images/ott/catchplay.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Catchplay%20logo.png",
+  "/images/channel/hbo.png": "https://upload.wikimedia.org/wikipedia/commons/7/79/HBO_logo.png",
+  "/images/channel/hbo-family.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/HBO%20Family.svg",
+  "/images/channel/tvn.svg":
+    "https://upload.wikimedia.org/wikipedia/commons/4/47/TvN_Logo_2008.svg",
+  "/images/channel/cinemax.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Cinemax%20logo.png",
+  "/images/channel/champions-tv-1.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%201.png",
+  "/images/channel/champions-tv-2.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%202.png",
+  "/images/channel/champions-tv-3.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%203.png",
+  "/images/channel/champions-tv-4.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%204.png",
+  "/images/channel/champions-tv-5.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%205.png",
+  "/images/channel/champions-tv-6.png":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Champions%20TV%206.png",
+  "/images/channel/bein-sports-1.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/BeIN%20Sports%201%20logo.svg",
+  "/images/channel/bein-sports-2.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/BeIN%20Sports%202%20logo.svg",
+  "/images/channel/bein-sports-3.svg":
+    "https://commons.wikimedia.org/wiki/Special:FilePath/BeIN%20Sports%203%20logo.svg",
   "/images/badge/app-store.webp":
     "https://www.myrepublic.co.id/images/mobile-app-badge/app-store-bw.jpg",
   "/images/badge/play-store.webp":

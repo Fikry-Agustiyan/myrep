@@ -12,6 +12,7 @@ import {
   ambilPaketTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const SHORTCUT = [
   { label: "Internet", href: "/paket", Ikon: Wifi },
@@ -79,14 +80,14 @@ export default async function BerandaPage() {
               Tanyakan langsung ke Sales MyRepublic melalui WhatsApp.
             </p>
           </div>
-          <a
+          <CtaWa
             href={tautanKetersediaan}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center rounded-md bg-rds-primary-200 px-5 py-3 text-sm font-semibold text-base-white hover:bg-rds-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
           >
             Tanyakan ketersediaan via WhatsApp
-          </a>
+          </CtaWa>
         </div>
       </section>
 
@@ -139,14 +140,14 @@ export default async function BerandaPage() {
             >
               Lihat Paket Business
             </Link>
-            <a
+            <CtaWa
               href={tautanBisnis}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center rounded-md bg-rds-primary-200 px-5 py-3 text-sm font-semibold text-base-white hover:bg-rds-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
             >
               Hubungi Sales
-            </a>
+            </CtaWa>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ import styles from "./daftar-paket-dengan-ppn.module.css";
 
 export interface PropsDaftarPaketDenganPpn {
   daftarPaket: PaketPublik[];
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   tampilkanSublabelKategori?: boolean;
 }
 

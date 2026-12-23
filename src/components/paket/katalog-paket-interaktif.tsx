@@ -25,12 +25,13 @@ import {
 import { rekomendasiPaketKuis, type AktivitasKuis } from "@/lib/validasi/kuis-paket";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./katalog-paket-interaktif.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsKatalogPaketInteraktif {
   daftarPaket: PaketPublik[];
   daftarAddonPerangkat: AddonPerangkatPublik[];
   daftarAddonOtt: AddonOttPublik[];
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   kategoriAwal?: string;
   subTabAwal?: string;
   sortAwal?: string;
@@ -860,7 +861,7 @@ export function KatalogPaketInteraktif({
                         {akhiranPeriode}
                       </p>
                       <div className={styles["aksi-hasil-kuis"]}>
-                        <Link
+                        <CtaWa
                           href={buatTautanWa(
                             nomorWaSales,
                             `Halo Sales MyRepublic, saya ingin berlangganan paket ${item.paket.nama}.`
@@ -868,7 +869,7 @@ export function KatalogPaketInteraktif({
                           className={styles["tombol-kuis-primary"]}
                         >
                           Langganan Sekarang
-                        </Link>
+                        </CtaWa>
                         <button
                           type="button"
                           onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
@@ -926,14 +927,14 @@ export function KatalogPaketInteraktif({
                   >
                     Reset Kuis
                   </button>
-                  <a
+                  <CtaWa
                     href={pesanWaKuis}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles["tombol-kuis-primary"]}
                   >
                     Konsultasi via WhatsApp Sales
-                  </a>
+                  </CtaWa>
                 </div>
               </div>
             )}
@@ -1239,25 +1240,25 @@ export function KatalogPaketInteraktif({
                     MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta estimasi
                     tagihan bulanan.
                   </p>
-                  <a
+                  <CtaWa
                     href={tautanWaEstimator}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles["cta-estimator"]}
                   >
                     Tanya Penawaran via WhatsApp Sales
-                  </a>
+                  </CtaWa>
                 </>
               ) : (
                 <>
-                  <a
+                  <CtaWa
                     href={tautanWaEstimator}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles["cta-estimator"]}
                   >
                     Langganan via WhatsApp
-                  </a>
+                  </CtaWa>
                 </>
               )}
             </aside>

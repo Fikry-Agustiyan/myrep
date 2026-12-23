@@ -181,8 +181,8 @@ export function buatTautanWaPaket(
     | "sumberSekunder"
   >,
   modePpn: ModePpn,
-  nomorWaSales: string
-): string {
+  nomorWaSales: string | null
+): string | null {
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatan = formatKecepatan(paket.kecepatanMbps);
   const { hargaTampil, akhiranPeriode } = ambilRincianHargaTampil(paket, modePpn);
@@ -296,7 +296,7 @@ export interface AddonOttPublik {
 export interface KontakSalesPublik {
   kode: string;
   namaKontak: string;
-  nomorWa: string;
+  nomorWa: string | null;
   pesanPembukaUmum: string;
 }
 

@@ -1,0 +1,21 @@
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+
+interface PropsCtaWa extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
+  href: string | null;
+  children: ReactNode;
+}
+
+export function CtaWa({ href, children, className, ...props }: PropsCtaWa) {
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={className} aria-label={props["aria-label"]}>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <a href={href} className={className} {...props}>
+      {children}
+    </a>
+  );
+}

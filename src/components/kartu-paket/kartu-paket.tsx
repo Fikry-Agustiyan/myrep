@@ -9,10 +9,11 @@ import {
 } from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan, formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./kartu-paket.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsKartuPaket {
   paket: PaketPublik;
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   modePpn?: ModePpn;
   tampilkanSublabelKategori?: boolean;
 }
@@ -122,25 +123,25 @@ export function KartuPaket({
 
       <div className={styles["blok-aksi"]}>
         {paket.sumberSekunder ? (
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["tombol-primary"]}
           >
             Hubungi Sales
-          </a>
+          </CtaWa>
         ) : paket.hargaBulananIdr === null ? (
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["tombol-outline"]}
           >
             Tanya via WhatsApp
-          </a>
+          </CtaWa>
         ) : (
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
@@ -148,7 +149,7 @@ export function KartuPaket({
             className={styles["tombol-primary"]}
           >
             Langganan via WhatsApp
-          </a>
+          </CtaWa>
         )}
 
         <Link href={`/paket/${paket.slug}`} className={styles["tautan-detail"]}>

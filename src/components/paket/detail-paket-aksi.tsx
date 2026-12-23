@@ -9,10 +9,11 @@ import {
 } from "@/lib/katalog/tipe-katalog";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket-aksi.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsDetailPaketAksi {
   paket: PaketPublik;
-  nomorWaSales: string;
+  nomorWaSales: string | null;
 }
 
 export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
@@ -59,7 +60,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
       <div className={styles["daftar-tombol"]}>
         {paket.sumberSekunder ? (
           <>
-            <a
+            <CtaWa
               href={tautanWa}
               target="_blank"
               rel="noopener noreferrer"
@@ -67,7 +68,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
             >
               <MessageCircle size={18} aria-hidden="true" />
               <span>Hubungi Sales Business</span>
-            </a>
+            </CtaWa>
             <Link
               href={`/paket?paket=${paket.slug}#estimator`}
               className={styles["tombol-sekunder"]}
@@ -78,7 +79,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
           </>
         ) : paket.hargaBulananIdr === null ? (
           <>
-            <a
+            <CtaWa
               href={tautanWa}
               target="_blank"
               rel="noopener noreferrer"
@@ -86,14 +87,14 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
             >
               <MessageCircle size={18} aria-hidden="true" />
               <span>Tanya via WhatsApp</span>
-            </a>
+            </CtaWa>
             <Link href="/paket" className={styles["tombol-sekunder"]}>
               Lihat Semua Paket Lainnya
             </Link>
           </>
         ) : (
           <>
-            <a
+            <CtaWa
               href={tautanWa}
               target="_blank"
               rel="noopener noreferrer"
@@ -102,7 +103,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
             >
               <MessageCircle size={18} aria-hidden="true" />
               <span>Langganan via WhatsApp</span>
-            </a>
+            </CtaWa>
             <Link
               href={`/paket?paket=${paket.slug}#estimator`}
               className={styles["tombol-sekunder"]}

@@ -3,6 +3,7 @@ import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const KOLOM_NAVIGASI = [
   {
@@ -44,7 +45,7 @@ const KOLOM_NAVIGASI = [
   },
 ];
 
-export function FooterPublik({ nomorWaSales }: { nomorWaSales: string }) {
+export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
   return (
     <footer id="footer-publik" className={styles["footer-publik"]}>
       <div className={styles["wadah-dalam"]}>
@@ -60,7 +61,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string }) {
               <Phone size={16} aria-hidden="true" />
               <span>Call Center 1500-818</span>
             </a>
-            <a
+            <CtaWa
               href={buatTautanWa(
                 nomorWaSales,
                 "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan MyRepublic."
@@ -72,7 +73,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string }) {
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>WhatsApp {formatNomorWaLokal(nomorWaSales)}</span>
-            </a>
+            </CtaWa>
             <a
               href="mailto:info@myrepublic.co.id"
               aria-label="Email info@myrepublic.co.id"

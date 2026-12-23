@@ -45,7 +45,7 @@ export default function LoginAdminPage({ searchParams }: { searchParams: SearchP
         <Suspense
           fallback={
             <div role="status" aria-live="polite" className={styles["skeleton-form"]}>
-              Memuat formulir masuk...
+              Memuat halaman masuk...
             </div>
           }
         >

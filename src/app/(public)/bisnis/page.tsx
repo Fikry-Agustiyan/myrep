@@ -5,6 +5,7 @@ import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bisnis-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
@@ -58,7 +59,7 @@ export default async function BisnisPage() {
           </p>
 
           <div className={styles["baris-cta-hero"]}>
-            <a
+            <CtaWa
               href={tautanWaBisnis}
               target="_blank"
               rel="noopener noreferrer"
@@ -66,7 +67,7 @@ export default async function BisnisPage() {
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>Hubungi Sales Business</span>
-            </a>
+            </CtaWa>
             <a
               href="https://forbusiness.myrepublic.co.id/"
               target="_blank"

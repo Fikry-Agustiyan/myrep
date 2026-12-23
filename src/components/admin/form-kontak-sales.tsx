@@ -12,6 +12,7 @@ import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/
 import { petakanErrorZod, skemaKontakSales } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./manajemen-tabel.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsFormKontakSales {
   kontakAwal: BarisKontakSalesAdmin;
@@ -35,7 +36,9 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
 
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldKontak>(setErrorField, setErrorForm);
 
-  const tautanLangsungWa = `https://wa.me/${kontakTersimpan.nomorWa}`;
+  const tautanLangsungWa = kontakTersimpan.nomorWa
+    ? `https://wa.me/${kontakTersimpan.nomorWa}`
+    : null;
   const tautanWaDenganPesan = buatTautanWa(
     kontakTersimpan.nomorWa,
     kontakTersimpan.pesanPembukaUmum
@@ -228,7 +231,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
 
               <p className={styles["catatan-promo-preview"]}>{kontakTersimpan.pesanPembukaUmum}</p>
 
-              <a
+              <CtaWa
                 href={tautanLangsungWa}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -237,9 +240,9 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
                 <MessageCircle size={18} aria-hidden="true" />
                 <span>Buka Tautan wa.me/{kontakTersimpan.nomorWa}</span>
                 <ExternalLink size={16} aria-hidden="true" />
-              </a>
+              </CtaWa>
 
-              <a
+              <CtaWa
                 href={tautanWaDenganPesan}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -247,7 +250,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
               >
                 <span>Uji Tautan dengan Pesan Pembuka</span>
                 <ExternalLink size={16} aria-hidden="true" />
-              </a>
+              </CtaWa>
             </div>
 
             <div className={styles["kartu-statistik-preview"]}>

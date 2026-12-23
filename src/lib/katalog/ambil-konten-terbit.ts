@@ -301,7 +301,7 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   const bawaan = {
     kode: "utama",
     namaKontak: "Sales & Layanan MyRepublic",
-    nomorWa: "6288981500818",
+    nomorWa: null,
     pesanPembukaUmum:
       "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
   };

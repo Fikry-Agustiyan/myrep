@@ -16,6 +16,7 @@ import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konte
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bantuan-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
@@ -113,7 +114,7 @@ export default async function BantuanPage() {
                 Indonesia.
               </p>
               <div className={styles["blok-aksi"]}>
-                <a
+                <CtaWa
                   href={tautanWaUmum}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -121,7 +122,7 @@ export default async function BantuanPage() {
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>Hubungi via WhatsApp</span>
-                </a>
+                </CtaWa>
               </div>
             </article>
 
@@ -208,7 +209,7 @@ export default async function BantuanPage() {
                 <p className={styles["teks-kartu"]}>{pintasan.deskripsi}</p>
                 <div className={styles["blok-aksi"]}>
                   {"pesanWa" in pintasan ? (
-                    <a
+                    <CtaWa
                       href={buatTautanWa(kontakSales.nomorWa, pintasan.pesanWa)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -216,7 +217,7 @@ export default async function BantuanPage() {
                     >
                       <span>{pintasan.labelTombol}</span>
                       <ArrowRight size={16} aria-hidden="true" />
-                    </a>
+                    </CtaWa>
                   ) : (
                     <Link href={pintasan.href} className={styles["tombol-utama"]}>
                       <span>{pintasan.labelTombol}</span>

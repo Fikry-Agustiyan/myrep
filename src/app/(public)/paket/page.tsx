@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
     description:
-      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan kuis rekomendasi, perbandingan paket, dan estimator PPN 11%.",
+      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan rekomendasi cepat dan estimator PPN 11%.",
     locale: "id_ID",
     type: "website",
   },

@@ -18,6 +18,7 @@ const RUTE_STATIS_PUBLIK = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.SITE_ENV !== "official-prod") return [];
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
   const tanggalReferensi = new Date();
 

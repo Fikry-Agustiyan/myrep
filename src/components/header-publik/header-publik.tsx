@@ -6,6 +6,7 @@ import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "./logo-myrepublic";
 import styles from "./header-publik.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const TAUTAN_PAKET = [
   { label: "Internet Fiber", href: "/paket" },
@@ -16,7 +17,7 @@ const TAUTAN_PAKET = [
   { label: "Add On", href: "/addon" },
 ];
 
-export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string }) {
+export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -92,7 +93,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string }) {
             <Link href="/bantuan" className={styles["tautan-nav"]}>
               Bantuan
             </Link>
-            <a
+            <CtaWa
               href={tautanWa}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,7 +101,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string }) {
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>WhatsApp Sales</span>
-            </a>
+            </CtaWa>
           </nav>
           <button
             type="button"
@@ -158,7 +159,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string }) {
           >
             Bantuan
           </Link>
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
@@ -167,7 +168,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string }) {
           >
             <MessageCircle size={16} aria-hidden="true" />
             <span>WhatsApp Sales</span>
-          </a>
+          </CtaWa>
         </nav>
       ) : null}
     </>

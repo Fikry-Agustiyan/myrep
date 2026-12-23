@@ -3,8 +3,9 @@
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { useEffect, useState } from "react";
 import styles from "./sticky-cta-mobile.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string }) {
+export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string | null }) {
   const [footerTerlihat, setFooterTerlihat] = useState(false);
   useEffect(() => {
     const elemenFooter = document.getElementById("footer-publik");
@@ -35,7 +36,7 @@ export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string }) {
 
   return (
     <div className={styles["wadah-sticky"]}>
-      <a
+      <CtaWa
         href={buatTautanWa(
           nomorWaSales,
           "Halo Sales MyRepublic, saya ingin berlangganan MyRepublic."
@@ -45,7 +46,7 @@ export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string }) {
         className={styles["tombol-sticky"]}
       >
         Langganan via WhatsApp
-      </a>
+      </CtaWa>
     </div>
   );
 }

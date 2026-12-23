@@ -17,6 +17,7 @@ import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import seedData from "../../../../data/seed-data.json";
 import styles from "./tentang-kami.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
@@ -130,7 +131,7 @@ export default async function TentangKamiPage() {
                 Tanyakan ketersediaan layanan langsung ke Sales MyRepublic melalui WhatsApp.
               </p>
               <div className={styles["aksi-info"]}>
-                <a
+                <CtaWa
                   href={tautanWa}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -138,7 +139,7 @@ export default async function TentangKamiPage() {
                 >
                   <span>Tanyakan ketersediaan via WhatsApp</span>
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </CtaWa>
               </div>
             </article>
 
@@ -157,14 +158,14 @@ export default async function TentangKamiPage() {
                   <span>Lihat Paket</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <a
+                <CtaWa
                   href={tautanWa}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles["tautan-utama"]}
                 >
                   <span>Langganan via WhatsApp</span>
-                </a>
+                </CtaWa>
               </div>
             </article>
 

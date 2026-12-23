@@ -43,7 +43,7 @@ async function KontenKontakSales() {
         id: "",
         kode: "utama",
         namaKontak: "Sales & Layanan MyRepublic",
-        nomorWa: "6288981500818",
+        nomorWa: "",
         pesanPembukaUmum:
           "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
         diubahOleh: null,
@@ -53,7 +53,7 @@ async function KontenKontakSales() {
   return (
     <KerangkaAdmin
       judulHalaman="Kontak WhatsApp Sales"
-      deskripsiHalaman="Kelola nomor WhatsApp aktif dan pesan pembuka umum untuk seluruh formulir dan tautan sales di situs publik."
+      deskripsiHalaman="Kelola nomor WhatsApp aktif dan pesan pembuka umum untuk seluruh tautan sales di situs publik."
     >
       <FormKontakSales kontakAwal={kontakAwal} bisaUbah={sesi.peran === "admin"} />
     </KerangkaAdmin>

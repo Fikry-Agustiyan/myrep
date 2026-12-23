@@ -10,6 +10,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./mygamer-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
@@ -94,7 +95,7 @@ export default async function MyGamerPage() {
           </div>
 
           <div className={styles["baris-cta-hero"]}>
-            <a
+            <CtaWa
               href={tautanWaMyGamer}
               target="_blank"
               rel="noopener noreferrer"
@@ -102,8 +103,8 @@ export default async function MyGamerPage() {
             >
               <span>Langganan via WhatsApp</span>
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a
+            </CtaWa>
+            <CtaWa
               href={tautanWaMyGamer}
               target="_blank"
               rel="noopener noreferrer"
@@ -111,7 +112,7 @@ export default async function MyGamerPage() {
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>Tanya Sales via WhatsApp</span>
-            </a>
+            </CtaWa>
           </div>
         </div>
       </header>

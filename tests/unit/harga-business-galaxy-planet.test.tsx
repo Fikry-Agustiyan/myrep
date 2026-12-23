@@ -125,7 +125,8 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         labelPpn: "Hubungi Sales untuk harga",
       });
       const pesanWa = decodeURIComponent(
-        new URL(buatTautanWaPaket(publik, mode, "6281234567890")).searchParams.get("text") ?? ""
+        new URL(buatTautanWaPaket(publik, mode, "6281234567890") ?? "").searchParams.get("text") ??
+          ""
       );
       expect(pesanWa).toContain("Business 20");
       expect(pesanWa).not.toMatch(/Rp\s?0|NaN|null/);
@@ -191,11 +192,7 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         kategoriAwal="business"
       />
     );
-    expect(
-      screen.getByText(
-        /Harga paket belum termasuk PPN 11%/
-      )
-    ).toBeTruthy();
+    expect(screen.getByText(/Harga paket belum termasuk PPN 11%/)).toBeTruthy();
     expect(screen.getAllByText("Rp634.000").length).toBeGreaterThan(0);
   });
 

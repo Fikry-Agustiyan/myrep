@@ -27,24 +27,32 @@ describe("gambar resmi lokal", () => {
 
 describe("pemetaan gambar dari nama", () => {
   it("harus memakai aset resmi ketika URL database kosong atau placeholder", () => {
-    expect(pilihGambarUrl("", gambarOttResmi("visionplus", "Vision+"))).toBe(
-      "/images/ott/visionplus.webp"
+    expect(pilihGambarUrl("", gambarOttResmi("visionplus", "Vision+"))).toContain(
+      "myrepublic.co.id/_next/static/media/visionplus"
     );
-    expect(pilihGambarUrl("  ", gambarOttResmi("we-tv", "We TV"))).toBe("/images/ott/wetv.webp");
+    expect(pilihGambarUrl("  ", gambarOttResmi("we-tv", "We TV"))).toContain(
+      "myrepublic.co.id/_next/static/media/wetv"
+    );
+    expect(pilihGambarUrl("/images/ott/vidio.webp", null)).toContain(
+      "myrepublic.co.id/_next/static/media/vidio"
+    );
+    expect(pilihGambarUrl("", gambarPromoResmi("gaspol-11-11", "GASPOL 11.11"))).toContain(
+      "sapi.myrepublic.net.id/uploads/"
+    );
     expect(
       pilihGambarUrl(
         "https://www.myrepublic.co.id/images/image-x.png",
         gambarChannelResmi(828, "Bloomberg TV")
       )
-    ).toBe("/images/channel/bloomberg.webp");
+    ).toContain("sapi.myrepublic.net.id/uploads/");
     expect(gambarChannelResmi(832, "THE EXPLORERS")).toBe(
       "/images/channel/the-explorers-english.webp"
     );
     expect(
       pilihGambarUrl("", gambarPromoResmi("promo-android-box", "Android Box 85 Ribu"))
     ).toContain("Promo_Home_of_Speed");
-    expect(pilihGambarUrl("", gambarPromoResmi("promo-baru", "Gratis Vidio Lite"))).toBe(
-      "/images/ott/vidio.webp"
+    expect(pilihGambarUrl("", gambarPromoResmi("promo-baru", "Gratis Vidio Lite"))).toContain(
+      "myrepublic.co.id/_next/static/media/vidio"
     );
   });
 });

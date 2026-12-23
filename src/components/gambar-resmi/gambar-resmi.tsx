@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GAMBAR_CADANGAN_RESMI } from "@/lib/katalog/gambar-resmi";
+import { GAMBAR_CADANGAN_RESMI, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 
 interface PropsGambarResmi {
   src: string;
@@ -12,7 +12,7 @@ interface PropsGambarResmi {
 }
 
 export function GambarResmi({ src, alt, width, height, className }: PropsGambarResmi) {
-  const [sumber, setSumber] = useState(src);
+  const [sumber, setSumber] = useState(() => sumberGambarLangsung(src) ?? src);
   return (
     <img
       src={sumber}

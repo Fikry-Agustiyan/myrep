@@ -30,6 +30,7 @@ export function GambarKonten({
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
+  const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
@@ -39,11 +40,20 @@ export function GambarKonten({
 
   useEffect(() => {
     const elemen = imgRef.current;
-    if (elemen && elemen.complete && elemen.naturalWidth === 0 && gambarUrl) {
-      queueMicrotask(() => {
-        setUrlGagal(gambarUrl);
-      });
+    if (!elemen || !gambarUrl) {
+      return;
     }
+    const tandaiGagal = () => setUrlGagal(gambarUrl);
+    if (elemen.complete && elemen.naturalWidth === 0) {
+      queueMicrotask(tandaiGagal);
+      return;
+    }
+    if (elemen.complete) {
+      queueMicrotask(() => setUrlMuat(gambarUrl));
+      return;
+    }
+    elemen.addEventListener("error", tandaiGagal);
+    return () => elemen.removeEventListener("error", tandaiGagal);
   }, [gambarUrl]);
 
   const kelasRasio =
@@ -77,8 +87,10 @@ export function GambarKonten({
           fill
           sizes={sizes}
           className={kelasMedia}
+          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
+          onLoad={() => setUrlMuat(gambarUrl)}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : pakaiGambarEksternal && gambarUrl ? (
@@ -91,6 +103,8 @@ export function GambarKonten({
           decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
+          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
+          onLoad={() => setUrlMuat(gambarUrl)}
           className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}
         />

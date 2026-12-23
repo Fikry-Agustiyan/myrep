@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import seedData from "../../data/seed-data.json";
 import { ambilPaketTerbit, ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
 
 const RUTE_STATIS_PUBLIK = [
@@ -30,12 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     slugPaketTerbit = daftarPaket.map((item) => item.slug);
     slugPromoTerbit = daftarPromo.map((item) => item.slug);
   } catch {
-    slugPaketTerbit = seedData.paket
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => item.slug);
-    slugPromoTerbit = seedData.promo
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => item.slug);
+    slugPaketTerbit = [];
+    slugPromoTerbit = [];
   }
 
   const entriStatis: MetadataRoute.Sitemap = RUTE_STATIS_PUBLIK.map((rute) => ({

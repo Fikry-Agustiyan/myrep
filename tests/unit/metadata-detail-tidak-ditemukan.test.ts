@@ -42,23 +42,12 @@ describe("metadata detail tidak ditemukan", () => {
     expect(mockTidakDitemukan).toHaveBeenCalledTimes(1);
   });
 
-  test("harus memanggil notFound ketika database promo gagal dan slug tidak ada di seed", async () => {
+  test("harus meneruskan error ketika database promo gagal tanpa data cadangan", async () => {
     mockAmbilPromo.mockRejectedValue(new Error("database tidak tersedia"));
 
     await expect(
-      metadataPromo({ params: Promise.resolve({ slug: "promo-tidak-ada-di-seed" }) })
-    ).rejects.toThrow("TIDAK_DITEMUKAN_UJI");
-    expect(mockTidakDitemukan).toHaveBeenCalledTimes(1);
-  });
-
-  test("harus memakai metadata seed promo ketika database gagal dan slug terbit ada di seed", async () => {
-    mockAmbilPromo.mockRejectedValue(new Error("database tidak tersedia"));
-
-    const metadata = await metadataPromo({
-      params: Promise.resolve({ slug: "bebas-buffering-400-mbps" }),
-    });
-
-    expect(metadata.title).toContain("Promo MyRepublic Indonesia");
+      metadataPromo({ params: Promise.resolve({ slug: "bebas-buffering-400-mbps" }) })
+    ).rejects.toThrow("database tidak tersedia");
     expect(mockTidakDitemukan).not.toHaveBeenCalled();
   });
 
@@ -73,23 +62,12 @@ describe("metadata detail tidak ditemukan", () => {
 });
 
 describe("metadata paket ketika database gagal", () => {
-  test("harus memanggil notFound ketika slug tidak ada di seed", async () => {
+  test("harus meneruskan error ketika database paket gagal tanpa data cadangan", async () => {
     mockAmbilPaket.mockRejectedValue(new Error("database tidak tersedia"));
 
     await expect(
-      metadataPaket({ params: Promise.resolve({ slug: "paket-tidak-ada-di-seed" }) })
-    ).rejects.toThrow("TIDAK_DITEMUKAN_UJI");
-    expect(mockTidakDitemukan).toHaveBeenCalledTimes(1);
-  });
-
-  test("harus memakai metadata seed ketika slug terbit ada di seed", async () => {
-    mockAmbilPaket.mockRejectedValue(new Error("database tidak tersedia"));
-
-    const metadata = await metadataPaket({
-      params: Promise.resolve({ slug: "velo-internet-only" }),
-    });
-
-    expect(metadata.title).toContain("MyRepublic Indonesia");
+      metadataPaket({ params: Promise.resolve({ slug: "velo-internet-only" }) })
+    ).rejects.toThrow("database tidak tersedia");
     expect(mockTidakDitemukan).not.toHaveBeenCalled();
   });
 });

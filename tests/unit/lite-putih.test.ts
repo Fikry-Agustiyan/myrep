@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
 import { ambilTargetRevalidasi } from "@/lib/validasi/revalidasi-peta";
 import sitemap from "@/app/sitemap";
+import robots from "@/app/robots";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 
 describe("kontrak lite putih", () => {
@@ -54,7 +55,14 @@ describe("kontrak lite putih", () => {
     const isi = readFileSync(resolve(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"), "utf8");
     expect(isi).toContain('process.env.SITE_ENV === "official-prod"');
     expect(isi).toContain("WA_UJI_PREVIEW");
-    expect(isi).toContain("6281111111111");
+    expect(isi).toContain("6280000000000");
+  });
+
+  it("harus melarang semua crawler ketika bukan official-prod", () => {
+    const sebelum = process.env.SITE_ENV;
+    delete process.env.SITE_ENV;
+    expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+    if (sebelum) process.env.SITE_ENV = sebelum;
   });
 
   it("harus mengosongkan sitemap ketika bukan official-prod", async () => {

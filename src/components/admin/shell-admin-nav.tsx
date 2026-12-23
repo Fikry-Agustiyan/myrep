@@ -4,16 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  Building2,
   ExternalLink,
   HelpCircle,
   Images,
   LayoutDashboard,
   LogOut,
-  MapPin,
   Menu,
   MessageSquareQuote,
-  Newspaper,
   Package,
   Phone,
   Puzzle,
@@ -33,10 +30,7 @@ export type KunciIkonAdmin =
   | "promo"
   | "banner"
   | "channel"
-  | "area"
   | "faq"
-  | "cabang"
-  | "artikel"
   | "testimoni"
   | "addon"
   | "kontak-sales"
@@ -80,14 +74,8 @@ function IkonMenuAdmin({ kunci }: { kunci: KunciIkonAdmin }) {
       return <Images size={18} aria-hidden="true" />;
     case "channel":
       return <Tv size={18} aria-hidden="true" />;
-    case "area":
-      return <MapPin size={18} aria-hidden="true" />;
     case "faq":
       return <HelpCircle size={18} aria-hidden="true" />;
-    case "cabang":
-      return <Building2 size={18} aria-hidden="true" />;
-    case "artikel":
-      return <Newspaper size={18} aria-hidden="true" />;
     case "testimoni":
       return <MessageSquareQuote size={18} aria-hidden="true" />;
     case "addon":

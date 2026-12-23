@@ -21,7 +21,7 @@ export interface PropsInputGambarMedia {
   nilai: string | null;
   onUbahNilai: (urlBaru: string | null) => void;
   judulPreview: string;
-  kategoriPreview: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
+  kategoriPreview: "ott" | "channel" | "promo" | "testimoni" | "banner";
   labelKategoriPreview: string;
   disabled?: boolean;
   errorEksternal?: ResponsError | null;

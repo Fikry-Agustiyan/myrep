@@ -43,7 +43,7 @@ import {
 import {
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
+  normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
@@ -374,7 +374,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                     setForm((sebelum) => ({
                       ...sebelum,
                       nama: namaBaru,
-                      slug: slugManual ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
+                      slug: slugManual ? sebelum.slug : normalisasiSlug(namaBaru),
                     }));
                     bersihkanErrorField("nama");
                   }}

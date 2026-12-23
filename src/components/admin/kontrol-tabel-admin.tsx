@@ -6,7 +6,7 @@ import type { ResponsError } from "@/lib/validasi/kode-error";
 import {
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
+  normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
 import styles from "./kontrol-tabel-admin.module.css";
 
@@ -65,7 +65,7 @@ export function buatPembersihErrorForm<K extends string>(
 }
 
 export function buatSlugAman(teks: string): string {
-  return normalisasiSlugLokasi(teks).slice(0, 160).replace(/-+$/, "");
+  return normalisasiSlug(teks).slice(0, 160).replace(/-+$/, "");
 }
 
 export function parseAngkaWajib(nilai: string): number {

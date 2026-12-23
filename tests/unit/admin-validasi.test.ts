@@ -22,7 +22,6 @@ import {
   buatResponsErrorValidasi,
   parseDaftarBaris,
   petakanErrorSkemaAdmin,
-  skemaArtikelAdmin,
   skemaBannerBerandaAdmin,
   skemaPaketAdmin,
   skemaPromoAdmin,
@@ -82,7 +81,7 @@ describe("deteksiTipeGambarMagicBytes dan validasi media", () => {
     expect(petakanEkstensiKeMime("svg")).toBeNull();
     expect(petakanEkstensiKeMime("gif")).toBeNull();
     expect(UKURAN_FILE_MAKS_BYTE).toBe(5 * 1024 * 1024);
-    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "artikel", "channel", "testimoni", "banner"]);
+    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "channel", "testimoni", "banner"]);
   });
 });
 
@@ -473,47 +472,6 @@ describe("skemaPromoAdmin", () => {
         periodeSelesai: "2026-11-01",
       }).success
     ).toBe(false);
-  });
-});
-
-describe("skemaArtikelAdmin", () => {
-  const artikelDasar = {
-    slug: "pengakuan-ookla-myrepublic",
-    judul: "MyRepublic Kembali Diakui Ookla",
-    url: "https://www.myrepublic.co.id/pers/myrepublic-ookla",
-    gambarUrl: null,
-    sudahTerbit: true,
-    sumber: "Admin CMS",
-  };
-
-  it("harus menerima URL artikel domain resmi myrepublic.co.id ketika memakai HTTPS", () => {
-    expect(skemaArtikelAdmin.safeParse(artikelDasar).success).toBe(true);
-    expect(
-      skemaArtikelAdmin.safeParse({
-        ...artikelDasar,
-        url: "https://myrepublic.co.id/blog/tips-wifi",
-      }).success
-    ).toBe(true);
-  });
-
-  it("harus menolak URL artikel ketika memakai domain eksternal atau protokol HTTP", () => {
-    const hasilEksternal = skemaArtikelAdmin.safeParse({
-      ...artikelDasar,
-      url: "https://contoh-eksternal.id/berita",
-    });
-    expect(hasilEksternal.success).toBe(false);
-    if (!hasilEksternal.success) {
-      expect(hasilEksternal.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
-    }
-
-    const hasilHttp = skemaArtikelAdmin.safeParse({
-      ...artikelDasar,
-      url: "http://www.myrepublic.co.id/blog/tips-wifi",
-    });
-    expect(hasilHttp.success).toBe(false);
-    if (!hasilHttp.success) {
-      expect(hasilHttp.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
-    }
   });
 });
 

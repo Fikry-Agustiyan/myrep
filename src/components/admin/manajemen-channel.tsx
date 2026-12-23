@@ -36,7 +36,7 @@ import {
   skemaChannelOttAdmin,
   skemaChannelTvAdmin,
 } from "@/lib/validasi/skema-admin";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
+import { normalisasiSlug } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenChannel {
@@ -950,7 +950,7 @@ export function ManajemenChannel({
                         setFormOtt((sebelum) => ({
                           ...sebelum,
                           nama: namaBaru,
-                          slug: slugManualOtt ? sebelum.slug : normalisasiSlugLokasi(namaBaru),
+                          slug: slugManualOtt ? sebelum.slug : normalisasiSlug(namaBaru),
                         }));
                         bersihkanErrorOtt("nama");
                       }}

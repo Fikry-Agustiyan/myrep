@@ -44,7 +44,7 @@ import {
   isTautanTujuanBannerValid,
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
-  normalisasiSlugLokasi,
+  normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
@@ -361,7 +361,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                     setForm((sebelum) => ({
                       ...sebelum,
                       judul: judulBaru,
-                      slug: slugManual ? sebelum.slug : normalisasiSlugLokasi(judulBaru),
+                      slug: slugManual ? sebelum.slug : normalisasiSlug(judulBaru),
                     }));
                     bersihkanErrorField("judul");
                   }}

@@ -159,24 +159,29 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
     const kartuBisnis = sectionBisnis.locator("article");
     await expect(kartuBisnis).toHaveCount(6);
 
-    const namaPaketBisnis = [
-      "Business 20",
-      "Business 50",
-      "Business 100",
-      "Business 300",
-      "BusinessPro 150",
-      "BusinessPro 500",
-    ] as const;
+    const hargaPaketBisnis: ReadonlyArray<[string, string | null]> = [
+      ["Business 20", null],
+      ["Business 50", "Rp703.740"],
+      ["Business 100", "Rp1.147.740"],
+      ["Business 300", "Rp2.479.740"],
+      ["BusinessPro 150", "Rp2.479.740"],
+      ["BusinessPro 500", "Rp6.697.740"],
+    ];
 
-    for (const nama of namaPaketBisnis) {
+    for (const [nama, hargaTermasukPpn] of hargaPaketBisnis) {
       const kartu = kartuBisnis.filter({
         has: page.locator("h3", { hasText: new RegExp(`^${nama}$`) }),
       });
-      await expect(kartu).toContainText(
-        "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business"
-      );
+      if (hargaTermasukPpn === null) {
+        await expect(kartu).toContainText("Hubungi Sales untuk harga");
+        await expect(kartu).not.toContainText("Rp0");
+      } else {
+        await expect(kartu).toContainText(hargaTermasukPpn);
+        await expect(kartu).toContainText("Termasuk PPN 11%");
+      }
+      await expect(kartu).not.toContainText("Estimasi harga");
       const tautanHubungiSales = kartu.getByRole("link", {
-        name: "Hubungi Sales",
+        name: "Tanya via WhatsApp",
       });
       await expect(tautanHubungiSales).toHaveAttribute("rel", "noopener noreferrer");
       const teksWa = bacaTeksWhatsApp(await tautanHubungiSales.getAttribute("href"));

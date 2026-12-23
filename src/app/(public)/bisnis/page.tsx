@@ -94,10 +94,10 @@ export default async function BisnisPage() {
 
           <p className={styles["teks-transparansi"]}>
             MyRepublic for Business saat ini telah terintegrasi bersama Moratelindo untuk
-            menghadirkan layanan korporasi yang lebih luas. Harga Business 50, Business 100,
-            Business 300, BusinessPro 150, dan BusinessPro 500 di bawah adalah harga resmi belum
-            termasuk PPN 11%. Business 20 tidak diterbitkan harganya, sehingga ditampilkan Hubungi
-            Sales tanpa estimasi.
+            menghadirkan layanan korporasi yang lebih luas. Harga resmi Business 50, Business 100,
+            Business 300, BusinessPro 150, dan BusinessPro 500 belum termasuk PPN 11%; tarif pada
+            kartu di bawah ditampilkan setelah ditambah PPN 11%. Business 20 tidak diterbitkan
+            harganya, sehingga ditampilkan Hubungi Sales tanpa estimasi.
           </p>
           <p className={styles["teks-transparansi"]}>
             Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta
@@ -112,8 +112,8 @@ export default async function BisnisPage() {
               Harga Paket Business ({daftarPaketBisnis.length} Paket)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Tarif resmi berikut belum termasuk PPN 11%, kecuali paket tanpa harga diterbitkan.
-              Klik Hubungi Sales pada masing-masing paket untuk pemesanan.
+              Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi, kecuali paket tanpa harga
+              diterbitkan. Klik Hubungi Sales pada masing-masing paket untuk pemesanan.
             </p>
           </div>
 

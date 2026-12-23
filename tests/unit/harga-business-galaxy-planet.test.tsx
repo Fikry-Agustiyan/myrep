@@ -220,6 +220,16 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
     expect(screen.getAllByText(modePpn ? "Rp703.740" : "Rp634.000").length).toBeGreaterThan(0);
   });
 
+  it("harus menyelaraskan subjudul bisnis termasuk PPN ketika kartu memakai mode termasuk", () => {
+    const halamanBisnis = readFileSync(
+      resolve(process.cwd(), "src/app/(public)/bisnis/page.tsx"),
+      "utf8"
+    );
+    expect(halamanBisnis).toContain("Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi");
+    expect(halamanBisnis).toContain('modePpn="termasuk"');
+    expect(halamanBisnis).not.toContain("Tarif resmi berikut belum termasuk PPN");
+  });
+
   it.each([
     ["velo-internet-streaming-planet-movie", "Planet Movie", 375000],
     ["nexus-internet-streaming-planet-movie", "Planet Movie", 425000],

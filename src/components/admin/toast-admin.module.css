@@ -18,19 +18,19 @@
   padding: 10px 12px 10px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-specular);
-  background: var(--rds-teal-100);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   box-shadow: var(--shadow-specular-inset);
 }
 
 .ikon-sukses {
   flex-shrink: 0;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .ikon-error {
   flex-shrink: 0;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .pesan-toast {
@@ -61,7 +61,7 @@
 }
 
 .tombol-tutup:hover {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
 }
 
 .tombol-tutup:active {

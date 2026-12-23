@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import type { ChannelTvPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { ChannelTvPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./direktori-channel-tv.module.css";
 
 export interface PropsDirektoriChannelTv {

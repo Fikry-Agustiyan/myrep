@@ -4,8 +4,8 @@
 }
 
 .header-halaman {
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-bottom: 1px solid var(--border-dark);
   padding: 28px var(--container-padding-mobile) 36px;
 }
@@ -27,14 +27,14 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .tautan-breadcrumb {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   text-decoration: none;
   font-weight: 600;
 }
@@ -55,7 +55,7 @@
   font-size: clamp(26px, 3.5vw, 40px);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .deskripsi-halaman {
@@ -63,7 +63,7 @@
   max-width: 760px;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .baris-ringkasan {
@@ -76,7 +76,7 @@
 .kartu-ringkasan {
   padding: 14px 16px;
   border-radius: var(--radius-lg);
-  background: var(--rds-teal-100);
+  background: var(--base-white);
   border: 1px solid var(--border-dark);
   display: flex;
   flex-direction: column;
@@ -88,13 +88,13 @@
   font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .label-ringkasan {
   font-size: 13px;
   line-height: 1.5;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .blok-judul {

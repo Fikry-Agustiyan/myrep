@@ -32,11 +32,28 @@ const nextConfig: NextConfig = {
     remotePatterns: [...supabaseRemotePattern],
     dangerouslyAllowLocalIP: ["127.0.0.1", "localhost", "::1"].includes(hostnameSupabase),
   },
+  async redirects() {
+    return [
+      { source: "/cek-lokasi", destination: "/paket", permanent: true },
+      { source: "/comparison", destination: "/paket", permanent: true },
+      { source: "/speed-test", destination: "/bantuan", permanent: true },
+      { source: "/berita", destination: "/", permanent: true },
+      { source: "/berita/:path*", destination: "/", permanent: true },
+      { source: "/cabang", destination: "/bantuan", permanent: true },
+      { source: "/provinsi", destination: "/paket", permanent: true },
+      { source: "/provinsi/:path*", destination: "/paket", permanent: true },
+      { source: "/daftar", destination: "/paket", permanent: true },
+      { source: "/pengaduan", destination: "/bantuan", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
+          ...(process.env.SITE_ENV !== "official-prod"
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

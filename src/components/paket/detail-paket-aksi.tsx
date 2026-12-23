@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Calculator, MessageCircle } from "lucide-react";
-import { TogglePpn } from "@/components/paket/toggle-ppn";
 import {
   ambilRincianHargaTampil,
   buatTautanWaPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket-aksi.module.css";
 
@@ -18,7 +16,7 @@ export interface PropsDetailPaketAksi {
 }
 
 export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
-  const [modePpn, setModePpn] = useState(false);
+  const modePpn = false;
 
   const { hargaTampil, hargaCoretTampil, diskonPersen, akhiranPeriode, labelPpn } =
     ambilRincianHargaTampil(paket, modePpn);
@@ -58,10 +56,6 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
         )}
       </div>
 
-      {paket.hargaBulananIdr !== null && !paket.sumberSekunder ? (
-        <TogglePpn modePpn={modePpn} onChange={setModePpn} ariaLabel="Pilih tampilan harga PPN" />
-      ) : null}
-
       <div className={styles["daftar-tombol"]}>
         {paket.sumberSekunder ? (
           <>
@@ -99,9 +93,16 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
           </>
         ) : (
           <>
-            <Link href={`/daftar?paket=${paket.slug}`} className={styles["tombol-primary"]}>
-              Langganan Sekarang
-            </Link>
+            <a
+              href={tautanWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Langganan paket ${paket.nama} via WhatsApp`}
+              className={styles["tombol-primary"]}
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>Langganan via WhatsApp</span>
+            </a>
             <Link
               href={`/paket?paket=${paket.slug}#estimator`}
               className={styles["tombol-sekunder"]}
@@ -109,15 +110,6 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
               <Calculator size={18} aria-hidden="true" />
               <span>Simulasi di Estimator</span>
             </Link>
-            <a
-              href={tautanWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["tombol-wa"]}
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              <span>Tanya via WhatsApp</span>
-            </a>
           </>
         )}
       </div>

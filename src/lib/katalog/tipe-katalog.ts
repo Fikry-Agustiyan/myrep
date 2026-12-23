@@ -7,7 +7,6 @@ import {
   type HasilEstimasiTagihan,
   type KomponenTagihanAddon,
 } from "@/lib/validasi/harga-dan-ppn";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 
 export type KategoriPaket =
@@ -265,21 +264,6 @@ export interface FaqPublik {
   urutan: number;
 }
 
-export interface CabangPublik {
-  id: string;
-  slug: string;
-  nama: string;
-  alamat: string;
-}
-
-export interface ArtikelPublik {
-  id: string;
-  slug: string;
-  judul: string;
-  url: string;
-  gambarUrl: string | null;
-}
-
 export interface TestimoniPublik {
   id: string;
   slug: string;
@@ -309,154 +293,11 @@ export interface AddonOttPublik {
   hargaTermasukPpn: boolean;
 }
 
-export interface ProvinsiPublik {
-  id: string;
-  slug: string;
-  nama: string;
-  urutan: number;
-  wilayahAir: boolean;
-}
-
-export interface KotaPublik {
-  id: string;
-  slug: string;
-  nama: string;
-  jenis: string;
-  provinsiId: string;
-  terjangkau: boolean;
-}
-
-export interface KecamatanPublik {
-  id: string;
-  slug: string;
-  nama: string;
-  kotaId: string;
-}
-
-export interface StatistikAreaPublik {
-  kode: string;
-  kota: number;
-  kabupaten: number;
-  totalKotaKabupaten: number;
-}
-
 export interface KontakSalesPublik {
   kode: string;
   namaKontak: string;
   nomorWa: string;
   pesanPembukaUmum: string;
-}
-
-export type StatusCakupan =
-  "terjangkau" | "belum_terjangkau_air" | "belum_terjangkau" | "tidak_ditemukan";
-
-export interface HasilCakupanLokasi {
-  status: StatusCakupan;
-  kueri: string;
-  pesan: string;
-  kotaCocok: KotaPublik | null;
-  provinsiCocok: ProvinsiPublik | null;
-  daftarPaket: PaketPublik[];
-}
-
-function cocokkanEntitas<T extends { slug: string; nama: string }>(
-  daftar: T[],
-  kueriSlug: string,
-  kueriKecil: string
-): T | null {
-  const persisSlug = daftar.find((item) => item.slug === kueriSlug);
-  if (persisSlug) {
-    return persisSlug;
-  }
-
-  const muatSlug = daftar.find((item) => item.slug.includes(kueriSlug));
-  if (muatSlug) {
-    return muatSlug;
-  }
-
-  return daftar.find((item) => item.nama.toLowerCase().includes(kueriKecil)) ?? null;
-}
-
-export function evaluasiCakupanLokasi(
-  kueri: string,
-  daftarKota: KotaPublik[],
-  daftarProvinsi: ProvinsiPublik[],
-  daftarKecamatan: KecamatanPublik[],
-  daftarPaket: PaketPublik[]
-): HasilCakupanLokasi {
-  const kueriSlug = normalisasiSlugLokasi(kueri);
-  const kueriKecil = kueri.trim().toLowerCase();
-
-  if (!kueriSlug || !kueriKecil) {
-    return {
-      status: "tidak_ditemukan",
-      kueri,
-      pesan: "Lokasi tidak ditemukan / belum terdaftar",
-      kotaCocok: null,
-      provinsiCocok: null,
-      daftarPaket: [],
-    };
-  }
-
-  let kotaCocok = cocokkanEntitas(daftarKota, kueriSlug, kueriKecil);
-
-  if (!kotaCocok) {
-    const kecamatanCocok = cocokkanEntitas(daftarKecamatan, kueriSlug, kueriKecil);
-    if (kecamatanCocok) {
-      kotaCocok = daftarKota.find((kota) => kota.id === kecamatanCocok.kotaId) ?? null;
-    }
-  }
-
-  if (!kotaCocok) {
-    return {
-      status: "tidak_ditemukan",
-      kueri,
-      pesan: "Lokasi tidak ditemukan / belum terdaftar",
-      kotaCocok: null,
-      provinsiCocok: null,
-      daftarPaket: [],
-    };
-  }
-
-  const provinsiCocok =
-    daftarProvinsi.find((provinsi) => provinsi.id === kotaCocok.provinsiId) ?? null;
-  const wilayahAir = provinsiCocok?.wilayahAir ?? false;
-  const paketResidensial = daftarPaket.filter(
-    (item) => item.sudahTerbit === true && item.kategori !== "business"
-  );
-
-  if (kotaCocok.terjangkau) {
-    return {
-      status: "terjangkau",
-      kueri,
-      pesan: "Lokasi Anda terjangkau jaringan MyRepublic.",
-      kotaCocok,
-      provinsiCocok,
-      daftarPaket: wilayahAir
-        ? paketResidensial
-        : paketResidensial.filter((item) => item.kategori !== "myrepublic_air"),
-    };
-  }
-
-  if (wilayahAir) {
-    return {
-      status: "belum_terjangkau_air",
-      kueri,
-      pesan: "Lokasi belum terjangkau jaringan Fiber",
-      kotaCocok,
-      provinsiCocok,
-      daftarPaket: paketResidensial.filter((item) => item.kategori === "myrepublic_air"),
-    };
-  }
-
-  return {
-    status: "belum_terjangkau",
-    kueri,
-    pesan: "Lokasi belum terjangkau jaringan Fiber",
-    kotaCocok,
-    provinsiCocok,
-    daftarPaket: [],
-  };
 }
 
 export interface RingkasanAddonDanTagihan {

@@ -27,7 +27,7 @@ import {
   LABEL_KATEGORI_PAKET,
   type KategoriPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {

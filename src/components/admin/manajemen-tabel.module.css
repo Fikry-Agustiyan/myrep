@@ -182,8 +182,8 @@
 }
 
 .status-sekunder {
-  background: var(--rds-teal-100);
-  color: var(--rds-ocean-700);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
   border: 1px solid var(--rds-teal-300);
 }
 
@@ -525,8 +525,8 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--rds-teal-100);
-  color: var(--rds-ocean-700);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 12px;
   font-weight: 600;

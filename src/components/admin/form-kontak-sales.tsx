@@ -156,7 +156,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
                 }}
                 aria-invalid={Boolean(errorField.nomor_wa)}
                 aria-describedby="kontak-nomor-wa-petunjuk kontak-nomor-wa-error"
-                placeholder="6288981500818 atau 088981500818"
+                placeholder="Masukkan nomor WhatsApp"
                 className={styles["input-teks"]}
               />
               <p id="kontak-nomor-wa-petunjuk" className={styles["petunjuk-field"]}>

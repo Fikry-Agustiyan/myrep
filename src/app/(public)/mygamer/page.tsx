@@ -94,10 +94,15 @@ export default async function MyGamerPage() {
           </div>
 
           <div className={styles["baris-cta-hero"]}>
-            <Link href="/daftar" className={styles["tombol-hero-primary"]}>
-              <span>Daftar Paket MyGamer</span>
+            <a
+              href={tautanWaMyGamer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles["tombol-hero-primary"]}
+            >
+              <span>Langganan via WhatsApp</span>
               <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            </a>
             <a
               href={tautanWaMyGamer}
               target="_blank"
@@ -118,8 +123,8 @@ export default async function MyGamerPage() {
               Pilihan Paket MyGamer
             </h2>
             <p className={styles["subjudul-section"]}>
-              Bandingkan paket Silver, Gold, Diamond, dan Platinum lengkap dengan toggle tampilan
-              harga sebelum dan sesudah PPN 11%.
+              Lihat paket Silver, Gold, Diamond, dan Platinum lengkap dengan toggle tampilan harga
+              sebelum dan sesudah PPN 11%.
             </p>
           </div>
 

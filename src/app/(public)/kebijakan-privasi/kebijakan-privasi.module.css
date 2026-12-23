@@ -155,9 +155,9 @@
   gap: 20px;
   padding: var(--card-padding);
   border-radius: var(--radius-xl);
-  background: var(--rds-teal-25);
+  background: var(--base-white);
   border: 1px solid var(--border-dark);
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .isi-kontak {
@@ -172,7 +172,7 @@
   font-size: clamp(19px, 2.2vw, 24px);
   font-weight: 700;
   line-height: 1.3;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .teks-kontak {
@@ -180,7 +180,7 @@
   max-width: 740px;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   overflow-wrap: anywhere;
 }
 
@@ -219,13 +219,13 @@
 }
 
 .tombol-sekunder {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--border-specular);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .tombol-sekunder:hover {
-  background: var(--rds-teal-100);
+  background: var(--base-white);
 }
 
 .tombol-utama:active,

@@ -192,10 +192,15 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan promo di alamat Anda
                 langsung dengan tim Sales MyRepublic.
               </p>
-              <Link href="/daftar" className={styles["tombol-primary"]}>
-                <span>Daftar Sekarang</span>
+              <a
+                href={tautanWaPromo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-primary"]}
+              >
+                <span>Langganan via WhatsApp</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </a>
               <a
                 href={tautanWaPromo}
                 target="_blank"

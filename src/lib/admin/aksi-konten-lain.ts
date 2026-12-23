@@ -2,7 +2,7 @@
 
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
-import { addonOtt, addonPerangkat, artikel, cabang, faq, testimoni } from "@/db/schema";
+import { addonOtt, addonPerangkat, faq, testimoni } from "@/db/schema";
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { revalidasiEntitas, type TagRevalidasi } from "@/lib/admin/revalidasi";
 import { tanganiErrorDatabaseAdmin, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
@@ -12,8 +12,6 @@ import {
   buatResponsErrorValidasi,
   skemaAddonOttAdmin,
   skemaAddonPerangkatAdmin,
-  skemaArtikelAdmin,
-  skemaCabangAdmin,
   skemaFaqAdmin,
   skemaIdUuidAdmin,
   skemaTestimoniAdmin,
@@ -27,25 +25,6 @@ export interface BarisFaqAdmin {
   pertanyaan: string;
   jawaban: string;
   urutan: number;
-  sudahTerbit: boolean;
-  sumber: string;
-}
-
-export interface BarisCabangAdmin {
-  id: string;
-  slug: string;
-  nama: string;
-  alamat: string;
-  sudahTerbit: boolean;
-  sumber: string;
-}
-
-export interface BarisArtikelAdmin {
-  id: string;
-  slug: string;
-  judul: string;
-  url: string;
-  gambarUrl: string | null;
   sudahTerbit: boolean;
   sumber: string;
 }
@@ -88,8 +67,6 @@ export interface BarisAddonOttAdmin {
 }
 
 export type MasukanFaqAdmin = z.input<typeof skemaFaqAdmin>;
-export type MasukanCabangAdmin = z.input<typeof skemaCabangAdmin>;
-export type MasukanArtikelAdmin = z.input<typeof skemaArtikelAdmin>;
 export type MasukanTestimoniAdmin = z.input<typeof skemaTestimoniAdmin>;
 export type MasukanAddonPerangkatAdmin = z.input<typeof skemaAddonPerangkatAdmin>;
 export type MasukanAddonOttAdmin = z.input<typeof skemaAddonOttAdmin>;
@@ -112,25 +89,6 @@ const KOLOM_FAQ_ADMIN = {
   urutan: faq.urutan,
   sudahTerbit: faq.sudahTerbit,
   sumber: faq.sumber,
-};
-
-const KOLOM_CABANG_ADMIN = {
-  id: cabang.id,
-  slug: cabang.slug,
-  nama: cabang.nama,
-  alamat: cabang.alamat,
-  sudahTerbit: cabang.sudahTerbit,
-  sumber: cabang.sumber,
-};
-
-const KOLOM_ARTIKEL_ADMIN = {
-  id: artikel.id,
-  slug: artikel.slug,
-  judul: artikel.judul,
-  url: artikel.url,
-  gambarUrl: artikel.gambarUrl,
-  sudahTerbit: artikel.sudahTerbit,
-  sumber: artikel.sumber,
 };
 
 const KOLOM_TESTIMONI_ADMIN = {
@@ -372,156 +330,6 @@ export async function hapusFaqAdmin(
       .delete(faq)
       .where(eq(faq.id, idValid))
       .returning({ id: faq.id, pertanyaan: faq.pertanyaan });
-    return terhapus;
-  });
-}
-
-export async function simpanCabangAdmin(
-  masukan: MasukanCabangAdmin
-): Promise<ResponsAksiAdmin<BarisCabangAdmin>> {
-  return simpanGenerik(
-    skemaCabangAdmin,
-    masukan,
-    "simpanCabangAdmin",
-    "cabang",
-    async (id, data) => {
-      const [diperbarui] = await getDb()
-        .update(cabang)
-        .set({
-          slug: data.slug,
-          nama: data.nama,
-          alamat: data.alamat,
-          sudahTerbit: data.sudahTerbit,
-          sumber: data.sumber,
-          updatedAt: new Date(),
-        })
-        .where(eq(cabang.id, id))
-        .returning(KOLOM_CABANG_ADMIN);
-      return diperbarui;
-    },
-    async (data) => {
-      const [dibuat] = await getDb()
-        .insert(cabang)
-        .values({
-          slug: data.slug,
-          nama: data.nama,
-          alamat: data.alamat,
-          sudahTerbit: data.sudahTerbit,
-          sumber: data.sumber,
-        })
-        .returning(KOLOM_CABANG_ADMIN);
-      return dibuat;
-    }
-  );
-}
-
-export async function ubahTerbitCabangAdmin(
-  id: string,
-  sudahTerbit: boolean
-): Promise<ResponsAksiAdmin<BarisCabangAdmin>> {
-  return toggleTerbitGenerik(
-    id,
-    sudahTerbit,
-    "ubahTerbitCabangAdmin",
-    "cabang",
-    async (idValid, sudahTerbitValid) => {
-      const [diperbarui] = await getDb()
-        .update(cabang)
-        .set({
-          sudahTerbit: sudahTerbitValid,
-          updatedAt: new Date(),
-        })
-        .where(eq(cabang.id, idValid))
-        .returning(KOLOM_CABANG_ADMIN);
-      return diperbarui;
-    }
-  );
-}
-
-export async function hapusCabangAdmin(
-  id: string
-): Promise<ResponsAksiAdmin<{ id: string; nama: string }>> {
-  return hapusGenerik(id, "hapusCabangAdmin", "cabang", async (idValid) => {
-    const [terhapus] = await getDb()
-      .delete(cabang)
-      .where(eq(cabang.id, idValid))
-      .returning({ id: cabang.id, nama: cabang.nama });
-    return terhapus;
-  });
-}
-
-export async function simpanArtikelAdmin(
-  masukan: MasukanArtikelAdmin
-): Promise<ResponsAksiAdmin<BarisArtikelAdmin>> {
-  return simpanGenerik(
-    skemaArtikelAdmin,
-    masukan,
-    "simpanArtikelAdmin",
-    "artikel",
-    async (id, data) => {
-      const [diperbarui] = await getDb()
-        .update(artikel)
-        .set({
-          slug: data.slug,
-          judul: data.judul,
-          url: data.url,
-          gambarUrl: data.gambarUrl,
-          sudahTerbit: data.sudahTerbit,
-          sumber: data.sumber,
-          updatedAt: new Date(),
-        })
-        .where(eq(artikel.id, id))
-        .returning(KOLOM_ARTIKEL_ADMIN);
-      return diperbarui;
-    },
-    async (data) => {
-      const [dibuat] = await getDb()
-        .insert(artikel)
-        .values({
-          slug: data.slug,
-          judul: data.judul,
-          url: data.url,
-          gambarUrl: data.gambarUrl,
-          sudahTerbit: data.sudahTerbit,
-          sumber: data.sumber,
-        })
-        .returning(KOLOM_ARTIKEL_ADMIN);
-      return dibuat;
-    }
-  );
-}
-
-export async function ubahTerbitArtikelAdmin(
-  id: string,
-  sudahTerbit: boolean
-): Promise<ResponsAksiAdmin<BarisArtikelAdmin>> {
-  return toggleTerbitGenerik(
-    id,
-    sudahTerbit,
-    "ubahTerbitArtikelAdmin",
-    "artikel",
-    async (idValid, sudahTerbitValid) => {
-      const [diperbarui] = await getDb()
-        .update(artikel)
-        .set({
-          sudahTerbit: sudahTerbitValid,
-          updatedAt: new Date(),
-        })
-        .where(eq(artikel.id, idValid))
-        .returning(KOLOM_ARTIKEL_ADMIN);
-      return diperbarui;
-    }
-  );
-}
-
-export async function hapusArtikelAdmin(
-  id: string
-): Promise<ResponsAksiAdmin<{ id: string; judul: string }>> {
-  return hapusGenerik(id, "hapusArtikelAdmin", "artikel", async (idValid) => {
-    const [terhapus] = await getDb()
-      .delete(artikel)
-      .where(eq(artikel.id, idValid))
-      .returning({ id: artikel.id, judul: artikel.judul });
     return terhapus;
   });
 }

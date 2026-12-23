@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
-import type { PromoPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { PromoPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./kartu-promo.module.css";
 
 export function ambilAngkaUtamaPromo(nama: string): string | null {

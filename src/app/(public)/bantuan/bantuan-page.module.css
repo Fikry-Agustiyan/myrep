@@ -73,9 +73,9 @@
 }
 
 .kartu-kontak-wa {
-  background: var(--rds-teal-25);
+  background: var(--base-white);
   border: 1px solid var(--border-dark);
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .kartu-kontak {
@@ -121,7 +121,7 @@
 
 .ikon-wa {
   flex-shrink: 0;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .judul-kartu,
@@ -139,7 +139,7 @@
 }
 
 .judul-kartu-gelap {
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .nilai-kontak,
@@ -158,7 +158,7 @@
 }
 
 .nilai-kontak-gelap {
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .teks-kartu,
@@ -174,7 +174,7 @@
 }
 
 .teks-kartu-gelap {
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .blok-aksi {

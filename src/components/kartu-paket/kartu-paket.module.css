@@ -79,8 +79,8 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--rds-teal-100);
-  color: var(--rds-ocean-700);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
   font-family: var(--font-sora), sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -259,8 +259,8 @@
 }
 
 .tombol-bandingkan-aktif {
-  background: var(--rds-teal-100);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-color: var(--rds-teal-100);
 }
 

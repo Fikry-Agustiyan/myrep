@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Headphones, MessageSquareWarning } from "lucide-r
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { ambilFaqTerbit } from "@/lib/katalog/ambil-konten-terbit";
-import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
+import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
 export const metadata: Metadata = {
@@ -111,9 +111,9 @@ export default async function FaqPage() {
               <span>Buka Pusat Bantuan</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/pengaduan" className={styles["tombol-sekunder"]}>
+            <Link href="/bantuan" className={styles["tombol-sekunder"]}>
               <MessageSquareWarning size={16} aria-hidden="true" />
-              <span>Buat Pengaduan 24/7</span>
+              <span>Pengaduan via Bantuan</span>
             </Link>
           </div>
         </section>

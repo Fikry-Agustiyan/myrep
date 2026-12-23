@@ -62,10 +62,14 @@ export default async function AirPage() {
           </p>
 
           <div className={styles["baris-cta-hero"]}>
-            <Link href="/cek-lokasi" className={styles["tombol-hero-primary"]}>
-              <MapPin size={16} aria-hidden="true" />
-              <span>Cek Lokasi Jangkauan</span>
-            </Link>
+            <a
+              href={tautanWaAir}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles["tombol-hero-primary"]}
+            >
+              <span>Tanyakan ketersediaan via WhatsApp</span>
+            </a>
             <Link
               href="/paket?kategori=myrepublic_air#estimator"
               className={styles["tombol-hero-sekunder"]}
@@ -111,10 +115,15 @@ export default async function AirPage() {
             </p>
 
             <div className={styles["baris-aksi-kartu"]}>
-              <Link href="/cek-lokasi" className={styles["tombol-primary"]}>
-                <span>Cek Alamat di /cek-lokasi</span>
+              <a
+                href={tautanWaAir}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-primary"]}
+              >
+                <span>Tanyakan ketersediaan via WhatsApp</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </section>
 

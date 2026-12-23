@@ -72,7 +72,7 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
           }}
           aria-invalid={Boolean(errorForm)}
           aria-describedby={errorForm ? "error-login-admin" : undefined}
-          placeholder="admin@myrepublic.co.id"
+          placeholder="Masukkan email"
           className={styles["input-teks"]}
         />
       </div>

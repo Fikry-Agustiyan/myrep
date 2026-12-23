@@ -35,8 +35,8 @@
 }
 
 .header-gelap {
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -66,7 +66,7 @@
 }
 
 .header-gelap .breadcrumb-daftar {
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .header-terang .breadcrumb-daftar {
@@ -83,7 +83,7 @@
 }
 
 .header-gelap .tautan-breadcrumb {
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .header-terang .tautan-breadcrumb {
@@ -119,7 +119,7 @@
 }
 
 .header-gelap .judul-halaman {
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .header-terang .judul-halaman {
@@ -134,7 +134,7 @@
 }
 
 .header-gelap .deskripsi-halaman {
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .header-terang .deskripsi-halaman {

@@ -1,5 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
+  ambilKontakSalesAktif: async () => ({
+    kode: "utama",
+    namaKontak: "Sales",
+    nomorWa: "6281200000000",
+    pesanPembukaUmum: "Halo",
+  }),
+}));
 import HalamanTidakDitemukanPublik, { metadata as metadataPublik } from "@/app/(public)/not-found";
 import HalamanTidakDitemukan, { metadata as metadataRoot } from "@/app/not-found";
 
@@ -29,8 +37,8 @@ describe("halaman tidak ditemukan", () => {
     expect(container.querySelectorAll("main")).toHaveLength(0);
   });
 
-  it("harus menampilkan tepat satu header dan footer ketika rute tidak dikenal dirender dari root", () => {
-    const { container } = render(<HalamanTidakDitemukan />);
+  it("harus menampilkan tepat satu header dan footer ketika rute tidak dikenal dirender dari root", async () => {
+    const { container } = render(await HalamanTidakDitemukan());
 
     expect(screen.getByRole("heading", { name: "Halaman Tidak Ditemukan" })).toBeTruthy();
     expect(container.querySelectorAll("header")).toHaveLength(1);

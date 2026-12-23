@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as rbac from "@/lib/admin/rbac";
 import { buatSignedUploadMedia, verifikasiUploadMedia } from "@/lib/admin/aksi-media";
-import { ambilRincianHargaTampil } from "@/lib/katalog/cakupan-lokasi";
+import { ambilRincianHargaTampil } from "@/lib/katalog/tipe-katalog";
 import { getDb } from "@/lib/drizzle";
 import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";

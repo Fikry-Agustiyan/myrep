@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
 import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
-import type { AddonOttPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
 import { formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./addon-page.module.css";
 
@@ -144,8 +144,8 @@ export default async function AddonPage() {
               <Calculator size={16} aria-hidden="true" />
               <span>Buka Estimator Tagihan</span>
             </Link>
-            <Link href="/daftar" className={styles["tombol-sekunder"]}>
-              <span>Daftar Sekarang</span>
+            <Link href="/paket" className={styles["tombol-sekunder"]}>
+              <span>Lihat Paket</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

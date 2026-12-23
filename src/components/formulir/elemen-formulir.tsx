@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import type { ResponsError } from "@/lib/validasi/kode-error";
 import styles from "./elemen-formulir.module.css";
 
@@ -59,49 +59,5 @@ export function HeaderHalamanPublik({
         <p className={styles["deskripsi-halaman"]}>{deskripsi}</p>
       </div>
     </header>
-  );
-}
-
-export interface PropsKartuKonfirmasiWa {
-  judul: string;
-  pesan: string;
-  tautanWa: string;
-  labelTombolWa: string;
-  labelTombolUlang?: string;
-  onUlang?: () => void;
-}
-
-export function KartuKonfirmasiWa({
-  judul,
-  pesan,
-  tautanWa,
-  labelTombolWa,
-  labelTombolUlang,
-  onUlang,
-}: PropsKartuKonfirmasiWa) {
-  return (
-    <section role="status" aria-live="polite" className={styles["kartu-konfirmasi"]}>
-      <div className={styles["kepala-konfirmasi"]}>
-        <CheckCircle2 size={24} aria-hidden="true" className={styles["ikon-sukses"]} />
-        <h2 className={styles["judul-konfirmasi"]}>{judul}</h2>
-      </div>
-      <p className={styles["teks-konfirmasi"]}>{pesan}</p>
-      <div className={styles["aksi-konfirmasi"]}>
-        <a
-          href={tautanWa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles["tombol-wa"]}
-        >
-          <MessageCircle size={18} aria-hidden="true" />
-          <span>{labelTombolWa}</span>
-        </a>
-        {labelTombolUlang && onUlang ? (
-          <button type="button" onClick={onUlang} className={styles["tombol-ulang"]}>
-            {labelTombolUlang}
-          </button>
-        ) : null}
-      </div>
-    </section>
   );
 }

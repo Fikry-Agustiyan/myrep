@@ -20,7 +20,7 @@ import {
   formatNamaPaketLengkap,
   type KategoriPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket.module.css";
 

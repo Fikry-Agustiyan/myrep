@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, FileText, Lock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { FileText, Lock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import styles from "./kebijakan-privasi.module.css";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi & Perlindungan Data Pribadi (UU PDP) | MyRepublic Indonesia",
   description:
-    "Penjelasan pemrosesan data pribadi sesuai UU No. 27 Tahun 2022 (UU PDP) pada formulir /daftar dan /pengaduan MyRepublic Indonesia via WhatsApp (Meta).",
+    "Penjelasan pemrosesan data pribadi sesuai UU No. 27 Tahun 2022 (UU PDP) pada website MyRepublic Indonesia dan percakapan WhatsApp resmi.",
   openGraph: {
     title: "Kebijakan Privasi & Perlindungan Data Pribadi (UU PDP) | MyRepublic Indonesia",
     description:
@@ -46,7 +45,7 @@ export default function KebijakanPrivasiPage() {
       <HeaderHalamanPublik
         labelBreadcrumb="Kebijakan Privasi"
         judul="Kebijakan Privasi & Perlindungan Data Pribadi"
-        deskripsi="Komitmen transparansi PT Eka Mas Republik (MyRepublic Indonesia) dalam memproses data pribadi formulir daring sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)."
+        deskripsi="Komitmen transparansi PT Eka Mas Republik (MyRepublic Indonesia) dalam memproses data pribadi sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)."
         varian="gelap"
       />
 
@@ -54,11 +53,11 @@ export default function KebijakanPrivasiPage() {
         <section aria-labelledby="judul-ringkasan-pdp" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-ringkasan-pdp" className={styles["judul-section"]}>
-              Prinsip Pemrosesan Data Formulir Web
+              Prinsip Pemrosesan Data
             </h2>
             <p className={styles["subjudul-section"]}>
-              Berlaku untuk seluruh pengisian data pada formulir pendaftaran (/daftar) maupun
-              formulir pengaduan pelanggan (/pengaduan).
+              Website ini tidak menyediakan form publik dan tidak mengumpulkan data pribadi
+              pengunjung.
             </p>
           </div>
 
@@ -67,9 +66,8 @@ export default function KebijakanPrivasiPage() {
               <MessageCircle size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-pilar"]}>Diteruskan ke WhatsApp (Meta) Resmi</h3>
               <p className={styles["teks-pilar"]}>
-                Data yang Anda masukkan pada formulir /daftar dan /pengaduan diteruskan secara
-                langsung ke layanan WhatsApp (Meta) resmi MyRepublic Indonesia hanya setelah Anda
-                memberikan persetujuan eksplisit.
+                Tombol WhatsApp membuka percakapan langsung dengan Sales MyRepublic. Pesan awal
+                hanya berisi konteks paket atau promo yang Anda pilih.
               </p>
             </article>
 
@@ -86,9 +84,9 @@ export default function KebijakanPrivasiPage() {
               <ShieldCheck size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-pilar"]}>Tanpa NIK, Foto KTP, atau Kartu Pembayaran</h3>
               <p className={styles["teks-pilar"]}>
-                Pada tahap pengisian formulir web, sistem tidak meminta maupun mengumpulkan Nomor
-                Induk Kependudukan (NIK), foto KTP, ataupun data kartu pembayaran. Verifikasi
-                dokumen resmi dilakukan oleh tim instalasi di lapangan sesuai prosedur layanan.
+                Website ini tidak meminta maupun mengumpulkan Nomor Induk Kependudukan (NIK), foto
+                KTP, ataupun data kartu pembayaran. Verifikasi dokumen resmi dilakukan oleh tim
+                instalasi di lapangan sesuai prosedur layanan.
               </p>
             </article>
           </div>
@@ -98,44 +96,18 @@ export default function KebijakanPrivasiPage() {
           <div className={styles["kepala-dokumen"]}>
             <FileText size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
             <h2 id="judul-rincian-pemrosesan" className={styles["judul-dokumen"]}>
-              Rincian Pemrosesan Data Berdasarkan Formulir
+              Rincian Pemrosesan Data
             </h2>
           </div>
 
           <div className={styles["daftar-pasal"]}>
             <div className={styles["blok-pasal"]}>
-              <h3 className={styles["judul-pasal"]}>1. Formulir Pendaftaran Layanan (/daftar)</h3>
-              <p className={styles["teks-pasal"]}>
-                Data yang diisi meliputi nama lengkap, nomor HP/WhatsApp aktif, alamat email, alamat
-                pemasangan, pilihan paket beserta add-on opsional, serta catatan tambahan. Informasi
-                tersebut disusun menjadi draf pesan pendaftaran untuk Anda kirim langsung melalui
-                WhatsApp (Meta) resmi Sales MyRepublic Indonesia guna pengecekan teknis jaringan dan
-                penjadwalan instalasi.
-              </p>
-            </div>
-
-            <div className={styles["blok-pasal"]}>
               <h3 className={styles["judul-pasal"]}>
-                2. Formulir Pengaduan Pelanggan (/pengaduan)
+                1. Dasar Pemrosesan &amp; Pihak Ketiga WhatsApp (Meta)
               </h3>
               <p className={styles["teks-pasal"]}>
-                Data yang diisi meliputi nama lengkap, nomor HP/WhatsApp aktif, ID pelanggan
-                (opsional), kategori keluhan, dan detail kendala. Seluruh rincian hanya digunakan
-                untuk meneruskan laporan gangguan atau pertanyaan layanan ke WhatsApp (Meta) resmi
-                Layanan Pelanggan MyRepublic Indonesia tanpa penyimpanan ke database situs web.
-              </p>
-            </div>
-
-            <div className={styles["blok-pasal"]}>
-              <h3 className={styles["judul-pasal"]}>
-                3. Dasar Pemrosesan &amp; Pihak Ketiga WhatsApp (Meta)
-              </h3>
-              <p className={styles["teks-pasal"]}>
-                Pemrosesan dan penerusan pesan dilaksanakan atas dasar persetujuan sah yang
-                diberikan secara eksplisit oleh pengguna melalui kotak persetujuan sebelum
-                pengiriman pesan, sejalan dengan ketentuan UU No. 27 Tahun 2022 (UU PDP). Saat Anda
-                memilih membuka tautan WhatsApp, komunikasi berlangsung pada platform WhatsApp
-                (Meta) sesuai kebijakan layanan pesan tersebut.
+                Saat Anda memilih membuka tautan WhatsApp, komunikasi berlangsung pada platform
+                WhatsApp (Meta) sesuai kebijakan layanan pesan tersebut.
               </p>
             </div>
           </div>
@@ -183,14 +155,6 @@ export default function KebijakanPrivasiPage() {
               <Mail size={16} aria-hidden="true" />
               <span>info@myrepublic.co.id</span>
             </a>
-            <Link href="/daftar" className={styles["tombol-sekunder"]}>
-              <span>Formulir Daftar</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href="/pengaduan" className={styles["tombol-sekunder"]}>
-              <span>Formulir Pengaduan</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </div>
         </section>
       </div>

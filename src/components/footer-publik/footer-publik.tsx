@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
+import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const KOLOM_NAVIGASI = [
   {
@@ -25,20 +27,16 @@ const KOLOM_NAVIGASI = [
     ],
   },
   {
-    judul: "Layanan & Jangkauan",
+    judul: "Promo & Layanan",
     tautan: [
       { label: "Promo", href: "/promo" },
-      { label: "Cek Lokasi", href: "/cek-lokasi" },
-      { label: "Speed Test", href: "/speed-test" },
-      { label: "Cabang", href: "/cabang" },
-      { label: "Berita", href: "/berita" },
-      { label: "Daftar Berlangganan", href: "/daftar" },
+      { label: "Paket Rumah", href: "/paket" },
+      { label: "Business", href: "/bisnis" },
     ],
   },
   {
     judul: "Bantuan & Informasi",
     tautan: [
-      { label: "Pengaduan 24/7", href: "/pengaduan" },
       { label: "Bantuan", href: "/bantuan" },
       { label: "FAQ", href: "/faq" },
       { label: "Tentang Kami", href: "/tentang-kami" },
@@ -47,7 +45,7 @@ const KOLOM_NAVIGASI = [
   },
 ];
 
-export function FooterPublik() {
+export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
   return (
     <footer id="footer-publik" className={styles["footer-publik"]}>
       <div className={styles["wadah-dalam"]}>
@@ -63,6 +61,19 @@ export function FooterPublik() {
               <Phone size={16} aria-hidden="true" />
               <span>Call Center 1500-818</span>
             </a>
+            <CtaWa
+              href={buatTautanWa(
+                nomorWaSales,
+                "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan MyRepublic."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp Sales ${formatNomorWaLokal(nomorWaSales)}`}
+              className={styles["tautan-kontak"]}
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>WhatsApp {formatNomorWaLokal(nomorWaSales)}</span>
+            </CtaWa>
             <a
               href="mailto:info@myrepublic.co.id"
               aria-label="Email info@myrepublic.co.id"
@@ -93,7 +104,8 @@ export function FooterPublik() {
 
         <div className={styles["baris-bawah"]}>
           <p className={styles["catatan-bawah"]}>
-            MyRepublic Indonesia — Layanan internet fiber untuk rumah dan bisnis.
+            © 2026 PT Eka Mas Republik. MyRepublic Indonesia — Layanan internet fiber untuk rumah
+            dan bisnis.
           </p>
           <a href="#konten-utama" className={styles["tautan-ke-atas"]}>
             <ArrowUp size={16} aria-hidden="true" />

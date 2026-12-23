@@ -27,7 +27,7 @@ import {
   LABEL_KATEGORI_PAKET,
   type KategoriPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
@@ -37,12 +37,12 @@ import {
   skemaPaketAdmin,
   type MasukanPaketAdmin,
 } from "@/lib/validasi/skema-admin";
-import { normalisasiSlugLokasi } from "@/lib/validasi/url-dan-formulir";
+import { normalisasiSlug } from "@/lib/validasi/url-dan-formulir";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenPaket {
   daftarPaketAwal: BarisPaketAdmin[];
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   peran: PeranAdmin;
 }
 
@@ -445,9 +445,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                       slug: slugManual
                         ? sebelum.slug
                         : namaBaru.trim()
-                          ? normalisasiSlugLokasi(
-                              `${namaBaru} ${sebelum.kategori.replace(/_/g, " ")}`
-                            )
+                          ? normalisasiSlug(`${namaBaru} ${sebelum.kategori.replace(/_/g, " ")}`)
                           : "",
                     }));
                     bersihkanErrorField("nama");
@@ -501,9 +499,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                       slug: slugManual
                         ? sebelum.slug
                         : sebelum.nama.trim()
-                          ? normalisasiSlugLokasi(
-                              `${sebelum.nama} ${kategoriBaru.replace(/_/g, " ")}`
-                            )
+                          ? normalisasiSlug(`${sebelum.nama} ${kategoriBaru.replace(/_/g, " ")}`)
                           : "",
                     }));
                     bersihkanErrorField("kategori");

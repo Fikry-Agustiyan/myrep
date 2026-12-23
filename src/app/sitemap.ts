@@ -8,13 +8,7 @@ const RUTE_STATIS_PUBLIK = [
   "/promo",
   "/tentang-kami",
   "/addon",
-  "/speed-test",
-  "/pengaduan",
-  "/cabang",
-  "/cek-lokasi",
-  "/daftar",
   "/faq",
-  "/berita",
   "/channel-ott",
   "/mygamer",
   "/air",
@@ -24,8 +18,9 @@ const RUTE_STATIS_PUBLIK = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.SITE_ENV !== "official-prod") return [];
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
-  const tanggalReferensi = new Date("2026-12-07T00:00:00.000Z");
+  const tanggalReferensi = new Date();
 
   let slugPaketTerbit: string[];
   let slugPromoTerbit: string[];

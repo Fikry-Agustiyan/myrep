@@ -14,6 +14,7 @@ import {
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 function ambilGambarOpenGraphAman(url: string | null | undefined, alt: string) {
   const bersih = url?.trim();
@@ -192,11 +193,16 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan promo di alamat Anda
                 langsung dengan tim Sales MyRepublic.
               </p>
-              <Link href="/daftar" className={styles["tombol-primary"]}>
-                <span>Daftar Sekarang</span>
+              <CtaWa
+                href={tautanWaPromo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-primary"]}
+              >
+                <span>Langganan via WhatsApp</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a
+              </CtaWa>
+              <CtaWa
                 href={tautanWaPromo}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -204,7 +210,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 <span>Tanya Promo via WhatsApp</span>
-              </a>
+              </CtaWa>
             </div>
           </aside>
         </div>

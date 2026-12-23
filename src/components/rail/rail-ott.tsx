@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import type { ChannelOttPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { ChannelOttPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./rail-ott.module.css";
 
 export interface PropsRailOtt {

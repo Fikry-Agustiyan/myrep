@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { and, count, eq } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { MessageCircle } from "lucide-react";
-import { areaKota, channelOtt, channelTv, kontakSales, paket, promo } from "@/db/schema";
+import { channelOtt, channelTv, kontakSales, paket, promo } from "@/db/schema";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
@@ -17,36 +17,26 @@ async function KontenDashboardAdmin() {
   }
 
   const db = getDb();
-  const [
-    barisPaketTerbit,
-    daftarPromoTerbit,
-    barisChannelTv,
-    barisChannelOtt,
-    barisKotaTerjangkau,
-    barisKontakSales,
-  ] = await Promise.all([
-    db.select({ total: count() }).from(paket).where(eq(paket.sudahTerbit, true)),
-    db
-      .select({ periodeMulai: promo.periodeMulai, periodeSelesai: promo.periodeSelesai })
-      .from(promo)
-      .where(eq(promo.sudahTerbit, true)),
-    db.select({ total: count() }).from(channelTv).where(eq(channelTv.sudahTerbit, true)),
-    db.select({ total: count() }).from(channelOtt).where(eq(channelOtt.sudahTerbit, true)),
-    db
-      .select({ total: count() })
-      .from(areaKota)
-      .where(and(eq(areaKota.sudahTerbit, true), eq(areaKota.terjangkau, true))),
-    db
-      .select({
-        namaKontak: kontakSales.namaKontak,
-        nomorWa: kontakSales.nomorWa,
-        pesanPembukaUmum: kontakSales.pesanPembukaUmum,
-        diubahOleh: kontakSales.diubahOleh,
-      })
-      .from(kontakSales)
-      .where(eq(kontakSales.kode, "utama"))
-      .limit(1),
-  ]);
+  const [barisPaketTerbit, daftarPromoTerbit, barisChannelTv, barisChannelOtt, barisKontakSales] =
+    await Promise.all([
+      db.select({ total: count() }).from(paket).where(eq(paket.sudahTerbit, true)),
+      db
+        .select({ periodeMulai: promo.periodeMulai, periodeSelesai: promo.periodeSelesai })
+        .from(promo)
+        .where(eq(promo.sudahTerbit, true)),
+      db.select({ total: count() }).from(channelTv).where(eq(channelTv.sudahTerbit, true)),
+      db.select({ total: count() }).from(channelOtt).where(eq(channelOtt.sudahTerbit, true)),
+      db
+        .select({
+          namaKontak: kontakSales.namaKontak,
+          nomorWa: kontakSales.nomorWa,
+          pesanPembukaUmum: kontakSales.pesanPembukaUmum,
+          diubahOleh: kontakSales.diubahOleh,
+        })
+        .from(kontakSales)
+        .where(eq(kontakSales.kode, "utama"))
+        .limit(1),
+    ]);
 
   const hariIniJakarta = ambilTanggalHariIniJakarta();
   const jumlahPaketTerbit = Number(barisPaketTerbit[0]?.total ?? 0);
@@ -56,11 +46,10 @@ async function KontenDashboardAdmin() {
   const jumlahChannelTv = Number(barisChannelTv[0]?.total ?? 0);
   const jumlahChannelOtt = Number(barisChannelOtt[0]?.total ?? 0);
   const jumlahChannelGabungan = jumlahChannelTv + jumlahChannelOtt;
-  const jumlahKotaTerjangkau = Number(barisKotaTerjangkau[0]?.total ?? 0);
 
   const kontakAktif = barisKontakSales[0] ?? {
     namaKontak: "Sales & Layanan MyRepublic",
-    nomorWa: "6288981500818",
+    nomorWa: "Belum diatur",
     pesanPembukaUmum:
       "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
     diubahOleh: null,
@@ -69,7 +58,7 @@ async function KontenDashboardAdmin() {
   return (
     <KerangkaAdmin
       judulHalaman="Dashboard Admin"
-      deskripsiHalaman="Ringkasan statistik katalog terbit, promo aktif, cakupan area, dan kontak WhatsApp Sales resmi."
+      deskripsiHalaman="Ringkasan statistik katalog terbit, promo aktif, dan kontak WhatsApp Sales resmi."
     >
       <section aria-label="Ringkasan KPI Katalog" className={styles["grid-kpi"]}>
         <article className={styles["kartu-kpi"]}>
@@ -90,12 +79,6 @@ async function KontenDashboardAdmin() {
           <p className={styles["keterangan-kpi"]}>
             {jumlahChannelTv} Channel TV + {jumlahChannelOtt} Platform OTT
           </p>
-        </article>
-
-        <article className={styles["kartu-kpi"]}>
-          <h2 className={styles["label-kpi"]}>Kota Terjangkau</h2>
-          <p className={styles["angka-kpi"]}>{jumlahKotaTerjangkau}</p>
-          <p className={styles["keterangan-kpi"]}>Area kota dan kabupaten terjangkau Fiber</p>
         </article>
       </section>
 

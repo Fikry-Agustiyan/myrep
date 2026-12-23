@@ -13,9 +13,11 @@ import {
   Wifi,
 } from "lucide-react";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
-import { ambilStatistikArea } from "@/lib/katalog/ambil-konten-terbit";
+import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import seedData from "../../../../data/seed-data.json";
 import styles from "./tentang-kami.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
@@ -31,7 +33,11 @@ export const metadata: Metadata = {
 };
 
 export default async function TentangKamiPage() {
-  const statistikArea = await ambilStatistikArea();
+  const kontakSales = await ambilKontakSalesAktif();
+  const tautanWa = buatTautanWa(
+    kontakSales.nomorWa,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
+  );
   const {
     nama_perusahaan: namaPerusahaan,
     beroperasi_sejak: beroperasiSejak,
@@ -121,21 +127,19 @@ export default async function TentangKamiPage() {
                 <Globe size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
                 <h3 className={styles["judul-info"]}>Wilayah Jangkauan</h3>
               </div>
-              <p className={styles["nilai-info"]}>
-                {statistikArea.totalKotaKabupaten} kota/kabupaten
-              </p>
               <p className={styles["teks-info"]}>
-                Hadir di {statistikArea.kota} kota &amp; {statistikArea.kabupaten} kabupaten untuk
-                memperluas konektivitas internet rumah dan bisnis.
+                Tanyakan ketersediaan layanan langsung ke Sales MyRepublic melalui WhatsApp.
               </p>
               <div className={styles["aksi-info"]}>
-                <Link href="/cek-lokasi" className={styles["tautan-sekunder"]}>
-                  <span>Cek Lokasi</span>
+                <CtaWa
+                  href={tautanWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles["tautan-sekunder"]}
+                >
+                  <span>Tanyakan ketersediaan via WhatsApp</span>
                   <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <Link href="/cabang" className={styles["tautan-sekunder"]}>
-                  <span>Info Cabang</span>
-                </Link>
+                </CtaWa>
               </div>
             </article>
 
@@ -154,9 +158,14 @@ export default async function TentangKamiPage() {
                   <span>Lihat Paket</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <Link href="/daftar" className={styles["tautan-utama"]}>
-                  <span>Daftar Sekarang</span>
-                </Link>
+                <CtaWa
+                  href={tautanWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles["tautan-utama"]}
+                >
+                  <span>Langganan via WhatsApp</span>
+                </CtaWa>
               </div>
             </article>
 

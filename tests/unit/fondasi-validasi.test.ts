@@ -6,11 +6,11 @@ import { buatResponsError, KODE_ERROR, PESAN_ERROR } from "@/lib/validasi/kode-e
 
 describe("Kode Error Terpusat", () => {
   it("harus mengembalikan kode dan pesan tanpa properti detail ketika detail tidak diberikan", () => {
-    const hasil = buatResponsError(KODE_ERROR.LOKASI_WAJIB_DIISI);
+    const hasil = buatResponsError(KODE_ERROR.DATA_TIDAK_VALID);
 
     expect(hasil).toEqual({
-      kode: "LOKASI_WAJIB_DIISI",
-      pesan: PESAN_ERROR.LOKASI_WAJIB_DIISI,
+      kode: "DATA_TIDAK_VALID",
+      pesan: PESAN_ERROR.DATA_TIDAK_VALID,
     });
     expect("detail" in hasil).toBe(false);
   });
@@ -39,6 +39,15 @@ describe("Validasi Environment Lazy-Parse", () => {
 
     expect(hasil.NEXT_PUBLIC_SUPABASE_URL).toBe("https://contoh-proyek.supabase.co");
     expect(hasil.NEXT_PUBLIC_SUPABASE_ANON_KEY).toBe("anon-key-palsu-untuk-uji");
+    expect(hasil.NEXT_PUBLIC_SITE_URL).toBe("https://www.myrepublic.co.id");
+  });
+
+  it("harus memakai alamat situs resmi ketika NEXT_PUBLIC_SITE_URL kosong", () => {
+    const hasil = parseEnvPublik({
+      NEXT_PUBLIC_SUPABASE_URL: "https://contoh-proyek.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-key-palsu-untuk-uji",
+    });
+
     expect(hasil.NEXT_PUBLIC_SITE_URL).toBe("https://www.myrepublic.co.id");
   });
 

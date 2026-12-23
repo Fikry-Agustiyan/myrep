@@ -9,7 +9,7 @@ export interface PropsGambarKonten {
   gambarUrl: string | null;
   alt: string;
   judul: string;
-  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
+  kategori: "ott" | "channel" | "promo" | "testimoni" | "banner";
   labelKategori: string;
   sublabel?: string;
   nomorChannel?: number;

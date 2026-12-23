@@ -4,19 +4,13 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import {
   addonOtt,
   addonPerangkat,
-  areaKecamatan,
-  areaKota,
-  artikel,
   bannerBeranda,
-  cabang,
   channelOtt,
   channelTv,
   faq,
   kontakSales,
   paket,
   promo,
-  provinsi,
-  statistikArea,
   testimoni,
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
@@ -29,24 +23,16 @@ import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validas
 import {
   type AddonOttPublik,
   type AddonPerangkatPublik,
-  type ArtikelPublik,
   type BannerBerandaPublik,
-  type CabangPublik,
   type ChannelOttPublik,
   type ChannelTvPublik,
-  evaluasiCakupanLokasi,
   type FaqPublik,
-  type HasilCakupanLokasi,
   type KategoriPaket,
-  type KecamatanPublik,
   type KontakSalesPublik,
-  type KotaPublik,
   type PaketPublik,
   type PromoPublik,
-  type ProvinsiPublik,
-  type StatistikAreaPublik,
   type TestimoniPublik,
-} from "./cakupan-lokasi";
+} from "./tipe-katalog";
 
 const kolomPaketPublik = {
   id: paket.id,
@@ -249,39 +235,6 @@ export async function ambilFaqTerbit(): Promise<FaqPublik[]> {
     .orderBy(asc(faq.urutan));
 }
 
-export async function ambilCabangTerbit(): Promise<CabangPublik[]> {
-  "use cache";
-  cacheTag("cabang");
-  cacheLife("hours");
-
-  return getDb()
-    .select({
-      id: cabang.id,
-      slug: cabang.slug,
-      nama: cabang.nama,
-      alamat: cabang.alamat,
-    })
-    .from(cabang)
-    .where(eq(cabang.sudahTerbit, true));
-}
-
-export async function ambilArtikelTerbit(): Promise<ArtikelPublik[]> {
-  "use cache";
-  cacheTag("artikel");
-  cacheLife("hours");
-
-  return getDb()
-    .select({
-      id: artikel.id,
-      slug: artikel.slug,
-      judul: artikel.judul,
-      url: artikel.url,
-      gambarUrl: artikel.gambarUrl,
-    })
-    .from(artikel)
-    .where(eq(artikel.sudahTerbit, true));
-}
-
 export async function ambilTestimoniTerbit(): Promise<TestimoniPublik[]> {
   "use cache";
   cacheTag("testimoni");
@@ -340,143 +293,31 @@ export async function ambilAddonOttTerbit(): Promise<AddonOttPublik[]> {
     .orderBy(asc(addonOtt.hargaBulananIdr));
 }
 
-export async function ambilProvinsiSemua(): Promise<ProvinsiPublik[]> {
-  "use cache";
-  cacheTag("area");
-  cacheLife("hours");
-
-  return getDb()
-    .select({
-      id: provinsi.id,
-      slug: provinsi.slug,
-      nama: provinsi.nama,
-      urutan: provinsi.urutan,
-      wilayahAir: provinsi.wilayahAir,
-    })
-    .from(provinsi)
-    .orderBy(asc(provinsi.urutan));
-}
-
-export async function ambilKotaTerbit(): Promise<KotaPublik[]> {
-  "use cache";
-  cacheTag("area");
-  cacheLife("hours");
-
-  return getDb()
-    .select({
-      id: areaKota.id,
-      slug: areaKota.slug,
-      nama: areaKota.nama,
-      jenis: areaKota.jenis,
-      provinsiId: areaKota.provinsiId,
-      terjangkau: areaKota.terjangkau,
-    })
-    .from(areaKota)
-    .where(eq(areaKota.sudahTerbit, true))
-    .orderBy(asc(areaKota.nama));
-}
-
-export async function ambilKecamatanTerbit(): Promise<KecamatanPublik[]> {
-  "use cache";
-  cacheTag("area");
-  cacheLife("hours");
-
-  return getDb()
-    .select({
-      id: areaKecamatan.id,
-      slug: areaKecamatan.slug,
-      nama: areaKecamatan.nama,
-      kotaId: areaKecamatan.kotaId,
-    })
-    .from(areaKecamatan)
-    .where(eq(areaKecamatan.sudahTerbit, true))
-    .orderBy(asc(areaKecamatan.nama));
-}
-
-export async function ambilStatistikArea(): Promise<StatistikAreaPublik> {
-  "use cache";
-  cacheTag("area");
-  cacheLife("hours");
-
-  const [baris] = await getDb()
-    .select({
-      kode: statistikArea.kode,
-      kota: statistikArea.kota,
-      kabupaten: statistikArea.kabupaten,
-      totalKotaKabupaten: statistikArea.totalKotaKabupaten,
-    })
-    .from(statistikArea)
-    .limit(1);
-
-  return (
-    baris ?? {
-      kode: "nasional",
-      kota: 64,
-      kabupaten: 98,
-      totalKotaKabupaten: 162,
-    }
-  );
-}
-
-export async function ambilTotalKotaKabupatenHero(): Promise<number | null> {
-  "use cache";
-  cacheTag("area");
-  cacheLife("hours");
-
-  const [baris] = await getDb()
-    .select({ totalKotaKabupaten: statistikArea.totalKotaKabupaten })
-    .from(statistikArea)
-    .where(eq(statistikArea.kode, "nasional"))
-    .limit(1);
-
-  return baris?.totalKotaKabupaten ?? null;
-}
-
 export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   "use cache";
   cacheTag("kontak-sales");
   cacheLife("minutes");
 
-  const [baris] = await getDb()
-    .select({
-      kode: kontakSales.kode,
-      namaKontak: kontakSales.namaKontak,
-      nomorWa: kontakSales.nomorWa,
-      pesanPembukaUmum: kontakSales.pesanPembukaUmum,
-    })
-    .from(kontakSales)
-    .where(eq(kontakSales.kode, "utama"))
-    .limit(1);
-
-  return (
-    baris ?? {
-      kode: "utama",
-      namaKontak: "Sales & Layanan MyRepublic",
-      nomorWa: "6288981500818",
-      pesanPembukaUmum:
-        "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
-    }
-  );
-}
-
-async function ambilDataCakupanTercache(): Promise<
-  [KotaPublik[], ProvinsiPublik[], KecamatanPublik[], PaketPublik[]]
-> {
-  "use cache";
-  cacheTag("area", "paket");
-  cacheLife("hours");
-
-  return Promise.all([
-    ambilKotaTerbit(),
-    ambilProvinsiSemua(),
-    ambilKecamatanTerbit(),
-    ambilPaketTerbit(),
-  ]);
-}
-
-export async function cariLokasiCakupan(kueri: string): Promise<HasilCakupanLokasi> {
-  const [daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket] =
-    await ambilDataCakupanTercache();
-
-  return evaluasiCakupanLokasi(kueri, daftarKota, daftarProvinsi, daftarKecamatan, daftarPaket);
+  const bawaan = {
+    kode: "utama",
+    namaKontak: "Sales & Layanan MyRepublic",
+    nomorWa: null,
+    pesanPembukaUmum:
+      "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo internet MyRepublic.",
+  };
+  try {
+    const [baris] = await getDb()
+      .select({
+        kode: kontakSales.kode,
+        namaKontak: kontakSales.namaKontak,
+        nomorWa: kontakSales.nomorWa,
+        pesanPembukaUmum: kontakSales.pesanPembukaUmum,
+      })
+      .from(kontakSales)
+      .where(eq(kontakSales.kode, "utama"))
+      .limit(1);
+    return baris ?? bawaan;
+  } catch {
+    return bawaan;
+  }
 }

@@ -1,18 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { tanganiTabModalTerbuka } from "@/components/fokus-dialog";
+import { useEffect, useMemo, useState } from "react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import { TogglePpn } from "@/components/paket/toggle-ppn";
-import { TabelPerbandingan } from "@/components/tabel-perbandingan/tabel-perbandingan";
 import {
   LABEL_KATEGORI_PAKET,
   buatPetaNamaAddon,
@@ -24,27 +15,26 @@ import {
   type AddonPerangkatPublik,
   type KategoriPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import {
   formatKecepatan,
   formatRupiah,
   hitungDiskonPersen,
   hitungHargaDenganPpn,
 } from "@/lib/validasi/harga-dan-ppn";
-import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { rekomendasiPaketKuis, type AktivitasKuis } from "@/lib/validasi/kuis-paket";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./katalog-paket-interaktif.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsKatalogPaketInteraktif {
   daftarPaket: PaketPublik[];
   daftarAddonPerangkat: AddonPerangkatPublik[];
   daftarAddonOtt: AddonOttPublik[];
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   kategoriAwal?: string;
   subTabAwal?: string;
   sortAwal?: string;
-  ppnAwal?: boolean;
   qAwal?: string;
   paketEstimatorAwal?: string;
   segmenAwal?: string;
@@ -69,11 +59,6 @@ const DAFTAR_TAB_KATEGORI: ReadonlyArray<{
   { nilai: "myrepublic_air", label: "MyRepublic Air", segmen: "Residensial" },
   { nilai: "business", label: "Business", segmen: "Business" },
 ];
-
-const TAB_KATEGORI_PERBANDINGAN = DAFTAR_TAB_KATEGORI.filter(
-  (tab): tab is { nilai: KategoriPaket; label: string; segmen: "Residensial" | "Business" } =>
-    tab.nilai !== "semua"
-);
 
 const DAFTAR_SUB_TAB_STREAMING = [
   "Semua Streaming",
@@ -347,7 +332,6 @@ export function KatalogPaketInteraktif({
   kategoriAwal,
   subTabAwal,
   sortAwal,
-  ppnAwal = false,
   qAwal = "",
   paketEstimatorAwal,
   segmenAwal,
@@ -360,7 +344,7 @@ export function KatalogPaketInteraktif({
     normalisasiSubTabAwal(subTabAwal)
   );
   const [sortAktif, setSortAktif] = useState<OpsiSort>(() => normalisasiSortAwal(sortAwal));
-  const [modePpn, setModePpn] = useState<boolean>(ppnAwal);
+  const modePpn = false;
   const [pencarian, setPencarian] = useState<string>(qAwal);
   const [segmenFilter, setSegmenFilter] = useState<FilterSegmen>(() =>
     normalisasiSegmenAwal(segmenAwal, kategoriAwal)
@@ -368,24 +352,11 @@ export function KatalogPaketInteraktif({
   const [kecepatanFilter, setKecepatanFilter] = useState<FilterKecepatan>(() =>
     normalisasiKecepatanAwal(kecepatanAwal)
   );
-  const [kategoriPerbandingan, setKategoriPerbandingan] = useState<KategoriPaket>(() => {
-    const awal = normalisasiKategoriAwal(kategoriAwal, segmenAwal);
-    return awal !== "semua" ? awal : "internet_only";
-  });
-
   const [langkahKuis, setLangkahKuis] = useState<1 | 2 | 3>(1);
   const [jumlahPerangkatKuis, setJumlahPerangkatKuis] = useState<number | null>(null);
   const [aktivitasKuis, setAktivitasKuis] = useState<AktivitasKuis | null>(null);
   const [anggaranKuis, setAnggaranKuis] = useState<number | null>(null);
   const [kuisSelesai, setKuisSelesai] = useState<boolean>(false);
-
-  const [slugBandingkan, setSlugBandingkan] = useState<string[]>([]);
-  const [errorBandingkan, setErrorBandingkan] = useState<ResponsError | null>(null);
-  const [modalBandingkanTerbuka, setModalBandingkanTerbuka] = useState<boolean>(false);
-  const dialogBandingkanRef = useRef<HTMLDivElement | null>(null);
-  const tombolTutupModalRef = useRef<HTMLButtonElement | null>(null);
-  const tombolBukaModalRef = useRef<HTMLButtonElement | null>(null);
-  const tabBandingkanRef = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [paketEstimatorSlug, setPaketEstimatorSlug] = useState<string>(() =>
     pilihPaketEstimatorDefault(daftarPaket, paketEstimatorAwal)
@@ -404,50 +375,6 @@ export function KatalogPaketInteraktif({
     }
     return hasil;
   }, [daftarPaket, petaNamaAddon]);
-
-  const paketBandingkan = useMemo(() => {
-    const petaPaket = new Map(daftarPaket.map((item) => [item.slug, item]));
-    return slugBandingkan
-      .map((slug) => petaPaket.get(slug))
-      .filter((item): item is PaketPublik => item !== undefined);
-  }, [daftarPaket, slugBandingkan]);
-
-  useEffect(() => {
-    if (paketBandingkan.length > 0) {
-      document.body.dataset.compareTrayAktif = "true";
-    } else {
-      delete document.body.dataset.compareTrayAktif;
-    }
-
-    return () => {
-      delete document.body.dataset.compareTrayAktif;
-    };
-  }, [paketBandingkan.length]);
-
-  useEffect(() => {
-    if (!modalBandingkanTerbuka) {
-      return;
-    }
-
-    tombolTutupModalRef.current?.focus();
-
-    function tanganiTombol(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setModalBandingkanTerbuka(false);
-        requestAnimationFrame(() => {
-          tombolBukaModalRef.current?.focus();
-        });
-        return;
-      }
-
-      tanganiTabModalTerbuka(event, dialogBandingkanRef.current);
-    }
-
-    document.addEventListener("keydown", tanganiTombol);
-    return () => {
-      document.removeEventListener("keydown", tanganiTombol);
-    };
-  }, [modalBandingkanTerbuka]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -598,23 +525,6 @@ export function KatalogPaketInteraktif({
     modePpn,
   ]);
 
-  const tabPerbandinganTerlihat = TAB_KATEGORI_PERBANDINGAN.filter(
-    (tab) => segmenFilter === "semua" || tab.nilai !== "business"
-  );
-
-  const kategoriPerbandinganEfektif =
-    segmenFilter !== "semua" && kategoriPerbandingan === "business"
-      ? "internet_only"
-      : kategoriPerbandingan;
-
-  const paketPerbandinganF9 = useMemo(() => {
-    return daftarPaket.filter(
-      (paket) =>
-        paket.kategori === kategoriPerbandinganEfektif &&
-        (segmenFilter === "semua" || paket.kategori !== "business")
-    );
-  }, [daftarPaket, kategoriPerbandinganEfektif, segmenFilter]);
-
   const hasilKuis = useMemo(() => {
     if (
       !kuisSelesai ||
@@ -675,29 +585,6 @@ export function KatalogPaketInteraktif({
     setSegmenFilter("semua");
   }
 
-  function tanganiToggleBandingkan(paket: PaketPublik) {
-    if (slugBandingkan.includes(paket.slug)) {
-      setErrorBandingkan(null);
-      setSlugBandingkan((sebelum) => sebelum.filter((slug) => slug !== paket.slug));
-      return;
-    }
-
-    if (slugBandingkan.length >= 3) {
-      setErrorBandingkan(buatResponsError(KODE_ERROR.BATAS_BANDINGKAN_TERCAPAI));
-      return;
-    }
-
-    setErrorBandingkan(null);
-    setSlugBandingkan((sebelum) => [...sebelum, paket.slug]);
-  }
-
-  function tutupModalBandingkan() {
-    setModalBandingkanTerbuka(false);
-    requestAnimationFrame(() => {
-      tombolBukaModalRef.current?.focus();
-    });
-  }
-
   function tanganiPilihDiEstimator(slug: string) {
     setPaketEstimatorSlug(slug);
     const prefersReduced =
@@ -722,33 +609,6 @@ export function KatalogPaketInteraktif({
     setLangkahKuis(1);
   }
 
-  function tanganiKeyboardTabPerbandingan(
-    event: ReactKeyboardEvent<HTMLButtonElement>,
-    indeks: number
-  ) {
-    const jumlah = tabPerbandinganTerlihat.length;
-    let indeksBaru: number | null = null;
-
-    if (event.key === "ArrowRight") {
-      indeksBaru = (indeks + 1) % jumlah;
-    } else if (event.key === "ArrowLeft") {
-      indeksBaru = (indeks - 1 + jumlah) % jumlah;
-    } else if (event.key === "Home") {
-      indeksBaru = 0;
-    } else if (event.key === "End") {
-      indeksBaru = jumlah - 1;
-    }
-
-    if (indeksBaru !== null) {
-      event.preventDefault();
-      const tabBaru = tabPerbandinganTerlihat[indeksBaru];
-      if (tabBaru) {
-        setKategoriPerbandingan(tabBaru.nilai);
-        tabBandingkanRef.current[indeksBaru]?.focus();
-      }
-    }
-  }
-
   const labelPerangkatTerpilih =
     OPSI_PERANGKAT_KUIS.find((item) => item.nilai === jumlahPerangkatKuis)?.label ?? "";
   const labelAktivitasTerpilih =
@@ -767,12 +627,6 @@ export function KatalogPaketInteraktif({
         ? [...SUB_TAB_KONKRET]
         : [subTabAktif]
       : [];
-
-  const tautanDaftarEstimator = paketTerpilihEstimator
-    ? addonBerbayarUntukUrl.length > 0
-      ? `/daftar?paket=${paketTerpilihEstimator.slug}&addon=${addonBerbayarUntukUrl.join(",")}`
-      : `/daftar?paket=${paketTerpilihEstimator.slug}`
-    : "/daftar";
 
   const tautanWaEstimator = paketTerpilihEstimator
     ? addonBerbayarUntukUrl.length > 0
@@ -1007,12 +861,15 @@ export function KatalogPaketInteraktif({
                         {akhiranPeriode}
                       </p>
                       <div className={styles["aksi-hasil-kuis"]}>
-                        <Link
-                          href={`/daftar?paket=${item.paket.slug}`}
+                        <CtaWa
+                          href={buatTautanWa(
+                            nomorWaSales,
+                            `Halo Sales MyRepublic, saya ingin berlangganan paket ${item.paket.nama}.`
+                          )}
                           className={styles["tombol-kuis-primary"]}
                         >
                           Langganan Sekarang
-                        </Link>
+                        </CtaWa>
                         <button
                           type="button"
                           onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
@@ -1070,14 +927,14 @@ export function KatalogPaketInteraktif({
                   >
                     Reset Kuis
                   </button>
-                  <a
+                  <CtaWa
                     href={pesanWaKuis}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles["tombol-kuis-primary"]}
                   >
                     Konsultasi via WhatsApp Sales
-                  </a>
+                  </CtaWa>
                 </div>
               </div>
             )}
@@ -1140,19 +997,12 @@ export function KatalogPaketInteraktif({
                   <option value="tercepat">Kecepatan Tertinggi</option>
                 </select>
               </div>
-
-              <TogglePpn
-                modePpn={modePpn}
-                onChange={setModePpn}
-                ariaLabel="Pilih tampilan harga PPN"
-              />
             </div>
           </div>
 
           <p className={styles["catatan-ppn"]}>
-            {modePpn
-              ? "Harga paket Residensial & MyRepublic Air ditampilkan setelah ditambah PPN 11%. Paket Business ditampilkan setelah ditambah PPN 11% dari harga resmi; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."
-              : "Harga paket Residensial & MyRepublic Air ditampilkan sebelum PPN 11%. Paket Business menampilkan harga resmi belum termasuk PPN 11%; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."}
+            Harga paket belum termasuk PPN 11%. Paket tanpa harga diterbitkan ditampilkan Hubungi
+            Sales.
           </p>
 
           <div
@@ -1176,7 +1026,6 @@ export function KatalogPaketInteraktif({
                       setSubTabAktif("Semua Streaming");
                     }
                     if (tab.nilai !== "semua") {
-                      setKategoriPerbandingan(tab.nilai);
                     }
                   }}
                   className={`${styles["tombol-kategori"]} ${
@@ -1272,78 +1121,10 @@ export function KatalogPaketInteraktif({
                 tampilkanSublabelKategori={
                   kategoriAktif === "semua" || kategoriAktif === "internet_streaming"
                 }
-                terpilihBandingkan={slugBandingkan.includes(paket.slug)}
-                onToggleBandingkan={tanganiToggleBandingkan}
               />
             ))}
           </div>
         )}
-      </section>
-
-      <section
-        id="perbandingan-paket"
-        aria-labelledby="judul-perbandingan-paket"
-        className={styles["section-perbandingan"]}
-      >
-        <div className={styles["kepala-perbandingan"]}>
-          <div className={styles["blok-judul-perbandingan"]}>
-            <h2 id="judul-perbandingan-paket" className={styles["judul-perbandingan"]}>
-              Perbandingan Paket per Kategori
-            </h2>
-            <p className={styles["deskripsi-perbandingan"]}>
-              Bandingkan kecepatan, harga, add-on gratis, dan benefit utama seluruh paket dalam satu
-              tabel ringkas tanpa berpindah halaman.
-            </p>
-          </div>
-          <span className={styles["badge-mode-ppn"]}>
-            {modePpn ? "Harga: Total Termasuk PPN 11%" : "Harga: Sebelum PPN 11%"}
-          </span>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Kategori tabel perbandingan paket"
-          className={styles["daftar-kategori"]}
-        >
-          {tabPerbandinganTerlihat.map((tab, indeks) => {
-            const aktif = kategoriPerbandinganEfektif === tab.nilai;
-            return (
-              <button
-                key={tab.nilai}
-                ref={(el) => {
-                  tabBandingkanRef.current[indeks] = el;
-                }}
-                id={`tab-bandingkan-${tab.nilai}`}
-                type="button"
-                role="tab"
-                aria-selected={aktif}
-                aria-controls="panel-perbandingan-paket"
-                tabIndex={aktif ? 0 : -1}
-                onClick={() => setKategoriPerbandingan(tab.nilai)}
-                onKeyDown={(event) => tanganiKeyboardTabPerbandingan(event, indeks)}
-                className={`${styles["tombol-kategori"]} ${
-                  aktif ? styles["tombol-kategori-aktif"] : ""
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          id="panel-perbandingan-paket"
-          role="tabpanel"
-          aria-labelledby={`tab-bandingkan-${kategoriPerbandinganEfektif}`}
-        >
-          <TabelPerbandingan
-            modeTabel="baris"
-            daftarPaket={paketPerbandinganF9}
-            modePpn={modePpn}
-            nomorWaSales={nomorWaSales}
-            petaNamaAddon={petaNamaAddon}
-          />
-        </div>
       </section>
 
       <section
@@ -1459,200 +1240,31 @@ export function KatalogPaketInteraktif({
                     MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta estimasi
                     tagihan bulanan.
                   </p>
-                  <a
+                  <CtaWa
                     href={tautanWaEstimator}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles["cta-estimator"]}
                   >
                     Tanya Penawaran via WhatsApp Sales
-                  </a>
+                  </CtaWa>
                 </>
               ) : (
                 <>
-                  {paketTerpilihEstimator.sumberSekunder ? (
-                    <p className={styles["catatan-estimator"]}>
-                      Paket Business menampilkan estimasi harga termasuk PPN 11% dari listing
-                      sekunder. Konfirmasi penawaran resmi dan ketersediaan add-on melalui Sales
-                      Business.
-                    </p>
-                  ) : null}
-
-                  {hasilEstimasi ? (
-                    <dl className={styles["daftar-rincian"]}>
-                      <div className={styles["baris-rincian"]}>
-                        <dt>
-                          {paketTerpilihEstimator.hargaTermasukPpn
-                            ? "Harga Paket (Estimasi inkl. PPN)"
-                            : "Harga Paket Dasar"}
-                        </dt>
-                        <dd className={styles["nilai-rincian"]}>
-                          {formatRupiah(paketTerpilihEstimator.hargaBulananIdr)}
-                        </dd>
-                      </div>
-                      {hasilEstimasi.addonBerbayar.map((addon) => (
-                        <div key={addon.slug} className={styles["baris-rincian"]}>
-                          <dt>{formatNamaAddonDariSlug(addon.slug, petaNamaAddon)}</dt>
-                          <dd className={styles["nilai-rincian"]}>
-                            {formatRupiah(addon.hargaBulananIdr)}
-                          </dd>
-                        </div>
-                      ))}
-                      {hasilEstimasi.slugAddonGratisTerdeteksi.map((slug) => (
-                        <div key={slug} className={styles["baris-rincian"]}>
-                          <dt>
-                            {formatNamaAddonDariSlug(slug, petaNamaAddon)}{" "}
-                            <span className={styles["label-gratis-struk"]}>
-                              {petaDurasiAddonGratis.has(slug)
-                                ? `gratis ${petaDurasiAddonGratis.get(slug)}`
-                                : "termasuk paket"}
-                            </span>
-                          </dt>
-                          <dd className={styles["nilai-rincian"]}>Rp0</dd>
-                        </div>
-                      ))}
-                      <div className={`${styles["baris-rincian"]} ${styles["baris-subtotal"]}`}>
-                        <dt>Subtotal</dt>
-                        <dd className={styles["nilai-rincian"]}>
-                          {formatRupiah(hasilEstimasi.subtotal)}
-                        </dd>
-                      </div>
-                      <div className={styles["baris-rincian"]}>
-                        <dt>PPN 11%</dt>
-                        <dd className={styles["nilai-rincian"]}>
-                          {formatRupiah(hasilEstimasi.ppn)}
-                        </dd>
-                      </div>
-                      <div className={styles["baris-total"]}>
-                        <dt>{hasilEstimasi.labelPeriode}</dt>
-                        <dd>{formatRupiah(hasilEstimasi.total)}</dd>
-                      </div>
-                    </dl>
-                  ) : null}
-
-                  {paketTerpilihEstimator.sumberSekunder ? (
-                    <a
-                      href={tautanWaEstimator}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles["cta-estimator"]}
-                    >
-                      Konfirmasi Penawaran via WhatsApp Sales
-                    </a>
-                  ) : (
-                    <Link href={tautanDaftarEstimator} className={styles["cta-estimator"]}>
-                      Lanjut Daftar dengan Pilihan Ini
-                    </Link>
-                  )}
+                  <CtaWa
+                    href={tautanWaEstimator}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles["cta-estimator"]}
+                  >
+                    Langganan via WhatsApp
+                  </CtaWa>
                 </>
               )}
             </aside>
           </div>
         ) : null}
       </section>
-
-      {paketBandingkan.length > 0 ? (
-        <div
-          role="region"
-          aria-label="Daftar paket terpilih untuk dibandingkan"
-          className={styles["tray-bandingkan"]}
-        >
-          <div className={styles["wadah-tray"]}>
-            <div aria-live="polite" role="status">
-              {errorBandingkan ? (
-                <div className={styles["peringatan-bandingkan"]}>
-                  {`${errorBandingkan.pesan} (${errorBandingkan.kode})`}
-                </div>
-              ) : null}
-            </div>
-
-            <div className={styles["isi-tray"]}>
-              <div className={styles["daftar-chip-tray"]}>
-                {paketBandingkan.map((paket) => {
-                  const namaLengkap = formatNamaPaketLengkap(paket);
-                  return (
-                    <span key={paket.id} className={styles["chip-tray"]}>
-                      <span>{namaLengkap}</span>
-                      <button
-                        type="button"
-                        aria-label={`Hapus ${namaLengkap} dari perbandingan`}
-                        onClick={() => tanganiToggleBandingkan(paket)}
-                        className={styles["tombol-hapus-chip"]}
-                      >
-                        <X size={16} aria-hidden="true" />
-                      </button>
-                    </span>
-                  );
-                })}
-              </div>
-
-              <div className={styles["aksi-tray"]}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSlugBandingkan([]);
-                    setErrorBandingkan(null);
-                    setModalBandingkanTerbuka(false);
-                  }}
-                  className={styles["tombol-kosongkan-tray"]}
-                >
-                  Kosongkan
-                </button>
-                <button
-                  ref={tombolBukaModalRef}
-                  type="button"
-                  onClick={() => setModalBandingkanTerbuka(true)}
-                  className={styles["tombol-buka-bandingkan"]}
-                >
-                  Bandingkan ({paketBandingkan.length})
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {modalBandingkanTerbuka && paketBandingkan.length > 0 ? (
-        <div
-          className={styles["latar-modal"]}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              tutupModalBandingkan();
-            }
-          }}
-        >
-          <div
-            ref={dialogBandingkanRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="judul-modal-bandingkan"
-            className={styles["kotak-modal"]}
-          >
-            <div className={styles["kepala-modal"]}>
-              <h2 id="judul-modal-bandingkan" className={styles["judul-modal"]}>
-                Perbandingan Paket ({paketBandingkan.length} paket)
-              </h2>
-              <button
-                ref={tombolTutupModalRef}
-                type="button"
-                aria-label="Tutup tabel perbandingan"
-                onClick={tutupModalBandingkan}
-                className={styles["tombol-tutup-modal"]}
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-            </div>
-
-            <TabelPerbandingan
-              modeTabel="kolom"
-              daftarPaket={paketBandingkan}
-              modePpn={modePpn}
-              nomorWaSales={nomorWaSales}
-              petaNamaAddon={petaNamaAddon}
-            />
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

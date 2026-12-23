@@ -42,8 +42,8 @@
   gap: 12px;
   height: 64px;
   padding: 10px var(--container-padding-mobile);
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -62,8 +62,8 @@
   min-height: var(--touch-target-min);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-dark);
-  background: var(--rds-teal-100);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
@@ -71,7 +71,7 @@
 }
 
 .tombol-menu-mobile:hover {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
 }
 
 .tombol-menu-mobile:active {
@@ -121,8 +121,8 @@
   width: min(300px, 86vw);
   height: 100%;
   overflow-y: auto;
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-right: 1px solid var(--border-dark);
   padding: 20px 16px 28px;
   display: flex;
@@ -136,13 +136,13 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .blok-sesi {
   padding: 12px;
   border-radius: var(--radius-lg);
-  background: var(--rds-teal-100);
+  background: var(--base-white);
   border: 1px solid var(--border-dark);
   display: flex;
   flex-direction: column;
@@ -157,7 +157,7 @@
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--base-white);
+  color: var(--base-ink);
   overflow-wrap: anywhere;
 }
 
@@ -180,7 +180,7 @@
 
 .peran-editor {
   background: var(--rds-ocean-100);
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .peran-viewer {
@@ -204,7 +204,7 @@
   min-height: var(--touch-target-min);
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  color: var(--base-white);
+  color: var(--base-ink);
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -215,7 +215,7 @@
 }
 
 .tautan-nav:hover {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
 }
 
 .tautan-nav:active {
@@ -256,8 +256,8 @@
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-dark);
-  background: var(--rds-teal-100);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   font-family: var(--font-inter), sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -268,7 +268,7 @@
 }
 
 .tautan-publik:hover {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
 }
 
 .tautan-publik:active {
@@ -482,8 +482,8 @@
     flex-shrink: 0;
     height: 100vh;
     overflow-y: auto;
-    background: var(--rds-teal-25);
-    color: var(--base-white);
+    background: var(--base-white);
+    color: var(--base-ink);
     border-right: 1px solid var(--border-dark);
     padding: 20px 14px;
     display: flex;

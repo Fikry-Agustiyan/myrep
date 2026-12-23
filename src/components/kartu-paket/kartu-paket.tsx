@@ -6,17 +6,16 @@ import {
   buatTautanWaPaket,
   type ModePpn,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan, formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./kartu-paket.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export interface PropsKartuPaket {
   paket: PaketPublik;
-  nomorWaSales: string;
+  nomorWaSales: string | null;
   modePpn?: ModePpn;
   tampilkanSublabelKategori?: boolean;
-  terpilihBandingkan?: boolean;
-  onToggleBandingkan?: (paket: PaketPublik) => void;
 }
 
 export function KartuPaket({
@@ -24,8 +23,6 @@ export function KartuPaket({
   nomorWaSales,
   modePpn = "sebelum",
   tampilkanSublabelKategori = false,
-  terpilihBandingkan = false,
-  onToggleBandingkan,
 }: PropsKartuPaket) {
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
@@ -126,51 +123,34 @@ export function KartuPaket({
 
       <div className={styles["blok-aksi"]}>
         {paket.sumberSekunder ? (
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["tombol-primary"]}
           >
             Hubungi Sales
-          </a>
+          </CtaWa>
         ) : paket.hargaBulananIdr === null ? (
-          <a
+          <CtaWa
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["tombol-outline"]}
           >
             Tanya via WhatsApp
-          </a>
+          </CtaWa>
         ) : (
-          <>
-            <Link href={`/daftar?paket=${paket.slug}`} className={styles["tombol-primary"]}>
-              Langganan Sekarang
-            </Link>
-            <a
-              href={tautanWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["tombol-outline"]}
-            >
-              Tanya via WhatsApp
-            </a>
-          </>
-        )}
-
-        {onToggleBandingkan ? (
-          <button
-            type="button"
-            aria-pressed={terpilihBandingkan}
-            onClick={() => onToggleBandingkan(paket)}
-            className={`${styles["tombol-bandingkan"]} ${
-              terpilihBandingkan ? styles["tombol-bandingkan-aktif"] : ""
-            }`}
+          <CtaWa
+            href={tautanWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Langganan paket ${paket.nama} via WhatsApp`}
+            className={styles["tombol-primary"]}
           >
-            {terpilihBandingkan ? "Terpilih untuk Bandingkan" : "Bandingkan"}
-          </button>
-        ) : null}
+            Langganan via WhatsApp
+          </CtaWa>
+        )}
 
         <Link href={`/paket/${paket.slug}`} className={styles["tautan-detail"]}>
           Lihat Detail Paket

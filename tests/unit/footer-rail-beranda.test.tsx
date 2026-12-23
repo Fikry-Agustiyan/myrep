@@ -7,11 +7,9 @@ describe("footer dan rail hiburan beranda", () => {
   afterEach(cleanup);
 
   it("harus memakai copy footer netral tanpa klaim statis ketika dirender", () => {
-    render(<FooterPublik />);
+    render(<FooterPublik nomorWaSales="6281200000000" />);
 
-    expect(
-      screen.getByText("MyRepublic Indonesia — Layanan internet fiber untuk rumah dan bisnis.")
-    ).toBeTruthy();
+    expect(screen.getAllByText(/PT Eka Mas Republik/)[0]).toBeTruthy();
     expect(screen.queryByText(/1:1 Simetris|100% Unlimited/)).toBeNull();
   });
 

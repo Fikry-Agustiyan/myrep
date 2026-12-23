@@ -1,14 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { PESAN_ERROR } from "@/lib/validasi/kode-error";
 import {
-  escapePolaLike,
-  isUrlArtikelResmiValid,
   isUrlGambarLangsungValid,
-  normalisasiSlugLokasi,
+  normalisasiSlug,
   skemaKontakSales,
-  skemaPendaftaran,
-  skemaPengaduan,
-  skemaQueryCekLokasi,
   validasiNextAdmin,
 } from "@/lib/validasi/url-dan-formulir";
 import {
@@ -46,7 +41,7 @@ describe("Helper WhatsApp buat-tautan-wa", () => {
   it("harus memotong pesan maksimal 1500 karakter ketika pesan melebihi batas (F13-C2)", () => {
     const pesanPanjang = "a".repeat(BATAS_KARAKTER_PESAN_WA + 250);
     const tautan = buatTautanWa("6288981500818", pesanPanjang);
-    const teksTerkode = tautan.split("?text=")[1] ?? "";
+    const teksTerkode = (tautan ?? "").split("?text=")[1] ?? "";
     expect(decodeURIComponent(teksTerkode)).toHaveLength(BATAS_KARAKTER_PESAN_WA);
   });
 });
@@ -79,21 +74,12 @@ describe("Validasi URL dan parameter lokasi", () => {
     expect(isUrlGambarLangsungValid("https://contoh-aman.id/images/image-x.png")).toBe(false);
   });
 
-  it("harus menerima hanya domain resmi myrepublic.co.id untuk URL artikel (F26-C1)", () => {
-    expect(isUrlArtikelResmiValid("https://www.myrepublic.co.id/blog/uji")).toBe(true);
-    expect(isUrlArtikelResmiValid("https://myrepublic.co.id/pers/uji")).toBe(true);
-    expect(isUrlArtikelResmiValid("http://www.myrepublic.co.id/blog/uji")).toBe(false);
-    expect(isUrlArtikelResmiValid("https://situs-lain.contoh/artikel")).toBe(false);
-    expect(isUrlArtikelResmiValid("javascript:alert(1)")).toBe(false);
-  });
-
-  it("harus meng-escape wildcard LIKE dan menormalisasi slug lokasi dengan benar", () => {
-    expect(escapePolaLike("100%_kota\\uji")).toBe("100\\%\\_kota\\\\uji");
-    expect(normalisasiSlugLokasi("  Jakarta Selatan  ")).toBe("jakarta-selatan");
+  it("harus menormalisasi slug dengan benar", () => {
+    expect(normalisasiSlug("  Jakarta Selatan  ")).toBe("jakarta-selatan");
   });
 });
 
-describe("Skema Zod kontak sales dan formulir", () => {
+describe("Skema Zod kontak sales", () => {
   it("harus menormalisasi nomor_wa awalan 08 menjadi 628 pada skemaKontakSales ketika valid (F27-C2)", () => {
     const hasil = skemaKontakSales.safeParse({
       nama_kontak: "Sales Resmi",
@@ -115,58 +101,6 @@ describe("Skema Zod kontak sales dan formulir", () => {
     expect(hasil.success).toBe(false);
     if (!hasil.success) {
       expect(hasil.error.issues[0]?.message).toBe(PESAN_ERROR.NOMOR_WA_TIDAK_VALID);
-    }
-  });
-
-  it("harus menolak skemaPendaftaran ketika email tanpa @, telepon salah, atau persetujuanPrivasi false (F13-C1, F13-C3, F18-C1)", () => {
-    const hasil = skemaPendaftaran.safeParse({
-      nama: "Budi Santoso",
-      telepon: "021123456",
-      email: "budi.contoh.id",
-      alamat: "Jalan Merdeka No. 1",
-      persetujuanPrivasi: false,
-    });
-    expect(hasil.success).toBe(false);
-    if (!hasil.success) {
-      const pesanDaftar = hasil.error.issues.map((item) => item.message);
-      expect(pesanDaftar).toContain(PESAN_ERROR.TELEPON_TIDAK_VALID);
-      expect(pesanDaftar).toContain(PESAN_ERROR.EMAIL_TIDAK_VALID);
-      expect(pesanDaftar).toContain(PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB);
-    }
-  });
-
-  it("harus menerima skemaPendaftaran dan skemaPengaduan ketika seluruh field valid dan persetujuan dicentang (F13-C2, F18-C1, F33-C2)", () => {
-    const hasilDaftar = skemaPendaftaran.safeParse({
-      nama: "Siti Aminah",
-      telepon: "081234567890",
-      email: "siti@contoh.id",
-      alamat: "Jalan Mawar No. 10, Jakarta Selatan",
-      paketSlug: "velo-internet-only",
-      addonSlugs: ["vidio-platinum"],
-      persetujuanPrivasi: true,
-    });
-    const hasilPengaduan = skemaPengaduan.safeParse({
-      nama: "Siti Aminah",
-      telepon: "+6281234567890",
-      idPelanggan: "MR-12345",
-      kategoriKeluhan: "Gangguan Koneksi",
-      detailKeluhan: "Lampu LOS merah menyala sejak pagi.",
-      persetujuanPrivasi: true,
-    });
-    expect(hasilDaftar.success).toBe(true);
-    expect(hasilPengaduan.success).toBe(true);
-  });
-
-  it("harus menolak query cek lokasi ketika kosong atau melebihi 100 karakter (F1-C3, F37-C4)", () => {
-    const hasilKosong = skemaQueryCekLokasi.safeParse("   ");
-    const hasilPanjang = skemaQueryCekLokasi.safeParse("x".repeat(101));
-    expect(hasilKosong.success).toBe(false);
-    expect(hasilPanjang.success).toBe(false);
-    if (!hasilKosong.success) {
-      expect(hasilKosong.error.issues[0]?.message).toBe(PESAN_ERROR.LOKASI_WAJIB_DIISI);
-    }
-    if (!hasilPanjang.success) {
-      expect(hasilPanjang.error.issues[0]?.message).toBe(PESAN_ERROR.LOKASI_TERLALU_PANJANG);
     }
   });
 });

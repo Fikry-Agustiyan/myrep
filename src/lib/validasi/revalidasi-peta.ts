@@ -1,15 +1,5 @@
 export type TagRevalidasi =
-  | "paket"
-  | "promo"
-  | "banner"
-  | "channel"
-  | "area"
-  | "faq"
-  | "cabang"
-  | "artikel"
-  | "testimoni"
-  | "addon"
-  | "kontak-sales";
+  "paket" | "promo" | "banner" | "channel" | "faq" | "testimoni" | "addon" | "kontak-sales";
 
 export interface TargetRevalidasiPath {
   readonly path: string;
@@ -26,8 +16,6 @@ export const PETA_REVALIDASI_TAG: Readonly<Record<TagRevalidasi, readonly Target
       { path: "/mygamer" },
       { path: "/bisnis" },
       { path: "/channel-ott" },
-      { path: "/cek-lokasi" },
-      { path: "/daftar" },
       { path: "/sitemap.xml" },
     ],
     promo: [
@@ -38,18 +26,25 @@ export const PETA_REVALIDASI_TAG: Readonly<Record<TagRevalidasi, readonly Target
     ],
     banner: [{ path: "/" }],
     channel: [{ path: "/channel-ott" }, { path: "/" }],
-    area: [{ path: "/cek-lokasi" }, { path: "/" }, { path: "/cabang" }, { path: "/tentang-kami" }],
     faq: [{ path: "/faq" }, { path: "/" }, { path: "/bantuan" }],
-    cabang: [{ path: "/cabang" }],
-    artikel: [{ path: "/berita" }],
     testimoni: [{ path: "/mygamer" }],
-    addon: [
-      { path: "/addon" },
+    addon: [{ path: "/addon" }, { path: "/paket" }, { path: "/paket/[slug]", type: "page" }],
+    "kontak-sales": [
+      { path: "/", type: "layout" },
       { path: "/paket" },
       { path: "/paket/[slug]", type: "page" },
-      { path: "/daftar" },
+      { path: "/promo" },
+      { path: "/promo/[slug]", type: "page" },
+      { path: "/bisnis" },
+      { path: "/bantuan" },
+      { path: "/faq" },
+      { path: "/addon" },
+      { path: "/air" },
+      { path: "/mygamer" },
+      { path: "/channel-ott" },
+      { path: "/tentang-kami" },
+      { path: "/kebijakan-privasi" },
     ],
-    "kontak-sales": [{ path: "/", type: "layout" }],
   };
 
 export function ambilTargetRevalidasi(tag: TagRevalidasi): readonly TargetRevalidasiPath[] {

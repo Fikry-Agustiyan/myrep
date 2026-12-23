@@ -5,12 +5,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { DetailPaketAksi } from "@/components/paket/detail-paket-aksi";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
-import { TabelPerbandingan } from "@/components/tabel-perbandingan/tabel-perbandingan";
 import {
   ambilRincianHargaTampil,
   buatTautanWaPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 
 interface PaketSeed {
   slug: string;
@@ -115,7 +114,7 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
     expect(screen.queryByText(/NaN|null/)).toBeNull();
   });
 
-  it("harus bebas Rp0 NaN null di rincian WhatsApp detail dan perbandingan ketika harga Business 20 null", () => {
+  it("harus bebas Rp0 NaN null di rincian WhatsApp dan detail ketika harga Business 20 null", () => {
     const publik = kePaketPublik(cariPaket("business-20"));
     for (const mode of ["sebelum", "termasuk"] as const) {
       expect(ambilRincianHargaTampil(publik, mode)).toEqual({
@@ -126,7 +125,8 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         labelPpn: "Hubungi Sales untuk harga",
       });
       const pesanWa = decodeURIComponent(
-        new URL(buatTautanWaPaket(publik, mode, "6281234567890")).searchParams.get("text") ?? ""
+        new URL(buatTautanWaPaket(publik, mode, "6281234567890") ?? "").searchParams.get("text") ??
+          ""
       );
       expect(pesanWa).toContain("Business 20");
       expect(pesanWa).not.toMatch(/Rp\s?0|NaN|null/);
@@ -140,20 +140,6 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
       /Rp\s?0|NaN|null/
     );
     cleanup();
-
-    for (const modeTabel of ["baris", "kolom"] as const) {
-      const tabel = render(
-        <TabelPerbandingan
-          daftarPaket={[publik, kePaketPublik(cariPaket("business-50"))]}
-          modePpn={true}
-          nomorWaSales="6281234567890"
-          modeTabel={modeTabel}
-        />
-      );
-      expect(screen.getAllByText("Hubungi Sales untuk harga").length).toBeGreaterThan(0);
-      expect(tabel.container.textContent).not.toMatch(/Rp\s?0|NaN|null/);
-      cleanup();
-    }
   });
 
   it("harus menaruh Business 20 terakhir di sortir dan Hubungi Sales di estimator ketika harga null", () => {
@@ -196,16 +182,7 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
     );
   });
 
-  it.each([
-    [
-      true,
-      "Paket Business ditampilkan setelah ditambah PPN 11% dari harga resmi; paket tanpa harga diterbitkan ditampilkan Hubungi Sales.",
-    ],
-    [
-      false,
-      "Paket Business menampilkan harga resmi belum termasuk PPN 11%; paket tanpa harga diterbitkan ditampilkan Hubungi Sales.",
-    ],
-  ])("harus menampilkan copy PPN Business sesuai kalkulasi ketika modePpn %s", (modePpn, copy) => {
+  it("harus menampilkan copy PPN Business belum termasuk tanpa toggle", () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={[kePaketPublik(cariPaket("business-50"))]}
@@ -213,11 +190,10 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         daftarAddonOtt={[]}
         nomorWaSales="6281234567890"
         kategoriAwal="business"
-        ppnAwal={modePpn}
       />
     );
-    expect(screen.getByText(new RegExp(copy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))).toBeTruthy();
-    expect(screen.getAllByText(modePpn ? "Rp703.740" : "Rp634.000").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Harga paket belum termasuk PPN 11%/)).toBeTruthy();
+    expect(screen.getAllByText("Rp634.000").length).toBeGreaterThan(0);
   });
 
   it("harus menyelaraskan subjudul bisnis termasuk PPN ketika kartu memakai mode termasuk", () => {

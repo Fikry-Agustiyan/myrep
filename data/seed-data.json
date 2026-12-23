@@ -1,21 +1,22 @@
 {
   "meta": {
     "proyek": "myrepublic-indonesia",
-    "sumber_utama": "https://www.myrepublic.co.id/ (homepage render, browser bawaan Muse, 7 Des 2026 17.28-17.32 WIB) dan https://www.myrepublic.co.id/promo/gaspol-11-11-gratis-speed-booster (hasil pencarian myrepublic.co.id)",
+    "sumber_utama": "https://www.myrepublic.co.id/ (homepage render, browser, 7 Des 2026 17.28-17.32 WIB) dan https://www.myrepublic.co.id/promo/gaspol-11-11-gratis-speed-booster (hasil pencarian myrepublic.co.id)",
     "sumber_tambahan": "https://www.myrepublic.co.id/air, https://www.myrepublic.co.id/about, https://www.myrepublic.co.id/promo (hasil pencarian myrepublic.co.id, 7 Des 2026); https://www.myrepublic.co.id/channel-ott; https://forbusiness.myrepublic.co.id/; https://www.myrepublic.co.id/package?tab=1 (sapuan browser kedua, render penuh, 7 Des 2026 17.47-17.51 WIB)",
     "mata_uang": "IDR",
     "ppn": "Harga paket Fiber di homepage tertulis belum termasuk PPN 11%, kecuali disebutkan lain. Harga total contoh: Rp250.000 x 1,11 = Rp277.500.",
     "tanggal_ekstraksi": "2026-12-07",
-    "catatan_kejujuran": "Tidak ada Lorem Ipsum dan tidak ada harga yang dikarang. Harga yang tidak tampil di homepage dicatat harga_idr null dan dijelaskan di catatan. Paket Business tidak ada di homepage; harganya di bawah ini berasal dari listing publik sekunder (kiosbank.id dan sites.google.com/view/wifimyrepublicid) dan ditandai sumber sekunder, perlu verifikasi ulang ke sales MyRepublic sebelum dipakai sebagai harga resmi.",
-    "tanggal_revisi": "2026-12-07",
-    "revisi": "Patch Final wa.me + kontak_sales (7 Des 2026): seluruh kirim data/beli/tanya/pengaduan langsung ke wa.me via tabel kontak_sales (1 nomor aktif); skema 16 tabel, 15 tabel di-seed, 33 rute; gambar CMS dual mode (upload file atau link langsung). Lihat SELF-AUDIT-LOG.md.",
-    "catatan_bisnis_resmi": "Halaman bisnis resmi https://forbusiness.myrepublic.co.id/ TIDAK menampilkan daftar paket bisnis sama sekali, hanya pengumuman MyRepublic for Business kini telah terintegrasi dengan Moratelindo dan tombol Jelajahi Moratelindo. Karena itu 6 paket Business di seed-data tetap berstatus sumber_sekunder true dan wajib berlabel verifikasi ulang.",
-    "gambar_url_sumber": "Seluruh gambar_url konten bernilai null di seed-data; seluruh aset gambar konten diunggah dan dikelola melalui Admin CMS (Supabase Storage bucket media). Kartu tanpa gambar memakai Bespoke Editorial Poster Card otomatis.",
+    "catatan_kejujuran": "Tidak ada Lorem Ipsum dan tidak ada harga yang dikarang. Harga yang tidak tampil di homepage dicatat harga_idr null dan dijelaskan di catatan. Harga Business 50/100/300 dan BusinessPro 150/500 berasal dari web resmi MyRepublic dan belum termasuk PPN; Business 20 tidak diterbitkan harganya sehingga null tanpa estimasi.",
+    "tanggal_revisi": "2026-12-20",
+    "revisi": "Banner beranda dan promo Desember (20 Des 2026): 10 banner awal memakai tautan gambar langsung dan dapat diganti melalui Admin CMS; 4 promo Desember diterbitkan dengan gambar banner yang sama; skema 17 tabel, 16 tabel di-seed.",
+    "catatan_bisnis_resmi": "Harga Business 50/100/300 dan BusinessPro 150/500 resmi belum termasuk PPN; Business 20 tidak diterbitkan sehingga harga null tanpa estimasi. Harga booster tidak diterbitkan sehingga tidak diestimasi.",
+    "gambar_url_sumber": "Gambar banner beranda awal dan 4 promo Desember memakai tautan langsung sesuai registry banner dan dapat diganti melalui Admin CMS dengan unggahan Supabase Storage bucket media atau tautan langsung. Gambar konten lain yang belum tersedia bernilai null di seed-data; kartu tanpa gambar memakai Bespoke Editorial Poster Card otomatis.",
     "pemetaan_tabel": {
       "paket": "paket",
       "addon_perangkat": "addon_perangkat",
       "addon_ott": "addon_ott",
       "promo": "promo",
+      "banner_beranda": "banner_beranda",
       "channel_ott": "channel_ott",
       "channel_tv": "channel_tv",
       "artikel_dan_berita": "artikel",
@@ -707,8 +708,8 @@
       "kategori": "business",
       "kecepatan_mbps": 20,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 315240,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": null,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -718,10 +719,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Instalasi Gratis"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id, bukan homepage myrepublic.co.id 7 Des 2026",
-      "catatan": "Harga setelah PPN menurut sumber sekunder. Perlu verifikasi ulang ke sales MyRepublic.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga tidak diterbitkan di web resmi; hubungi Sales Business, tanpa estimasi.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -733,8 +734,8 @@
       "kategori": "business",
       "kecepatan_mbps": 50,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 703740,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": 634000,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -744,10 +745,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Instalasi Gratis"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id",
-      "catatan": "Harga setelah PPN menurut sumber sekunder. Kiosbank menampilkan harga pra-PPN Rp634.000; Rp634.000 x 1,11 = Rp703.740, sama dengan harga setelah PPN di sini. Jadi bukan selisih antar listing, melainkan harga pra-PPN vs setelah PPN dari sumber yang sama. Perlu verifikasi ulang ke sales MyRepublic.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga resmi belum termasuk PPN 11%, diverifikasi dari web resmi MyRepublic.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -759,8 +760,8 @@
       "kategori": "business",
       "kecepatan_mbps": 100,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 1147740,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": 1034000,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -770,10 +771,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Instalasi Gratis"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid dan kiosbank.id",
-      "catatan": "Harga setelah PPN menurut sumber sekunder. Kiosbank menampilkan harga pra-PPN Rp1.034.000; Rp1.034.000 x 1,11 = Rp1.147.740, sama dengan harga setelah PPN di sini. Jadi bukan selisih antar listing, melainkan harga pra-PPN vs setelah PPN dari sumber yang sama. Perlu verifikasi ulang ke sales MyRepublic.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga resmi belum termasuk PPN 11%, diverifikasi dari web resmi MyRepublic.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -785,8 +786,8 @@
       "kategori": "business",
       "kecepatan_mbps": 300,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 2479740,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": 2234000,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -796,10 +797,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Instalasi Gratis"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
-      "catatan": "Harga setelah PPN menurut sumber sekunder. Sama dengan BusinessPro 150 menurut sumber itu.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga resmi belum termasuk PPN 11%, diverifikasi dari web resmi MyRepublic.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -811,8 +812,8 @@
       "kategori": "business",
       "kecepatan_mbps": 150,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 2479740,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": 2234000,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -822,10 +823,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Biaya Instalasi Rp1.000.000"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
-      "catatan": "Harga setelah PPN menurut sumber sekunder.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga resmi belum termasuk PPN 11%, diverifikasi dari web resmi MyRepublic.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -837,8 +838,8 @@
       "kategori": "business",
       "kecepatan_mbps": 500,
       "kecepatan_booster_mbps": null,
-      "harga_bulanan_idr": 6697740,
-      "harga_termasuk_ppn": true,
+      "harga_bulanan_idr": 6034000,
+      "harga_termasuk_ppn": false,
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
@@ -848,10 +849,10 @@
         "ONT dengan fungsi Wi-Fi",
         "Biaya Instalasi Rp1.000.000"
       ],
-      "sumber": "SUMBER SEKUNDER: sites.google.com/view/wifimyrepublicid",
-      "catatan": "Harga setelah PPN menurut sumber sekunder.",
+      "sumber": "Web resmi MyRepublic, diverifikasi 23 Des 2026",
+      "catatan": "Harga resmi belum termasuk PPN 11%, diverifikasi dari web resmi MyRepublic.",
       "catatan_publik": null,
-      "sumber_sekunder": true,
+      "sumber_sekunder": false,
       "sudah_terbit": true,
       "maks_perangkat": null,
       "label_unggulan": null,
@@ -1552,22 +1553,22 @@
     {
       "slug": "gaspol-11-11-gratis-speed-booster",
       "nama": "GASPOL 11.11 - Gratis Speed Booster",
-      "periode": "10-30 Nov 2026 (info promo), S&K menyebut pendaftaran 1-31 Okt 2026, ada selisih tanggal di halaman asli dan dicatat apa adanya",
+      "periode": "Sampai 30 Nov 2026",
       "deskripsi": "Gratis Speed Booster selama 11 bulan untuk paket Fiber. Velo 150 ke 300 Mbps 6 bulan, Nexus 300 ke 400 Mbps 6 bulan, Neo 100 ke 200 Mbps 6 bulan, MyGamer 250 ke 350 Mbps 3 bulan. Promo Tematik 18 Bulan tambah Rp10.000 di tagihan bulan pertama.",
       "sumber": "https://www.myrepublic.co.id/promo/gaspol-11-11-gratis-speed-booster",
       "gambar_url": null,
       "gambar_url_catatan": "URL gambar promo ini tidak tampil di DOM /promo yang diperiksa (hanya 3 kartu yang tampil di halaman itu), jadi gambar_url tetap null.",
       "sudah_terbit": true,
-      "periode_mulai": "2026-10-01",
+      "periode_mulai": null,
       "periode_selesai": "2026-11-30",
       "catatan": "Info promo menyebut 10-30 Nov 2026, sedangkan S&K menyebut pendaftaran 1-31 Okt 2026; rentang di sini memakai gabungan terluas 1 Okt-30 Nov 2026 dan selisihnya dicatat apa adanya. Promo sudah lewat tanggal saat dokumen ditulis (badge 'Berakhir' tampil di UI).",
-      "catatan_publik": "Gratis Speed Booster selama 11 bulan untuk paket Fiber. Pendaftaran 1 Okt-30 Nov 2026."
+      "catatan_publik": "Gratis Speed Booster selama 11 bulan untuk paket Fiber."
     },
     {
       "slug": "bebas-buffering-400-mbps",
       "nama": "Bebas Buffering Seisi Rumah: 400 Mbps Hanya 300 Ribu",
       "periode": "6 Agt-31 Des 2026",
-      "deskripsi": "Kartu promo di halaman /promo, kategori Paket.",
+      "deskripsi": "Internet hingga 400 Mbps hanya Rp300.000 per bulan.",
       "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
       "gambar_url": null,
       "gambar_url_catatan": "Verifikasi VISUAL 7 Des 2026 18.48-18.50 WIB (gambar dibuka ukuran penuh): SEBAGIAN COCOK. Angka 400 Mbps, Rp300 ribu/bulan (dicoret dari Rp365 ribu), dan 'Gratis Vidio Basic' cocok dengan judul kartu; alt gambar sama dengan judul kartu, jadi pemasangan ini memang dari MyRepublic sendiri, bukan salah indeks DOM. Namun frasa 'Bebas Buffering Seisi Rumah' tidak ada di dalam gambar dan visual dominannya adalah D8 Academy. gambar_url bernilai null; gambar dikelola via Admin CMS (upload file atau link langsung).",
@@ -1583,8 +1584,8 @@
       "periode": "1 Jan-31 Des 2026",
       "deskripsi": "Khusus yang sudah berlangganan.",
       "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
-      "gambar_url": null,
-      "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah.",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
+      "gambar_url_catatan": "Link gambar awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
       "sudah_terbit": true,
       "periode_mulai": "2026-01-01",
       "periode_selesai": "2026-12-31",
@@ -1595,7 +1596,7 @@
       "slug": "gratis-vidio-lite",
       "nama": "Gratis Vidio Lite",
       "periode": "1 Feb-31 Des 2026",
-      "deskripsi": "Partnership, khusus calon pelanggan.",
+      "deskripsi": "Gratis Vidio Lite untuk calon pelanggan.",
       "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
       "gambar_url": null,
       "gambar_url_catatan": "Verifikasi VISUAL 7 Des 2026 18.48-18.50 WIB (gambar dibuka ukuran penuh): COCOK dengan judul kartu. Gambar menampilkan 'Saksikan PIALA PRESIDEN 2026' dan 'AKTIFKAN PAKET INTERNETMU DAN DAPATKAN Vidio Lite GRATIS' beserta logo SCTV, Indosiar, Mentari TV, Moji; kata 'Platinum' tidak ada di mana pun dalam gambar meski nama file mengandung 'vidio_platinum_2'. Alt gambar sama dengan judul kartu, jadi pemasangan ini memang dari MyRepublic sendiri. gambar_url bernilai null; gambar dikelola via Admin CMS (upload file atau link langsung); nama file yang menyesatkan dicatat di sini.",
@@ -1608,7 +1609,7 @@
     {
       "slug": "gratis-internet-7-bulan-air",
       "nama": "Gratis Internet 7 Bulan - MyRepublic Air",
-      "periode": "Tidak tercantum tanggal akhir di hasil pencarian",
+      "periode": "Periode belum tercantum",
       "deskripsi": "Selama 7 kali pembayaran pertama, bayar cicilan modem Rp121.429 per periode (belum termasuk PPN), tanpa biaya layanan internet. Setelah 7 kali, modem menjadi milik pelanggan. Pembayaran ke-8 normal: Air100 Hemat Rp100.000, Keluarga Rp120.000, Prima Rp130.000 per bulan.",
       "sumber": "https://www.myrepublic.co.id/promo/gratis-internet-7-bulan",
       "gambar_url": null,
@@ -1618,6 +1619,154 @@
       "periode_selesai": null,
       "catatan": "Periode promo tidak tercantum eksplisit di halaman /promo yang diperiksa, jadi periode_mulai dan periode_selesai diisi null (bukan dikarang).",
       "catatan_publik": "Gratis internet selama 7 kali pembayaran pertama untuk paket Air."
+    },
+    {
+      "slug": "12-12-pesta-promo-internet-berlangganan-3-bulan-bonus-1-bulan",
+      "nama": "12.12 Pesta Promo Internet – Bonus 1 Bulan",
+      "periode": "12–31 Des 2026",
+      "deskripsi": "Kecepatan hingga 400 Mbps Rp300.000/bulan. Gratis tagihan bulan ke-4 bila membayar tepat waktu 3 bulan berturut-turut dan tidak terkena suspend. Berlaku untuk pelanggan baru mulai paket Nexus 300 Mbps. Produk Combo TV tetap membayar sewa STB Rp85.000/bulan belum termasuk PPN pada bulan ke-4.",
+      "sumber": "https://www.myrepublic.co.id/promo/12-12-pesta-promo-internet-berlangganan-3-bulan-berturut-turut-bonus-1-bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/PROMO_12_12_GRATIS_1_BLN_WEB_BANNER_1_f2ddaabfcb.jpg",
+      "gambar_url_catatan": "Link banner awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-12-12",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Data promo Desember dari halaman resmi yang dicek 19 Des 2026. Mekanisme bonus berdasarkan pembayaran tepat waktu 3 bulan berturut-turut, berbeda dari Road to 12.12 pembayaran di muka.",
+      "catatan_publik": "Gratis tagihan bulan ke-4 bila membayar tepat waktu 3 bulan berturut-turut. Periode 12–31 Des 2026."
+    },
+    {
+      "slug": "12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2",
+      "nama": "12.12 Pesta Promo Internet – Hanya Rp121.226 di Bulan Ke-2!",
+      "periode": "12–31 Des 2026",
+      "deskripsi": "Kecepatan internet hingga 400 Mbps dengan harga spesial hanya Rp121.226 di bulan kedua berlangganan, dari harga normal Rp300.000/bulan. Bulan ke-1 Rp300.000, bulan ke-2 Rp121.226, bulan ke-3 dan seterusnya Rp300.000/bulan. Gratis biaya instalasi, kuota unlimited, dan kecepatan download/upload 1:1. Berlaku untuk pelanggan baru mulai paket Neo 100 Mbps. Produk Combo TV tetap membayar sewa STB Rp85.000/bulan belum termasuk PPN 11% pada bulan ke-2. Tidak dapat digabungkan dengan promo atau diskon lain kecuali ada ketentuan khusus dari perusahaan.",
+      "sumber": "https://www.myrepublic.co.id/promo/12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/PROMO_Rp121_226_WEB_BANNER_21bd2f2147.jpg",
+      "gambar_url_catatan": "Link banner awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-12-12",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Data promo Desember dari halaman resmi yang dicek 16 Des 2026. Halaman resmi tidak memetakan harga promo per paket, jadi rincian per paket tidak ditambahkan.",
+      "catatan_publik": "Hanya Rp121.226 di bulan kedua berlangganan. Periode 12–31 Des 2026."
+    },
+    {
+      "slug": "road-to-12-12-bayar-3-dapat-4",
+      "nama": "Road to 12.12 – Bayar 3 Bulan Dapat 4 Bulan",
+      "periode": "7–31 Des 2026",
+      "deskripsi": "Berlangganan 4 bulan, bayar 3 bulan. Nexus 300 Mbps dengan upgrade hingga 450 Mbps selama promo Rp900.000/4 bulan, Prime 500 ke 600 Mbps Rp1.500.000/4 bulan, Wonder 750 Mbps Rp1.950.000/4 bulan, dan Ultra 1 Gbps Rp2.550.000/4 bulan. Harga belum termasuk PPN 11%. Unlimited tanpa FUP dan gratis instalasi Rp500.000. Berlaku untuk pelanggan baru dengan pembayaran di muka, tidak berlaku promo gratis speed upgrade bulanan, dan hanya mencakup biaya internet di luar add-on Combo TV, STB, dan OTT.",
+      "sumber": "https://www.myrepublic.co.id/promo/road-to-12-12-pesta-promo-internet-bayar-3-bulan-dapat-4-bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_3_GET_4_WEB_BANNER_238effaee7.jpg",
+      "gambar_url_catatan": "Link banner awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-12-07",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Konflik tanggal Road to 12.12: tabel periode halaman resmi menampilkan 6–31 Des 2026, sedangkan S&K menulis 7–31 Des 2026. Seed mengikuti versi S&K sesuai draf 19 Des 2026; konflik hanya dicatat internal.",
+      "catatan_publik": "Berlangganan 4 bulan, bayar 3 bulan. Periode 7–31 Des 2026."
+    },
+    {
+      "slug": "road-to-12-12-bayar-12-dapat-24",
+      "nama": "Road to 12.12 – Bayar 12 Bulan Dapat 24 Bulan",
+      "periode": "7–31 Des 2026",
+      "deskripsi": "Prime 500 ke 600 Mbps Rp6.000.000/24 bulan, Wonder 750 Mbps Rp7.800.000/24 bulan, dan Ultra 1 Gbps Rp10.200.000/24 bulan. Harga belum termasuk PPN 11%. Unlimited tanpa FUP dan gratis instalasi Rp500.000. Berlaku untuk pelanggan baru mulai paket Prime 500 Mbps dengan pembayaran di muka, tidak berlaku gratis speed upgrade bulanan, dan hanya mencakup biaya internet di luar add-on.",
+      "sumber": "https://www.myrepublic.co.id/promo/road-to-12-12-pesta-promo-internet-bayar-12-bulan-dapat-24-bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_12_GET_24_WEB_BANNER_650fda3b1b.jpg",
+      "gambar_url_catatan": "Link banner awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
+      "sudah_terbit": true,
+      "periode_mulai": "2026-12-07",
+      "periode_selesai": "2026-12-31",
+      "catatan": "Konflik tanggal Road to 12.12: tabel periode halaman resmi menampilkan 6–31 Des 2026, sedangkan S&K menulis 7–31 Des 2026. Seed mengikuti versi S&K sesuai draf 19 Des 2026; konflik hanya dicatat internal.",
+      "catatan_publik": "Berlangganan 24 bulan, bayar 12 bulan. Periode 7–31 Des 2026."
+    }
+  ],
+  "banner_beranda": [
+    {
+      "slug": "promo-mgm",
+      "judul": "Promo MGM",
+      "alt": "Banner Promo MGM MyRepublic untuk mengajak teman bergabung melalui program Roketin Teman",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
+      "tautan_tujuan": "https://www.myrepublic.co.id/roketinteman",
+      "urutan": 1,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-12-12-bonus-1-bulan",
+      "judul": "Promo 12.12 3 GET 1",
+      "alt": "Banner Promo 12.12 MyRepublic berlangganan internet 3 bulan bonus 1 bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/PROMO_12_12_GRATIS_1_BLN_WEB_BANNER_1_f2ddaabfcb.jpg",
+      "tautan_tujuan": "/promo/12-12-pesta-promo-internet-berlangganan-3-bulan-bonus-1-bulan",
+      "urutan": 2,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-12-12-rp121226",
+      "judul": "Promo 12.12 121.226",
+      "alt": "Banner Promo 12.12 MyRepublic internet hanya Rp121.226 pada bulan kedua",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/PROMO_Rp121_226_WEB_BANNER_21bd2f2147.jpg",
+      "tautan_tujuan": "/promo/12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2",
+      "urutan": 3,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-desember-bayar-3-dapat-4",
+      "judul": "Promo Desember 3 get 4",
+      "alt": "Banner Promo Desember MyRepublic bayar 3 bulan dapat layanan 4 bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_3_GET_4_WEB_BANNER_238effaee7.jpg",
+      "tautan_tujuan": "/promo/road-to-12-12-bayar-3-dapat-4",
+      "urutan": 4,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-desember-bayar-12-dapat-24",
+      "judul": "Promo 12 get 12 Desember",
+      "alt": "Banner Promo Desember MyRepublic bayar 12 bulan dapat layanan 24 bulan",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/12_12_BAYAR_12_GET_24_WEB_BANNER_650fda3b1b.jpg",
+      "tautan_tujuan": "/promo/road-to-12-12-bayar-12-dapat-24",
+      "urutan": 5,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "ookla-september",
+      "judul": "Ookla September",
+      "alt": "Banner pengakuan MyRepublic Indonesia sebagai jaringan terbaik dan tercepat dari Ookla",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Web_Banner_FIN_02_e74831f2f1.jpg",
+      "tautan_tujuan": "https://www.myrepublic.co.id/pers/myrepublic-indonesia-kembali-diakui-sebagai-jaringan-terbaik-dan-tercepat-di-indonesia-dari-ookla",
+      "urutan": 6,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "myrepublic-air",
+      "judul": "Myrep Air",
+      "alt": "Banner layanan internet MyRepublic Air",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Web_Banner_My_Republic_Air_jpg_6a02fd75a2.jpeg",
+      "tautan_tujuan": "/air",
+      "urutan": 7,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-platinum-lite-android-box",
+      "judul": "Promo platinum lite",
+      "alt": "Banner Promo Platinum Lite MyRepublic dengan Android Entertainment Box Rp85 ribu",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
+      "tautan_tujuan": "/promo/android-entertainment-box-85-ribu",
+      "urutan": 8,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "promo-adis",
+      "judul": "Promo ADIS",
+      "alt": "Banner panduan ADIS MyRepublic untuk cek jaringan dan restart modem secara mandiri",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Cara_Menggunakan_ADIS_Web_Banner_aca766be30.jpg",
+      "tautan_tujuan": "https://www.myrepublic.co.id/blog/cara-cek-jaringan-dan-restart-modem-mandiri",
+      "urutan": 9,
+      "sudah_terbit": true
+    },
+    {
+      "slug": "my-gamer",
+      "judul": "My Gamer",
+      "alt": "Banner layanan internet MyRepublic My Gamer untuk bermain game",
+      "gambar_url": "https://sapi.myrepublic.net.id/uploads/Web_Banner_Insert_Materi_My_Gamer_0dd963b5a9.jpg",
+      "tautan_tujuan": "/mygamer",
+      "urutan": 10,
+      "sudah_terbit": true
     }
   ],
   "channel_dan_ott": {
@@ -1631,7 +1780,7 @@
       "Bilibili",
       "Viu"
     ],
-    "catatan": "Logo MyRepublic di beranda adalah SVG inline di dalam link href /, bukan <img>, jadi tidak ada URL file logo (PNG/JPG) di DOM beranda (inspeksi 7 Des 2026). 6 platform streaming di halaman /channel-ott menurut DOM (F12-C2): Vidio, We TV, Vision+, Genflix, Bilibili, Viu. Daftar OTT lengkap hanya ada di array channel_ott (10 entri, satu-satunya sumber); array string duplikat di sini sudah dihapus pada CLAUDE-41. Banyak ubin channel di DOM /channel-ott memakai placeholder generik https://www.myrepublic.co.id/images/image-x.png, artinya artwork asli channel tersebut tidak ada di DOM. gambar_url channel_tv dan channel_ott bernilai null karena URL kanoniknya teruji 404 pada 7 Des 2026 18.30 WIB; seluruh 5 promo bernilai null dan gambar dikelola via Admin CMS (upload file atau link langsung)."
+    "catatan": "Logo MyRepublic di beranda adalah SVG inline di dalam link href /, bukan <img>, jadi tidak ada URL file logo (PNG/JPG) di DOM beranda (inspeksi 7 Des 2026). 6 platform streaming di halaman /channel-ott menurut DOM (F12-C2): Vidio, We TV, Vision+, Genflix, Bilibili, Viu. Daftar OTT lengkap hanya ada di array channel_ott (10 entri, satu-satunya sumber); array string duplikat di sini sudah dihapus. Banyak ubin channel di DOM /channel-ott memakai placeholder generik https://www.myrepublic.co.id/images/image-x.png, artinya artwork asli channel tersebut tidak ada di DOM. gambar_url channel_tv dan channel_ott bernilai null karena URL kanoniknya teruji 404 pada 7 Des 2026 18.30 WIB; seluruh 5 promo bernilai null dan gambar dikelola via Admin CMS (upload file atau link langsung)."
   },
   "area_jangkauan": {
     "statistik": {
@@ -2171,7 +2320,7 @@
       "jawaban": "Ya, Anda dapat memilih paket sesuai kebutuhan Anda: paket internet saja, atau paket internet dan TV.",
       "urutan": 1,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     },
     {
       "slug": "biaya-yang-dibayar-per-bulan",
@@ -2180,7 +2329,7 @@
       "jawaban": "Biaya berlangganan paket utama (internet only, atau bundling internet dan TV), biaya sewa ONT/Fiber Router, biaya sewa Set Top Box (jika ada), biaya administrasi, dan pajak 11% yang dihitung berdasarkan total biaya tersebut.",
       "urutan": 2,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     },
     {
       "slug": "cara-berlangganan-myrepublic",
@@ -2189,7 +2338,7 @@
       "jawaban": "Anda dapat langsung berlangganan secara online disini. Anda juga dapat menghubungi Customer Service kami di 1500 818, WhatsApp ke 08898 1500 818, atau datang ke kantor cabang MyRepublic yang terdekat dengan tempat tinggal Anda.",
       "urutan": 3,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     },
     {
       "slug": "kapan-layanan-mulai-diinstal",
@@ -2198,7 +2347,7 @@
       "jawaban": "Jika jaringan MyRepublic telah tersedia di wilayah Anda, maka layanan akan terpasang di rumah Anda dengan standard waktu pemasangan dalam H+1 dari tanggal registrasi.",
       "urutan": 4,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     },
     {
       "slug": "paket-apa-saja-yang-dapat-dipilih",
@@ -2207,7 +2356,7 @@
       "jawaban": "Anda dapat memilih dari berbagai paket yang ditawarkan oleh MyRepublic, termasuk paket internet dengan kecepatan yang berbeda, paket Internet dan TV kabel. Informasi paket dapat Anda lihat pada halaman harga paket.",
       "urutan": 5,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     },
     {
       "slug": "paket-bundling-apa-saja",
@@ -2216,10 +2365,10 @@
       "jawaban": "Informasi paket dapat Anda lihat pada halaman Harga Paket.",
       "urutan": 6,
       "sudah_terbit": true,
-      "sumber": "https://www.myrepublic.co.id/help, browser bawaan Muse, render penuh, 7 Des 2026 17.47 WIB"
+      "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"
     }
   ],
-  "faq_catatan": "6 FAQ riil di atas diambil dari halaman /help yang dirender penuh di browser bawaan Muse pada 7 Des 2026 17.47 WIB, tanpa login dan tanpa CAPTCHA. Topik bantuan yang tampil di halaman itu: Berlangganan, Instalasi, Tentang MyRepublic, TV Kabel, Layanan IP Publik, Lain-lain. Tab yang tampil: FAQ, Panduan, Metode Pembayaran, Troubleshoot. Kontak bantuan yang tampil: 1500818 dan cs@myrepublic.net.id.",
+  "faq_catatan": "6 FAQ riil di atas diambil dari halaman /help yang dirender penuh di browser pada 7 Des 2026 17.47 WIB, tanpa login dan tanpa CAPTCHA. Topik bantuan yang tampil di halaman itu: Berlangganan, Instalasi, Tentang MyRepublic, TV Kabel, Layanan IP Publik, Lain-lain. Tab yang tampil: FAQ, Panduan, Metode Pembayaran, Troubleshoot. Kontak bantuan yang tampil: 1500818 dan cs@myrepublic.net.id.",
   "artikel_dan_berita": [
     {
       "judul": "MyRepublic Indonesia Kembali Diakui sebagai Jaringan Terbaik dan Tercepat di Indonesia dari Ookla",

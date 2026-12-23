@@ -129,8 +129,12 @@ describe("Validasi Zod dan paritas magic bytes upload media admin (F21-C1)", () 
     });
 
     const bytesPng = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]);
+    const listMock = vi.fn().mockResolvedValue({
+      data: [{ name: "uji-palsu.jpg", metadata: { size: bytesPng.byteLength } }],
+      error: null,
+    });
     const downloadMock = vi.fn().mockResolvedValue({
-      data: { arrayBuffer: async () => bytesPng.buffer },
+      data: { size: bytesPng.byteLength, arrayBuffer: async () => bytesPng.buffer },
       error: null,
     });
     const removeMock = vi.fn().mockResolvedValue({ data: [], error: null });
@@ -138,6 +142,7 @@ describe("Validasi Zod dan paritas magic bytes upload media admin (F21-C1)", () 
       data: { publicUrl: "https://cdn.contoh.id/media/promo/uji-palsu.jpg" },
     });
     const fromMock = vi.fn().mockReturnValue({
+      list: listMock,
       download: downloadMock,
       remove: removeMock,
       getPublicUrl: getPublicUrlMock,
@@ -180,8 +185,8 @@ describe("Validasi kredensial, domain lokal/internal, dan trailing dot URL gamba
   });
 });
 
-describe("Jaminan label estimasi harga paket Business (F8-C1, F34-C1)", () => {
-  it("harus selalu menampilkan label estimasi Business meskipun sumberSekunder bernilai false ketika menghitung harga tampil (F8-C1, F34-C1)", () => {
+describe("Jaminan harga resmi paket Business (F8-C1, F34-C1)", () => {
+  it("harus menampilkan harga resmi Business belum termasuk PPN dan mengonversi PPN ketika mode termasuk dipilih (F8-C1, F34-C1)", () => {
     const paketBusiness = {
       kategori: "business" as const,
       hargaBulananIdr: 300000,
@@ -194,8 +199,8 @@ describe("Jaminan label estimasi harga paket Business (F8-C1, F34-C1)", () => {
     const rincianTermasuk = ambilRincianHargaTampil(paketBusiness, "termasuk");
 
     expect(rincianSebelum.hargaTampil).toBe(300000);
-    expect(rincianSebelum.labelPpn).toContain("Estimasi harga termasuk PPN");
-    expect(rincianTermasuk.hargaTampil).toBe(300000);
-    expect(rincianTermasuk.labelPpn).toContain("Estimasi harga termasuk PPN");
+    expect(rincianSebelum.labelPpn).toBe("Belum termasuk PPN 11%");
+    expect(rincianTermasuk.hargaTampil).toBe(333000);
+    expect(rincianTermasuk.labelPpn).toBe("Termasuk PPN 11%");
   });
 });

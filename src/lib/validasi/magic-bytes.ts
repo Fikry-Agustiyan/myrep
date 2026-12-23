@@ -1,6 +1,6 @@
 export const UKURAN_FILE_MAKS_BYTE = 5 * 1024 * 1024;
 
-export const FOLDER_MEDIA_RESMI = ["promo", "artikel", "channel", "testimoni"] as const;
+export const FOLDER_MEDIA_RESMI = ["promo", "artikel", "channel", "testimoni", "banner"] as const;
 
 export type FolderMediaResmi = (typeof FOLDER_MEDIA_RESMI)[number];
 

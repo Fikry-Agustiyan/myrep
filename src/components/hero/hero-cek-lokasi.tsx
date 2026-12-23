@@ -10,23 +10,16 @@ import type {
   PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { formatKecepatanHero, type RingkasanHero } from "@/lib/katalog/ringkasan-hero";
+import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./hero-cek-lokasi.module.css";
 
 export interface PropsHeroCekLokasi {
   kontakSales: KontakSalesPublik;
+  ringkasan: RingkasanHero;
 }
 
 const KOTA_POPULER = ["Jakarta Selatan", "Bandung", "Surabaya", "Batam"];
-
-const PINTASAN_LAYANAN = [
-  { label: "Internet", href: "/paket" },
-  { label: "Streaming", href: "/paket?kategori=internet_streaming" },
-  { label: "TV", href: "/paket?kategori=internet_tv" },
-  { label: "Gamer", href: "/mygamer" },
-  { label: "Promo", href: "/promo" },
-  { label: "Speed Test", href: "/speed-test" },
-  { label: "Pengaduan 24/7", href: "/pengaduan" },
-];
 
 function pilihPaketPratinjauHero(hasil: HasilCakupanLokasi): PaketPublik[] {
   if (hasil.status !== "terjangkau") {
@@ -73,7 +66,7 @@ function pilihPaketPratinjauHero(hasil: HasilCakupanLokasi): PaketPublik[] {
   return dipilih;
 }
 
-export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
+export function HeroCekLokasi({ kontakSales, ringkasan }: PropsHeroCekLokasi) {
   const [lokasi, setLokasi] = useState("");
   const [memuat, setMemuat] = useState(false);
   const [error, setError] = useState<ResponsError | null>(null);
@@ -121,81 +114,131 @@ export function HeroCekLokasi({ kontakSales }: PropsHeroCekLokasi) {
 
   const paketDitampilkan = hasil ? pilihPaketPratinjauHero(hasil) : [];
 
+  const hargaTampil = ringkasan.hargaMulaiIdr !== null && ringkasan.hargaMulaiTermasukPpn !== null;
+
   return (
     <section aria-labelledby="judul-hero-utama" className={styles["hero"]}>
       <div className={styles["wadah-hero"]}>
-        <h1 id="judul-hero-utama" className={styles["judul-hero"]}>
-          Nikmati Wifi Internet Rumah #WifiTerbaik Fiber Ultra Cepat dan Unlimited
-        </h1>
+        <div className={styles["kolom-utama"]}>
+          <p className={styles["pembuka"]}>Paket Internet Only MyRepublic</p>
+          <h1 id="judul-hero-utama" className={styles["judul-hero"]}>
+            Satu rumah, semua terhubung.
+          </h1>
+          <p className={styles["subjudul"]}>
+            Cek jangkauan daerahmu berdasarkan kota atau kecamatan, lalu pilih paket untuk kebutuhan
+            rumahmu.
+          </p>
 
-        <ul className={styles["daftar-klaim"]}>
-          <li className={styles["item-klaim"]}>
-            <CheckCircle2 size={16} aria-hidden="true" />
-            <span>100% Fiber Optic</span>
-          </li>
-          <li className={styles["item-klaim"]}>
-            <CheckCircle2 size={16} aria-hidden="true" />
-            <span>1:1 Simetris</span>
-          </li>
-          <li className={styles["item-klaim"]}>
-            <CheckCircle2 size={16} aria-hidden="true" />
-            <span>100% Unlimited</span>
-          </li>
-        </ul>
+          <form onSubmit={tanganiSubmit} noValidate className={styles["form-lokasi"]}>
+            <label htmlFor="lokasi-hero" className={styles["label-lokasi"]}>
+              Kota atau kecamatan
+            </label>
+            <div className={styles["baris-form-lokasi"]}>
+              <input
+                id="lokasi-hero"
+                type="text"
+                value={lokasi}
+                onChange={(event) => {
+                  setLokasi(event.target.value);
+                  if (error) {
+                    setError(null);
+                  }
+                }}
+                placeholder="Mis. Jakarta Selatan"
+                className={styles["input-lokasi"]}
+              />
+              <button type="submit" disabled={memuat} className={styles["tombol-cek"]}>
+                <MapPin size={18} aria-hidden="true" />
+                <span>{memuat ? "Memeriksa..." : "Cek Jangkauan Lokasi"}</span>
+              </button>
+            </div>
+          </form>
 
-        <form onSubmit={tanganiSubmit} noValidate className={styles["form-lokasi"]}>
-          <input
-            type="text"
-            value={lokasi}
-            onChange={(event) => {
-              setLokasi(event.target.value);
-              if (error) {
-                setError(null);
-              }
-            }}
-            aria-label="Masukkan kota atau kecamatan"
-            placeholder="Ketik kota atau kecamatan Anda (contoh: Jakarta Selatan)"
-            className={styles["input-lokasi"]}
-          />
-          <button type="submit" disabled={memuat} className={styles["tombol-cek"]}>
-            <MapPin size={18} aria-hidden="true" />
-            <span>{memuat ? "Memeriksa..." : "Cek Jangkauan Lokasi"}</span>
-          </button>
-        </form>
+          {error ? (
+            <div role="alert" className={styles["pesan-error"]}>
+              <span>{error.pesan}</span>
+            </div>
+          ) : null}
 
-        {error ? (
-          <div role="alert" className={styles["pesan-error"]}>
-            <span className={styles["kode-error"]}>{error.kode}</span>
-            <span>{error.pesan}</span>
+          <div role="group" className={styles["wadah-chips"]} aria-label="Kota populer">
+            {KOTA_POPULER.map((namaKota) => (
+              <button
+                key={namaKota}
+                type="button"
+                onClick={() => pilihKotaPopuler(namaKota)}
+                className={styles["chip-kota"]}
+              >
+                {namaKota}
+              </button>
+            ))}
           </div>
-        ) : null}
 
-        <div role="group" className={styles["wadah-chips"]} aria-label="Kota populer">
-          {KOTA_POPULER.map((namaKota) => (
-            <button
-              key={namaKota}
-              type="button"
-              onClick={() => pilihKotaPopuler(namaKota)}
-              className={styles["chip-kota"]}
-            >
-              {namaKota}
-            </button>
-          ))}
+          {ringkasan.klaim.length > 0 ? (
+            <ul className={styles["daftar-klaim"]}>
+              {ringkasan.klaim.map((klaim) => (
+                <li key={klaim} className={styles["item-klaim"]}>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>{klaim}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <Link href="/paket" className={styles["tautan-lihat-paket"]}>
+            Lihat paket
+          </Link>
         </div>
 
-        <ol className={styles["daftar-langkah"]}>
-          <li>1. Registrasi</li>
-          <li>2. Instalasi</li>
-          <li>3. Bayar</li>
-        </ol>
-
-        <nav aria-label="Pintasan Layanan" className={styles["pintasan-nav"]}>
-          {PINTASAN_LAYANAN.map((item) => (
-            <Link key={item.href} href={item.href} className={styles["pintasan-item"]}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {ringkasan.kecepatanTertinggiMbps !== null ||
+        hargaTampil ||
+        ringkasan.totalKotaKabupaten !== null ||
+        ringkasan.instalasiGratis ? (
+          <aside aria-label="Ringkasan paket Internet Only" className={styles["panel-rumah"]}>
+            <p className={styles["panel-judul"]}>Ringkasan Internet Only</p>
+            {ringkasan.kecepatanTertinggiMbps !== null ? (
+              <>
+                <p className={styles["angka-kecepatan"]}>
+                  {formatKecepatanHero(ringkasan.kecepatanTertinggiMbps)}
+                </p>
+                <p className={styles["panel-teks"]}>
+                  kecepatan dasar tertinggi paket Internet Only saat ini
+                  {ringkasan.kecepatanTertinggiAreaTertentu ? " di area tertentu" : ""}
+                </p>
+              </>
+            ) : null}
+            {hargaTampil || ringkasan.totalKotaKabupaten !== null || ringkasan.instalasiGratis ? (
+              <dl className={styles["daftar-fakta"]}>
+                {hargaTampil ? (
+                  <div className={styles["baris-fakta"]}>
+                    <dt>Harga Internet Only mulai</dt>
+                    <dd>
+                      {formatRupiah(ringkasan.hargaMulaiIdr as number)}
+                      <span className={styles["fakta-kecil"]}>
+                        /bulan
+                        {ringkasan.hargaMulaiTermasukPpn ? " termasuk PPN" : " sebelum PPN"}
+                      </span>
+                    </dd>
+                  </div>
+                ) : null}
+                {ringkasan.totalKotaKabupaten !== null ? (
+                  <div className={styles["baris-fakta"]}>
+                    <dt>Jangkauan MyRepublic</dt>
+                    <dd>
+                      {new Intl.NumberFormat("id-ID").format(ringkasan.totalKotaKabupaten)}{" "}
+                      kota/kabupaten
+                    </dd>
+                  </div>
+                ) : null}
+                {ringkasan.instalasiGratis ? (
+                  <div className={styles["baris-fakta"]}>
+                    <dt>Instalasi</dt>
+                    <dd>Gratis untuk paket Internet Only</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
+          </aside>
+        ) : null}
       </div>
 
       {memuat ? (

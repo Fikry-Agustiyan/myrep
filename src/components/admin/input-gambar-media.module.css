@@ -196,6 +196,10 @@
   max-width: 320px;
 }
 
+.blok-preview-banner {
+  max-width: 100%;
+}
+
 .judul-preview {
   font-family: var(--font-inter), sans-serif;
   font-size: 13px;

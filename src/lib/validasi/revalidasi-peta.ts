@@ -1,6 +1,7 @@
 export type TagRevalidasi =
   | "paket"
   | "promo"
+  | "banner"
   | "channel"
   | "area"
   | "faq"
@@ -35,6 +36,7 @@ export const PETA_REVALIDASI_TAG: Readonly<Record<TagRevalidasi, readonly Target
       { path: "/" },
       { path: "/sitemap.xml" },
     ],
+    banner: [{ path: "/" }],
     channel: [{ path: "/channel-ott" }, { path: "/" }],
     area: [{ path: "/cek-lokasi" }, { path: "/" }, { path: "/cabang" }, { path: "/tentang-kami" }],
     faq: [{ path: "/faq" }, { path: "/" }, { path: "/bantuan" }],
@@ -52,4 +54,14 @@ export const PETA_REVALIDASI_TAG: Readonly<Record<TagRevalidasi, readonly Target
 
 export function ambilTargetRevalidasi(tag: TagRevalidasi): readonly TargetRevalidasiPath[] {
   return PETA_REVALIDASI_TAG[tag];
+}
+
+const TAG_TERKAIT: Partial<Record<TagRevalidasi, readonly TagRevalidasi[]>> = {
+  promo: ["promo", "banner"],
+  paket: ["paket", "banner"],
+  banner: ["banner"],
+};
+
+export function ambilTagTerkait(tag: TagRevalidasi): readonly TagRevalidasi[] {
+  return TAG_TERKAIT[tag] ?? [tag];
 }

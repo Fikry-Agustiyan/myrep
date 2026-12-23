@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
+import { isTeksPublikPromoAman } from "../src/lib/validasi/promo";
 import { buatKlienSkrip } from "./klien-skrip";
 import {
   addonOtt,
@@ -8,6 +10,7 @@ import {
   areaKecamatan,
   areaKota,
   artikel,
+  bannerBeranda,
   cabang,
   channelOtt,
   channelTv,
@@ -77,18 +80,44 @@ const skemaSeedData = z.object({
     })
   ),
   promo: z.array(
+    z
+      .object({
+        slug: z.string().min(1),
+        nama: z.string().min(1),
+        periode: z.string().min(1),
+        periode_mulai: z.string().nullable(),
+        periode_selesai: z.string().nullable(),
+        catatan: z.string().nullable(),
+        catatan_publik: z.string().nullable(),
+        deskripsi: z.string(),
+        gambar_url: z.string().nullable(),
+        gambar_url_catatan: z.string().nullable().optional(),
+        sumber: z.string(),
+        sudah_terbit: z.boolean(),
+      })
+      .refine(
+        (data) =>
+          data.periode_mulai === null ||
+          data.periode_selesai === null ||
+          data.periode_selesai >= data.periode_mulai,
+        { message: "Tanggal selesai promo seed tidak boleh lebih awal dari tanggal mulai" }
+      )
+      .refine(
+        (data) =>
+          [data.nama, data.periode, data.deskripsi, data.catatan_publik].every(
+            isTeksPublikPromoAman
+          ),
+        { message: "Teks publik promo seed tidak boleh memuat catatan internal" }
+      )
+  ),
+  banner_beranda: z.array(
     z.object({
       slug: z.string().min(1),
-      nama: z.string().min(1),
-      periode: z.string().min(1),
-      periode_mulai: z.string().nullable(),
-      periode_selesai: z.string().nullable(),
-      catatan: z.string().nullable(),
-      catatan_publik: z.string().nullable(),
-      deskripsi: z.string(),
-      gambar_url: z.string().nullable(),
-      gambar_url_catatan: z.string().nullable().optional(),
-      sumber: z.string(),
+      judul: z.string().min(1),
+      alt: z.string().min(1),
+      gambar_url: z.string().min(1),
+      tautan_tujuan: z.string().min(1),
+      urutan: z.number().int().positive(),
       sudah_terbit: z.boolean(),
     })
   ),
@@ -365,6 +394,34 @@ async function jalankanSeed() {
         )
         .onConflictDoNothing({ target: promo.slug });
 
+      const promoAndroidBox = data.promo.find(
+        (item) => item.slug === "android-entertainment-box-85-ribu"
+      );
+      if (promoAndroidBox?.gambar_url) {
+        await tx
+          .update(promo)
+          .set({ gambarUrl: promoAndroidBox.gambar_url })
+          .where(and(eq(promo.slug, promoAndroidBox.slug), isNull(promo.gambarUrl)));
+      }
+
+      const [bannerAwal] = await tx.select({ id: bannerBeranda.id }).from(bannerBeranda).limit(1);
+      if (!bannerAwal) {
+        await tx
+          .insert(bannerBeranda)
+          .values(
+            data.banner_beranda.map((item) => ({
+              slug: item.slug,
+              judul: item.judul,
+              alt: item.alt,
+              gambarUrl: item.gambar_url,
+              tautanTujuan: item.tautan_tujuan,
+              urutan: item.urutan,
+              sudahTerbit: item.sudah_terbit,
+            }))
+          )
+          .onConflictDoNothing({ target: bannerBeranda.slug });
+      }
+
       await tx
         .insert(channelOtt)
         .values(
@@ -473,7 +530,7 @@ async function jalankanSeed() {
         .onConflictDoNothing({ target: kontakSales.kode });
     });
 
-    console.info("Seeding 15 tabel dari data/seed-data.json selesai dengan idempoten.");
+    console.info("Seeding 16 tabel dari data/seed-data.json selesai dengan idempoten.");
   } finally {
     await tutup();
   }

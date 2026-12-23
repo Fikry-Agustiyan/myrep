@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import {
   LABEL_KATEGORI_PAKET,
   ambilRincianHargaTampil,
@@ -7,7 +7,7 @@ import {
   type ModePpn,
   type PaketPublik,
 } from "@/lib/katalog/cakupan-lokasi";
-import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
+import { formatKecepatan, formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./kartu-paket.module.css";
 
 export interface PropsKartuPaket {
@@ -32,6 +32,18 @@ export function KartuPaket({
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
   const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(paket, modePpn);
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
+  const benefitBersih = [...new Set(paket.benefit.map((item) => item.trim()).filter(Boolean))];
+  const benefitUtama = benefitBersih.slice(0, 3);
+  const benefitLainnya = benefitBersih.slice(3);
+  const persona = paket.idealPerangkat?.trim() ? paket.idealPerangkat.trim() : null;
+  const hargaDasar = paket.hargaBulananIdr;
+  const tampilkanFormula =
+    hargaDasar !== null &&
+    hargaDasar > 0 &&
+    !paket.hargaTermasukPpn &&
+    !paket.sumberSekunder &&
+    paket.kategori !== "business";
+  const totalDenganPpn = tampilkanFormula ? hitungHargaDenganPpn(hargaDasar, false) : null;
 
   return (
     <article
@@ -48,6 +60,7 @@ export function KartuPaket({
           <span className={styles["sublabel-kategori"]}>{labelSubTab}</span>
         ) : null}
         <h3 className={styles["nama-paket"]}>{paket.nama}</h3>
+        {persona ? <p className={styles["persona-paket"]}>Cocok untuk {persona}</p> : null}
         <div className={styles["baris-kecepatan"]}>
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
           {paket.kecepatanBoosterMbps ? (
@@ -68,18 +81,44 @@ export function KartuPaket({
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
             <span className={styles["keterangan-harga"]}>{labelPpn}</span>
+            {tampilkanFormula && totalDenganPpn !== null ? (
+              <span className={styles["formula-harga"]}>
+                {formatRupiah(hargaDasar)} + PPN 11% ({formatRupiah(totalDenganPpn - hargaDasar)}) ={" "}
+                {formatRupiah(totalDenganPpn)}
+                {akhiranPeriode}
+              </span>
+            ) : null}
           </>
         )}
       </div>
 
-      <ul className={styles["daftar-benefit"]}>
-        {paket.benefit.map((item) => (
-          <li key={item} className={styles["item-benefit"]}>
-            <Check size={16} aria-hidden="true" className={styles["ikon-centang"]} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      {benefitUtama.length > 0 ? (
+        <ul className={styles["daftar-benefit"]}>
+          {benefitUtama.map((item) => (
+            <li key={item} className={styles["item-benefit"]}>
+              <Check size={16} aria-hidden="true" className={styles["ikon-centang"]} />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {benefitLainnya.length > 0 ? (
+        <details className={styles["benefit-lainnya"]}>
+          <summary>
+            <span>Lihat {benefitLainnya.length} manfaat lainnya</span>
+            <ChevronDown size={18} aria-hidden="true" className={styles["ikon-chevron"]} />
+          </summary>
+          <ul className={styles["daftar-benefit"]}>
+            {benefitLainnya.map((item) => (
+              <li key={item} className={styles["item-benefit"]}>
+                <Check size={16} aria-hidden="true" className={styles["ikon-centang"]} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
 
       {paket.catatanPublik ? (
         <p className={styles["catatan-publik"]}>{paket.catatanPublik}</p>

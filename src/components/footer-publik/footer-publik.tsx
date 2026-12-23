@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
 
@@ -31,6 +31,8 @@ const KOLOM_NAVIGASI = [
       { label: "Cek Lokasi", href: "/cek-lokasi" },
       { label: "Speed Test", href: "/speed-test" },
       { label: "Cabang", href: "/cabang" },
+      { label: "Berita", href: "/berita" },
+      { label: "Daftar Berlangganan", href: "/daftar" },
     ],
   },
   {
@@ -53,11 +55,19 @@ export function FooterPublik() {
           <LogoMyRepublic />
           <p className={styles["nama-perusahaan"]}>PT Eka Mas Republik</p>
           <div className={styles["daftar-kontak"]}>
-            <a href="tel:1500818" className={styles["tautan-kontak"]}>
+            <a
+              href="tel:1500818"
+              aria-label="Telepon Call Center 1500-818"
+              className={styles["tautan-kontak"]}
+            >
               <Phone size={16} aria-hidden="true" />
               <span>Call Center 1500-818</span>
             </a>
-            <a href="mailto:info@myrepublic.co.id" className={styles["tautan-kontak"]}>
+            <a
+              href="mailto:info@myrepublic.co.id"
+              aria-label="Email info@myrepublic.co.id"
+              className={styles["tautan-kontak"]}
+            >
               <Mail size={16} aria-hidden="true" />
               <span>info@myrepublic.co.id</span>
             </a>
@@ -81,10 +91,15 @@ export function FooterPublik() {
           ))}
         </nav>
 
-        <p className={styles["catatan-bawah"]}>
-          MyRepublic Indonesia — Layanan Internet Fiber Ultra Cepat, 1:1 Simetris, dan 100%
-          Unlimited.
-        </p>
+        <div className={styles["baris-bawah"]}>
+          <p className={styles["catatan-bawah"]}>
+            MyRepublic Indonesia — Layanan internet fiber untuk rumah dan bisnis.
+          </p>
+          <a href="#konten-utama" className={styles["tautan-ke-atas"]}>
+            <ArrowUp size={16} aria-hidden="true" />
+            <span>Kembali ke Atas</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

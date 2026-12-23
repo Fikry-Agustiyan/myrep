@@ -66,14 +66,98 @@ export function isUrlStorageMediaProyek(rawUrl: string): boolean {
   try {
     const target = new URL(rawUrl);
     const sumber = new URL(supabaseUrl);
+    const hostnameTarget = target.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+    const hostnameSumber = sumber.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+    const sumberLoopback =
+      hostnameSumber === "127.0.0.1" || hostnameSumber === "localhost" || hostnameSumber === "::1";
+    const protokolAman =
+      target.protocol === "https:" ||
+      (sumberLoopback && target.protocol === "http:" && sumber.protocol === "http:");
     return (
-      target.protocol === "https:" &&
-      target.hostname === sumber.hostname &&
+      protokolAman &&
+      hostnameTarget === hostnameSumber &&
+      target.port === sumber.port &&
+      !target.username &&
+      !target.password &&
       target.pathname.startsWith("/storage/v1/object/public/media/")
     );
   } catch {
     return false;
   }
+}
+
+export const DAFTAR_RUTE_INTERNAL_BANNER: readonly string[] = [
+  "/",
+  "/addon",
+  "/air",
+  "/bantuan",
+  "/berita",
+  "/bisnis",
+  "/cabang",
+  "/cek-lokasi",
+  "/channel-ott",
+  "/daftar",
+  "/faq",
+  "/kebijakan-privasi",
+  "/mygamer",
+  "/paket",
+  "/pengaduan",
+  "/promo",
+  "/speed-test",
+  "/tentang-kami",
+];
+
+const RUTE_INTERNAL_BANNER = new Set(DAFTAR_RUTE_INTERNAL_BANNER);
+
+const REGEX_RUTE_DINAMIS_BANNER = /^\/(paket|promo)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+
+export interface RuteDinamisBanner {
+  jenis: "paket" | "promo";
+  slug: string;
+}
+
+export function ambilRuteDinamisBanner(rawUrl: string): RuteDinamisBanner | null {
+  if (!rawUrl.startsWith("/") || rawUrl.startsWith("//")) {
+    return null;
+  }
+  let url: URL;
+  try {
+    url = new URL(rawUrl, "https://myrepublic.local");
+  } catch {
+    return null;
+  }
+  const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  const cocok = REGEX_RUTE_DINAMIS_BANNER.exec(pathname);
+  if (!cocok) {
+    return null;
+  }
+  return { jenis: cocok[1] as RuteDinamisBanner["jenis"], slug: cocok[2] };
+}
+
+export function isTautanTujuanBannerValid(rawUrl: string): boolean {
+  const nilai = rawUrl.trim();
+  if (!nilai || nilai !== rawUrl || /[\s\\]/.test(nilai)) {
+    return false;
+  }
+
+  if (nilai.startsWith("/")) {
+    if (nilai.startsWith("//")) {
+      return false;
+    }
+    let url: URL;
+    try {
+      url = new URL(nilai, "https://myrepublic.local");
+    } catch {
+      return false;
+    }
+    if (url.origin !== "https://myrepublic.local") {
+      return false;
+    }
+    const pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return RUTE_INTERNAL_BANNER.has(pathname) || REGEX_RUTE_DINAMIS_BANNER.test(pathname);
+  }
+
+  return isUrlGambarLangsungValid(nilai);
 }
 
 export function isUrlArtikelResmiValid(rawUrl: string): boolean {

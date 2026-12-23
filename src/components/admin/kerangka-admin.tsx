@@ -11,6 +11,7 @@ const MENU_ADMIN_DASAR: readonly ItemMenuAdmin[] = [
   { href: "/admin", label: "Dashboard", ikon: "dashboard" },
   { href: "/admin/paket", label: "Paket Internet", ikon: "paket" },
   { href: "/admin/promo", label: "Promo", ikon: "promo" },
+  { href: "/admin/banner", label: "Banner Beranda", ikon: "banner" },
   { href: "/admin/channel", label: "Channel & OTT", ikon: "channel" },
   { href: "/admin/area", label: "Area Jangkauan", ikon: "area" },
   { href: "/admin/faq", label: "FAQ", ikon: "faq" },

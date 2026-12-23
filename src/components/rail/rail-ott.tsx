@@ -9,9 +9,10 @@ import styles from "./rail-ott.module.css";
 
 export interface PropsRailOtt {
   daftarOtt: ChannelOttPublik[];
+  tampilkanTautanLihatSemua?: boolean;
 }
 
-export function RailOtt({ daftarOtt }: PropsRailOtt) {
+export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRailOtt) {
   const railRef = useRef<HTMLDivElement | null>(null);
 
   function geserRail(arah: -1 | 1) {
@@ -32,12 +33,14 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
       <div className={styles["wadah-section"]}>
         <div className={styles["kepala-section"]}>
           <h2 id="judul-rail-ott" className={styles["judul-section"]}>
-            Hiburan Lengkap dengan 145 channel TV & Platform Streaming
+            {daftarOtt.length} Platform Streaming
           </h2>
-          <Link href="/channel-ott" className={styles["tautan-lihat-semua"]}>
-            <span>Lihat Semua Channel TV & OTT</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          {tampilkanTautanLihatSemua ? (
+            <Link href="/channel-ott" className={styles["tautan-lihat-semua"]}>
+              <span>Lihat Semua Channel TV & OTT</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
 
         <div className={styles["pembungkus-rail"]}>
@@ -59,12 +62,9 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
             role="region"
             aria-label="Daftar platform streaming OTT"
           >
-            {daftarOtt.map((item, indeks) => (
+            {daftarOtt.map((item) => (
               <article key={item.id} className={styles["kartu-ott"]}>
                 <div className={styles["baris-media"]}>
-                  <span className={styles["nomor-katalog"]} aria-hidden="true">
-                    {String(indeks + 1).padStart(2, "0")}
-                  </span>
                   <GambarKonten
                     gambarUrl={item.gambarUrl}
                     alt={item.nama}
@@ -74,7 +74,7 @@ export function RailOtt({ daftarOtt }: PropsRailOtt) {
                     rasio="poster"
                   />
                 </div>
-                <h3 className={styles["nama-ott"]}>{item.nama}</h3>
+                <h3 className={item.gambarUrl ? styles["nama-ott"] : "sr-only"}>{item.nama}</h3>
               </article>
             ))}
           </div>

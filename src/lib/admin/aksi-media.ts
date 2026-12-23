@@ -151,6 +151,47 @@ export async function verifikasiUploadMedia(
 
   try {
     const supabaseService = buatKlienSupabaseService();
+    const [folder, namaFile] = pathBersih.split("/");
+    const batasPerHalaman = 100;
+    let ukuranMetadata: number | null = null;
+    let objekDitemukan = false;
+    for (let offset = 0; ; offset += batasPerHalaman) {
+      const { data: daftarObjek, error: errorDaftar } = await supabaseService.storage
+        .from("media")
+        .list(folder, { limit: batasPerHalaman, offset, search: namaFile });
+      if (errorDaftar || !daftarObjek) {
+        return {
+          sukses: false,
+          error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
+        };
+      }
+      const objek = daftarObjek.find((item) => item.name === namaFile);
+      if (objek) {
+        objekDitemukan = true;
+        const ukuran = objek.metadata?.size;
+        ukuranMetadata =
+          typeof ukuran === "number" && Number.isFinite(ukuran) && ukuran >= 0 ? ukuran : null;
+        break;
+      }
+      if (daftarObjek.length < batasPerHalaman) {
+        break;
+      }
+    }
+
+    if (!objekDitemukan) {
+      return {
+        sukses: false,
+        error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
+      };
+    }
+    if (ukuranMetadata === null || ukuranMetadata > UKURAN_FILE_MAKS_BYTE) {
+      await supabaseService.storage.from("media").remove([pathBersih]);
+      return {
+        sukses: false,
+        error: buatResponsError(KODE_ERROR.UKURAN_FILE_TERLALU_BESAR),
+      };
+    }
+
     const { data: blob, error: errorDownload } = await supabaseService.storage
       .from("media")
       .download(pathBersih);
@@ -161,16 +202,15 @@ export async function verifikasiUploadMedia(
         error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
       };
     }
-
-    const bytes = new Uint8Array(await blob.arrayBuffer());
-
-    if (bytes.byteLength > UKURAN_FILE_MAKS_BYTE) {
+    if (blob.size > UKURAN_FILE_MAKS_BYTE) {
       await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.UKURAN_FILE_TERLALU_BESAR),
       };
     }
+
+    const bytes = new Uint8Array(await blob.arrayBuffer());
 
     const mime = deteksiTipeGambarMagicBytes(bytes);
     const ekstensiPath = pathBersih.split(".").pop()?.toLowerCase() ?? "";

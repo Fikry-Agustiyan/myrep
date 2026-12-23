@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Gamepad2, MessageCircle, ShieldCheck, Zap } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
@@ -13,6 +14,7 @@ import styles from "./mygamer-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/mygamer"),
   title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
   description:
     "Paket internet khusus gamer MyRepublic dengan Ultra-Low Latency, IP Public Static, No FUP, dan pilihan kecepatan Silver 250 Mbps hingga Platinum 1 Gbps.",

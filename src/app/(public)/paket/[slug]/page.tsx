@@ -1,3 +1,4 @@
+import { metadataSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,6 +86,7 @@ export async function generateMetadata({
     });
     const kecepatanTeks = formatKecepatan(dariSeed.kecepatan_mbps);
     return {
+      ...metadataSeo("/paket/" + slug),
       title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
       description: `Detail paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
       openGraph: {
@@ -103,6 +105,7 @@ export async function generateMetadata({
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
   return {
+    ...metadataSeo("/paket/" + slug),
     title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
     description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
     openGraph: {

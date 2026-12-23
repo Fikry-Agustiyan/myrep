@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,6 +21,7 @@ import styles from "./bantuan-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/bantuan"),
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
   description:
     "Akses topik bantuan resmi, Call Center 1500-818, email layanan info@myrepublic.co.id, WhatsApp resmi, FAQ, dan pintasan layanan pelanggan MyRepublic Indonesia.",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
 import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
@@ -80,6 +81,7 @@ function KartuAddon({ item }: PropsKartuAddon) {
 }
 
 export const metadata: Metadata = {
+  ...metadataSeo("/addon"),
   title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
   description:
     "Daftar add-on perangkat Wi-Fi Router, Wifi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",

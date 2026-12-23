@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Headphones, MessageSquareWarning } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
@@ -8,6 +9,7 @@ import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/faq"),
   title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
   description:
     "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",

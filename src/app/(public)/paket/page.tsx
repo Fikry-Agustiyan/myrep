@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
@@ -13,6 +14,7 @@ import {
 import styles from "./paket-page.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/paket"),
   title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
   description:
     "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
@@ -105,6 +107,10 @@ export default function PaketPage({ searchParams }: { searchParams: SearchParams
           <p className={styles["deskripsi-halaman"]}>
             Pilih paket internet fiber simetris dan unlimited, lalu hitung simulasi tagihan termasuk
             add-on dan PPN 11%.
+          </p>
+          <p>
+            Harga dan promo terakhir diverifikasi{" "}
+            <time dateTime="2026-12-23">23 Desember 2026</time>.
           </p>
         </div>
       </header>

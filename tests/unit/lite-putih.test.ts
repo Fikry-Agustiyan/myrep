@@ -10,7 +10,18 @@ import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 describe("kontrak lite putih", () => {
   it("harus mengalihkan rute dipangkas dan tidak menyediakan halamannya", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
-    for (const source of ["/cek-lokasi", "/comparison", "/speed-test", "/berita", "/berita/:path*", "/cabang", "/provinsi", "/provinsi/:path*", "/daftar", "/pengaduan"]) {
+    for (const source of [
+      "/cek-lokasi",
+      "/comparison",
+      "/speed-test",
+      "/berita",
+      "/berita/:path*",
+      "/cabang",
+      "/provinsi",
+      "/provinsi/:path*",
+      "/daftar",
+      "/pengaduan",
+    ]) {
       expect(redirects).toContainEqual(expect.objectContaining({ source, statusCode: 301 }));
     }
     for (const rute of ["cek-lokasi", "speed-test", "berita", "cabang", "daftar", "pengaduan"]) {
@@ -52,7 +63,10 @@ describe("kontrak lite putih", () => {
   });
 
   it("harus memakai nomor WhatsApp CMS perusahaan di semua lingkungan", () => {
-    const isi = readFileSync(resolve(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"), "utf8");
+    const isi = readFileSync(
+      resolve(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"),
+      "utf8"
+    );
     expect(isi).not.toContain("WA_UJI_PREVIEW");
     expect(isi).not.toMatch(/6280000000000|6281111111111/);
   });
@@ -76,9 +90,7 @@ describe("keamanan production lite", () => {
   it("harus memakai CSP enforce dan SEO sesuai lingkungan", async () => {
     const headers = (await nextConfig.headers?.()) ?? [];
     const semua = headers.flatMap((item) => item.headers);
-    expect(semua).toContainEqual(
-      expect.objectContaining({ key: "Content-Security-Policy" })
-    );
+    expect(semua).toContainEqual(expect.objectContaining({ key: "Content-Security-Policy" }));
     expect(semua).not.toContainEqual(
       expect.objectContaining({ key: "Content-Security-Policy-Report-Only" })
     );
@@ -92,5 +104,27 @@ describe("keamanan production lite", () => {
     );
     if (sebelum) process.env.SITE_ENV = sebelum;
     else delete process.env.SITE_ENV;
+  });
+});
+
+describe("seo official dan checkedAt", () => {
+  it("harus index canonical official dan noindex preview", async () => {
+    const { metadataSeo } = await import("@/lib/seo");
+    const sebelum = process.env.SITE_ENV;
+    process.env.SITE_ENV = "official-prod";
+    expect(metadataSeo("/paket")).toMatchObject({
+      alternates: { canonical: "/paket" },
+      robots: { index: true, follow: true },
+    });
+    expect(robots()).toMatchObject({
+      rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
+    });
+    delete process.env.SITE_ENV;
+    expect(metadataSeo("/paket").robots).toEqual({ index: false, follow: false });
+    if (sebelum) process.env.SITE_ENV = sebelum;
+  });
+  it("harus punya checkedAt data", () => {
+    const seed = JSON.parse(readFileSync(resolve(process.cwd(), "data/seed-data.json"), "utf8"));
+    expect(seed.meta.checkedAt).toBe("2026-12-23");
   });
 });

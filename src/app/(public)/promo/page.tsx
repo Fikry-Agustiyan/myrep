@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import { ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./promo-page.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/promo"),
   title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
   description:
     "Lihat seluruh promo resmi MyRepublic Indonesia termasuk promo speed booster, harga spesial internet fiber, Add-on Android Entertainment Box, dan MyRepublic Air.",

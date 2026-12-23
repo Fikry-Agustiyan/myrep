@@ -1,3 +1,4 @@
+import { metadataSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,6 +66,7 @@ export async function generateMetadata({
 
     const images = ambilGambarOpenGraphAman(dariSeed.gambar_url, dariSeed.nama);
     return {
+      ...metadataSeo("/promo/" + slug),
       title: `${dariSeed.nama} | Promo MyRepublic Indonesia`,
       description: dariSeed.deskripsi,
       openGraph: {
@@ -83,6 +85,7 @@ export async function generateMetadata({
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
   return {
+    ...metadataSeo("/promo/" + slug),
     title: `${promo.nama} | Promo MyRepublic Indonesia`,
     description: promo.deskripsi,
     openGraph: {

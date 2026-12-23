@@ -34,16 +34,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/cek-lokasi", destination: "/paket", permanent: true },
-      { source: "/comparison", destination: "/paket", permanent: true },
-      { source: "/speed-test", destination: "/bantuan", permanent: true },
-      { source: "/berita", destination: "/", permanent: true },
-      { source: "/berita/:path*", destination: "/", permanent: true },
-      { source: "/cabang", destination: "/bantuan", permanent: true },
-      { source: "/provinsi", destination: "/paket", permanent: true },
-      { source: "/provinsi/:path*", destination: "/paket", permanent: true },
-      { source: "/daftar", destination: "/paket", permanent: true },
-      { source: "/pengaduan", destination: "/bantuan", permanent: true },
+      { source: "/cek-lokasi", destination: "/paket", statusCode: 301 },
+      { source: "/comparison", destination: "/paket", statusCode: 301 },
+      { source: "/speed-test", destination: "/bantuan", statusCode: 301 },
+      { source: "/berita", destination: "/", statusCode: 301 },
+      { source: "/berita/:path*", destination: "/", statusCode: 301 },
+      { source: "/cabang", destination: "/bantuan", statusCode: 301 },
+      { source: "/provinsi", destination: "/paket", statusCode: 301 },
+      { source: "/provinsi/:path*", destination: "/paket", statusCode: 301 },
+      { source: "/daftar", destination: "/paket", statusCode: 301 },
+      { source: "/pengaduan", destination: "/bantuan", statusCode: 301 },
     ];
   },
   async headers() {

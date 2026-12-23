@@ -627,7 +627,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menghitung PPN 11 persen pada katalog dan menjaga harga Business tetap inklusif ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
+  test("harus menghitung PPN 11 persen pada katalog dan menjaga Business 20 tanpa harga resmi ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -680,20 +680,20 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const kartuBusiness20 = sectionKatalog
       .locator("article")
       .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
-    await expect(kartuBusiness20).toContainText("Rp315.240");
-    await expect(kartuBusiness20).toContainText(
-      "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business"
-    );
+    await expect(kartuBusiness20).toContainText("Hubungi Sales untuk harga");
+    await expect(kartuBusiness20).not.toContainText("Rp0");
 
     await page.goto("/bisnis");
     const kartuBisnis = page
       .locator("article")
       .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
-    await expect(kartuBisnis).toContainText("Rp315.240");
-    await expect(kartuBisnis).toContainText(
-      "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business"
-    );
+    await expect(kartuBisnis).toContainText("Hubungi Sales untuk harga");
+    await expect(kartuBisnis).not.toContainText("Rp0");
     await verifikasiSemuaGambarTampil(page);
+
+    await page.goto("/paket/business-20");
+    await expect(page.locator("body")).toContainText("Hubungi Sales untuk harga");
+    await expect(page.locator("body")).not.toContainText(/Rp\s?0|NaN|null/);
 
     expect(ambilError()).toEqual([]);
   });

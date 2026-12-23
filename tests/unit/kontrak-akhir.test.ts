@@ -185,8 +185,8 @@ describe("Validasi kredensial, domain lokal/internal, dan trailing dot URL gamba
   });
 });
 
-describe("Jaminan label estimasi harga paket Business (F8-C1, F34-C1)", () => {
-  it("harus selalu menampilkan label estimasi Business meskipun sumberSekunder bernilai false ketika menghitung harga tampil (F8-C1, F34-C1)", () => {
+describe("Jaminan harga resmi paket Business (F8-C1, F34-C1)", () => {
+  it("harus menampilkan harga resmi Business belum termasuk PPN dan mengonversi PPN ketika mode termasuk dipilih (F8-C1, F34-C1)", () => {
     const paketBusiness = {
       kategori: "business" as const,
       hargaBulananIdr: 300000,
@@ -199,8 +199,8 @@ describe("Jaminan label estimasi harga paket Business (F8-C1, F34-C1)", () => {
     const rincianTermasuk = ambilRincianHargaTampil(paketBusiness, "termasuk");
 
     expect(rincianSebelum.hargaTampil).toBe(300000);
-    expect(rincianSebelum.labelPpn).toContain("Estimasi harga termasuk PPN");
-    expect(rincianTermasuk.hargaTampil).toBe(300000);
-    expect(rincianTermasuk.labelPpn).toContain("Estimasi harga termasuk PPN");
+    expect(rincianSebelum.labelPpn).toBe("Belum termasuk PPN 11%");
+    expect(rincianTermasuk.hargaTampil).toBe(333000);
+    expect(rincianTermasuk.labelPpn).toBe("Termasuk PPN 11%");
   });
 });

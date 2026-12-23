@@ -1151,8 +1151,8 @@ export function KatalogPaketInteraktif({
 
           <p className={styles["catatan-ppn"]}>
             {modePpn
-              ? "Harga paket Residensial & MyRepublic Air ditampilkan setelah ditambah PPN 11%. Paket Business merupakan estimasi harga yang sudah termasuk PPN 11% dan memerlukan konfirmasi penawaran resmi via Sales Business."
-              : "Harga paket Residensial & MyRepublic Air ditampilkan sebelum PPN 11%. Khusus paket Business sudah menampilkan estimasi harga termasuk PPN 11% dari listing sekunder."}
+              ? "Harga paket Residensial & MyRepublic Air ditampilkan setelah ditambah PPN 11%. Paket Business ditampilkan setelah ditambah PPN 11% dari harga resmi; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."
+              : "Harga paket Residensial & MyRepublic Air ditampilkan sebelum PPN 11%. Paket Business menampilkan harga resmi belum termasuk PPN 11%; paket tanpa harga diterbitkan ditampilkan Hubungi Sales."}
           </p>
 
           <div

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { DAFTAR_PENGHARGAAN } from "@/lib/katalog/gambar-resmi";
 import styles from "./strip-penghargaan.module.css";
 
@@ -12,12 +12,11 @@ export function StripPenghargaan() {
         <ul className={styles["grid"]}>
           {DAFTAR_PENGHARGAAN.map((item) => (
             <li key={item.gambar} className={styles["kartu"]}>
-              <Image
+              <GambarResmi
                 src={item.gambar}
                 alt={item.nama}
                 width={180}
                 height={120}
-                loading="lazy"
                 className={styles["gambar"]}
               />
               <span className={styles["nama"]}>{item.nama}</span>

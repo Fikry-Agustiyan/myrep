@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
 import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
 import { formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { GAMBAR_OTT_RESMI } from "@/lib/katalog/gambar-resmi";
 import styles from "./addon-page.module.css";
 
@@ -37,12 +37,11 @@ function KartuAddon({ item }: PropsKartuAddon) {
   return (
     <article className={styles["kartu-addon"]}>
       {logoAddon(item.nama) ? (
-        <Image
+        <GambarResmi
           src={logoAddon(item.nama) as string}
           alt={`Logo ${item.nama}`}
           width={240}
           height={120}
-          loading="lazy"
           className={styles["logo-addon"]}
         />
       ) : null}

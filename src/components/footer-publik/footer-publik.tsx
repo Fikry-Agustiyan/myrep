@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -88,20 +88,18 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
 
         <div className={styles["blok-aplikasi"]}>
           <div className={styles["daftar-badge"]}>
-            <Image
+            <GambarResmi
               src="/images/badge/app-store.webp"
               alt="Unduh aplikasi MyRepublic di App Store"
               width={160}
               height={48}
-              loading="lazy"
               className={styles["badge-toko"]}
             />
-            <Image
+            <GambarResmi
               src="/images/badge/play-store.webp"
               alt="Unduh aplikasi MyRepublic di Google Play Store"
               width={160}
               height={48}
-              loading="lazy"
               className={styles["badge-toko"]}
             />
           </div>
@@ -116,12 +114,11 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
               ["TikTok", "/images/sosial/tiktok.svg"],
             ].map(([nama, src]) => (
               <li key={nama}>
-                <Image
+                <GambarResmi
                   src={src}
                   alt={`MyRepublic di ${nama}`}
                   width={28}
                   height={28}
-                  loading="lazy"
                   className={styles["ikon-sosial"]}
                 />
               </li>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
+import { GAMBAR_CADANGAN_RESMI } from "@/lib/katalog/gambar-resmi";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -32,6 +33,7 @@ export function GambarKonten({
 }: PropsGambarKonten) {
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
+  const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
@@ -91,7 +93,7 @@ export function GambarKonten({
 
   return (
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
-      {(pakaiSupabaseImage || pakaiGambarLokal) && gambarUrl ? (
+      {pakaiSupabaseImage && gambarUrl ? (
         <Image
           src={gambarUrl}
           alt={alt}
@@ -103,6 +105,28 @@ export function GambarKonten({
           priority={prioritas}
           onLoad={() => setUrlMuat(gambarUrl)}
           onError={() => setUrlGagal(gambarUrl)}
+        />
+      ) : pakaiGambarLokal && gambarUrl ? (
+        <img
+          ref={imgRef}
+          src={urlCadangan ?? gambarUrl}
+          alt={alt}
+          loading={prioritas ? "eager" : "lazy"}
+          fetchPriority={prioritas ? "high" : "auto"}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          draggable={false}
+          style={{ opacity: urlMuat === gambarUrl ? 1 : 0 }}
+          onLoad={() => setUrlMuat(gambarUrl)}
+          className={kelasMedia}
+          onError={() => {
+            const cadangan = GAMBAR_CADANGAN_RESMI[gambarUrl];
+            if (cadangan && urlCadangan !== cadangan) {
+              setUrlCadangan(cadangan);
+            } else {
+              setUrlGagal(gambarUrl);
+            }
+          }}
         />
       ) : pakaiGambarEksternal && gambarUrl ? (
         <img

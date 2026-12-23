@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
-import { GAMBAR_CADANGAN_RESMI } from "@/lib/katalog/gambar-resmi";
+import { GAMBAR_CADANGAN_RESMI, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -20,7 +20,7 @@ export interface PropsGambarKonten {
 }
 
 export function GambarKonten({
-  gambarUrl,
+  gambarUrl: gambarUrlAwal,
   kategori,
   alt,
   judul,
@@ -31,6 +31,7 @@ export function GambarKonten({
   prioritas = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
+  const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);

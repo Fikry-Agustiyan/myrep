@@ -252,6 +252,12 @@ function slugNama(nama: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function sumberGambarLangsung(url: string | null | undefined): string | null {
+  const bersih = url?.trim();
+  if (!bersih) return null;
+  return GAMBAR_CADANGAN_RESMI[bersih] ?? bersih;
+}
+
 export function pilihGambarUrl(
   gambarUrl: string | null | undefined,
   cadangan: string | null | undefined
@@ -263,9 +269,9 @@ export function pilihGambarUrl(
     url !== "/channel-ott" &&
     !url.endsWith("myrepublic.co.id/channel-ott")
   ) {
-    return url;
+    return sumberGambarLangsung(url);
   }
-  return cadangan?.trim() || null;
+  return sumberGambarLangsung(cadangan);
 }
 
 export function gambarOttResmi(slug: string, nama: string): string | null {
@@ -323,6 +329,9 @@ export function gambarChannelResmi(nomor: number, nama: string): string | null {
 export function gambarPromoResmi(slug: string, nama: string): string | null {
   const kunci = `${slugNama(slug)} ${slugNama(nama)}`;
   if (GAMBAR_PROMO_RESMI[slug]) return GAMBAR_PROMO_RESMI[slug];
+  if (kunci.includes("gaspol") || kunci.includes("speed-booster")) {
+    return GAMBAR_PROMO_RESMI["bebas-buffering-400-mbps"];
+  }
   if (kunci.includes("vidio")) return GAMBAR_PROMO_RESMI["gratis-vidio-lite"];
   if (kunci.includes("myrepublic-air") || kunci.includes("internet-7-bulan"))
     return GAMBAR_PROMO_RESMI["gratis-internet-7-bulan-air"];

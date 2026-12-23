@@ -560,7 +560,6 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={aktif ? 0 : -1}
-                    aria-label={`${banner.alt} (dibuka di tab baru)`}
                     className={styles["tautan-banner"]}
                   >
                     {isi}

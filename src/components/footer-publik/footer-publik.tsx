@@ -71,7 +71,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
               )}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`WhatsApp Sales ${formatNomorWaLokal(nomorWaSales)}`}
+              aria-label={`WhatsApp ${formatNomorWaLokal(nomorWaSales)} Sales`}
               className={styles["tautan-kontak"]}
             >
               <MessageCircle size={16} aria-hidden="true" />

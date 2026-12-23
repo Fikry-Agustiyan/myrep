@@ -98,7 +98,7 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
               href={tautanWa}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Langganan paket ${paket.nama} via WhatsApp`}
+              aria-label={`Langganan via WhatsApp paket ${paket.nama}`}
               className={styles["tombol-primary"]}
             >
               <MessageCircle size={18} aria-hidden="true" />

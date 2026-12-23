@@ -100,7 +100,7 @@ describe("CarouselBannerBeranda", () => {
     fireEvent.click(screen.getByRole("button", { name: "Banner berikutnya" }));
 
     const tautanEksternal = screen.getByRole("link", {
-      name: "Gambar promo kedua (dibuka di tab baru)",
+      name: "Gambar promo kedua",
     });
     expect(tautanEksternal.getAttribute("href")).toBe("https://www.myrepublic.co.id/promo-kedua");
     expect(tautanEksternal.getAttribute("target")).toBe("_blank");
@@ -396,7 +396,7 @@ describe("CarouselBannerBeranda", () => {
     fireEvent.keyDown(screen.getByLabelText("Banner pilihan MyRepublic"), { key: "ArrowRight" });
 
     const tautanKedua = screen.getByRole("link", {
-      name: "Gambar promo kedua (dibuka di tab baru)",
+      name: "Gambar promo kedua",
     });
     expect(document.activeElement).toBe(tautanKedua);
     expect(tautanKedua.closest("article")?.getAttribute("aria-hidden")).toBe("false");

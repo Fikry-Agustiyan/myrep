@@ -145,7 +145,7 @@ export function KartuPaket({
             href={tautanWa}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Langganan paket ${paket.nama} via WhatsApp`}
+            aria-label={`Langganan via WhatsApp paket ${paket.nama}`}
             className={styles["tombol-primary"]}
           >
             Langganan via WhatsApp

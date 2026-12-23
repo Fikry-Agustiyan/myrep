@@ -90,7 +90,7 @@ export default async function FaqPage() {
         </section>
       </div>
 
-      <FaqAccordion daftarFaq={daftarFaq} tampilkanTautanSemua={false} />
+      <FaqAccordion daftarFaq={daftarFaq} tampilkanTautanSemua={false} tampilkanPencarian />
 
       <div className={styles["wadah-bawah"]}>
         <section aria-labelledby="judul-bantuan-lanjutan" className={styles["kartu-cta"]}>

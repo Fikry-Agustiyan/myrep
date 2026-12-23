@@ -106,9 +106,38 @@
   text-decoration: underline;
 }
 
-.catatan-bawah {
+.baris-bawah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
   padding-top: 24px;
   border-top: 1px solid var(--border-dark);
+}
+.tautan-ke-atas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  color: var(--base-white);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tautan-ke-atas:hover {
+  color: var(--rds-ocean-700);
+  text-decoration: underline;
+}
+.tautan-ke-atas:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+.catatan-bawah {
   font-family: var(--font-inter), sans-serif;
   font-size: 12px;
   line-height: 1.5;

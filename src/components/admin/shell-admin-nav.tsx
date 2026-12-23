@@ -258,7 +258,7 @@ export function ShellAdminNav({
         </div>
       ) : null}
 
-      <main id="konten-admin" className={styles["area-utama"]}>
+      <main id="konten-admin" tabIndex={-1} className={styles["area-utama"]}>
         <div className={styles["wadah-konten"]}>
           <header className={styles["header-konten"]}>
             <div className={styles["kepala-judul"]}>

@@ -77,7 +77,7 @@ export function GambarKonten({
           : styles["rasio-kartu"];
   const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""} ${
     kategori === "ott" || kategori === "channel" ? styles["media-logo"] : ""
-  }`;
+  } ${kategori === "promo" ? styles["media-promo"] : ""}`;
   const judulTampil = judul.trim() || alt.trim() || labelKategori.trim() || "MyRepublic";
   const labelTampil =
     labelKategori.trim() && labelKategori.trim().toLowerCase() !== judulTampil.toLowerCase()
@@ -92,7 +92,9 @@ export function GambarKonten({
   const altTampil = alt.trim() || judulTampil;
 
   return (
-    <div className={`${styles["wadah"]} ${kelasRasio}`}>
+    <div
+      className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
+    >
       {pakaiSupabaseImage && gambarUrl ? (
         <Image
           src={gambarUrl}

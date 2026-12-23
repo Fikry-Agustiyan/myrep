@@ -16,6 +16,10 @@
   aspect-ratio: 16 / 10;
 }
 
+.rasio-kartu.wadah-promo {
+  aspect-ratio: 4 / 1;
+}
+
 .rasio-persegi {
   aspect-ratio: 1 / 1;
 }
@@ -43,8 +47,15 @@
 
 .media-banner {
   color: transparent;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  background: var(--base-white);
+}
+
+.media-promo {
+  object-fit: contain;
+  object-position: center;
+  background: var(--base-white);
 }
 
 .poster {

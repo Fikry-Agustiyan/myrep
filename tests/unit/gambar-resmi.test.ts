@@ -5,6 +5,10 @@ import {
   DAFTAR_PENGHARGAAN,
   GAMBAR_CHANNEL_RESMI,
   GAMBAR_OTT_RESMI,
+  gambarChannelResmi,
+  gambarOttResmi,
+  gambarPromoResmi,
+  pilihGambarUrl,
 } from "@/lib/katalog/gambar-resmi";
 
 describe("gambar resmi lokal", () => {
@@ -18,5 +22,68 @@ describe("gambar resmi lokal", () => {
     for (const gambar of semua) {
       expect(existsSync(join(process.cwd(), "public", gambar))).toBe(true);
     }
+  });
+});
+
+describe("pemetaan gambar dari nama", () => {
+  it("harus memakai aset resmi ketika URL database kosong atau placeholder", () => {
+    expect(pilihGambarUrl("", gambarOttResmi("visionplus", "Vision+"))).toBe(
+      "/images/ott/visionplus.webp"
+    );
+    expect(pilihGambarUrl("  ", gambarOttResmi("we-tv", "We TV"))).toBe("/images/ott/wetv.webp");
+    expect(
+      pilihGambarUrl(
+        "https://www.myrepublic.co.id/images/image-x.png",
+        gambarChannelResmi(828, "Bloomberg TV")
+      )
+    ).toBe("/images/channel/bloomberg.webp");
+    expect(gambarChannelResmi(832, "THE EXPLORERS")).toBe(
+      "/images/channel/the-explorers-english.webp"
+    );
+    expect(
+      pilihGambarUrl("", gambarPromoResmi("promo-android-box", "Android Box 85 Ribu"))
+    ).toContain("Promo_Home_of_Speed");
+    expect(pilihGambarUrl("", gambarPromoResmi("promo-baru", "Gratis Vidio Lite"))).toBe(
+      "/images/ott/vidio.webp"
+    );
+  });
+});
+
+describe("nama produksi preview", () => {
+  it("harus memetakan OTT dan channel produksi ke logo", () => {
+    for (const nama of [
+      "Vidio",
+      "WeTV",
+      "Genflix",
+      "Vision+",
+      "iQIYI",
+      "Catchplay+",
+      "Netflix",
+      "Prime Video",
+      "Disney+ Hotstar",
+      "Viu",
+    ]) {
+      expect(gambarOttResmi("", nama), nama).not.toBeNull();
+    }
+    for (const nama of [
+      "Champions TV 1",
+      "Champions TV 6",
+      "BeIN Sports 1",
+      "BeIN Sports 3",
+      "HBO",
+      "HBO Family",
+      "HBO Hits",
+      "HBO Signature",
+      "tvN",
+      "tvN Movies",
+      "Cinemax",
+      "AXN",
+      "Animax",
+    ]) {
+      expect(gambarChannelResmi(0, nama), nama).not.toBeNull();
+    }
+    expect(gambarPromoResmi("", "Gratis Vidio Lite untuk Pelanggan Setia")).toBe(
+      "/images/ott/vidio.webp"
+    );
   });
 });

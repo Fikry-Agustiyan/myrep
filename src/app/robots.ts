@@ -2,16 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
-  const preview = process.env.SITE_ENV !== "official-prod";
-
-  if (preview) {
-    return {
-      rules: {
-        userAgent: "*",
-        disallow: "/",
-      },
-    };
-  }
+  const resmi = process.env.SITE_ENV === "official-prod";
 
   return {
     rules: {
@@ -19,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/api"],
     },
-    sitemap: `${situsUrl}/sitemap.xml`,
+    ...(resmi ? { sitemap: `${situsUrl}/sitemap.xml` } : {}),
   };
 }

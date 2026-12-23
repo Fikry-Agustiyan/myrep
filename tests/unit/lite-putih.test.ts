@@ -9,8 +9,8 @@ import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 describe("kontrak lite putih", () => {
   it("harus mengalihkan rute dipangkas dan tidak menyediakan halamannya", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
-    for (const source of ["/cek-lokasi", "/speed-test", "/berita", "/cabang", "/daftar"]) {
-      expect(redirects).toContainEqual(expect.objectContaining({ source, permanent: true }));
+    for (const source of ["/cek-lokasi", "/comparison", "/speed-test", "/berita", "/berita/:path*", "/cabang", "/provinsi", "/provinsi/:path*", "/daftar", "/pengaduan"]) {
+      expect(redirects).toContainEqual(expect.objectContaining({ source, statusCode: 301 }));
     }
     for (const rute of ["cek-lokasi", "speed-test", "berita", "cabang", "daftar", "pengaduan"]) {
       expect(existsSync(resolve(process.cwd(), `src/app/(public)/${rute}/page.tsx`))).toBe(false);
@@ -48,6 +48,13 @@ describe("kontrak lite putih", () => {
     expect(buatTautanWa(null, "Halo")).toBeNull();
     expect(buatTautanWa("", "Halo")).toBeNull();
     expect(buatTautanWa("081234567890", "Halo")).toContain("https://wa.me/6281234567890");
+  });
+
+  it("harus mengisolasi nomor WhatsApp preview dari CMS", () => {
+    const isi = readFileSync(resolve(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"), "utf8");
+    expect(isi).toContain('process.env.SITE_ENV === "official-prod"');
+    expect(isi).toContain("WA_UJI_PREVIEW");
+    expect(isi).toContain("6281111111111");
   });
 
   it("harus mengosongkan sitemap ketika bukan official-prod", async () => {

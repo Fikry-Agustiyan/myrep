@@ -343,8 +343,13 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
       .from(kontakSales)
       .where(eq(kontakSales.kode, "utama"))
       .limit(1);
-    return baris ?? bawaan;
+    const kontak = baris ?? bawaan;
+    return process.env.SITE_ENV === "official-prod"
+      ? kontak
+      : { ...kontak, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6281111111111" };
   } catch {
-    return bawaan;
+    return process.env.SITE_ENV === "official-prod"
+      ? bawaan
+      : { ...bawaan, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6281111111111" };
   }
 }

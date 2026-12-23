@@ -13,7 +13,7 @@ export function parseEnvPublik(sumber: Record<string, string | undefined>): EnvP
     NEXT_PUBLIC_SUPABASE_URL: sumber.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
       sumber.NEXT_PUBLIC_SUPABASE_ANON_KEY || sumber.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-    NEXT_PUBLIC_SITE_URL: sumber.NEXT_PUBLIC_SITE_URL,
+    NEXT_PUBLIC_SITE_URL: sumber.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id",
   });
   if (!hasil.success) {
     const daftarKunci = Array.from(

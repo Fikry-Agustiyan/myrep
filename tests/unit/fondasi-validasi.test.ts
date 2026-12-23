@@ -42,6 +42,15 @@ describe("Validasi Environment Lazy-Parse", () => {
     expect(hasil.NEXT_PUBLIC_SITE_URL).toBe("https://www.myrepublic.co.id");
   });
 
+  it("harus memakai alamat situs resmi ketika NEXT_PUBLIC_SITE_URL kosong", () => {
+    const hasil = parseEnvPublik({
+      NEXT_PUBLIC_SUPABASE_URL: "https://contoh-proyek.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-key-palsu-untuk-uji",
+    });
+
+    expect(hasil.NEXT_PUBLIC_SITE_URL).toBe("https://www.myrepublic.co.id");
+  });
+
   it("harus menerima NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY sebagai fallback ketika NEXT_PUBLIC_SUPABASE_ANON_KEY kosong", () => {
     const dariKosong = parseEnvPublik({
       NEXT_PUBLIC_SUPABASE_URL: "https://contoh-proyek.supabase.co",

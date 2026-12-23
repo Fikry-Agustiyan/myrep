@@ -346,10 +346,10 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
     const kontak = baris ?? bawaan;
     return process.env.SITE_ENV === "official-prod"
       ? kontak
-      : { ...kontak, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6281111111111" };
+      : { ...kontak, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6280000000000" };
   } catch {
     return process.env.SITE_ENV === "official-prod"
       ? bawaan
-      : { ...bawaan, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6281111111111" };
+      : { ...bawaan, nomorWa: process.env.WA_UJI_PREVIEW?.trim() || "6280000000000" };
   }
 }

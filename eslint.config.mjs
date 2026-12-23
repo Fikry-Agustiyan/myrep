@@ -6,7 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["src/components/gambar-konten/**", "src/components/header-publik/**"],
+    files: ["src/components/gambar-konten/**", "src/components/header-publik/**", "src/components/gambar-resmi/**"],
     rules: {
       "@next/next/no-img-element": "off",
     },

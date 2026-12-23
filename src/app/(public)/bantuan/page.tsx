@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -91,6 +92,40 @@ export default async function BantuanPage() {
       />
 
       <div className={styles["wadah-atas"]}>
+        <section aria-label="Aplikasi MyRepublic" className={styles["blok-aplikasi"]}>
+          <Image
+            src="/images/bantuan/maira.webp"
+            alt="Maira, asisten virtual MyRepublic"
+            width={140}
+            height={140}
+            loading="lazy"
+            className={styles["gambar-maira"]}
+          />
+          <div>
+            <h2 className={styles["judul-section"]}>Aplikasi MyRepublic</h2>
+            <p className={styles["subjudul-section"]}>
+              Kelola layanan dan dapatkan bantuan melalui aplikasi resmi MyRepublic.
+            </p>
+            <div className={styles["daftar-badge"]}>
+              <Image
+                src="/images/badge/app-store.webp"
+                alt="Unduh aplikasi MyRepublic di App Store"
+                width={160}
+                height={48}
+                loading="lazy"
+                className={styles["badge-toko"]}
+              />
+              <Image
+                src="/images/badge/play-store.webp"
+                alt="Unduh aplikasi MyRepublic di Google Play Store"
+                width={160}
+                height={48}
+                loading="lazy"
+                className={styles["badge-toko"]}
+              />
+            </div>
+          </div>
+        </section>
         <section aria-labelledby="judul-kontak-bantuan" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-kontak-bantuan" className={styles["judul-section"]}>

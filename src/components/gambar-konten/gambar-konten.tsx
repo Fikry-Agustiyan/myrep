@@ -20,6 +20,7 @@ export interface PropsGambarKonten {
 
 export function GambarKonten({
   gambarUrl,
+  kategori,
   alt,
   judul,
   labelKategori,
@@ -34,9 +35,17 @@ export function GambarKonten({
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
+  const pakaiGambarLokal =
+    gambarUrl !== null &&
+    !gagalMuat &&
+    /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const pakaiSupabaseImage = gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
   const pakaiGambarEksternal =
-    gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && isUrlGambarLangsungValid(gambarUrl);
+    gambarUrl !== null &&
+    !gagalMuat &&
+    !pakaiSupabaseImage &&
+    !pakaiGambarLokal &&
+    isUrlGambarLangsungValid(gambarUrl);
 
   useEffect(() => {
     const elemen = imgRef.current;
@@ -64,7 +73,9 @@ export function GambarKonten({
         : rasio === "banner"
           ? styles["rasio-banner"]
           : styles["rasio-kartu"];
-  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""}`;
+  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""} ${
+    kategori === "ott" || kategori === "channel" ? styles["media-logo"] : ""
+  }`;
   const judulTampil = judul.trim() || alt.trim() || labelKategori.trim() || "MyRepublic";
   const labelTampil =
     labelKategori.trim() && labelKategori.trim().toLowerCase() !== judulTampil.toLowerCase()
@@ -80,7 +91,7 @@ export function GambarKonten({
 
   return (
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
-      {pakaiSupabaseImage && gambarUrl ? (
+      {(pakaiSupabaseImage || pakaiGambarLokal) && gambarUrl ? (
         <Image
           src={gambarUrl}
           alt={alt}

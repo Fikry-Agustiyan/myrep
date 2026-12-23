@@ -35,6 +35,12 @@
   display: block;
 }
 
+.media-logo {
+  object-fit: contain;
+  padding: 12px;
+  background: var(--base-white);
+}
+
 .media-banner {
   color: transparent;
   object-fit: cover;

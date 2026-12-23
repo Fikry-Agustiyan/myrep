@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
+import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilAddonOttTerbit,
+  ambilChannelOttTerbit,
   ambilAddonPerangkatTerbit,
   ambilKontakSalesAktif,
   ambilPaketTerbit,
@@ -35,12 +37,13 @@ type SearchParamsPaket = Promise<{
 }>;
 
 async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParamsPaket }) {
-  const [params, daftarPaket, daftarAddonPerangkat, daftarAddonOtt, kontakSales] =
+  const [params, daftarPaket, daftarAddonPerangkat, daftarAddonOtt, daftarOtt, kontakSales] =
     await Promise.all([
       searchParams,
       ambilPaketTerbit(),
       ambilAddonPerangkatTerbit(),
       ambilAddonOttTerbit(),
+      ambilChannelOttTerbit(),
       ambilKontakSalesAktif(),
     ]);
 
@@ -62,20 +65,23 @@ async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParams
   ].join("|");
 
   return (
-    <KatalogPaketInteraktif
-      key={kunciKatalog}
-      daftarPaket={daftarPaket}
-      daftarAddonPerangkat={daftarAddonPerangkat}
-      daftarAddonOtt={daftarAddonOtt}
-      nomorWaSales={kontakSales.nomorWa}
-      kategoriAwal={params.kategori}
-      subTabAwal={params.subtab ?? params.subTab}
-      sortAwal={params.sort}
-      qAwal={params.q}
-      paketEstimatorAwal={params.paket}
-      segmenAwal={params.segmen}
-      kecepatanAwal={params.kecepatan}
-    />
+    <>
+      <KatalogPaketInteraktif
+        key={kunciKatalog}
+        daftarPaket={daftarPaket}
+        daftarAddonPerangkat={daftarAddonPerangkat}
+        daftarAddonOtt={daftarAddonOtt}
+        nomorWaSales={kontakSales.nomorWa}
+        kategoriAwal={params.kategori}
+        subTabAwal={params.subtab ?? params.subTab}
+        sortAwal={params.sort}
+        qAwal={params.q}
+        paketEstimatorAwal={params.paket}
+        segmenAwal={params.segmen}
+        kecepatanAwal={params.kecepatan}
+      />
+      <RailOtt daftarOtt={daftarOtt} />
+    </>
   );
 }
 

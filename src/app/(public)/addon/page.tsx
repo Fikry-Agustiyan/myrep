@@ -1,10 +1,31 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
 import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
 import { formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
+import { GAMBAR_OTT_RESMI } from "@/lib/katalog/gambar-resmi";
 import styles from "./addon-page.module.css";
+
+const LOGO_ADDON: Record<string, string> = {
+  vidio: GAMBAR_OTT_RESMI.vidio,
+  visionplus: GAMBAR_OTT_RESMI.visionplus,
+  wetv: GAMBAR_OTT_RESMI.wetv,
+  bilibili: GAMBAR_OTT_RESMI.bilibili,
+  genflix: GAMBAR_OTT_RESMI.genflix,
+  myplay: GAMBAR_OTT_RESMI.myplay,
+};
+
+function logoAddon(nama: string): string | null {
+  const kunci = nama.toLowerCase().replace(/[^a-z]/g, "");
+  for (const [merek, gambar] of Object.entries(LOGO_ADDON)) {
+    if (kunci.includes(merek)) {
+      return gambar;
+    }
+  }
+  return null;
+}
 
 interface PropsKartuAddon {
   item: AddonOttPublik & { benefit?: string[] };
@@ -15,6 +36,16 @@ function KartuAddon({ item }: PropsKartuAddon) {
 
   return (
     <article className={styles["kartu-addon"]}>
+      {logoAddon(item.nama) ? (
+        <Image
+          src={logoAddon(item.nama) as string}
+          alt={`Logo ${item.nama}`}
+          width={240}
+          height={120}
+          loading="lazy"
+          className={styles["logo-addon"]}
+        />
+      ) : null}
       <div className={styles["kepala-kartu"]}>
         <h3 className={styles["nama-addon"]}>{item.nama}</h3>
         {diskonPersen !== null ? (

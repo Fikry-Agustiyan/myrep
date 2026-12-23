@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, ExternalLink, Info, MessageCircle } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
+import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bisnis-page.module.css";
@@ -131,6 +132,7 @@ export default async function BisnisPage() {
           </div>
         </section>
       </div>
+      <StripPenghargaan />
     </div>
   );
 }

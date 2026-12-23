@@ -14,6 +14,7 @@ import {
   testimoni,
 } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
+import { GAMBAR_CHANNEL_RESMI, GAMBAR_OTT_RESMI, GAMBAR_PROMO_RESMI } from "./gambar-resmi";
 import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
@@ -110,7 +111,15 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
     .select(kolomPromoPublik)
     .from(promo)
     .where(eq(promo.sudahTerbit, true));
-  return urutkanPromoPublik(daftarPromo.map(bersihkanPromoPublik), ambilTanggalHariIniJakarta());
+  return urutkanPromoPublik(
+    daftarPromo.map((promo) =>
+      bersihkanPromoPublik({
+        ...promo,
+        gambarUrl: promo.gambarUrl ?? GAMBAR_PROMO_RESMI[promo.slug] ?? null,
+      })
+    ),
+    ambilTanggalHariIniJakarta()
+  );
 }
 
 export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null> {
@@ -124,7 +133,12 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
     .where(and(eq(promo.sudahTerbit, true), eq(promo.slug, slug)))
     .limit(1);
 
-  return baris ? bersihkanPromoPublik(baris) : null;
+  return baris
+    ? bersihkanPromoPublik({
+        ...baris,
+        gambarUrl: baris.gambarUrl ?? GAMBAR_PROMO_RESMI[baris.slug] ?? null,
+      })
+    : null;
 }
 
 async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[]> {
@@ -187,7 +201,7 @@ export async function ambilChannelOttTerbit(): Promise<ChannelOttPublik[]> {
   cacheTag("channel");
   cacheLife("hours");
 
-  return getDb()
+  const daftar = await getDb()
     .select({
       id: channelOtt.id,
       slug: channelOtt.slug,
@@ -197,6 +211,10 @@ export async function ambilChannelOttTerbit(): Promise<ChannelOttPublik[]> {
     })
     .from(channelOtt)
     .where(eq(channelOtt.sudahTerbit, true));
+  return daftar.map((item) => ({
+    ...item,
+    gambarUrl: item.gambarUrl ?? GAMBAR_OTT_RESMI[item.slug] ?? null,
+  }));
 }
 
 export async function ambilChannelTvTerbit(): Promise<ChannelTvPublik[]> {
@@ -204,7 +222,7 @@ export async function ambilChannelTvTerbit(): Promise<ChannelTvPublik[]> {
   cacheTag("channel");
   cacheLife("hours");
 
-  return getDb()
+  const daftar = await getDb()
     .select({
       id: channelTv.id,
       nomor: channelTv.nomor,
@@ -214,6 +232,10 @@ export async function ambilChannelTvTerbit(): Promise<ChannelTvPublik[]> {
     .from(channelTv)
     .where(eq(channelTv.sudahTerbit, true))
     .orderBy(asc(channelTv.nomor));
+  return daftar.map((item) => ({
+    ...item,
+    gambarUrl: item.gambarUrl ?? GAMBAR_CHANNEL_RESMI[item.nomor] ?? null,
+  }));
 }
 
 export async function ambilFaqTerbit(): Promise<FaqPublik[]> {

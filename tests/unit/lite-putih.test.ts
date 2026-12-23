@@ -71,10 +71,12 @@ describe("kontrak lite putih", () => {
     expect(isi).not.toMatch(/6280000000000|6281111111111/);
   });
 
-  it("harus melarang semua crawler ketika bukan official-prod", () => {
+  it("harus mengizinkan crawl publik preview agar noindex terbaca", () => {
     const sebelum = process.env.SITE_ENV;
     delete process.env.SITE_ENV;
-    expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+    expect(robots()).toEqual({
+      rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
+    });
     if (sebelum) process.env.SITE_ENV = sebelum;
   });
 

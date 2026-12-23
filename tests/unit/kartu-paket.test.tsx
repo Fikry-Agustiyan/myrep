@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
-import type { PaketPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { PaketPublik } from "@/lib/katalog/tipe-katalog";
 
 const paketDasar: PaketPublik = {
   id: "velo",

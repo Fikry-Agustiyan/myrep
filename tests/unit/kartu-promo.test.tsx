@@ -4,7 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ambilAngkaUtamaPromo, KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import { urutkanPromoPublik } from "@/lib/validasi/promo";
-import type { PromoPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { PromoPublik } from "@/lib/katalog/tipe-katalog";
 
 const promoDasar: PromoPublik = {
   id: "1",
@@ -71,7 +71,7 @@ describe("kartu promo rumah yang terhubung", () => {
       return (terang + 0.05) / (gelap + 0.05);
     };
     const pasangan = [
-      ["aktif", "rds-teal-100", "rds-ocean-700"],
+      ["aktif", "rds-primary-200", "base-white"],
       ["berakhir", "surface-light-muted", "placeholder"],
       ["belum_dimulai", "rds-primary-25", "base-white"],
       ["periode_belum_tercantum", "rds-primary-25", "base-white"],

@@ -93,10 +93,7 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
       "promo",
       "banner",
       "channel",
-      "area",
       "faq",
-      "cabang",
-      "artikel",
       "testimoni",
       "addon",
       "kontak-sales",
@@ -113,8 +110,6 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
       { path: "/mygamer" },
       { path: "/bisnis" },
       { path: "/channel-ott" },
-      { path: "/cek-lokasi" },
-      { path: "/daftar" },
       { path: "/sitemap.xml" },
     ]);
   });
@@ -132,27 +127,18 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     expect(ambilTargetRevalidasi("banner")).toEqual([{ path: "/" }]);
   });
 
-  it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, area, faq, cabang, artikel, testimoni, atau addon", () => {
+  it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, faq, testimoni, atau addon", () => {
     expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }, { path: "/" }]);
-    expect(ambilTargetRevalidasi("area")).toEqual([
-      { path: "/cek-lokasi" },
-      { path: "/" },
-      { path: "/cabang" },
-      { path: "/tentang-kami" },
-    ]);
     expect(ambilTargetRevalidasi("faq")).toEqual([
       { path: "/faq" },
       { path: "/" },
       { path: "/bantuan" },
     ]);
-    expect(ambilTargetRevalidasi("cabang")).toEqual([{ path: "/cabang" }]);
-    expect(ambilTargetRevalidasi("artikel")).toEqual([{ path: "/berita" }]);
     expect(ambilTargetRevalidasi("testimoni")).toEqual([{ path: "/mygamer" }]);
     expect(ambilTargetRevalidasi("addon")).toEqual([
       { path: "/addon" },
       { path: "/paket" },
       { path: "/paket/[slug]", type: "page" },
-      { path: "/daftar" },
     ]);
   });
 
@@ -163,8 +149,13 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     expect(ambilTagTerkait("faq")).toEqual(["faq"]);
   });
 
-  it("harus mengembalikan layout root ketika tag adalah kontak-sales", () => {
-    expect(ambilTargetRevalidasi("kontak-sales")).toEqual([{ path: "/", type: "layout" }]);
+  it("harus mengembalikan layout dan halaman CTA ketika tag adalah kontak-sales", () => {
+    const target = ambilTargetRevalidasi("kontak-sales");
+    expect(target).toContainEqual({ path: "/", type: "layout" });
+    expect(target).toContainEqual({ path: "/paket" });
+    expect(target).toContainEqual({ path: "/promo" });
+    expect(target).toContainEqual({ path: "/bisnis" });
+    expect(target).toContainEqual({ path: "/bantuan" });
   });
 });
 

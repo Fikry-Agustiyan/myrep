@@ -4,7 +4,7 @@ import {
   deteksiSlugAddonGratisDariBenefit,
   hitungRingkasanAddonDanTagihan,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 
 const paket: PaketPublik = {
   id: "1",

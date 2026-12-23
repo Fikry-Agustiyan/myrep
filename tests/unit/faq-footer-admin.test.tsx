@@ -63,10 +63,10 @@ describe("faq pencarian satu kolom", () => {
 describe("footer fungsional", () => {
   afterEach(cleanup);
   it("harus menautkan semua rute publik utama dan kembali ke atas ketika dirender", () => {
-    render(<FooterPublik />);
+    render(<FooterPublik nomorWaSales="6281200000000" />);
     for (const [nama, href] of [
-      ["Berita", "/berita"],
-      ["Daftar Berlangganan", "/daftar"],
+      ["Paket Rumah", "/paket"],
+      ["Business", "/bisnis"],
       ["FAQ", "/faq"],
       ["Promo", "/promo"],
     ] as const) {

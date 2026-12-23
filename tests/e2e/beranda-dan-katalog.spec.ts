@@ -139,7 +139,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(alertHero).toContainText("Masukkan nama kota atau kecamatan terlebih dahulu");
     expect(new URL(page.url()).pathname).toBe("/");
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("145 channel TV");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
     const railOtt = page.getByRole("region", {
       name: "Daftar platform streaming OTT",
     });
@@ -970,16 +970,15 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 6 platform streaming resmi dan menyaring direktori 145 channel TV ketika halaman /channel-ott dibuka dan dicari (F12-C2, F35-C4)", async ({
+  test("harus menampilkan platform streaming terbit dan menyaring direktori channel TV ketika halaman /channel-ott dibuka dan dicari (F12-C2, F35-C4)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/channel-ott");
 
-    const sectionPlatform = page.locator('section[aria-labelledby="judul-platform-resmi"]');
-    for (const platform of ["Vidio", "We TV", "Vision+", "Genflix", "Bilibili", "Viu"]) {
-      await expect(sectionPlatform.getByText(platform, { exact: true })).toBeVisible();
-    }
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    const railOtt = page.getByRole("region", { name: "Daftar platform streaming OTT" });
+    await expect(railOtt.locator("article")).toHaveCount(10);
 
     const inputCari = page.locator("#cari-channel-tv");
     const sectionDirektori = page.locator('section[aria-labelledby="judul-direktori-tv"]');

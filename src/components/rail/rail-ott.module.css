@@ -60,12 +60,15 @@
 
 .pembungkus-rail {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .daftar-rail {
   display: flex;
   gap: var(--card-gap);
   overflow-x: auto;
+  max-width: 100%;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -77,6 +80,7 @@
 }
 
 .kartu-ott {
+  position: relative;
   flex: 0 0 72%;
   scroll-snap-align: start;
   display: flex;

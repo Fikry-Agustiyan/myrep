@@ -18,22 +18,10 @@ export interface PropsGambarKonten {
   sizes?: string;
 }
 
-function buatInisial(judul: string): string {
-  const kata = judul.trim().split(/\s+/).filter(Boolean);
-  if (kata.length === 0) {
-    return "MR";
-  }
-  if (kata.length === 1) {
-    return kata[0].slice(0, 2).toUpperCase();
-  }
-  return `${kata[0][0] ?? ""}${kata[1][0] ?? ""}`.toUpperCase();
-}
-
 export function GambarKonten({
   gambarUrl,
   alt,
   judul,
-  kategori,
   labelKategori,
   sublabel,
   nomorChannel,
@@ -67,8 +55,18 @@ export function GambarKonten({
           ? styles["rasio-banner"]
           : styles["rasio-kartu"];
   const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""}`;
-
-  const kelasKategori = styles[`kategori-${kategori}`];
+  const judulTampil = judul.trim() || alt.trim() || labelKategori.trim() || "MyRepublic";
+  const labelTampil =
+    labelKategori.trim() && labelKategori.trim().toLowerCase() !== judulTampil.toLowerCase()
+      ? labelKategori.trim()
+      : null;
+  const sublabelTampil =
+    sublabel?.trim() &&
+    sublabel.trim().toLowerCase() !== judulTampil.toLowerCase() &&
+    sublabel.trim().toLowerCase() !== labelTampil?.toLowerCase()
+      ? sublabel.trim()
+      : null;
+  const altTampil = alt.trim() || judulTampil;
 
   return (
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
@@ -97,22 +95,20 @@ export function GambarKonten({
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : (
-        <div className={`${styles["poster"]} ${kelasKategori}`} role="img" aria-label={alt}>
-          <div className={styles["kepala-poster"]}>
-            {nomorChannel !== undefined ? (
+        <div className={styles["poster"]} role="img" aria-label={altTampil}>
+          {nomorChannel !== undefined ? (
+            <div className={styles["kepala-poster"]} aria-hidden="true">
               <span className={styles["nomor-channel"]} aria-hidden="true">
                 {String(nomorChannel).padStart(2, "0")}
               </span>
-            ) : (
-              <span className={styles["inisial-besar"]} aria-hidden="true">
-                {buatInisial(judul)}
-              </span>
-            )}
-          </div>
-          <div className={styles["konten-bawah"]}>
-            <span className={styles["label-kategori"]}>{labelKategori}</span>
-            <span className={styles["judul-poster"]}>{judul}</span>
-            {sublabel ? <span className={styles["sublabel-poster"]}>{sublabel}</span> : null}
+            </div>
+          ) : null}
+          <div className={styles["konten-bawah"]} aria-hidden="true">
+            {labelTampil ? <span className={styles["label-kategori"]}>{labelTampil}</span> : null}
+            <span className={styles["judul-poster"]}>{judulTampil}</span>
+            {sublabelTampil ? (
+              <span className={styles["sublabel-poster"]}>{sublabelTampil}</span>
+            ) : null}
           </div>
         </div>
       )}

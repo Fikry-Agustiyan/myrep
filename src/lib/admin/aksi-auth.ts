@@ -8,6 +8,12 @@ import { getDb } from "@/lib/drizzle";
 import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
+import {
+  bersihkanGagalLogin,
+  catatAuditAdmin,
+  catatGagalLogin,
+  loginTerlaluSering,
+} from "@/lib/admin/keamanan";
 
 export interface MasukanMasukAdmin {
   email: string;
@@ -49,6 +55,11 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     };
   }
 
+  const kunciLogin = hasilEmail.data.toLowerCase();
+  if (loginTerlaluSering(kunciLogin)) {
+    catatAuditAdmin("login_dibatasi", kunciLogin);
+    return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
+  }
   try {
     const supabase = await buatKlienSupabaseServer();
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -57,6 +68,8 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     });
 
     if (error || !data.user) {
+      catatGagalLogin(kunciLogin);
+      catatAuditAdmin("login_gagal", kunciLogin);
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH),
@@ -70,6 +83,8 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
       .limit(1);
 
     if (!barisAdmin) {
+      catatGagalLogin(kunciLogin);
+      catatAuditAdmin("login_non_admin_ditolak", kunciLogin);
       await supabase.auth.signOut();
       return {
         sukses: false,
@@ -90,6 +105,8 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     };
   }
 
+  bersihkanGagalLogin(kunciLogin);
+  catatAuditAdmin("login_berhasil", kunciLogin);
   redirect(validasiNextAdmin(mentah.next));
 }
 

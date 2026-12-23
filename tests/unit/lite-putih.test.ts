@@ -71,3 +71,26 @@ describe("kontrak lite putih", () => {
     if (sebelum) process.env.SITE_ENV = sebelum;
   });
 });
+
+describe("keamanan production lite", () => {
+  it("harus memakai CSP enforce dan SEO sesuai lingkungan", async () => {
+    const headers = (await nextConfig.headers?.()) ?? [];
+    const semua = headers.flatMap((item) => item.headers);
+    expect(semua).toContainEqual(
+      expect.objectContaining({ key: "Content-Security-Policy" })
+    );
+    expect(semua).not.toContainEqual(
+      expect.objectContaining({ key: "Content-Security-Policy-Report-Only" })
+    );
+    const sebelum = process.env.SITE_ENV;
+    process.env.SITE_ENV = "official-prod";
+    expect(robots()).toEqual(
+      expect.objectContaining({
+        rules: expect.objectContaining({ allow: "/", disallow: ["/admin", "/api"] }),
+        sitemap: expect.stringContaining("/sitemap.xml"),
+      })
+    );
+    if (sebelum) process.env.SITE_ENV = sebelum;
+    else delete process.env.SITE_ENV;
+  });
+});

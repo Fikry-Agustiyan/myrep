@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { FooterPublik } from "@/components/footer-publik/footer-publik";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
 import { StickyCtaMobile } from "@/components/sticky-cta-mobile/sticky-cta-mobile";
+import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { KontenTidakDitemukan } from "@/components/tidak-ditemukan/konten-tidak-ditemukan";
 
 export const metadata: Metadata = {
   title: "Halaman Tidak Ditemukan | MyRepublic Indonesia",
 };
 
-export default function HalamanTidakDitemukan() {
+export default async function HalamanTidakDitemukan() {
+  const kontakSales = await ambilKontakSalesAktif();
   return (
     <>
       <a
@@ -17,12 +19,12 @@ export default function HalamanTidakDitemukan() {
       >
         Lewati ke konten utama
       </a>
-      <HeaderPublik />
+      <HeaderPublik nomorWaSales={kontakSales.nomorWa} />
       <main id="konten-utama" className="flex flex-1">
         <KontenTidakDitemukan />
       </main>
-      <FooterPublik />
-      <StickyCtaMobile />
+      <FooterPublik nomorWaSales={kontakSales.nomorWa} />
+      <StickyCtaMobile nomorWaSales={kontakSales.nomorWa} />
     </>
   );
 }

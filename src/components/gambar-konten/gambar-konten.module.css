@@ -5,7 +5,7 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-specular);
   box-shadow: var(--shadow-specular-inset);
-  background: var(--rds-teal-100);
+  background: var(--base-white);
 }
 
 .rasio-poster {
@@ -48,8 +48,8 @@
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: var(--rds-teal-100);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   overflow: hidden;
 }
 
@@ -67,7 +67,7 @@
   font-weight: 700;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .konten-bawah {
@@ -85,7 +85,7 @@
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .judul-poster {

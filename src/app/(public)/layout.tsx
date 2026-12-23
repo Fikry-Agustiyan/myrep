@@ -1,12 +1,14 @@
 import { FooterPublik } from "@/components/footer-publik/footer-publik";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
 import { StickyCtaMobile } from "@/components/sticky-cta-mobile/sticky-cta-mobile";
+import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 
-export default function LayoutPublik({
+export default async function LayoutPublik({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const kontakSales = await ambilKontakSalesAktif();
   return (
     <>
       <a
@@ -15,12 +17,12 @@ export default function LayoutPublik({
       >
         Lewati ke konten utama
       </a>
-      <HeaderPublik />
+      <HeaderPublik nomorWaSales={kontakSales.nomorWa} />
       <main id="konten-utama" tabIndex={-1} className="flex-1">
         {children}
       </main>
-      <FooterPublik />
-      <StickyCtaMobile />
+      <FooterPublik nomorWaSales={kontakSales.nomorWa} />
+      <StickyCtaMobile nomorWaSales={kontakSales.nomorWa} />
     </>
   );
 }

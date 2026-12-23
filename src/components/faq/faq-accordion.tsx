@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Plus, Search } from "lucide-react";
-import type { FaqPublik } from "@/lib/katalog/cakupan-lokasi";
+import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-accordion.module.css";
 
 export interface PropsFaqAccordion {

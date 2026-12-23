@@ -1,40 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { useEffect, useState } from "react";
 import styles from "./sticky-cta-mobile.module.css";
 
-function langgananCompareTray(callback: () => void) {
-  const observer = new MutationObserver(() => {
-    callback();
-  });
-
-  observer.observe(document.body, {
-    attributes: true,
-    attributeFilter: ["data-compare-tray-aktif"],
-  });
-
-  return () => {
-    observer.disconnect();
-  };
-}
-
-function bacaCompareTrayKlien(): boolean {
-  return document.body.dataset.compareTrayAktif === "true";
-}
-
-function bacaCompareTrayServer(): boolean {
-  return false;
-}
-
-export function StickyCtaMobile() {
+export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string }) {
   const [footerTerlihat, setFooterTerlihat] = useState(false);
-  const compareTrayAktif = useSyncExternalStore(
-    langgananCompareTray,
-    bacaCompareTrayKlien,
-    bacaCompareTrayServer
-  );
-
   useEffect(() => {
     const elemenFooter = document.getElementById("footer-publik");
     if (!elemenFooter) {
@@ -58,15 +29,23 @@ export function StickyCtaMobile() {
     };
   }, []);
 
-  if (footerTerlihat || compareTrayAktif) {
+  if (footerTerlihat) {
     return null;
   }
 
   return (
     <div className={styles["wadah-sticky"]}>
-      <Link href="/daftar" className={styles["tombol-sticky"]}>
-        Langganan Sekarang
-      </Link>
+      <a
+        href={buatTautanWa(
+          nomorWaSales,
+          "Halo Sales MyRepublic, saya ingin berlangganan MyRepublic."
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles["tombol-sticky"]}
+      >
+        Langganan via WhatsApp
+      </a>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function LencanaStatusPromo({ periodeMulai, periodeSelesai }: PropsLencan
   const status = ambilStatusPromo(periodeMulai, periodeSelesai, tanggalKlien);
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-semibold ${status === "aktif" ? "bg-rds-teal-100 text-rds-ocean-700" : status === "berakhir" ? "bg-surface-light-muted text-placeholder" : "bg-rds-primary-25 text-base-white"}`}
+      className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-semibold ${status === "aktif" ? "bg-rds-primary-200 text-base-white" : status === "berakhir" ? "bg-surface-light-muted text-placeholder" : "bg-rds-primary-25 text-base-white"}`}
     >
       {LABEL_STATUS_PROMO[status]}
     </span>

@@ -109,7 +109,7 @@ describe("keamanan production lite", () => {
   });
 });
 
-describe("seo official dan checkedAt", () => {
+describe("seo official dan data publik tanpa seed", () => {
   it("harus index canonical official dan noindex preview", async () => {
     const { metadataSeo } = await import("@/lib/seo");
     const sebelum = process.env.SITE_ENV;
@@ -125,8 +125,19 @@ describe("seo official dan checkedAt", () => {
     expect(metadataSeo("/paket").robots).toEqual({ index: false, follow: false });
     if (sebelum) process.env.SITE_ENV = sebelum;
   });
-  it("harus punya checkedAt data", () => {
-    const seed = JSON.parse(readFileSync(resolve(process.cwd(), "data/seed-data.json"), "utf8"));
-    expect(seed.meta.checkedAt).toBe("2026-12-23");
+  it("harus bebas seed-data dan checkedAt pada kode publik", () => {
+    const berkas = [
+      "src/app/(public)/paket/[slug]/page.tsx",
+      "src/app/(public)/paket/page.tsx",
+      "src/app/(public)/promo/[slug]/page.tsx",
+      "src/app/(public)/tentang-kami/page.tsx",
+      "src/app/sitemap.ts",
+    ];
+    for (const jalur of berkas) {
+      const isi = readFileSync(resolve(process.cwd(), jalur), "utf8");
+      expect(isi).not.toContain("seed-data");
+      expect(isi).not.toContain("checkedAt");
+      expect(isi).not.toContain("23 Desember 2026");
+    }
   });
 });

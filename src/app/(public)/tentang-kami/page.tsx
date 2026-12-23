@@ -17,7 +17,6 @@ import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
-import seedData from "../../../../data/seed-data.json";
 import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -41,14 +40,12 @@ export default async function TentangKamiPage() {
     kontakSales.nomorWa,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
   );
-  const {
-    nama_perusahaan: namaPerusahaan,
-    beroperasi_sejak: beroperasiSejak,
-    pelanggan,
-    rumah_tersambung: rumahTersambung,
-    pengguna_internet: penggunaInternet,
-    misi,
-  } = seedData.about;
+  const namaPerusahaan = "PT Eka Mas Republik";
+  const beroperasiSejak = 2015;
+  const pelanggan = "2.000.000+ pelanggan";
+  const rumahTersambung = "1.6 juta rumah tersambung";
+  const penggunaInternet = "lebih dari 2.3 juta pengguna internet";
+  const misi = "Internet untuk Semua Orang";
 
   return (
     <div className={styles["halaman-tentang"]}>

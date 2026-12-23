@@ -108,10 +108,6 @@ export default function PaketPage({ searchParams }: { searchParams: SearchParams
             Pilih paket internet fiber simetris dan unlimited, lalu hitung simulasi tagihan termasuk
             add-on dan PPN 11%.
           </p>
-          <p>
-            Harga dan promo terakhir diverifikasi{" "}
-            <time dateTime="2026-12-23">23 Desember 2026</time>.
-          </p>
         </div>
       </header>
 

@@ -257,7 +257,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
               <div className={styles["kotak-angka-statistik"]}>
                 <span className={styles["label-angka-statistik"]}>Diubah Oleh</span>
                 <span className={styles["teks-primer"]}>
-                  {kontakTersimpan.diubahOleh ?? "Seed awal sistem"}
+                  {kontakTersimpan.diubahOleh ?? "Belum diubah"}
                 </span>
               </div>
 

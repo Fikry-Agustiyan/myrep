@@ -531,7 +531,18 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             const kelasSlide = styles["slide-banner"];
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
-            const tautanInternal = tautanValid && banner.tautan_tujuan.startsWith("/");
+            const tautanInternal = tautanValid;
+            const tujuanInternal = banner.tautan_tujuan.startsWith("/")
+              ? banner.tautan_tujuan
+              : banner.tautan_tujuan.includes("/air")
+                ? "/air"
+                : banner.tautan_tujuan.includes("mygamer") || banner.tautan_tujuan.includes("gamer")
+                  ? "/mygamer"
+                  : banner.tautan_tujuan.includes("business") || banner.tautan_tujuan.includes("bisnis")
+                    ? "/bisnis"
+                    : banner.tautan_tujuan.includes("pers/") || banner.tautan_tujuan.includes("tentang")
+                      ? "/tentang-kami"
+                      : "/promo";
 
             return (
               <article
@@ -546,25 +557,12 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                     ref={(elemen) => {
                       tautanSlideRef.current[indeks] = elemen;
                     }}
-                    href={banner.tautan_tujuan}
+                    href={tujuanInternal}
                     tabIndex={aktif ? 0 : -1}
                     className={styles["tautan-banner"]}
                   >
                     {isi}
                   </Link>
-                ) : tautanValid ? (
-                  <a
-                    ref={(elemen) => {
-                      tautanSlideRef.current[indeks] = elemen;
-                    }}
-                    href={banner.tautan_tujuan}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={aktif ? 0 : -1}
-                    className={styles["tautan-banner"]}
-                  >
-                    {isi}
-                  </a>
                 ) : (
                   <span className={styles["tautan-banner"]}>{isi}</span>
                 )}
@@ -579,7 +577,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner sebelumnya"
               onClick={() => pindahKe(indeksAman - 1)}
-              className="absolute bottom-0.5 left-0 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-[calc((100%-48px)/2)] md:bottom-auto md:left-1 md:-translate-y-1/2 md:shadow-sm md:hover:bg-surface-light-muted"
+              className="absolute bottom-0.5 left-0 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-[calc((100%-48px)/2)] md:bottom-auto md:left-1 md:-translate-y-1/2 md:shadow-sm md:hover:bg-primary md:hover:text-base-white"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -587,7 +585,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner berikutnya"
               onClick={() => pindahKe(indeksAman + 1)}
-              className="absolute right-14 bottom-0.5 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-[calc((100%-48px)/2)] md:right-1 md:bottom-auto md:-translate-y-1/2 md:shadow-sm md:hover:bg-surface-light-muted"
+              className="absolute right-14 bottom-0.5 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-[calc((100%-48px)/2)] md:right-1 md:bottom-auto md:-translate-y-1/2 md:shadow-sm md:hover:bg-primary md:hover:text-base-white"
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>

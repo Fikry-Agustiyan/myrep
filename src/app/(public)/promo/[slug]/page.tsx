@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
+import { DaftarPromo } from "@/components/promo/daftar-promo";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
 import {
   ambilKontakSalesAktif,
@@ -12,6 +13,8 @@ import {
   ambilPromoTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
+import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
+import { ambilStatusPromo, ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -78,9 +81,13 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
   }
 
   const promoLainnya = semuaPromo.filter((item) => item.slug !== promo.slug);
-  const tautanWaPromo = buatTautanWa(
+  const tanggalHariIni = ambilTanggalHariIniJakarta();
+  const promoBerakhir =
+    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) === "berakhir";
+  const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);
+  const tautanWaPromoTerbaru = buatTautanWa(
     kontakSales.nomorWa,
-    `Halo Sales MyRepublic, saya ingin bertanya tentang promo "${promo.nama}" (periode: ${promo.periode}).`
+    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku."
   );
 
   return (
@@ -157,29 +164,47 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
 
           <aside className={styles["kolom-aksi"]}>
             <div className={styles["panel-aksi"]}>
-              <h2 className={styles["judul-blok"]}>Klaim atau Tanya Promo</h2>
+              <h2 className={styles["judul-blok"]}>
+                {promoBerakhir ? "Promo Ini Sudah Berakhir" : "Ambil Promo Ini"}
+              </h2>
               <p className={styles["deskripsi-aksi"]}>
-                Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan promo di alamat Anda
-                langsung dengan tim Sales MyRepublic.
+                {promoBerakhir
+                  ? "Periode promo ini sudah lewat. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic."
+                  : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
               </p>
-              <CtaWa
-                href={tautanWaPromo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles["tombol-primary"]}
-              >
-                <span>Langganan via WhatsApp</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </CtaWa>
-              <CtaWa
-                href={tautanWaPromo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles["tombol-outline"]}
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>Tanya Promo via WhatsApp</span>
-              </CtaWa>
+              {promoBerakhir ? (
+                <CtaWa
+                  href={tautanWaPromoTerbaru}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles["tombol-primary"]}
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  <span>Tanya Promo Terbaru via WhatsApp</span>
+                </CtaWa>
+              ) : (
+                <>
+                  <CtaWa
+                    href={tautanWaPromo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles["tombol-primary"]}
+                    aria-label={`Ambil promo ${promo.nama} via WhatsApp`}
+                  >
+                    <MessageCircle size={18} aria-hidden="true" />
+                    <span>Ambil promo</span>
+                  </CtaWa>
+                  <CtaWa
+                    href={tautanWaPromo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles["tombol-outline"]}
+                  >
+                    <span>Tanya Promo via WhatsApp</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </CtaWa>
+                </>
+              )}
             </div>
           </aside>
         </div>
@@ -196,36 +221,11 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               </Link>
             </div>
 
-            <div className={styles["grid-lainnya"]}>
-              {promoLainnya.map((item) => (
-                <article key={item.id} className={styles["kartu-lainnya"]}>
-                  <GambarKonten
-                    gambarUrl={item.gambarUrl}
-                    alt={item.nama}
-                    judul={item.nama}
-                    kategori="promo"
-                    labelKategori="Promo"
-                    rasio="kartu"
-                  />
-                  <div className={styles["kepala-kartu-lainnya"]}>
-                    <h3 className={styles["judul-kartu-lainnya"]}>{item.nama}</h3>
-                    <LencanaStatusPromo
-                      periodeMulai={item.periodeMulai}
-                      periodeSelesai={item.periodeSelesai}
-                    />
-                  </div>
-                  <p className={styles["periode-kartu-lainnya"]}>{item.periode}</p>
-                  {item.catatanPublik ? (
-                    <p className={styles["teks-catatan-publik"]}>{item.catatanPublik}</p>
-                  ) : null}
-                  <div className={styles["blok-bawah-kartu"]}>
-                    <Link href={`/promo/${item.slug}`} className={styles["tombol-outline"]}>
-                      Lihat Detail Promo
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <DaftarPromo
+              daftarPromo={promoLainnya}
+              nomorWaSales={kontakSales.nomorWa}
+              tanggalHariIni={tanggalHariIni}
+            />
           </section>
         ) : null}
       </div>

@@ -139,8 +139,9 @@ export default async function AirPage() {
             </div>
 
             <p className={styles["teks-info"]}>
-              Tarif paket berlaku per 30 hari dan belum termasuk PPN 11%. Perangkat modem dapat
-              dibeli dengan harga resmi <strong>{hargaModemTeks}</strong>.
+              Harga besar pada kartu paket adalah total per 30 hari termasuk PPN 11%, dengan rincian
+              harga dasar + PPN di tiap kartu. Perangkat modem dapat dibeli dengan harga resmi{" "}
+              <strong>{hargaModemTeks}</strong>.
             </p>
 
             <dl className={styles["daftar-detail"]}>
@@ -154,7 +155,7 @@ export default async function AirPage() {
               </div>
               <div className={styles["baris-detail"]}>
                 <dt>Periode Tagihan</dt>
-                <dd>/30 hari (Pra-PPN 11%)</dd>
+                <dd>/30 hari (total termasuk PPN 11%)</dd>
               </div>
               <div className={styles["baris-detail"]}>
                 <dt>Kapasitas Ideal</dt>

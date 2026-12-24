@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Gift } from "lucide-react";
 import {
   LABEL_KATEGORI_PAKET,
   ambilRincianHargaTampil,
   buatTautanWaPaket,
+  formatNamaAddonDariSlug,
   type ModePpn,
   type PaketPublik,
 } from "@/lib/katalog/tipe-katalog";
-import { formatKecepatan, formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
+import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./kartu-paket.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -16,31 +17,42 @@ export interface PropsKartuPaket {
   nomorWaSales: string | null;
   modePpn?: ModePpn;
   tampilkanSublabelKategori?: boolean;
+  petaNamaAddon?: Record<string, string>;
 }
 
 export function KartuPaket({
   paket,
   nomorWaSales,
-  modePpn = "sebelum",
+  modePpn = "termasuk",
   tampilkanSublabelKategori = false,
+  petaNamaAddon,
 }: PropsKartuPaket) {
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
-  const { hargaTampil, akhiranPeriode, labelPpn } = ambilRincianHargaTampil(paket, modePpn);
+  const {
+    hargaTampil,
+    akhiranPeriode,
+    labelPpn,
+    hargaDasarIdr,
+    nominalPpnIdr,
+    totalTermasukPpnIdr,
+  } = ambilRincianHargaTampil(paket, modePpn);
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
   const benefitBersih = [...new Set(paket.benefit.map((item) => item.trim()).filter(Boolean))];
   const benefitUtama = benefitBersih.slice(0, 3);
   const benefitLainnya = benefitBersih.slice(3);
   const persona = paket.idealPerangkat?.trim() ? paket.idealPerangkat.trim() : null;
-  const hargaDasar = paket.hargaBulananIdr;
-  const tampilkanFormula =
-    hargaDasar !== null &&
-    hargaDasar > 0 &&
-    !paket.hargaTermasukPpn &&
-    !paket.sumberSekunder &&
-    paket.kategori !== "business";
-  const totalDenganPpn = tampilkanFormula ? hitungHargaDenganPpn(hargaDasar, false) : null;
+  const teksFormula =
+    hargaDasarIdr !== null &&
+    hargaDasarIdr > 0 &&
+    nominalPpnIdr !== null &&
+    totalTermasukPpnIdr !== null
+      ? `Harga dasar ${formatRupiah(hargaDasarIdr)} + PPN 11% (${formatRupiah(nominalPpnIdr)}) = ${formatRupiah(totalTermasukPpnIdr)}${akhiranPeriode}`
+      : null;
+  const chipAddonGratis = [
+    ...new Set(paket.addonGratis.map((slug) => slug.trim()).filter(Boolean)),
+  ];
 
   return (
     <article
@@ -78,16 +90,25 @@ export function KartuPaket({
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
             <span className={styles["keterangan-harga"]}>{labelPpn}</span>
-            {tampilkanFormula && totalDenganPpn !== null ? (
-              <span className={styles["formula-harga"]}>
-                {formatRupiah(hargaDasar)} + PPN 11% ({formatRupiah(totalDenganPpn - hargaDasar)}) ={" "}
-                {formatRupiah(totalDenganPpn)}
-                {akhiranPeriode}
-              </span>
-            ) : null}
+            {teksFormula ? <span className={styles["formula-harga"]}>{teksFormula}</span> : null}
           </>
         )}
       </div>
+
+      {chipAddonGratis.length > 0 ? (
+        <div className={styles["blok-chip-addon"]}>
+          <span className={styles["label-chip-addon"]}>Add-on termasuk</span>
+          <ul className={styles["daftar-chip-addon"]} aria-label="Add-on gratis termasuk paket">
+            {chipAddonGratis.map((slug) => (
+              <li key={slug} className={styles["chip-addon"]}>
+                <Gift size={14} aria-hidden="true" className={styles["ikon-chip-addon"]} />
+                <span>{formatNamaAddonDariSlug(slug, petaNamaAddon)}</span>
+                <span className={styles["label-gratis-chip"]}>Gratis</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {benefitUtama.length > 0 ? (
         <ul className={styles["daftar-benefit"]}>

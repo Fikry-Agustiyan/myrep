@@ -573,64 +573,67 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
         </div>
 
         {bannerTerbit.length > 1 ? (
-          <div className={styles["bilah-kontrol"]}>
-            <div className={styles["kelompok-kontrol"]}>
-              <button
-                type="button"
-                aria-label="Banner sebelumnya"
-                onClick={() => pindahKe(indeksAman - 1)}
-                className={styles["tombol-kontrol"]}
-              >
-                <ChevronLeft size={20} aria-hidden="true" />
-              </button>
-              {gerakDikurangiAktif ? null : (
+          <>
+            <button
+              type="button"
+              aria-label="Banner sebelumnya"
+              onClick={() => pindahKe(indeksAman - 1)}
+              className="absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none left-2 md:left-10"
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Banner berikutnya"
+              onClick={() => pindahKe(indeksAman + 1)}
+              className="absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none right-2 md:right-10"
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+            <div
+              role="group"
+              aria-label="Pilih banner"
+              className="absolute inset-x-0 bottom-0 z-10 flex justify-center"
+            >
+              {bannerTerbit.map((banner, indeks) => (
                 <button
+                  key={banner.slug}
                   type="button"
-                  aria-label={dijedaManual ? "Putar banner otomatis" : "Jeda banner otomatis"}
-                  aria-pressed={dijedaManual}
-                  onClick={() => setDijedaManual((nilai) => !nilai)}
-                  className={styles["tombol-kontrol"]}
+                  aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
+                  aria-current={indeks === indeksAman ? "true" : undefined}
+                  onClick={() => pindahKe(indeks)}
+                  className="group inline-flex h-11 w-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
-                  {dijedaManual ? (
-                    <Play size={18} aria-hidden="true" />
-                  ) : (
-                    <Pause size={18} aria-hidden="true" />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={
+                      indeks === indeksAman
+                        ? "h-1.5 w-5 rounded-full bg-base-white shadow-sm transition-all motion-reduce:transition-none"
+                        : "h-1.5 w-1.5 rounded-full bg-base-white/60 shadow-sm transition-all group-hover:bg-base-white/90 motion-reduce:transition-none"
+                    }
+                  />
                 </button>
-              )}
+              ))}
+            </div>
+            {gerakDikurangiAktif ? null : (
               <button
                 type="button"
-                aria-label="Banner berikutnya"
-                onClick={() => pindahKe(indeksAman + 1)}
-                className={styles["tombol-kontrol"]}
+                aria-label={dijedaManual ? "Putar banner otomatis" : "Jeda banner otomatis"}
+                aria-pressed={dijedaManual}
+                onClick={() => setDijedaManual((nilai) => !nilai)}
+                className={styles["tombol-jeda"]}
               >
-                <ChevronRight size={20} aria-hidden="true" />
+                {dijedaManual ? (
+                  <Play size={18} aria-hidden="true" />
+                ) : (
+                  <Pause size={18} aria-hidden="true" />
+                )}
               </button>
-            </div>
-
-            <p className={styles["judul-aktif"]}>{bannerTerbit[indeksAman].judul}</p>
-
-            {bannerTerbit.length <= 5 ? (
-              <div className={styles["daftar-indikator"]} role="group" aria-label="Pilih banner">
-                {bannerTerbit.map((banner, indeks) => (
-                  <button
-                    key={banner.slug}
-                    type="button"
-                    aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
-                    aria-current={indeks === indeksAman ? "true" : undefined}
-                    onClick={() => pindahKe(indeks)}
-                    className={`${styles["indikator"]} ${
-                      indeks === indeksAman ? styles["indikator-aktif"] : ""
-                    }`}
-                  />
-                ))}
-              </div>
-            ) : null}
-
-            <p className={styles["penghitung"]} aria-hidden="true">
-              {indeksAman + 1} / {bannerTerbit.length}
+            )}
+            <p className="sr-only">
+              Banner {indeksAman + 1} dari {bannerTerbit.length}: {bannerTerbit[indeksAman].judul}
             </p>
-          </div>
+          </>
         ) : null}
       </div>
     </section>

@@ -246,7 +246,7 @@
 .estimasi-hasil-kuis {
   margin: 0;
   font-family: var(--font-sora), sans-serif;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--success-25);
@@ -1339,4 +1339,68 @@
     flex: 1 1 auto;
     justify-content: center;
   }
+}
+
+.rincian-hasil-kuis {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+}
+
+.rincian-addon {
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--placeholder);
+}
+
+.blok-chip-estimator {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-chip-estimator {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--placeholder);
+}
+
+.daftar-chip-estimator {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-estimator {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--surface-light-muted);
+  color: var(--base-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.keterangan-chip-estimator {
+  color: var(--success-25);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.catatan-total-estimator {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--placeholder);
 }

@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { GeserRail } from "./geser-rail";
 import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
 import type { ChannelOttPublik } from "@/lib/katalog/tipe-katalog";
-import styles from "./rail-ott.module.css";
 
 export interface PropsRailOtt {
   daftarOtt: ChannelOttPublik[];
@@ -12,14 +11,17 @@ export interface PropsRailOtt {
 
 export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRailOtt) {
   return (
-    <section aria-labelledby="judul-rail-ott" className={styles["section-rail"]}>
-      <div className={styles["wadah-section"]}>
-        <div className={styles["kepala-section"]}>
-          <h2 id="judul-rail-ott" className={styles["judul-section"]}>
+    <section aria-labelledby="judul-rail-ott" className="bg-base-white py-12 lg:py-16">
+      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="judul-rail-ott" className="text-xl font-bold text-base-ink sm:text-2xl">
             {daftarOtt.length} Platform Streaming
           </h2>
           {tampilkanTautanLihatSemua ? (
-            <Link href="/channel-ott" className={styles["tautan-lihat-semua"]}>
+            <Link
+              href="/channel-ott"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+            >
               <span>Lihat Semua Channel TV & OTT</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -27,8 +29,11 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
         </div>
         <GeserRail>
           {daftarOtt.map((item) => (
-            <article key={item.id} className={styles["kartu-ott"]}>
-              <div className={styles["baris-media"]}>
+            <article
+              key={item.id}
+              className="flex shrink-0 basis-[72%] snap-start flex-col gap-2.5 rounded-2xl border border-border-light bg-surface-light-muted p-3 sm:basis-[calc((100%-48px)/3.4)] lg:basis-[calc((100%-112px)/4)]"
+            >
+              <div className="relative flex items-end">
                 <GambarLogo
                   gambarUrl={item.gambarUrl}
                   alt={item.nama}
@@ -37,7 +42,13 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
                   rasio="poster"
                 />
               </div>
-              <h3 className={item.gambarUrl ? styles["nama-ott"] : "sr-only"}>{item.nama}</h3>
+              <h3
+                className={
+                  item.gambarUrl ? "text-base font-semibold leading-snug text-base-ink" : "sr-only"
+                }
+              >
+                {item.nama}
+              </h3>
             </article>
           ))}
         </GeserRail>

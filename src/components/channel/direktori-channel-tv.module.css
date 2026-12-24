@@ -99,47 +99,10 @@
   color: var(--base-ink);
 }
 
-.daftar-chip-nomor {
+.daftar-chip {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.chip-nomor {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-target-min);
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-input);
-  background: var(--base-white);
-  color: var(--base-ink);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-expo),
-    color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-press) var(--ease-out-expo);
-}
-
-.chip-nomor:hover {
-  background: var(--surface-light-muted);
-}
-
-.chip-nomor:active {
-  transform: scale(0.97);
-}
-
-.chip-nomor-aktif,
-.chip-nomor-aktif:hover {
-  background: var(--rds-primary-200);
-  border-color: var(--rds-primary-200);
-  color: var(--base-white);
 }
 
 .baris-status {
@@ -198,6 +161,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+.kategori-channel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--placeholder);
+}
+
+.baris-lebih-banyak {
+  display: flex;
+  justify-content: center;
+}
+
 .nama-channel {
   margin: 0;
   min-width: 0;
@@ -238,37 +214,8 @@
   color: var(--placeholder);
 }
 
-.tombol-reset {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-target-min);
-  padding: 10px 18px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--rds-primary-200);
-  color: var(--base-white);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-reset:hover {
-  background: var(--rds-primary-300);
-}
-
-.tombol-reset:active {
-  transform: scale(0.97);
-}
-
 .input-cari:focus-visible,
-.tombol-hapus-cari:focus-visible,
-.chip-nomor:focus-visible,
-.tombol-reset:focus-visible {
+.tombol-hapus-cari:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
 }

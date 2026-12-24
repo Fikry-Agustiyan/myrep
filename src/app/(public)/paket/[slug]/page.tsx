@@ -199,6 +199,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
                     <span key={slugAddon} className={styles["badge-addon-gratis"]}>
                       <Gift size={14} aria-hidden="true" />
                       <span>{formatNamaAddonDariSlug(slugAddon, petaNamaAddon)}</span>
+                      <span>Gratis</span>
                     </span>
                   ))}
                 </div>
@@ -261,6 +262,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
                   paket={item}
                   nomorWaSales={kontakSales.nomorWa}
                   tampilkanSublabelKategori
+                  petaNamaAddon={petaNamaAddon}
                 />
               ))}
             </div>

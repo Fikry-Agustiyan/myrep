@@ -123,6 +123,9 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         diskonPersen: null,
         akhiranPeriode: "/bulan",
         labelPpn: "Hubungi Sales untuk harga",
+        hargaDasarIdr: null,
+        nominalPpnIdr: null,
+        totalTermasukPpnIdr: null,
       });
       const pesanWa = decodeURIComponent(
         new URL(buatTautanWaPaket(publik, mode, "6281234567890") ?? "").searchParams.get("text") ??
@@ -182,7 +185,7 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
     );
   });
 
-  it("harus menampilkan copy PPN Business belum termasuk tanpa toggle", () => {
+  it("harus menampilkan total termasuk PPN dan rincian dasar Business tanpa toggle", () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={[kePaketPublik(cariPaket("business-50"))]}
@@ -192,8 +195,11 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
         kategoriAwal="business"
       />
     );
-    expect(screen.getByText(/Harga paket belum termasuk PPN 11%/)).toBeTruthy();
-    expect(screen.getAllByText("Rp634.000").length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/harga besar di tiap kartu adalah total termasuk PPN 11%/i)
+    ).toBeTruthy();
+    expect(screen.getAllByText("Rp703.740").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Harga dasar Rp634\.000 \+ PPN 11% \(Rp69\.740\)/)).toBeTruthy();
   });
 
   it("harus menyelaraskan subjudul bisnis termasuk PPN ketika kartu memakai mode termasuk", () => {

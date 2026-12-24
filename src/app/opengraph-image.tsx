@@ -17,7 +17,7 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px",
-        background: "linear-gradient(135deg, #0a1b1e 0%, #4d153a 100%)",
+        background: "#662d91",
         color: "#ffffff",
       }}
     >
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
           alignItems: "center",
           fontSize: 28,
           fontWeight: 700,
-          color: "#adf6ff",
+          color: "#e9ddf5",
           letterSpacing: "0.04em",
         }}
       >
@@ -53,7 +53,7 @@ export default function OpengraphImage() {
         <div
           style={{
             fontSize: 24,
-            color: "#adf6ff",
+            color: "#e9ddf5",
           }}
         >
           100% Fiber Optic · 1:1 Simetris · 100% Unlimited

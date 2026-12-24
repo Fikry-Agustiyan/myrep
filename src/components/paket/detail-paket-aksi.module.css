@@ -181,3 +181,12 @@
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
 }
+
+.formula-harga {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--base-ink);
+  overflow-wrap: anywhere;
+}

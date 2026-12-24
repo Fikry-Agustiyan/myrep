@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { FormLoginAdmin } from "@/components/admin/form-login-admin";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
-import styles from "./login-admin.module.css";
 
 export const metadata: Metadata = {
-  title: "Masuk Admin CMS | MyRepublic Indonesia",
+  title: "Masuk Admin | MyRepublic Indonesia",
   robots: {
     index: false,
     follow: false,
@@ -26,36 +27,37 @@ async function KontenLoginAdmin({ searchParams }: { searchParams: SearchParamsLo
 
 export default function LoginAdminPage({ searchParams }: { searchParams: SearchParamsLogin }) {
   return (
-    <main className={styles["halaman-login"]}>
-      <div className={styles["logo-atas"]}>
-        <LogoMyRepublic />
-        <span className={styles["label-portal"]}>Admin CMS</span>
-      </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background px-4 py-6 text-foreground">
+      <LogoMyRepublic />
 
-      <section aria-labelledby="judul-login-admin" className={styles["kartu-login"]}>
-        <div className={styles["kepala-kartu"]}>
-          <h1 id="judul-login-admin" className={styles["judul-login"]}>
-            Masuk ke Panel Admin
-          </h1>
-          <p className={styles["deskripsi-login"]}>
-            Gunakan akun administrator, editor, atau viewer yang terdaftar di MyRepublic Indonesia.
-          </p>
-        </div>
+      <Card className="w-full max-w-[440px] gap-5 py-7">
+        <CardHeader className="px-7">
+          <CardTitle>
+            <h1 id="judul-login-admin" className="text-2xl leading-tight font-bold">
+              Masuk Admin
+            </h1>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="px-7">
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-lg bg-muted px-6 py-6 text-center text-sm text-muted-foreground"
+              >
+                Memuat halaman masuk...
+              </div>
+            }
+          >
+            <KontenLoginAdmin searchParams={searchParams} />
+          </Suspense>
+        </CardContent>
+      </Card>
 
-        <Suspense
-          fallback={
-            <div role="status" aria-live="polite" className={styles["skeleton-form"]}>
-              Memuat halaman masuk...
-            </div>
-          }
-        >
-          <KontenLoginAdmin searchParams={searchParams} />
-        </Suspense>
-      </section>
-
-      <Link href="/" className={styles["tautan-beranda"]}>
-        Kembali ke Situs Publik MyRepublic
-      </Link>
+      <Button asChild variant="ghost">
+        <Link href="/">Kembali ke Beranda</Link>
+      </Button>
     </main>
   );
 }

@@ -1,268 +1,277 @@
 import type { Metadata } from "next";
-import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Mail,
-  MessageCircle,
-  MessageSquareWarning,
-  Percent,
-  Phone,
-  Wifi,
-} from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, MessageSquareWarning, Phone, Wifi } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
-import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
+import { metadataSeo } from "@/lib/seo";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
-import styles from "./bantuan-page.module.css";
-import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
   ...metadataSeo("/bantuan"),
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
   description:
-    "Akses topik bantuan resmi, Call Center 1500-818, email layanan info@myrepublic.co.id, WhatsApp resmi, FAQ, dan pintasan layanan pelanggan MyRepublic Indonesia.",
+    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
   openGraph: {
     title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
     description:
-      "Pusat bantuan resmi MyRepublic Indonesia untuk informasi paket, instalasi, gangguan jaringan dan layanan pelanggan.",
+      "Pusat bantuan resmi MyRepublic Indonesia untuk gangguan, tagihan, dan berlangganan paket internet.",
     locale: "id_ID",
     type: "website",
   },
 };
 
-const PINTASAN_BANTUAN = [
+const PILIHAN_BANTUAN = [
   {
-    judul: "Pengaduan 24/7",
-    deskripsi: "Sampaikan gangguan koneksi, tagihan, atau jadwal instalasi via WhatsApp resmi.",
-    labelTombol: "Hubungi via WhatsApp",
-    ikon: "pengaduan",
-    pesanWa: "Halo MyRepublic, saya ingin menyampaikan pengaduan layanan.",
+    lencana: "Sudah Berlangganan",
+    judul: "Gangguan / Tagihan",
+    deskripsi:
+      "Koneksi bermasalah, tagihan tidak sesuai, atau ada kendala instalasi? Sampaikan lewat WhatsApp agar langsung ditindaklanjuti.",
+    labelTombol: "Chat Bantuan Gangguan / Tagihan",
+    pesanWa:
+      "Halo MyRepublic, saya pelanggan MyRepublic dan butuh bantuan terkait gangguan/tagihan layanan saya.",
+    ikon: MessageSquareWarning,
   },
   {
-    judul: "Paket Internet",
-    deskripsi: "Lihat seluruh paket rumah, streaming, TV, gamer, dan Business.",
-    labelTombol: "Lihat Paket",
-    ikon: "paket",
-    href: "/paket",
-  },
-  {
-    judul: "Promo",
-    deskripsi: "Lihat promo yang sedang berjalan beserta syarat dan periodenya.",
-    labelTombol: "Lihat Promo",
-    ikon: "promo",
-    href: "/promo",
-  },
-  {
-    judul: "Daftar FAQ Lengkap",
-    deskripsi: "Telusuri seluruh pertanyaan yang sering diajukan seputar layanan MyRepublic.",
-    labelTombol: "Lihat Semua FAQ",
-    ikon: "faq",
-    href: "/faq",
+    lencana: "Baru Mau Pasang",
+    judul: "Berlangganan",
+    deskripsi:
+      "Tanya paket, promo yang berjalan, dan pemasangan baru langsung ke Sales MyRepublic lewat WhatsApp.",
+    labelTombol: "Chat Sales untuk Berlangganan",
+    pesanWa:
+      "Halo Sales MyRepublic, saya ingin bertanya dan berlangganan paket internet MyRepublic.",
+    ikon: Wifi,
   },
 ] as const;
 
-function IkonPintasan({ jenis }: { jenis: (typeof PINTASAN_BANTUAN)[number]["ikon"] }) {
-  if (jenis === "pengaduan") {
-    return <MessageSquareWarning size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
-  }
-  if (jenis === "paket") {
-    return <Wifi size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
-  }
-  if (jenis === "promo") {
-    return <Percent size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
-  }
-  return <BookOpen size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
-}
-
 export default async function BantuanPage() {
   const [daftarFaq, kontakSales] = await Promise.all([ambilFaqTerbit(), ambilKontakSalesAktif()]);
-
   const nomorWaLokal = formatNomorWaLokal(kontakSales.nomorWa);
-  const tautanWaUmum = buatTautanWa(kontakSales.nomorWa, kontakSales.pesanPembukaUmum);
 
   return (
-    <div className={styles["halaman-bantuan"]}>
+    <div className="bg-background text-foreground">
       <HeaderHalamanPublik
         labelBreadcrumb="Pusat Bantuan"
         judul="Pusat Bantuan MyRepublic Indonesia"
-        deskripsi="Temukan saluran komunikasi resmi, 6 topik bantuan pelanggan, pertanyaan populer, serta pintasan layanan mandiri untuk membantu kebutuhan koneksi internet Anda."
+        deskripsi="Pilih kebutuhanmu di bawah ini. Bantuan gangguan/tagihan dan berlangganan sama-sama lewat WhatsApp resmi, dengan pesan pembuka yang berbeda."
         varian="gelap"
       />
 
-      <div className={styles["wadah-atas"]}>
-        <section aria-label="Aplikasi MyRepublic" className={styles["blok-aplikasi"]}>
+      <div className="mx-auto flex w-full max-w-[var(--container-max-width)] flex-col gap-12 px-[var(--container-padding-mobile)] py-10 sm:px-[var(--container-padding-desktop)]">
+        <section aria-labelledby="judul-pilihan-bantuan" className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <h2 id="judul-pilihan-bantuan" className="text-2xl font-bold">
+              Kamu butuh yang mana?
+            </h2>
+            <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
+              Dua pilihan ini terhubung ke nomor WhatsApp yang sama
+              {kontakSales.nomorWa ? ` (${nomorWaLokal})` : ""}. Pesan pembukanya berbeda supaya
+              kebutuhanmu langsung diteruskan ke tim yang tepat.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {PILIHAN_BANTUAN.map((pilihan) => {
+              const Ikon = pilihan.ikon;
+              return (
+                <Card key={pilihan.judul} className="gap-5 py-7">
+                  <CardHeader className="gap-3 px-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
+                        <Ikon size={24} aria-hidden="true" />
+                      </span>
+                      <Badge variant="secondary">{pilihan.lencana}</Badge>
+                    </div>
+                    <CardTitle className="text-[26px] leading-tight">
+                      <h3>{pilihan.judul}</h3>
+                    </CardTitle>
+                    <CardDescription className="text-[15px]">{pilihan.deskripsi}</CardDescription>
+                  </CardHeader>
+                  <CardFooter className="mt-auto flex-col items-stretch gap-2 px-7">
+                    <Button asChild size="lg" className="w-full">
+                      <CtaWa
+                        href={buatTautanWa(kontakSales.nomorWa, pilihan.pesanWa)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle aria-hidden="true" />
+                        <span>{pilihan.labelTombol}</span>
+                      </CtaWa>
+                    </Button>
+                    {pilihan.judul === "Berlangganan" ? (
+                      <Button asChild variant="ghost" className="w-full">
+                        <Link href="/paket">
+                          <span>Lihat Paket Dulu</span>
+                          <ArrowRight aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                  </CardFooter>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+
+        <section aria-labelledby="judul-saluran-lain" className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <h2 id="judul-saluran-lain" className="text-2xl font-bold">
+              Saluran Resmi Lainnya
+            </h2>
+            <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
+              Selain WhatsApp, kamu juga bisa menghubungi Call Center dan email resmi MyRepublic
+              Indonesia.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2.5">
+                  <Phone size={20} aria-hidden="true" className="text-primary" />
+                  <CardTitle className="text-lg">
+                    <h3>Call Center 24/7</h3>
+                  </CardTitle>
+                </div>
+                <p className="text-[19px] font-bold text-primary tabular-nums">1500-818</p>
+                <CardDescription>
+                  Layanan telepon resmi 24 jam untuk dukungan teknis, gangguan jaringan, serta
+                  pertanyaan akun pelanggan.
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="mt-auto">
+                <Button asChild variant="outline" className="w-full">
+                  <a href="tel:1500818">
+                    <Phone aria-hidden="true" />
+                    <span>Hubungi 1500-818</span>
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2.5">
+                  <Mail size={20} aria-hidden="true" className="text-primary" />
+                  <CardTitle className="text-lg">
+                    <h3>Email Resmi</h3>
+                  </CardTitle>
+                </div>
+                <p className="text-[19px] font-bold break-all text-primary">
+                  info@myrepublic.co.id
+                </p>
+                <CardDescription>
+                  Kirim pertanyaan tertulis mengenai layanan, penawaran, maupun kebutuhan informasi
+                  pelanggan MyRepublic.
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="mt-auto">
+                <Button asChild variant="outline" className="w-full">
+                  <a href="mailto:info@myrepublic.co.id">
+                    <Mail aria-hidden="true" />
+                    <span>Kirim Email</span>
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="judul-topik-bantuan" className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <h2 id="judul-topik-bantuan" className="text-2xl font-bold">
+              Topik Bantuan Pelanggan
+            </h2>
+            <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
+              Enam topik layanan resmi yang mencakup kebutuhan berlangganan, instalasi, hingga
+              perangkat dan TV kabel.
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-2.5">
+            {DAFTAR_TOPIK_BANTUAN.map((topik) => (
+              <li key={topik}>
+                <Badge variant="secondary" className="px-4 py-2 text-sm">
+                  {topik}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-label="Aplikasi MyRepublic"
+          className="flex flex-wrap items-center gap-5 border-t border-border pt-8"
+        >
           <GambarResmi
             src="/images/bantuan/maira.webp"
             alt="Maira, asisten virtual MyRepublic"
             width={140}
             height={140}
-            className={styles["gambar-maira"]}
+            className="size-[120px] object-contain"
           />
           <div>
-            <h2 className={styles["judul-section"]}>Aplikasi MyRepublic</h2>
-            <p className={styles["subjudul-section"]}>
+            <h2 className="text-2xl font-bold">Aplikasi MyRepublic</h2>
+            <p className="mt-1.5 max-w-[720px] text-sm leading-relaxed text-muted-foreground">
               Kelola layanan dan dapatkan bantuan melalui aplikasi resmi MyRepublic.
             </p>
-            <div className={styles["daftar-badge"]}>
+            <div className="mt-3.5 flex flex-wrap gap-3">
               <GambarResmi
                 src="/images/badge/app-store.webp"
                 alt="Unduh aplikasi MyRepublic di App Store"
                 width={160}
                 height={48}
-                className={styles["badge-toko"]}
+                className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
               />
               <GambarResmi
                 src="/images/badge/play-store.webp"
                 alt="Unduh aplikasi MyRepublic di Google Play Store"
                 width={160}
                 height={48}
-                className={styles["badge-toko"]}
+                className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
               />
             </div>
           </div>
-        </section>
-        <section aria-labelledby="judul-kontak-bantuan" className={styles["section-blok"]}>
-          <div className={styles["kepala-section"]}>
-            <h2 id="judul-kontak-bantuan" className={styles["judul-section"]}>
-              Saluran Layanan &amp; Kontak Resmi
-            </h2>
-            <p className={styles["subjudul-section"]}>
-              Pilih kanal komunikasi resmi MyRepublic Indonesia sesuai kebutuhan pendaftaran maupun
-              bantuan pelanggan Anda.
-            </p>
-          </div>
-
-          <div className={styles["grid-kontak"]}>
-            <article className={styles["kartu-kontak-wa"]}>
-              <div className={styles["kepala-kartu"]}>
-                <MessageCircle size={20} aria-hidden="true" className={styles["ikon-wa"]} />
-                <h3 className={styles["judul-kartu-gelap"]}>{kontakSales.namaKontak}</h3>
-              </div>
-              <p className={styles["nilai-kontak-gelap"]}>{nomorWaLokal}</p>
-              <p className={styles["teks-kartu-gelap"]}>
-                Konsultasi paket, promo, dan layanan pelanggan melalui WhatsApp resmi MyRepublic
-                Indonesia.
-              </p>
-              <div className={styles["blok-aksi"]}>
-                <CtaWa
-                  href={tautanWaUmum}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles["tombol-wa"]}
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>Hubungi via WhatsApp</span>
-                </CtaWa>
-              </div>
-            </article>
-
-            <article className={styles["kartu-kontak"]}>
-              <div className={styles["kepala-kartu"]}>
-                <Phone size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
-                <h3 className={styles["judul-kartu"]}>Call Center 24/7</h3>
-              </div>
-              <p className={styles["nilai-kontak"]}>1500-818</p>
-              <p className={styles["teks-kartu"]}>
-                Layanan telepon resmi 24 jam untuk dukungan teknis, gangguan jaringan, serta
-                pertanyaan akun pelanggan.
-              </p>
-              <div className={styles["blok-aksi"]}>
-                <a href="tel:1500818" className={styles["tombol-outline"]}>
-                  <Phone size={16} aria-hidden="true" />
-                  <span>Hubungi 1500-818</span>
-                </a>
-              </div>
-            </article>
-
-            <article className={styles["kartu-kontak"]}>
-              <div className={styles["kepala-kartu"]}>
-                <Mail size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
-                <h3 className={styles["judul-kartu"]}>Email Resmi</h3>
-              </div>
-              <p className={styles["nilai-kontak"]}>info@myrepublic.co.id</p>
-              <p className={styles["teks-kartu"]}>
-                Kirim pertanyaan tertulis mengenai layanan, penawaran, maupun kebutuhan informasi
-                pelanggan MyRepublic.
-              </p>
-              <div className={styles["blok-aksi"]}>
-                <a href="mailto:info@myrepublic.co.id" className={styles["tombol-outline"]}>
-                  <Mail size={16} aria-hidden="true" />
-                  <span>Kirim Email</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section aria-labelledby="judul-topik-bantuan" className={styles["section-blok"]}>
-          <div className={styles["kepala-section"]}>
-            <h2 id="judul-topik-bantuan" className={styles["judul-section"]}>
-              Topik Bantuan Pelanggan
-            </h2>
-            <p className={styles["subjudul-section"]}>
-              Enam topik layanan resmi yang mencakup kebutuhan berlangganan, instalasi, hingga
-              perangkat dan TV kabel.
-            </p>
-          </div>
-
-          <ul className={styles["grid-topik"]}>
-            {DAFTAR_TOPIK_BANTUAN.map((topik) => (
-              <li key={topik} className={styles["kartu-topik"]}>
-                <BookOpen size={18} aria-hidden="true" className={styles["ikon-aksen"]} />
-                <span className={styles["nama-topik"]}>{topik}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       </div>
 
       <FaqAccordion daftarFaq={daftarFaq.slice(0, 6)} tampilkanTautanSemua />
 
-      <div className={styles["wadah-bawah"]}>
-        <section aria-labelledby="judul-pintasan-layanan" className={styles["section-blok"]}>
-          <div className={styles["kepala-section"]}>
-            <h2 id="judul-pintasan-layanan" className={styles["judul-section"]}>
-              Pintasan Layanan Mandiri
-            </h2>
-            <p className={styles["subjudul-section"]}>
-              Akses cepat ke WhatsApp pengaduan, paket, promo, dan halaman FAQ lengkap.
-            </p>
-          </div>
-
-          <div className={styles["grid-pintasan"]}>
-            {PINTASAN_BANTUAN.map((pintasan) => (
-              <article key={pintasan.judul} className={styles["kartu-pintasan"]}>
-                <div className={styles["kepala-kartu"]}>
-                  <IkonPintasan jenis={pintasan.ikon} />
-                  <h3 className={styles["judul-kartu"]}>{pintasan.judul}</h3>
-                </div>
-                <p className={styles["teks-kartu"]}>{pintasan.deskripsi}</p>
-                <div className={styles["blok-aksi"]}>
-                  {"pesanWa" in pintasan ? (
-                    <CtaWa
-                      href={buatTautanWa(kontakSales.nomorWa, pintasan.pesanWa)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles["tombol-utama"]}
-                    >
-                      <span>{pintasan.labelTombol}</span>
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </CtaWa>
-                  ) : (
-                    <Link href={pintasan.href} className={styles["tombol-utama"]}>
-                      <span>{pintasan.labelTombol}</span>
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+      <div className="mx-auto w-full max-w-[var(--container-max-width)] px-[var(--container-padding-mobile)] pt-10 pb-24 sm:px-[var(--container-padding-desktop)]">
+        <Card className="items-center px-6 text-center">
+          <CardContent className="flex flex-col items-center gap-2 px-0">
+            <CardTitle className="text-xl">Masih butuh bantuan?</CardTitle>
+            <CardDescription>
+              Lihat daftar FAQ lengkap, atau langsung chat WhatsApp resmi MyRepublic.
+            </CardDescription>
+          </CardContent>
+          <CardFooter className="flex flex-wrap justify-center gap-3 px-0">
+            <Button asChild variant="outline">
+              <Link href="/faq">
+                <span>Lihat Semua FAQ</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/promo">
+                <span>Lihat Promo</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
       </div>
     </div>
   );

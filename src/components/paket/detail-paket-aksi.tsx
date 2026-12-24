@@ -17,10 +17,25 @@ export interface PropsDetailPaketAksi {
 }
 
 export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
-  const modePpn = false;
+  const modePpn = "termasuk" as const;
 
-  const { hargaTampil, hargaCoretTampil, diskonPersen, akhiranPeriode, labelPpn } =
-    ambilRincianHargaTampil(paket, modePpn);
+  const {
+    hargaTampil,
+    hargaCoretTampil,
+    diskonPersen,
+    akhiranPeriode,
+    labelPpn,
+    hargaDasarIdr,
+    nominalPpnIdr,
+    totalTermasukPpnIdr,
+  } = ambilRincianHargaTampil(paket, modePpn);
+  const teksFormula =
+    hargaDasarIdr !== null &&
+    hargaDasarIdr > 0 &&
+    nominalPpnIdr !== null &&
+    totalTermasukPpnIdr !== null
+      ? `Harga dasar ${formatRupiah(hargaDasarIdr)} + PPN 11% (${formatRupiah(nominalPpnIdr)}) = ${formatRupiah(totalTermasukPpnIdr)}${akhiranPeriode}`
+      : null;
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
 
   return (
@@ -52,7 +67,10 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
               <span className={styles["periode-harga"]}>{akhiranPeriode}</span>
             </div>
 
-            <p className={styles["keterangan-harga"]}>{labelPpn}</p>
+            <p className={styles["keterangan-harga"]}>
+              {paket.sumberSekunder ? labelPpn : "Total termasuk PPN 11%"}
+            </p>
+            {teksFormula ? <p className={styles["formula-harga"]}>{teksFormula}</p> : null}
           </>
         )}
       </div>

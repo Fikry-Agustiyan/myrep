@@ -1,7 +1,49 @@
 @import "../styles/tokens.css";
 @import "tailwindcss";
 
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #662d91;
+  --primary-foreground: #ffffff;
+  --secondary: #f3ecfa;
+  --secondary-foreground: #3b0764;
+  --muted: #f7f7f8;
+  --muted-foreground: #595959;
+  --accent: #f3ecfa;
+  --accent-foreground: #3b0764;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #e0e0e0;
+  --input: #767676;
+  --ring: #662d91;
+}
+
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-rds-primary-25: var(--rds-primary-25);
   --color-rds-primary-50: var(--rds-primary-50);
   --color-rds-primary-100: var(--rds-primary-100);
@@ -48,9 +90,9 @@
 }
 
 body {
-  background: var(--base-white);
-  color: var(--base-ink);
-  font-family: var(--font-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sora), sans-serif;
 }
 
 [id] {

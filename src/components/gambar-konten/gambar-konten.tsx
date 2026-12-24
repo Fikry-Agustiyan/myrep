@@ -130,6 +130,8 @@ export function GambarKonten({
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
+          fetchPriority={prioritas ? "high" : "low"}
+          decoding={prioritas ? "sync" : "async"}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           onError={() => {

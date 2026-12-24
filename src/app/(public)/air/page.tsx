@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Calculator, MapPin, MessageCircle, Router, Wifi } from "lucide-react";
 import { DaftarPaketDenganPpn } from "@/components/paket/daftar-paket-dengan-ppn";
@@ -6,8 +7,10 @@ import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-kon
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./air-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/air"),
   title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
   description:
     "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
@@ -62,10 +65,14 @@ export default async function AirPage() {
           </p>
 
           <div className={styles["baris-cta-hero"]}>
-            <Link href="/cek-lokasi" className={styles["tombol-hero-primary"]}>
-              <MapPin size={16} aria-hidden="true" />
-              <span>Cek Lokasi Jangkauan</span>
-            </Link>
+            <CtaWa
+              href={tautanWaAir}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles["tombol-hero-primary"]}
+            >
+              <span>Tanyakan ketersediaan via WhatsApp</span>
+            </CtaWa>
             <Link
               href="/paket?kategori=myrepublic_air#estimator"
               className={styles["tombol-hero-sekunder"]}
@@ -111,10 +118,15 @@ export default async function AirPage() {
             </p>
 
             <div className={styles["baris-aksi-kartu"]}>
-              <Link href="/cek-lokasi" className={styles["tombol-primary"]}>
-                <span>Cek Alamat di /cek-lokasi</span>
+              <CtaWa
+                href={tautanWaAir}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-primary"]}
+              >
+                <span>Tanyakan ketersediaan via WhatsApp</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </CtaWa>
             </div>
           </section>
 
@@ -158,7 +170,7 @@ export default async function AirPage() {
                 <Calculator size={16} aria-hidden="true" />
                 <span>Hitung di Estimator</span>
               </Link>
-              <a
+              <CtaWa
                 href={tautanWaAir}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -166,7 +178,7 @@ export default async function AirPage() {
               >
                 <MessageCircle size={16} aria-hidden="true" />
                 <span>Tanya Sales</span>
-              </a>
+              </CtaWa>
             </div>
           </section>
         </div>

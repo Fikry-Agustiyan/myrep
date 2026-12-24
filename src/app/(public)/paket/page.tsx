@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
+import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilAddonOttTerbit,
+  ambilChannelOttTerbit,
   ambilAddonPerangkatTerbit,
   ambilKontakSalesAktif,
   ambilPaketTerbit,
@@ -11,13 +14,14 @@ import {
 import styles from "./paket-page.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/paket"),
   title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
   description:
-    "Bandingkan paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
+    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
   openGraph: {
     title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
     description:
-      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan kuis rekomendasi, perbandingan paket, dan estimator PPN 11%.",
+      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan rekomendasi cepat dan estimator PPN 11%.",
     locale: "id_ID",
     type: "website",
   },
@@ -28,7 +32,6 @@ type SearchParamsPaket = Promise<{
   subtab?: string;
   subTab?: string;
   sort?: string;
-  ppn?: string;
   q?: string;
   paket?: string;
   segmen?: string;
@@ -36,19 +39,19 @@ type SearchParamsPaket = Promise<{
 }>;
 
 async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParamsPaket }) {
-  const [params, daftarPaket, daftarAddonPerangkat, daftarAddonOtt, kontakSales] =
+  const [params, daftarPaket, daftarAddonPerangkat, daftarAddonOtt, daftarOtt, kontakSales] =
     await Promise.all([
       searchParams,
       ambilPaketTerbit(),
       ambilAddonPerangkatTerbit(),
       ambilAddonOttTerbit(),
+      ambilChannelOttTerbit(),
       ambilKontakSalesAktif(),
     ]);
 
   const kategoriParam = params.kategori ?? "";
   const subTabParam = params.subtab ?? params.subTab ?? "";
   const sortParam = params.sort ?? "";
-  const ppnParam = params.ppn === "1" || params.ppn === "true";
   const qParam = params.q ?? "";
   const paketParam = params.paket ?? "";
   const segmenParam = params.segmen ?? "";
@@ -57,7 +60,6 @@ async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParams
     kategoriParam,
     subTabParam,
     sortParam,
-    ppnParam ? "1" : "0",
     qParam,
     paketParam,
     segmenParam,
@@ -65,21 +67,23 @@ async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParams
   ].join("|");
 
   return (
-    <KatalogPaketInteraktif
-      key={kunciKatalog}
-      daftarPaket={daftarPaket}
-      daftarAddonPerangkat={daftarAddonPerangkat}
-      daftarAddonOtt={daftarAddonOtt}
-      nomorWaSales={kontakSales.nomorWa}
-      kategoriAwal={params.kategori}
-      subTabAwal={params.subtab ?? params.subTab}
-      sortAwal={params.sort}
-      ppnAwal={ppnParam}
-      qAwal={params.q}
-      paketEstimatorAwal={params.paket}
-      segmenAwal={params.segmen}
-      kecepatanAwal={params.kecepatan}
-    />
+    <>
+      <KatalogPaketInteraktif
+        key={kunciKatalog}
+        daftarPaket={daftarPaket}
+        daftarAddonPerangkat={daftarAddonPerangkat}
+        daftarAddonOtt={daftarAddonOtt}
+        nomorWaSales={kontakSales.nomorWa}
+        kategoriAwal={params.kategori}
+        subTabAwal={params.subtab ?? params.subTab}
+        sortAwal={params.sort}
+        qAwal={params.q}
+        paketEstimatorAwal={params.paket}
+        segmenAwal={params.segmen}
+        kecepatanAwal={params.kecepatan}
+      />
+      <RailOtt daftarOtt={daftarOtt} />
+    </>
   );
 }
 
@@ -101,8 +105,8 @@ export default function PaketPage({ searchParams }: { searchParams: SearchParams
           </nav>
           <h1 className={styles["judul-halaman"]}>Katalog Paket Internet MyRepublic</h1>
           <p className={styles["deskripsi-halaman"]}>
-            Pilih paket internet 100% Fiber Optic simetris 1:1 dan unlimited tanpa FUP, bandingkan
-            hingga 3 paket sekaligus, serta hitung simulasi tagihan termasuk add-on dan PPN 11%.
+            Pilih paket internet fiber simetris dan unlimited, lalu hitung simulasi tagihan termasuk
+            add-on dan PPN 11%.
           </p>
         </div>
       </header>

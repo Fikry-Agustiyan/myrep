@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
+import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const KOLOM_NAVIGASI = [
   {
@@ -25,20 +28,16 @@ const KOLOM_NAVIGASI = [
     ],
   },
   {
-    judul: "Layanan & Jangkauan",
+    judul: "Promo & Layanan",
     tautan: [
       { label: "Promo", href: "/promo" },
-      { label: "Cek Lokasi", href: "/cek-lokasi" },
-      { label: "Speed Test", href: "/speed-test" },
-      { label: "Cabang", href: "/cabang" },
-      { label: "Berita", href: "/berita" },
-      { label: "Daftar Berlangganan", href: "/daftar" },
+      { label: "Paket Rumah", href: "/paket" },
+      { label: "Business", href: "/bisnis" },
     ],
   },
   {
     judul: "Bantuan & Informasi",
     tautan: [
-      { label: "Pengaduan 24/7", href: "/pengaduan" },
       { label: "Bantuan", href: "/bantuan" },
       { label: "FAQ", href: "/faq" },
       { label: "Tentang Kami", href: "/tentang-kami" },
@@ -47,12 +46,14 @@ const KOLOM_NAVIGASI = [
   },
 ];
 
-export function FooterPublik() {
+export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
   return (
     <footer id="footer-publik" className={styles["footer-publik"]}>
       <div className={styles["wadah-dalam"]}>
         <div className={styles["blok-brand"]}>
-          <LogoMyRepublic />
+          <span className={styles["plakat-logo"]}>
+            <LogoMyRepublic />
+          </span>
           <p className={styles["nama-perusahaan"]}>PT Eka Mas Republik</p>
           <div className={styles["daftar-kontak"]}>
             <a
@@ -63,6 +64,19 @@ export function FooterPublik() {
               <Phone size={16} aria-hidden="true" />
               <span>Call Center 1500-818</span>
             </a>
+            <CtaWa
+              href={buatTautanWa(
+                nomorWaSales,
+                "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan MyRepublic."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${formatNomorWaLokal(nomorWaSales)} Sales`}
+              className={styles["tautan-kontak"]}
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>WhatsApp {formatNomorWaLokal(nomorWaSales)}</span>
+            </CtaWa>
             <a
               href="mailto:info@myrepublic.co.id"
               aria-label="Email info@myrepublic.co.id"
@@ -72,6 +86,46 @@ export function FooterPublik() {
               <span>info@myrepublic.co.id</span>
             </a>
           </div>
+        </div>
+
+        <div className={styles["blok-aplikasi"]}>
+          <div className={styles["daftar-badge"]}>
+            <GambarResmi
+              src="/images/badge/app-store.webp"
+              alt="Unduh aplikasi MyRepublic di App Store"
+              width={160}
+              height={48}
+              className={styles["badge-toko"]}
+            />
+            <GambarResmi
+              src="/images/badge/play-store.webp"
+              alt="Unduh aplikasi MyRepublic di Google Play Store"
+              width={160}
+              height={48}
+              className={styles["badge-toko"]}
+            />
+          </div>
+          <ul className={styles["daftar-sosial"]} aria-label="Media sosial MyRepublic">
+            {[
+              ["Facebook", "/images/sosial/facebook.svg"],
+              ["Instagram", "/images/sosial/instagram.svg"],
+              ["X", "/images/sosial/x-twitter.svg"],
+              ["YouTube", "/images/sosial/youtube.svg"],
+              ["LinkedIn", "/images/sosial/linkedin.svg"],
+              ["Telegram", "/images/sosial/telegram.svg"],
+              ["TikTok", "/images/sosial/tiktok.svg"],
+            ].map(([nama, src]) => (
+              <li key={nama}>
+                <GambarResmi
+                  src={src}
+                  alt={`MyRepublic di ${nama}`}
+                  width={28}
+                  height={28}
+                  className={styles["ikon-sosial"]}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Navigasi Footer" className={styles["grid-kolom"]}>
@@ -93,7 +147,8 @@ export function FooterPublik() {
 
         <div className={styles["baris-bawah"]}>
           <p className={styles["catatan-bawah"]}>
-            MyRepublic Indonesia — Layanan internet fiber untuk rumah dan bisnis.
+            © 2026 PT Eka Mas Republik. MyRepublic Indonesia — Layanan internet fiber untuk rumah
+            dan bisnis.
           </p>
           <a href="#konten-utama" className={styles["tautan-ke-atas"]}>
             <ArrowUp size={16} aria-hidden="true" />

@@ -1,31 +1,34 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  Building2,
-  Gauge,
   Mail,
-  MapPin,
   MessageCircle,
   MessageSquareWarning,
+  Percent,
   Phone,
+  Wifi,
 } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
+import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
-import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
+import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bantuan-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/bantuan"),
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
   description:
     "Akses topik bantuan resmi, Call Center 1500-818, email layanan info@myrepublic.co.id, WhatsApp resmi, FAQ, dan pintasan layanan pelanggan MyRepublic Indonesia.",
   openGraph: {
     title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
     description:
-      "Pusat bantuan resmi MyRepublic Indonesia untuk informasi paket, instalasi, gangguan jaringan, speed test, dan kantor cabang.",
+      "Pusat bantuan resmi MyRepublic Indonesia untuk informasi paket, instalasi, gangguan jaringan dan layanan pelanggan.",
     locale: "id_ID",
     type: "website",
   },
@@ -33,40 +36,32 @@ export const metadata: Metadata = {
 
 const PINTASAN_BANTUAN = [
   {
-    href: "/pengaduan",
     judul: "Pengaduan 24/7",
-    deskripsi: "Kirim laporan gangguan koneksi, tagihan, atau jadwal instalasi via WhatsApp resmi.",
-    labelTombol: "Buat Pengaduan",
+    deskripsi: "Sampaikan gangguan koneksi, tagihan, atau jadwal instalasi via WhatsApp resmi.",
+    labelTombol: "Hubungi via WhatsApp",
     ikon: "pengaduan",
+    pesanWa: "Halo MyRepublic, saya ingin menyampaikan pengaduan layanan.",
   },
   {
-    href: "/speed-test",
-    judul: "Panduan Speed Test",
-    deskripsi:
-      "Ikuti langkah persiapan uji kecepatan fiber yang akurat via Speedtest.net dan Fast.com.",
-    labelTombol: "Buka Panduan",
-    ikon: "speed-test",
+    judul: "Paket Internet",
+    deskripsi: "Lihat seluruh paket rumah, streaming, TV, gamer, dan Business.",
+    labelTombol: "Lihat Paket",
+    ikon: "paket",
+    href: "/paket",
   },
   {
-    href: "/cek-lokasi",
-    judul: "Cek Lokasi Jangkauan",
-    deskripsi: "Periksa ketersediaan jaringan 100% Fiber Optic dan MyRepublic Air di wilayah Anda.",
-    labelTombol: "Cek Alamat",
-    ikon: "cek-lokasi",
+    judul: "Promo",
+    deskripsi: "Lihat promo yang sedang berjalan beserta syarat dan periodenya.",
+    labelTombol: "Lihat Promo",
+    ikon: "promo",
+    href: "/promo",
   },
   {
-    href: "/cabang",
-    judul: "Informasi Cabang",
-    deskripsi: "Lihat alamat kantor cabang terdaftar serta ringkasan cakupan layanan nasional.",
-    labelTombol: "Lihat Cabang",
-    ikon: "cabang",
-  },
-  {
-    href: "/faq",
     judul: "Daftar FAQ Lengkap",
     deskripsi: "Telusuri seluruh pertanyaan yang sering diajukan seputar layanan MyRepublic.",
     labelTombol: "Lihat Semua FAQ",
     ikon: "faq",
+    href: "/faq",
   },
 ] as const;
 
@@ -74,14 +69,11 @@ function IkonPintasan({ jenis }: { jenis: (typeof PINTASAN_BANTUAN)[number]["iko
   if (jenis === "pengaduan") {
     return <MessageSquareWarning size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
   }
-  if (jenis === "speed-test") {
-    return <Gauge size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
+  if (jenis === "paket") {
+    return <Wifi size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
   }
-  if (jenis === "cek-lokasi") {
-    return <MapPin size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
-  }
-  if (jenis === "cabang") {
-    return <Building2 size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
+  if (jenis === "promo") {
+    return <Percent size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
   }
   return <BookOpen size={20} aria-hidden="true" className={styles["ikon-aksen"]} />;
 }
@@ -102,6 +94,37 @@ export default async function BantuanPage() {
       />
 
       <div className={styles["wadah-atas"]}>
+        <section aria-label="Aplikasi MyRepublic" className={styles["blok-aplikasi"]}>
+          <GambarResmi
+            src="/images/bantuan/maira.webp"
+            alt="Maira, asisten virtual MyRepublic"
+            width={140}
+            height={140}
+            className={styles["gambar-maira"]}
+          />
+          <div>
+            <h2 className={styles["judul-section"]}>Aplikasi MyRepublic</h2>
+            <p className={styles["subjudul-section"]}>
+              Kelola layanan dan dapatkan bantuan melalui aplikasi resmi MyRepublic.
+            </p>
+            <div className={styles["daftar-badge"]}>
+              <GambarResmi
+                src="/images/badge/app-store.webp"
+                alt="Unduh aplikasi MyRepublic di App Store"
+                width={160}
+                height={48}
+                className={styles["badge-toko"]}
+              />
+              <GambarResmi
+                src="/images/badge/play-store.webp"
+                alt="Unduh aplikasi MyRepublic di Google Play Store"
+                width={160}
+                height={48}
+                className={styles["badge-toko"]}
+              />
+            </div>
+          </div>
+        </section>
         <section aria-labelledby="judul-kontak-bantuan" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-kontak-bantuan" className={styles["judul-section"]}>
@@ -125,7 +148,7 @@ export default async function BantuanPage() {
                 Indonesia.
               </p>
               <div className={styles["blok-aksi"]}>
-                <a
+                <CtaWa
                   href={tautanWaUmum}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -133,7 +156,7 @@ export default async function BantuanPage() {
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>Hubungi via WhatsApp</span>
-                </a>
+                </CtaWa>
               </div>
             </article>
 
@@ -206,24 +229,35 @@ export default async function BantuanPage() {
               Pintasan Layanan Mandiri
             </h2>
             <p className={styles["subjudul-section"]}>
-              Akses cepat ke formulir pengaduan, panduan uji kecepatan, cek jangkauan area, kantor
-              cabang, dan halaman FAQ lengkap.
+              Akses cepat ke WhatsApp pengaduan, paket, promo, dan halaman FAQ lengkap.
             </p>
           </div>
 
           <div className={styles["grid-pintasan"]}>
             {PINTASAN_BANTUAN.map((pintasan) => (
-              <article key={pintasan.href} className={styles["kartu-pintasan"]}>
+              <article key={pintasan.judul} className={styles["kartu-pintasan"]}>
                 <div className={styles["kepala-kartu"]}>
                   <IkonPintasan jenis={pintasan.ikon} />
                   <h3 className={styles["judul-kartu"]}>{pintasan.judul}</h3>
                 </div>
                 <p className={styles["teks-kartu"]}>{pintasan.deskripsi}</p>
                 <div className={styles["blok-aksi"]}>
-                  <Link href={pintasan.href} className={styles["tombol-utama"]}>
-                    <span>{pintasan.labelTombol}</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                  {"pesanWa" in pintasan ? (
+                    <CtaWa
+                      href={buatTautanWa(kontakSales.nomorWa, pintasan.pesanWa)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles["tombol-utama"]}
+                    >
+                      <span>{pintasan.labelTombol}</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </CtaWa>
+                  ) : (
+                    <Link href={pintasan.href} className={styles["tombol-utama"]}>
+                      <span>{pintasan.labelTombol}</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}

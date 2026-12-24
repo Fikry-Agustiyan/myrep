@@ -8,6 +8,7 @@
     "tanggal_ekstraksi": "2026-12-07",
     "catatan_kejujuran": "Tidak ada Lorem Ipsum dan tidak ada harga yang dikarang. Harga yang tidak tampil di homepage dicatat harga_idr null dan dijelaskan di catatan. Harga Business 50/100/300 dan BusinessPro 150/500 berasal dari web resmi MyRepublic dan belum termasuk PPN; Business 20 tidak diterbitkan harganya sehingga null tanpa estimasi.",
     "tanggal_revisi": "2026-12-20",
+    "checkedAt": "2026-12-23",
     "revisi": "Banner beranda dan promo Desember (20 Des 2026): 10 banner awal memakai tautan gambar langsung dan dapat diganti melalui Admin CMS; 4 promo Desember diterbitkan dengan gambar banner yang sama; skema 17 tabel, 16 tabel di-seed.",
     "catatan_bisnis_resmi": "Harga Business 50/100/300 dan BusinessPro 150/500 resmi belum termasuk PPN; Business 20 tidak diterbitkan sehingga harga null tanpa estimasi. Harga booster tidak diterbitkan sehingga tidak diestimasi.",
     "gambar_url_sumber": "Gambar banner beranda awal dan 4 promo Desember memakai tautan langsung sesuai registry banner dan dapat diganti melalui Admin CMS dengan unggahan Supabase Storage bucket media atau tautan langsung. Gambar konten lain yang belum tersedia bernilai null di seed-data; kartu tanpa gambar memakai Bespoke Editorial Poster Card otomatis.",
@@ -2473,7 +2474,7 @@
       "slug": "vidio",
       "nama": "Vidio",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/vidio.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2482,7 +2483,7 @@
       "slug": "vidio-lite",
       "nama": "Vidio Lite",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/vidio.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
@@ -2491,7 +2492,7 @@
       "slug": "vidio-platinum",
       "nama": "Vidio Platinum",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/vidio.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
@@ -2500,7 +2501,7 @@
       "slug": "visionplus",
       "nama": "Vision+",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/visionplus.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2509,7 +2510,7 @@
       "slug": "wetv",
       "nama": "WeTV",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/wetv.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2518,7 +2519,7 @@
       "slug": "bilibili",
       "nama": "Bilibili",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/bstation.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2527,7 +2528,7 @@
       "slug": "genflix",
       "nama": "Genflix",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/genflix.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2536,7 +2537,7 @@
       "slug": "myplay",
       "nama": "MyPlay",
       "tipe": "ott",
-      "gambar_url": null,
+      "gambar_url": "/images/ott/myplay.webp",
       "sudah_terbit": true,
       "sumber": "homepage myrepublic.co.id 7 Des 2026",
       "gambar_url_catatan": "Logo OTT ini tidak tampil di DOM /channel-ott yang diperiksa, jadi gambar_url tetap null."
@@ -2638,7 +2639,7 @@
     {
       "nomor": 9,
       "nama": "Hits Movies",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/hits-movies.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2646,42 +2647,42 @@
     {
       "nomor": 15,
       "nama": "Zee Bioskop",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/zee-bioskop.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 16,
       "nama": "Celestial Movies",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/celestial-movies.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 17,
       "nama": "Celestial Classic Movies",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/celestial-classic-movies.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 18,
       "nama": "Thrill",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/thrill.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 52,
       "nama": "CBeebies",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cbeebies.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 55,
       "nama": "Nickelodeon",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nickelodeon.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB",
       "gambar_url_catatan": "Gambar dikelola melalui Admin CMS (Supabase Storage bucket media); kartu memakai Bespoke Editorial Poster Card bila gambar belum diunggah."
@@ -2689,441 +2690,441 @@
     {
       "nomor": 56,
       "nama": "Nick Junior",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nick-junior.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 101,
       "nama": "Discovery Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/discovery-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 103,
       "nama": "Animal Planet",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/animal-planet.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 105,
       "nama": "Discovery Asia",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/discovery-asia.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 106,
       "nama": "History",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/history.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 107,
       "nama": "Love Nature",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/love-nature.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 108,
       "nama": "Crime & Investigation",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/crime-investigation.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 150,
       "nama": "HGTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/hgtv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 151,
       "nama": "AFN",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/afn.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 152,
       "nama": "TLC",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/tlc.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 153,
       "nama": "BBC Lifestyle",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bbc-lifestyle.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 200,
       "nama": "HITS NOW",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/hits-now.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 201,
       "nama": "AXN",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/axn.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 203,
       "nama": "ONE",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/one.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 206,
       "nama": "Animax",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/animax.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 208,
       "nama": "Hits",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/hits.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 210,
       "nama": "Lifetime",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/lifetime.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 252,
       "nama": "CDI",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cdi.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 350,
       "nama": "BBC News",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bbc-news.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 351,
       "nama": "Bloomberg",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bloomberg.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 400,
       "nama": "CNA",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cna.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 401,
       "nama": "Al Jazeera",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/al-jazeera.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 402,
       "nama": "CGTN",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cgtn.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 403,
       "nama": "France 24 EN",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/france-24-en.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 404,
       "nama": "Russia Today",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/russia-today.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 405,
       "nama": "France 24 FR",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/france-24-fr.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 407,
       "nama": "TRT World",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/trt-world.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 408,
       "nama": "TRT Arabic",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/trt-arabic.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 409,
       "nama": "Euronews",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/euronews.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 450,
       "nama": "NHK World",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nhk-world.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 451,
       "nama": "CCTV4",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cctv4.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 452,
       "nama": "TV 5 Monde",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/tv-5-monde.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 453,
       "nama": "Arirang",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/arirang.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 454,
       "nama": "DW TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/dw-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 455,
       "nama": "Xing Kong",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/xing-kong.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 456,
       "nama": "ABC Australia",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/abc-australia.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 457,
       "nama": "Sansha TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sansha-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 499,
       "nama": "Daystar",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/daystar.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 500,
       "nama": "Rodja TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/rodja-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 501,
       "nama": "Al Quran Al Kareem",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/al-quran-al-kareem.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 502,
       "nama": "U Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/u-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 503,
       "nama": "Salam TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/salam-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 505,
       "nama": "GMS Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/gms-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 552,
       "nama": "Lejel Home Shopping",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/lejel-home-shopping.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 553,
       "nama": "TV One",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/tv-one.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 554,
       "nama": "Metro TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/metro-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 555,
       "nama": "MDTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/mdtv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 556,
       "nama": "Kompas TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/kompas-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 557,
       "nama": "TVRI",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/tvri.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 558,
       "nama": "BTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/btv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 559,
       "nama": "SCTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sctv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 560,
       "nama": "Indosiar",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/indosiar.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 561,
       "nama": "RTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/rtv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 562,
       "nama": "MOJI",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/moji.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 564,
       "nama": "Living Entertainment",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/living-entertainment.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 565,
       "nama": "JTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/jtv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 566,
       "nama": "Jak TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/jak-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 567,
       "nama": "K Drama",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/k-drama.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 568,
       "nama": "DAAI TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/daai-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 571,
       "nama": "Nusantara TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nusantara-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 572,
       "nama": "Bali TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bali-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 574,
       "nama": "Elshinta TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/elshinta-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 576,
       "nama": "IDX Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/idx-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3186,21 +3187,21 @@
     {
       "nomor": 808,
       "nama": "Indosiar",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/indosiar.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 809,
       "nama": "Moji",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/moji.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 810,
       "nama": "SCTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sctv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3242,7 +3243,7 @@
     {
       "nomor": 816,
       "nama": "EDGY TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/edgy-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3263,14 +3264,14 @@
     {
       "nomor": 819,
       "nama": "HERITAGE TOURISM",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/heritage-tourism.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 820,
       "nama": "KOZOOM TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/kozoom-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3284,21 +3285,21 @@
     {
       "nomor": 822,
       "nama": "DRIVE + SPEED",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/drive-speed.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 823,
       "nama": "GAGS",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/gags.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 824,
       "nama": "Toon Goggles WW",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/toon-goggles-ww.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3312,14 +3313,14 @@
     {
       "nomor": 826,
       "nama": "TG Junior",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/tg-junior.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 827,
       "nama": "Bloomberg Originals",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bloomberg-originals.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3333,21 +3334,21 @@
     {
       "nomor": 829,
       "nama": "English Club",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/english-club.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 830,
       "nama": "KUNG FU+",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/kung-fu.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 831,
       "nama": "XTREM SPORT",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/xtrem-sport.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3361,14 +3362,14 @@
     {
       "nomor": 833,
       "nama": "NITRO TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nitro-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 834,
       "nama": "Heritage+",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/heritage.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3382,119 +3383,119 @@
     {
       "nomor": 836,
       "nama": "THE EXPLORERS English",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/the-explorers-english.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 837,
       "nama": "SPACE SERIES",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/space-series.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 838,
       "nama": "Motorvision TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/motorvision-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 839,
       "nama": "WILDEST WISH TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/wildest-wish-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 840,
       "nama": "AFRICANEWS",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/africanews.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 841,
       "nama": "GOAL TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/goal-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 842,
       "nama": "Cooking Panda",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cooking-panda.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 848,
       "nama": "GGSTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/ggstv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 850,
       "nama": "S+",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/s.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 851,
       "nama": "BANG BANG",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/bang-bang.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 852,
       "nama": "4K TRAVEL",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/4k-travel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 853,
       "nama": "BEST ACTION TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/best-action-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 854,
       "nama": "BEST DRAMA TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/best-drama-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 855,
       "nama": "FACE CULTURE TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/face-culture-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 856,
       "nama": "SPORT FISHING TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sport-fishing-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 857,
       "nama": "Sports First TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sports-first-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 858,
       "nama": "HOOP TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/hoop-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3508,42 +3509,42 @@
     {
       "nomor": 860,
       "nama": "UNCHAINEDTV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/unchainedtv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 861,
       "nama": "CUISINE & CULTURE",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/cuisine-culture.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 862,
       "nama": "Fuel TV Asia",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/fuel-tv-asia.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 863,
       "nama": "Discovering China",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/discovering-china.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 864,
       "nama": "GlobalBiz",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/globalbiz.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 865,
       "nama": "Sidewalks TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/sidewalks-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
@@ -3557,98 +3558,98 @@
     {
       "nomor": 867,
       "nama": "Georgia Hollywood Review TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/georgia-hollywood-review-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 868,
       "nama": "Golf Kingdom",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/golf-kingdom.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 869,
       "nama": "30A TV Movies",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/30a-tv-movies.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 870,
       "nama": "NautiStyles Luxury Yacht",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/nautistyles-luxury-yacht.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 871,
       "nama": "We Are Tottenham TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/we-are-tottenham-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 872,
       "nama": "30A TV Music Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/30a-tv-music-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 873,
       "nama": "Florida TV Channel",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/florida-tv-channel.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 874,
       "nama": "The First Timers",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/the-first-timers.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 875,
       "nama": "Wedo Big Stories Arabic",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/wedo-big-stories-arabic.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 876,
       "nama": "India Today International",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/india-today-international.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 877,
       "nama": "Aaj Tak HD International",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/aaj-tak-hd-international.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 878,
       "nama": "Good News Today",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/good-news-today.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 879,
       "nama": "Newsmax",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/newsmax.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     },
     {
       "nomor": 880,
       "nama": "MMA TV",
-      "gambar_url": null,
+      "gambar_url": "/images/channel/mma-tv.webp",
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/channel-ott, sapuan browser kedua, 7 Des 2026 17.47-17.51 WIB"
     }

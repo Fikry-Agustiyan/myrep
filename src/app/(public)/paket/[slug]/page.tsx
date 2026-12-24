@@ -1,9 +1,9 @@
+import { metadataSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, Check, Gift } from "lucide-react";
-import seedData from "../../../../../data/seed-data.json";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { DetailPaketAksi } from "@/components/paket/detail-paket-aksi";
 import {
@@ -18,9 +18,8 @@ import {
   buatPetaNamaAddon,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
-  type KategoriPaket,
   type PaketPublik,
-} from "@/lib/katalog/cakupan-lokasi";
+} from "@/lib/katalog/tipe-katalog";
 import { formatKecepatan } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket.module.css";
 
@@ -44,18 +43,10 @@ function pilihPaketTerkait(
 export async function generateStaticParams() {
   try {
     const daftarPaket = await ambilPaketTerbit();
-    if (daftarPaket.length > 0) {
-      return daftarPaket.map((item) => ({ slug: item.slug }));
-    }
+    return daftarPaket.map((item) => ({ slug: item.slug }));
   } catch {
-    return seedData.paket
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => ({ slug: item.slug }));
+    return [];
   }
-
-  return seedData.paket
-    .filter((item) => item.sudah_terbit === true)
-    .map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -65,36 +56,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  let paket: Awaited<ReturnType<typeof ambilPaketBySlug>> = null;
-
-  try {
-    paket = await ambilPaketBySlug(slug);
-  } catch {
-    const dariSeed = seedData.paket.find(
-      (item) => item.sudah_terbit === true && item.slug === slug
-    );
-    if (!dariSeed) {
-      notFound();
-    }
-    const subTabSeed =
-      "sub_tab" in dariSeed && typeof dariSeed.sub_tab === "string" ? dariSeed.sub_tab : null;
-    const namaLengkap = formatNamaPaketLengkap({
-      nama: dariSeed.nama,
-      kategori: dariSeed.kategori as KategoriPaket,
-      subTab: subTabSeed,
-    });
-    const kecepatanTeks = formatKecepatan(dariSeed.kecepatan_mbps);
-    return {
-      title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-      description: `Detail paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-      openGraph: {
-        title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-        description: `Detail paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-        locale: "id_ID",
-        type: "website",
-      },
-    };
-  }
+  const paket = await ambilPaketBySlug(slug);
 
   if (!paket) {
     notFound();
@@ -103,6 +65,7 @@ export async function generateMetadata({
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
   return {
+    ...metadataSeo("/paket/" + slug),
     title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
     description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
     openGraph: {

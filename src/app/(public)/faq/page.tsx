@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Headphones, MessageSquareWarning } from "lucide-react";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { ambilFaqTerbit } from "@/lib/katalog/ambil-konten-terbit";
-import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
+import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/faq"),
   title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
   description:
     "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
@@ -111,9 +113,9 @@ export default async function FaqPage() {
               <span>Buka Pusat Bantuan</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/pengaduan" className={styles["tombol-sekunder"]}>
+            <Link href="/bantuan" className={styles["tombol-sekunder"]}>
               <MessageSquareWarning size={16} aria-hidden="true" />
-              <span>Buat Pengaduan 24/7</span>
+              <span>Pengaduan via Bantuan</span>
             </Link>
           </div>
         </section>

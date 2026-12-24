@@ -4,8 +4,8 @@
 }
 
 .hero-detail {
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-bottom: 1px solid var(--border-dark);
   padding: 28px var(--container-padding-mobile) 36px;
 }
@@ -27,14 +27,14 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .tautan-breadcrumb {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   text-decoration: none;
   font-weight: 600;
 }
@@ -83,9 +83,9 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--border-specular);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   font-size: 12px;
   font-weight: 600;
 }
@@ -107,7 +107,7 @@
   font-size: clamp(26px, 4vw, 42px);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .baris-kecepatan {
@@ -122,7 +122,7 @@
   font-size: 28px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .pill-booster {
@@ -130,9 +130,9 @@
   align-items: center;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--rds-ocean-400);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   font-family: var(--font-sora), sans-serif;
   font-size: 14px;
   font-weight: 700;

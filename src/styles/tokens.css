@@ -1,28 +1,28 @@
 :root {
-  --rds-primary-25: #4d153a;
-  --rds-primary-50: #5e1b55;
-  --rds-primary-100: #692170;
-  --rds-primary-200: #662b81;
+  --rds-primary-25: #3b0764;
+  --rds-primary-50: #3e175c;
+  --rds-primary-100: #522178;
+  --rds-primary-200: #662d91;
   --rds-primary-300: #7c3e99;
   --rds-primary-400: #925ab2;
   --rds-primary-500: #aa80ca;
 
-  --rds-ocean-50: #243c6b;
-  --rds-ocean-100: #20588a;
-  --rds-ocean-200: #157ea8;
-  --rds-ocean-300: #00abc7;
-  --rds-ocean-400: #2ac6d8;
-  --rds-ocean-500: #57dce9;
-  --rds-ocean-600: #85eff9;
-  --rds-ocean-700: #adf6ff;
+  --rds-ocean-50: #3e175c;
+  --rds-ocean-100: #522178;
+  --rds-ocean-200: #662d91;
+  --rds-ocean-300: #7c3e99;
+  --rds-ocean-400: #925ab2;
+  --rds-ocean-500: #aa80ca;
+  --rds-ocean-600: #c9aee0;
+  --rds-ocean-700: #e9ddf5;
 
-  --rds-teal-25: #0a1b1e;
-  --rds-teal-100: #0d2629;
-  --rds-teal-300: #13363b;
-  --base-ink: #101828;
+  --rds-teal-25: #ffffff;
+  --rds-teal-100: #ffffff;
+  --rds-teal-300: #f3ecfa;
+  --base-ink: #171717;
   --base-white: #ffffff;
   --base-black: #000000;
-  --surface-light-muted: #f2f4f7;
+  --surface-light-muted: #f7f7f8;
 
   --error-500: #f04438;
   --error-700: #b42318;
@@ -36,13 +36,13 @@
   --warning-500: #f79009;
   --warning-700: #fef0c7;
 
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-specular: rgba(255, 255, 255, 0.14);
-  --border-light: #e4e7ec;
-  --border-input: #667085;
-  --placeholder: #475467;
-  --focus-ring-dark: #adf6ff;
-  --focus-ring-light: #662b81;
+  --border-dark: #e0e0e0;
+  --border-specular: #e0e0e0;
+  --border-light: #e0e0e0;
+  --border-input: #767676;
+  --placeholder: #595959;
+  --focus-ring-dark: #662d91;
+  --focus-ring-light: #662d91;
 
   --container-max-width: 1212px;
   --container-padding-mobile: 16px;
@@ -61,7 +61,7 @@
   --radius-xl: 16px;
   --radius-pill: 50em;
 
-  --shadow-specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-specular-inset: none;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-press: 100ms;

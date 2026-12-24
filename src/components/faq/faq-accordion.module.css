@@ -1,6 +1,6 @@
 .section-faq {
-  background: var(--rds-teal-25);
-  color: var(--base-white);
+  background: var(--base-white);
+  color: var(--base-ink);
   padding: var(--section-gap-mobile) 0;
 }
 
@@ -27,7 +27,7 @@
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 .tautan-semua {
@@ -37,9 +37,9 @@
   min-height: var(--touch-target-min);
   padding: 8px 14px;
   border-radius: var(--radius-md);
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--border-dark);
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -58,7 +58,7 @@
 }
 
 .item-faq {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -70,7 +70,7 @@
   padding: 16px 24px;
   border: 0;
   background: transparent;
-  color: var(--base-white);
+  color: var(--base-ink);
   font-family: var(--font-sora), sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -96,7 +96,7 @@
 
 .ikon-plus {
   flex-shrink: 0;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
   transition: transform var(--duration-fast) var(--ease-out-expo);
 }
 
@@ -110,7 +110,7 @@
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 
 @media (min-width: 640px) {
@@ -138,7 +138,7 @@
   font-family: var(--font-sora), sans-serif;
   font-size: 14px;
   font-weight: 700;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 .wadah-pencarian {
   display: flex;
@@ -168,7 +168,7 @@
   margin: 0;
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 .label-topik {
   display: block;
@@ -178,7 +178,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 .keadaan-kosong {
   display: flex;
@@ -186,11 +186,11 @@
   align-items: flex-start;
   gap: 12px;
   padding: 24px;
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
   font-family: var(--font-inter), sans-serif;
-  color: var(--base-white);
+  color: var(--base-ink);
 }
 .tombol-reset {
   min-height: var(--touch-target-min);
@@ -211,4 +211,15 @@
   .tombol-pertanyaan {
     transition: none;
   }
+}
+
+summary.tombol-pertanyaan {
+  list-style: none;
+  cursor: pointer;
+}
+summary.tombol-pertanyaan::-webkit-details-marker {
+  display: none;
+}
+details[open] .ikon-plus {
+  transform: rotate(45deg);
 }

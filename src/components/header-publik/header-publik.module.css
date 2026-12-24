@@ -2,11 +2,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-navbar);
-  background: var(--rds-teal-100);
-  color: var(--base-white);
-  backdrop-filter: blur(12px);
+  background: var(--base-white);
+  color: var(--base-ink);
   border-bottom: 1px solid var(--border-dark);
-  transition: backdrop-filter var(--duration-fast) var(--ease-out-expo);
 }
 
 .wadah-dalam {
@@ -52,7 +50,7 @@
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: var(--base-white);
+  color: var(--base-ink);
   text-decoration: none;
   border-radius: var(--radius-md);
   white-space: nowrap;
@@ -60,7 +58,7 @@
 }
 
 .tautan-nav:hover {
-  background-color: var(--rds-teal-300);
+  background-color: var(--surface-light-muted);
 }
 
 .wadah-dropdown {
@@ -76,7 +74,7 @@
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: var(--base-white);
+  color: var(--base-ink);
   background: transparent;
   border: 0;
   border-radius: var(--radius-md);
@@ -86,7 +84,7 @@
 }
 
 .tombol-dropdown:hover {
-  background-color: var(--rds-teal-300);
+  background-color: var(--surface-light-muted);
 }
 
 .ikon-panah {
@@ -103,7 +101,7 @@
   left: 0;
   min-width: 220px;
   padding: 8px;
-  background: var(--rds-teal-100);
+  background: var(--base-white);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-specular-inset);
@@ -121,14 +119,14 @@
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: var(--base-white);
+  color: var(--base-ink);
   text-decoration: none;
   border-radius: var(--radius-md);
   transition: background-color var(--duration-fast) var(--ease-out-expo);
 }
 
 .item-dropdown:hover {
-  background-color: var(--rds-teal-300);
+  background-color: var(--surface-light-muted);
 }
 
 .tombol-cta {
@@ -165,7 +163,7 @@
   min-width: var(--touch-target-min);
   min-height: var(--touch-target-min);
   padding: 8px;
-  color: var(--base-white);
+  color: var(--base-ink);
   background: transparent;
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
@@ -179,7 +177,7 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-mobile-drawer);
-  background: var(--rds-teal-100);
+  background: var(--base-white);
   border-top: 1px solid var(--border-dark);
   padding: 16px;
   overflow-y: auto;
@@ -204,7 +202,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--rds-ocean-700);
+  color: var(--rds-primary-200);
 }
 
 .tautan-drawer {
@@ -215,13 +213,13 @@
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: var(--base-white);
+  color: var(--base-ink);
   text-decoration: none;
   border-radius: var(--radius-md);
 }
 
 .tautan-drawer:hover {
-  background: var(--rds-teal-300);
+  background: var(--surface-light-muted);
 }
 
 .cta-drawer {

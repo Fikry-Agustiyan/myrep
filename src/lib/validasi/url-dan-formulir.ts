@@ -2,7 +2,6 @@ import { z } from "zod";
 import { normalisasiNomorWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { PESAN_ERROR } from "./kode-error";
 
-export const REGEX_TELEPON_ID = /^(\+62|62|0)8[1-9][0-9]{7,11}$/;
 export const REGEX_NEXT_ADMIN = /^\/admin(\/[a-z0-9-]*)*$/;
 
 const REGEX_IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
@@ -91,19 +90,13 @@ export const DAFTAR_RUTE_INTERNAL_BANNER: readonly string[] = [
   "/addon",
   "/air",
   "/bantuan",
-  "/berita",
   "/bisnis",
-  "/cabang",
-  "/cek-lokasi",
   "/channel-ott",
-  "/daftar",
   "/faq",
   "/kebijakan-privasi",
   "/mygamer",
   "/paket",
-  "/pengaduan",
   "/promo",
-  "/speed-test",
   "/tentang-kami",
 ];
 
@@ -160,26 +153,7 @@ export function isTautanTujuanBannerValid(rawUrl: string): boolean {
   return isUrlGambarLangsungValid(nilai);
 }
 
-export function isUrlArtikelResmiValid(rawUrl: string): boolean {
-  let url: URL;
-  try {
-    url = new URL(rawUrl);
-  } catch {
-    return false;
-  }
-
-  const hostname = url.hostname.toLowerCase();
-  return (
-    url.protocol === "https:" &&
-    (hostname === "www.myrepublic.co.id" || hostname === "myrepublic.co.id")
-  );
-}
-
-export function escapePolaLike(teks: string): string {
-  return teks.replace(/[\\%_]/g, (karakter) => `\\${karakter}`);
-}
-
-export function normalisasiSlugLokasi(teks: string): string {
+export function normalisasiSlug(teks: string): string {
   return teks
     .trim()
     .toLowerCase()
@@ -216,67 +190,5 @@ export const skemaKontakSales = z.object({
     .min(1, PESAN_ERROR.DATA_TIDAK_VALID)
     .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG),
 });
-
-export const skemaPendaftaran = z.object({
-  nama: z
-    .string()
-    .trim()
-    .min(1, PESAN_ERROR.NAMA_WAJIB_DIISI)
-    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  telepon: z
-    .string()
-    .trim()
-    .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
-  email: z
-    .string()
-    .trim()
-    .max(254, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .pipe(z.email(PESAN_ERROR.EMAIL_TIDAK_VALID)),
-  alamat: z
-    .string()
-    .trim()
-    .min(1, PESAN_ERROR.ALAMAT_WAJIB_DIISI)
-    .max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  paketSlug: z.string().trim().max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
-  addonSlugs: z
-    .array(z.string().trim().max(120, PESAN_ERROR.TEKS_TERLALU_PANJANG))
-    .max(20, PESAN_ERROR.DATA_TIDAK_VALID)
-    .optional()
-    .default([]),
-  catatan: z.string().trim().max(500, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
-  persetujuanPrivasi: z.literal(true, PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB),
-});
-
-export const skemaPengaduan = z.object({
-  nama: z
-    .string()
-    .trim()
-    .min(1, PESAN_ERROR.NAMA_WAJIB_DIISI)
-    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  telepon: z
-    .string()
-    .trim()
-    .max(25, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .regex(REGEX_TELEPON_ID, PESAN_ERROR.TELEPON_TIDAK_VALID),
-  idPelanggan: z.string().trim().max(50, PESAN_ERROR.TEKS_TERLALU_PANJANG).optional().default(""),
-  kategoriKeluhan: z
-    .string()
-    .trim()
-    .min(1, PESAN_ERROR.KATEGORI_KELUHAN_WAJIB)
-    .max(100, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  detailKeluhan: z
-    .string()
-    .trim()
-    .min(1, PESAN_ERROR.DETAIL_KELUHAN_WAJIB)
-    .max(1000, PESAN_ERROR.TEKS_TERLALU_PANJANG),
-  persetujuanPrivasi: z.literal(true, PESAN_ERROR.PERSETUJUAN_PRIVASI_WAJIB),
-});
-
-export const skemaQueryCekLokasi = z
-  .string()
-  .trim()
-  .min(1, PESAN_ERROR.LOKASI_WAJIB_DIISI)
-  .max(100, PESAN_ERROR.LOKASI_TERLALU_PANJANG);
 
 export { petakanErrorZod } from "./kode-error";

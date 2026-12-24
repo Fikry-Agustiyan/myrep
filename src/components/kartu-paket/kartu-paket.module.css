@@ -79,8 +79,8 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--rds-teal-100);
-  color: var(--rds-ocean-700);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
   font-family: var(--font-sora), sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -232,38 +232,6 @@
 .tombol-outline:active {
   transform: scale(0.97);
 }
-
-.tombol-bandingkan {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: var(--touch-target-min);
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-input);
-  background: var(--base-white);
-  color: var(--base-ink);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-bandingkan:active {
-  transform: scale(0.97);
-}
-
-.tombol-bandingkan-aktif {
-  background: var(--rds-teal-100);
-  color: var(--base-white);
-  border-color: var(--rds-teal-100);
-}
-
 .tautan-detail {
   display: inline-flex;
   align-items: center;
@@ -285,15 +253,6 @@
 .tautan-detail:active {
   transform: scale(0.97);
 }
-
-.tombol-primary:focus-visible,
-.tombol-outline:focus-visible,
-.tombol-bandingkan:focus-visible,
-.tautan-detail:focus-visible {
-  outline: 2px solid var(--focus-ring-light);
-  outline-offset: 2px;
-}
-
 .persona-paket {
   margin: 0;
   font-family: var(--font-inter), sans-serif;

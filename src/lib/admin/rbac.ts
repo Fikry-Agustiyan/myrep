@@ -6,6 +6,7 @@ import { adminUser } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
+import { catatAuditAdmin } from "@/lib/admin/keamanan";
 
 export type PeranAdmin = "admin" | "editor" | "viewer";
 
@@ -61,6 +62,7 @@ export async function verifikasiAksesAdmin(
   } = await supabase.auth.getUser();
 
   if (errorAuth || !user) {
+    catatAuditAdmin("tulis_anonim_ditolak", "anonim");
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.BELUM_TERAUTENTIKASI),
@@ -78,6 +80,7 @@ export async function verifikasiAksesAdmin(
     .limit(1);
 
   if (!barisAdmin || !peranDiizinkan.includes(barisAdmin.peran)) {
+    catatAuditAdmin("tulis_non_admin_ditolak", user.email ?? user.id);
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.AKSES_DITOLAK),

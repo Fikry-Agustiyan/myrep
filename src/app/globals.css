@@ -43,7 +43,8 @@
   --color-focus-ring-dark: var(--focus-ring-dark);
   --color-focus-ring-light: var(--focus-ring-light);
   --font-display: var(--font-sora);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-sora);
+  --font-inter: var(--font-sora);
 }
 
 body {
@@ -54,4 +55,9 @@ body {
 
 [id] {
   scroll-margin-top: var(--scroll-margin-header);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
 }

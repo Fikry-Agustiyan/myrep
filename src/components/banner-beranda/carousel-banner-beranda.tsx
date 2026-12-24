@@ -510,7 +510,11 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
         >
           {bannerTerbit.map((banner, indeks) => {
             const aktif = indeks === indeksAman;
-            const isi: ReactNode = (
+            const tetangga =
+              Math.abs(indeks - indeksAman) <= 1 ||
+              (indeksAman === 0 && indeks === bannerTerbit.length - 1) ||
+              (indeksAman === bannerTerbit.length - 1 && indeks === 0);
+            const isi: ReactNode = tetangga ? (
               <GambarKonten
                 gambarUrl={banner.gambar_url}
                 alt={banner.alt}
@@ -522,7 +526,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 prioritas={indeks === 0}
                 sizes="(max-width: 768px) 100vw, 1212px"
               />
-            );
+            ) : null;
             const kelasSlide = `${styles["slide-banner"]} ${aktif ? styles["slide-aktif"] : ""}`;
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
@@ -556,7 +560,6 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={aktif ? 0 : -1}
-                    aria-label={`${banner.alt} (dibuka di tab baru)`}
                     className={styles["tautan-banner"]}
                   >
                     {isi}
@@ -607,20 +610,22 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
 
             <p className={styles["judul-aktif"]}>{bannerTerbit[indeksAman].judul}</p>
 
-            <div className={styles["daftar-indikator"]} role="group" aria-label="Pilih banner">
-              {bannerTerbit.map((banner, indeks) => (
-                <button
-                  key={banner.slug}
-                  type="button"
-                  aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
-                  aria-current={indeks === indeksAman ? "true" : undefined}
-                  onClick={() => pindahKe(indeks)}
-                  className={`${styles["indikator"]} ${
-                    indeks === indeksAman ? styles["indikator-aktif"] : ""
-                  }`}
-                />
-              ))}
-            </div>
+            {bannerTerbit.length <= 5 ? (
+              <div className={styles["daftar-indikator"]} role="group" aria-label="Pilih banner">
+                {bannerTerbit.map((banner, indeks) => (
+                  <button
+                    key={banner.slug}
+                    type="button"
+                    aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
+                    aria-current={indeks === indeksAman ? "true" : undefined}
+                    onClick={() => pindahKe(indeks)}
+                    className={`${styles["indikator"]} ${
+                      indeks === indeksAman ? styles["indikator-aktif"] : ""
+                    }`}
+                  />
+                ))}
+              </div>
+            ) : null}
 
             <p className={styles["penghitung"]} aria-hidden="true">
               {indeksAman + 1} / {bannerTerbit.length}

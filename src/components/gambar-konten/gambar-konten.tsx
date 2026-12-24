@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
+import { GAMBAR_CADANGAN_RESMI, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
   gambarUrl: string | null;
   alt: string;
   judul: string;
-  kategori: "ott" | "channel" | "artikel" | "promo" | "testimoni" | "banner";
+  kategori: "ott" | "channel" | "promo" | "testimoni" | "banner";
   labelKategori: string;
   sublabel?: string;
   nomorChannel?: number;
@@ -19,7 +20,8 @@ export interface PropsGambarKonten {
 }
 
 export function GambarKonten({
-  gambarUrl,
+  gambarUrl: gambarUrlAwal,
+  kategori,
   alt,
   judul,
   labelKategori,
@@ -29,21 +31,41 @@ export function GambarKonten({
   prioritas = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
+  const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
+  const [urlMuat, setUrlMuat] = useState<string | null>(null);
+  const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
+  const pakaiGambarLokal =
+    gambarUrl !== null &&
+    !gagalMuat &&
+    /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const pakaiSupabaseImage = gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
   const pakaiGambarEksternal =
-    gambarUrl !== null && !gagalMuat && !pakaiSupabaseImage && isUrlGambarLangsungValid(gambarUrl);
+    gambarUrl !== null &&
+    !gagalMuat &&
+    !pakaiSupabaseImage &&
+    !pakaiGambarLokal &&
+    isUrlGambarLangsungValid(gambarUrl);
 
   useEffect(() => {
     const elemen = imgRef.current;
-    if (elemen && elemen.complete && elemen.naturalWidth === 0 && gambarUrl) {
-      queueMicrotask(() => {
-        setUrlGagal(gambarUrl);
-      });
+    if (!elemen || !gambarUrl) {
+      return;
     }
+    const tandaiGagal = () => setUrlGagal(gambarUrl);
+    if (elemen.complete && elemen.naturalWidth === 0) {
+      queueMicrotask(tandaiGagal);
+      return;
+    }
+    if (elemen.complete) {
+      queueMicrotask(() => setUrlMuat(gambarUrl));
+      return;
+    }
+    elemen.addEventListener("error", tandaiGagal);
+    return () => elemen.removeEventListener("error", tandaiGagal);
   }, [gambarUrl]);
 
   const kelasRasio =
@@ -54,7 +76,9 @@ export function GambarKonten({
         : rasio === "banner"
           ? styles["rasio-banner"]
           : styles["rasio-kartu"];
-  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""}`;
+  const kelasMedia = `${styles["media-gambar"]} ${rasio === "banner" ? styles["media-banner"] : ""} ${
+    kategori === "ott" || kategori === "channel" ? styles["media-logo"] : ""
+  } ${kategori === "promo" ? styles["media-promo"] : ""}`;
   const judulTampil = judul.trim() || alt.trim() || labelKategori.trim() || "MyRepublic";
   const labelTampil =
     labelKategori.trim() && labelKategori.trim().toLowerCase() !== judulTampil.toLowerCase()
@@ -69,7 +93,9 @@ export function GambarKonten({
   const altTampil = alt.trim() || judulTampil;
 
   return (
-    <div className={`${styles["wadah"]} ${kelasRasio}`}>
+    <div
+      className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
+    >
       {pakaiSupabaseImage && gambarUrl ? (
         <Image
           src={gambarUrl}
@@ -77,9 +103,33 @@ export function GambarKonten({
           fill
           sizes={sizes}
           className={kelasMedia}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
+          onLoad={() => setUrlMuat(gambarUrl)}
           onError={() => setUrlGagal(gambarUrl)}
+        />
+      ) : pakaiGambarLokal && gambarUrl ? (
+        <img
+          ref={imgRef}
+          src={urlCadangan ?? gambarUrl}
+          alt={alt}
+          loading={prioritas ? "eager" : "lazy"}
+          fetchPriority={prioritas ? "high" : "low"}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          draggable={false}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
+          onLoad={() => setUrlMuat(gambarUrl)}
+          className={kelasMedia}
+          onError={() => {
+            const cadangan = GAMBAR_CADANGAN_RESMI[gambarUrl];
+            if (cadangan && urlCadangan !== cadangan) {
+              setUrlCadangan(cadangan);
+            } else {
+              setUrlGagal(gambarUrl);
+            }
+          }}
         />
       ) : pakaiGambarEksternal && gambarUrl ? (
         <img
@@ -87,10 +137,12 @@ export function GambarKonten({
           src={gambarUrl}
           alt={alt}
           loading={prioritas ? "eager" : "lazy"}
-          fetchPriority={prioritas ? "high" : "auto"}
+          fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
+          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
+          onLoad={() => setUrlMuat(gambarUrl)}
           className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}
         />

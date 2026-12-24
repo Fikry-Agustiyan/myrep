@@ -22,7 +22,6 @@ import {
   buatResponsErrorValidasi,
   parseDaftarBaris,
   petakanErrorSkemaAdmin,
-  skemaArtikelAdmin,
   skemaBannerBerandaAdmin,
   skemaPaketAdmin,
   skemaPromoAdmin,
@@ -82,7 +81,7 @@ describe("deteksiTipeGambarMagicBytes dan validasi media", () => {
     expect(petakanEkstensiKeMime("svg")).toBeNull();
     expect(petakanEkstensiKeMime("gif")).toBeNull();
     expect(UKURAN_FILE_MAKS_BYTE).toBe(5 * 1024 * 1024);
-    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "artikel", "channel", "testimoni", "banner"]);
+    expect(FOLDER_MEDIA_RESMI).toEqual(["promo", "channel", "testimoni", "banner"]);
   });
 });
 
@@ -93,10 +92,7 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
       "promo",
       "banner",
       "channel",
-      "area",
       "faq",
-      "cabang",
-      "artikel",
       "testimoni",
       "addon",
       "kontak-sales",
@@ -113,8 +109,6 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
       { path: "/mygamer" },
       { path: "/bisnis" },
       { path: "/channel-ott" },
-      { path: "/cek-lokasi" },
-      { path: "/daftar" },
       { path: "/sitemap.xml" },
     ]);
   });
@@ -132,27 +126,18 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     expect(ambilTargetRevalidasi("banner")).toEqual([{ path: "/" }]);
   });
 
-  it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, area, faq, cabang, artikel, testimoni, atau addon", () => {
+  it("harus mengembalikan path publik yang sesuai ketika tag adalah channel, faq, testimoni, atau addon", () => {
     expect(ambilTargetRevalidasi("channel")).toEqual([{ path: "/channel-ott" }, { path: "/" }]);
-    expect(ambilTargetRevalidasi("area")).toEqual([
-      { path: "/cek-lokasi" },
-      { path: "/" },
-      { path: "/cabang" },
-      { path: "/tentang-kami" },
-    ]);
     expect(ambilTargetRevalidasi("faq")).toEqual([
       { path: "/faq" },
       { path: "/" },
       { path: "/bantuan" },
     ]);
-    expect(ambilTargetRevalidasi("cabang")).toEqual([{ path: "/cabang" }]);
-    expect(ambilTargetRevalidasi("artikel")).toEqual([{ path: "/berita" }]);
     expect(ambilTargetRevalidasi("testimoni")).toEqual([{ path: "/mygamer" }]);
     expect(ambilTargetRevalidasi("addon")).toEqual([
       { path: "/addon" },
       { path: "/paket" },
       { path: "/paket/[slug]", type: "page" },
-      { path: "/daftar" },
     ]);
   });
 
@@ -163,8 +148,13 @@ describe("ambilTargetRevalidasi dan peta revalidasi tag", () => {
     expect(ambilTagTerkait("faq")).toEqual(["faq"]);
   });
 
-  it("harus mengembalikan layout root ketika tag adalah kontak-sales", () => {
-    expect(ambilTargetRevalidasi("kontak-sales")).toEqual([{ path: "/", type: "layout" }]);
+  it("harus mengembalikan layout dan halaman CTA ketika tag adalah kontak-sales", () => {
+    const target = ambilTargetRevalidasi("kontak-sales");
+    expect(target).toContainEqual({ path: "/", type: "layout" });
+    expect(target).toContainEqual({ path: "/paket" });
+    expect(target).toContainEqual({ path: "/promo" });
+    expect(target).toContainEqual({ path: "/bisnis" });
+    expect(target).toContainEqual({ path: "/bantuan" });
   });
 });
 
@@ -482,47 +472,6 @@ describe("skemaPromoAdmin", () => {
         periodeSelesai: "2026-11-01",
       }).success
     ).toBe(false);
-  });
-});
-
-describe("skemaArtikelAdmin", () => {
-  const artikelDasar = {
-    slug: "pengakuan-ookla-myrepublic",
-    judul: "MyRepublic Kembali Diakui Ookla",
-    url: "https://www.myrepublic.co.id/pers/myrepublic-ookla",
-    gambarUrl: null,
-    sudahTerbit: true,
-    sumber: "Admin CMS",
-  };
-
-  it("harus menerima URL artikel domain resmi myrepublic.co.id ketika memakai HTTPS", () => {
-    expect(skemaArtikelAdmin.safeParse(artikelDasar).success).toBe(true);
-    expect(
-      skemaArtikelAdmin.safeParse({
-        ...artikelDasar,
-        url: "https://myrepublic.co.id/blog/tips-wifi",
-      }).success
-    ).toBe(true);
-  });
-
-  it("harus menolak URL artikel ketika memakai domain eksternal atau protokol HTTP", () => {
-    const hasilEksternal = skemaArtikelAdmin.safeParse({
-      ...artikelDasar,
-      url: "https://contoh-eksternal.id/berita",
-    });
-    expect(hasilEksternal.success).toBe(false);
-    if (!hasilEksternal.success) {
-      expect(hasilEksternal.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
-    }
-
-    const hasilHttp = skemaArtikelAdmin.safeParse({
-      ...artikelDasar,
-      url: "http://www.myrepublic.co.id/blog/tips-wifi",
-    });
-    expect(hasilHttp.success).toBe(false);
-    if (!hasilHttp.success) {
-      expect(hasilHttp.error.issues[0]?.message).toBe(PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID);
-    }
   });
 });
 

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Building2, ExternalLink, Info, MessageCircle } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
+import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./bisnis-page.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
+  ...metadataSeo("/bisnis"),
   title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
   description:
     "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
@@ -58,7 +62,7 @@ export default async function BisnisPage() {
           </p>
 
           <div className={styles["baris-cta-hero"]}>
-            <a
+            <CtaWa
               href={tautanWaBisnis}
               target="_blank"
               rel="noopener noreferrer"
@@ -66,7 +70,7 @@ export default async function BisnisPage() {
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>Hubungi Sales Business</span>
-            </a>
+            </CtaWa>
             <a
               href="https://forbusiness.myrepublic.co.id/"
               target="_blank"
@@ -130,6 +134,7 @@ export default async function BisnisPage() {
           </div>
         </section>
       </div>
+      <StripPenghargaan />
     </div>
   );
 }

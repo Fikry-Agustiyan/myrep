@@ -19,7 +19,8 @@ export function normalisasiNomorWa(masukan: string): string | null {
   return kandidat;
 }
 
-export function formatNomorWaLokal(nomorWa: string): string {
+export function formatNomorWaLokal(nomorWa: string | null | undefined): string {
+  if (!nomorWa) return "Belum diatur";
   const bersih = nomorWa.trim().replace(/[\s\-().]/g, "");
   if (bersih.startsWith("+628")) {
     return `0${bersih.slice(3)}`;
@@ -30,20 +31,9 @@ export function formatNomorWaLokal(nomorWa: string): string {
   return bersih;
 }
 
-export function buatTautanWa(nomorWa: string, pesan: string): string {
-  const ternormalisasi = normalisasiNomorWa(nomorWa);
-  let nomor = ternormalisasi;
-
-  if (!nomor) {
-    const bersih = nomorWa.trim().replace(/[\s\-().]/g, "");
-    if (bersih.startsWith("+62")) {
-      nomor = bersih.slice(1).replace(/\D/g, "");
-    } else if (bersih.startsWith("08")) {
-      nomor = `62${bersih.slice(1)}`.replace(/\D/g, "");
-    } else {
-      nomor = bersih.replace(/\D/g, "");
-    }
-  }
+export function buatTautanWa(nomorWa: string | null | undefined, pesan: string): string | null {
+  const nomor = nomorWa ? normalisasiNomorWa(nomorWa) : null;
+  if (!nomor) return null;
 
   const pesanTerbatas = pesan.slice(0, BATAS_KARAKTER_PESAN_WA);
   return `https://wa.me/${nomor}?text=${encodeURIComponent(pesanTerbatas)}`;

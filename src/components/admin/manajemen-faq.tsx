@@ -23,7 +23,7 @@ import {
   type MasukanFaqAdmin,
 } from "@/lib/admin/aksi-konten-lain";
 import type { PeranAdmin } from "@/lib/admin/rbac";
-import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/cakupan-lokasi";
+import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorSkemaAdmin, skemaFaqAdmin } from "@/lib/validasi/skema-admin";
 import styles from "./manajemen-tabel.module.css";

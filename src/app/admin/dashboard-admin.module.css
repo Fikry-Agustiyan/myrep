@@ -74,8 +74,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-lg);
-  background: var(--rds-teal-100);
-  color: var(--rds-ocean-700);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
   flex-shrink: 0;
 }
 

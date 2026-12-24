@@ -2,23 +2,29 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "./logo-myrepublic";
 import styles from "./header-publik.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-const TAUTAN_DROPDOWN_PAKET = [
+const TAUTAN_PAKET = [
   { label: "Internet Fiber", href: "/paket" },
-  { label: "Combo TV", href: "/paket?kategori=internet_tv" },
   { label: "Internet + Streaming", href: "/paket?kategori=internet_streaming" },
+  { label: "Combo TV", href: "/paket?kategori=internet_tv" },
   { label: "MyGamer", href: "/mygamer" },
   { label: "MyRepublic Air", href: "/air" },
   { label: "Add On", href: "/addon" },
 ];
 
-export function HeaderPublik() {
+export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const tautanWa = buatTautanWa(
+    nomorWaSales,
+    "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo MyRepublic."
+  );
 
   useEffect(() => {
     function tanganiKlikLuar(event: MouseEvent) {
@@ -26,20 +32,17 @@ export function HeaderPublik() {
         setDropdownTerbuka(false);
       }
     }
-
-    function tanganiTombolEscape(event: KeyboardEvent) {
+    function tanganiEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setDropdownTerbuka(false);
         setDrawerTerbuka(false);
       }
     }
-
     document.addEventListener("mousedown", tanganiKlikLuar);
-    document.addEventListener("keydown", tanganiTombolEscape);
-
+    document.addEventListener("keydown", tanganiEscape);
     return () => {
       document.removeEventListener("mousedown", tanganiKlikLuar);
-      document.removeEventListener("keydown", tanganiTombolEscape);
+      document.removeEventListener("keydown", tanganiEscape);
     };
   }, []);
 
@@ -47,21 +50,10 @@ export function HeaderPublik() {
     <>
       <header className={styles["navbar"]}>
         <div className={styles["wadah-dalam"]}>
-          <Link href="/" className={styles["tautan-logo"]}>
+          <Link href="/" className={styles["tautan-logo"]} aria-label="Beranda MyRepublic">
             <LogoMyRepublic />
           </Link>
-
           <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
-            <Link href="/paket?segmen=residensial" className={styles["tautan-nav"]}>
-              Residensial
-            </Link>
-            <Link href="/paket?segmen=apartemen" className={styles["tautan-nav"]}>
-              Apartemen
-            </Link>
-            <Link href="/bisnis" className={styles["tautan-nav"]}>
-              Bisnis
-            </Link>
-
             <div ref={dropdownRef} className={styles["wadah-dropdown"]}>
               <button
                 type="button"
@@ -74,14 +66,12 @@ export function HeaderPublik() {
                 <ChevronDown
                   size={16}
                   aria-hidden="true"
-                  className={`${styles["ikon-panah"]} ${
-                    dropdownTerbuka ? styles["ikon-panah-terbuka"] : ""
-                  }`}
+                  className={`${styles["ikon-panah"]} ${dropdownTerbuka ? styles["ikon-panah-terbuka"] : ""}`}
                 />
               </button>
               {dropdownTerbuka ? (
                 <div id="menu-dropdown-paket" className={styles["panel-dropdown"]}>
-                  {TAUTAN_DROPDOWN_PAKET.map((item) => (
+                  {TAUTAN_PAKET.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
@@ -94,24 +84,25 @@ export function HeaderPublik() {
                 </div>
               ) : null}
             </div>
-
             <Link href="/promo" className={styles["tautan-nav"]}>
               Promo
             </Link>
-            <Link href="/berita" className={styles["tautan-nav"]}>
-              Berita
+            <Link href="/bisnis" className={styles["tautan-nav"]}>
+              Business
             </Link>
-            <Link href="/tentang-kami" className={styles["tautan-nav"]}>
-              Tentang Kami
+            <Link href="/bantuan" className={styles["tautan-nav"]}>
+              Bantuan
             </Link>
-            <Link href="/cek-lokasi" className={styles["tautan-nav"]}>
-              Cek Lokasi
-            </Link>
-            <Link href="/daftar" className={styles["tombol-cta"]}>
-              Langganan Sekarang
-            </Link>
+            <CtaWa
+              href={tautanWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles["tombol-cta"]}
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>WhatsApp Sales</span>
+            </CtaWa>
           </nav>
-
           <button
             type="button"
             className={styles["tombol-hamburger"]}
@@ -128,38 +119,15 @@ export function HeaderPublik() {
           </button>
         </div>
       </header>
-
       {drawerTerbuka ? (
         <nav
           id="drawer-navigasi-publik"
           aria-label="Navigasi Mobile"
           className={styles["drawer-mobile"]}
         >
-          <Link
-            href="/paket?segmen=residensial"
-            className={styles["tautan-drawer"]}
-            onClick={() => setDrawerTerbuka(false)}
-          >
-            Residensial
-          </Link>
-          <Link
-            href="/paket?segmen=apartemen"
-            className={styles["tautan-drawer"]}
-            onClick={() => setDrawerTerbuka(false)}
-          >
-            Apartemen
-          </Link>
-          <Link
-            href="/bisnis"
-            className={styles["tautan-drawer"]}
-            onClick={() => setDrawerTerbuka(false)}
-          >
-            Bisnis
-          </Link>
-
           <div className={styles["grup-drawer"]}>
             <span className={styles["judul-grup-drawer"]}>Paket</span>
-            {TAUTAN_DROPDOWN_PAKET.map((item) => (
+            {TAUTAN_PAKET.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -170,7 +138,6 @@ export function HeaderPublik() {
               </Link>
             ))}
           </div>
-
           <Link
             href="/promo"
             className={styles["tautan-drawer"]}
@@ -179,34 +146,29 @@ export function HeaderPublik() {
             Promo
           </Link>
           <Link
-            href="/berita"
+            href="/bisnis"
             className={styles["tautan-drawer"]}
             onClick={() => setDrawerTerbuka(false)}
           >
-            Berita
+            Business
           </Link>
           <Link
-            href="/tentang-kami"
+            href="/bantuan"
             className={styles["tautan-drawer"]}
             onClick={() => setDrawerTerbuka(false)}
           >
-            Tentang Kami
+            Bantuan
           </Link>
-          <Link
-            href="/cek-lokasi"
-            className={styles["tautan-drawer"]}
-            onClick={() => setDrawerTerbuka(false)}
-          >
-            Cek Lokasi
-          </Link>
-
-          <Link
-            href="/daftar"
+          <CtaWa
+            href={tautanWa}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`${styles["tombol-cta"]} ${styles["cta-drawer"]}`}
             onClick={() => setDrawerTerbuka(false)}
           >
-            Langganan Sekarang
-          </Link>
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>WhatsApp Sales</span>
+          </CtaWa>
         </nav>
       ) : null}
     </>

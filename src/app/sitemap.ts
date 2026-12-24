@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import seedData from "../../data/seed-data.json";
 import { ambilPaketTerbit, ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
 
 const RUTE_STATIS_PUBLIK = [
@@ -8,13 +7,7 @@ const RUTE_STATIS_PUBLIK = [
   "/promo",
   "/tentang-kami",
   "/addon",
-  "/speed-test",
-  "/pengaduan",
-  "/cabang",
-  "/cek-lokasi",
-  "/daftar",
   "/faq",
-  "/berita",
   "/channel-ott",
   "/mygamer",
   "/air",
@@ -24,8 +17,9 @@ const RUTE_STATIS_PUBLIK = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.SITE_ENV !== "official-prod") return [];
   const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
-  const tanggalReferensi = new Date("2026-12-07T00:00:00.000Z");
+  const tanggalReferensi = new Date();
 
   let slugPaketTerbit: string[];
   let slugPromoTerbit: string[];
@@ -35,12 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     slugPaketTerbit = daftarPaket.map((item) => item.slug);
     slugPromoTerbit = daftarPromo.map((item) => item.slug);
   } catch {
-    slugPaketTerbit = seedData.paket
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => item.slug);
-    slugPromoTerbit = seedData.promo
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => item.slug);
+    slugPaketTerbit = [];
+    slugPromoTerbit = [];
   }
 
   const entriStatis: MetadataRoute.Sitemap = RUTE_STATIS_PUBLIK.map((rute) => ({

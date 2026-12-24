@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { inter, sora } from "@/styles/fonts";
+import { metadataSeo, situsUrl } from "@/lib/seo";
+import { sora } from "@/styles/fonts";
 import "./globals.css";
 
-const situsUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.myrepublic.co.id";
-
 export const metadata: Metadata = {
+  ...metadataSeo("/"),
   metadataBase: new URL(situsUrl),
   title: "MyRepublic Indonesia — Internet Fiber Ultra Cepat & Unlimited",
   description:
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${sora.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="id" className={`${sora.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

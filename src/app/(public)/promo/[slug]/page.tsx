@@ -1,9 +1,9 @@
+import { metadataSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
-import seedData from "../../../../../data/seed-data.json";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
 import {
@@ -14,6 +14,7 @@ import {
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 function ambilGambarOpenGraphAman(url: string | null | undefined, alt: string) {
   const bersih = url?.trim();
@@ -29,18 +30,10 @@ function ambilGambarOpenGraphAman(url: string | null | undefined, alt: string) {
 export async function generateStaticParams() {
   try {
     const daftarPromo = await ambilPromoTerbit();
-    if (daftarPromo.length > 0) {
-      return daftarPromo.map((item) => ({ slug: item.slug }));
-    }
+    return daftarPromo.map((item) => ({ slug: item.slug }));
   } catch {
-    return seedData.promo
-      .filter((item) => item.sudah_terbit === true)
-      .map((item) => ({ slug: item.slug }));
+    return [];
   }
-
-  return seedData.promo
-    .filter((item) => item.sudah_terbit === true)
-    .map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -50,31 +43,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  let promo: Awaited<ReturnType<typeof ambilPromoBySlug>> = null;
-
-  try {
-    promo = await ambilPromoBySlug(slug);
-  } catch {
-    const dariSeed = seedData.promo.find(
-      (item) => item.sudah_terbit === true && item.slug === slug
-    );
-    if (!dariSeed) {
-      notFound();
-    }
-
-    const images = ambilGambarOpenGraphAman(dariSeed.gambar_url, dariSeed.nama);
-    return {
-      title: `${dariSeed.nama} | Promo MyRepublic Indonesia`,
-      description: dariSeed.deskripsi,
-      openGraph: {
-        title: `${dariSeed.nama} | Promo MyRepublic Indonesia`,
-        description: dariSeed.deskripsi,
-        locale: "id_ID",
-        type: "website",
-        ...(images ? { images } : {}),
-      },
-    };
-  }
+  const promo = await ambilPromoBySlug(slug);
 
   if (!promo) {
     notFound();
@@ -82,6 +51,7 @@ export async function generateMetadata({
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
   return {
+    ...metadataSeo("/promo/" + slug),
     title: `${promo.nama} | Promo MyRepublic Indonesia`,
     description: promo.deskripsi,
     openGraph: {
@@ -192,11 +162,16 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 Ajukan pendaftaran layanan baru atau konfirmasi ketersediaan promo di alamat Anda
                 langsung dengan tim Sales MyRepublic.
               </p>
-              <Link href="/daftar" className={styles["tombol-primary"]}>
-                <span>Daftar Sekarang</span>
+              <CtaWa
+                href={tautanWaPromo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-primary"]}
+              >
+                <span>Langganan via WhatsApp</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a
+              </CtaWa>
+              <CtaWa
                 href={tautanWaPromo}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -204,7 +179,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 <span>Tanya Promo via WhatsApp</span>
-              </a>
+              </CtaWa>
             </div>
           </aside>
         </div>

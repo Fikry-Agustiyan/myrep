@@ -4,7 +4,6 @@ import { isTeksPublikPromoAman } from "./promo";
 import { PANJANG_MAKSIMAL_SLUG, REGEX_SLUG } from "./slug";
 import {
   isTautanTujuanBannerValid,
-  isUrlArtikelResmiValid,
   isUrlGambarLangsungValid,
   isUrlStorageMediaProyek,
 } from "./url-dan-formulir";
@@ -246,65 +245,6 @@ export const skemaChannelOttAdmin = z.object({
   sumber: skemaSumberAdmin,
 });
 
-export const skemaAreaKotaAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  slug: buatSkemaSlug("Slug kota wajib diisi"),
-  nama: buatSkemaTeksWajib(120, "Nama kota atau kabupaten wajib diisi"),
-  jenis: z.enum(["kota", "kabupaten"], "Jenis wilayah harus kota atau kabupaten"),
-  provinsiId: z.uuid(PESAN_ERROR.PROVINSI_WAJIB_DIPILIH),
-  terjangkau: z.boolean().default(false),
-  sudahTerbit: z.boolean().default(false),
-  sumber: skemaSumberAdmin,
-});
-
-export const skemaAreaKecamatanAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  slug: buatSkemaSlug("Slug kecamatan wajib diisi"),
-  nama: buatSkemaTeksWajib(120, "Nama kecamatan wajib diisi"),
-  kotaId: z.uuid(PESAN_ERROR.KOTA_WAJIB_DIPILIH),
-  sudahTerbit: z.boolean().default(false),
-  catatan: buatSkemaTeksNullable(1000),
-});
-
-export const skemaProvinsiAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  slug: buatSkemaSlug("Slug provinsi wajib diisi"),
-  nama: buatSkemaTeksWajib(120, "Nama provinsi wajib diisi"),
-  urutan: z
-    .number({ error: "Urutan provinsi harus berupa angka" })
-    .int("Urutan provinsi harus berupa bilangan bulat")
-    .min(1, "Urutan provinsi minimal 1")
-    .max(999, "Urutan provinsi maksimal 999"),
-  wilayahAir: z.boolean().default(false),
-  sumber: skemaSumberAdmin,
-});
-
-export const skemaStatistikAreaAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  kode: z
-    .string()
-    .trim()
-    .min(1, "Kode statistik wajib diisi")
-    .max(60, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .default("nasional"),
-  kota: z
-    .number({ error: "Jumlah kota harus berupa angka" })
-    .int("Jumlah kota harus berupa bilangan bulat")
-    .nonnegative("Jumlah kota tidak boleh negatif")
-    .max(10000, "Jumlah kota melebihi batas maksimal"),
-  kabupaten: z
-    .number({ error: "Jumlah kabupaten harus berupa angka" })
-    .int("Jumlah kabupaten harus berupa bilangan bulat")
-    .nonnegative("Jumlah kabupaten tidak boleh negatif")
-    .max(10000, "Jumlah kabupaten melebihi batas maksimal"),
-  totalKotaKabupaten: z
-    .number({ error: "Total kota dan kabupaten harus berupa angka" })
-    .int("Total kota dan kabupaten harus berupa bilangan bulat")
-    .nonnegative("Total kota dan kabupaten tidak boleh negatif")
-    .max(20000, "Total kota dan kabupaten melebihi batas maksimal"),
-  sumber: skemaSumberAdmin,
-});
-
 export const skemaFaqAdmin = z.object({
   id: skemaIdUuidAdmin.optional(),
   slug: buatSkemaSlug("Slug FAQ wajib diisi"),
@@ -316,30 +256,6 @@ export const skemaFaqAdmin = z.object({
     .int("Urutan FAQ harus berupa bilangan bulat")
     .min(1, "Urutan FAQ minimal 1")
     .max(9999, "Urutan FAQ melebihi batas maksimal"),
-  sudahTerbit: z.boolean().default(false),
-  sumber: skemaSumberAdmin,
-});
-
-export const skemaCabangAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  slug: buatSkemaSlug("Slug cabang wajib diisi"),
-  nama: buatSkemaTeksWajib(150, "Nama cabang wajib diisi"),
-  alamat: buatSkemaTeksWajib(500, "Alamat cabang wajib diisi"),
-  sudahTerbit: z.boolean().default(false),
-  sumber: skemaSumberAdmin,
-});
-
-export const skemaArtikelAdmin = z.object({
-  id: skemaIdUuidAdmin.optional(),
-  slug: buatSkemaSlug("Slug artikel wajib diisi"),
-  judul: buatSkemaTeksWajib(300, "Judul artikel wajib diisi"),
-  url: z
-    .string()
-    .trim()
-    .min(1, "URL artikel wajib diisi")
-    .max(1000, PESAN_ERROR.TEKS_TERLALU_PANJANG)
-    .refine(isUrlArtikelResmiValid, PESAN_ERROR.URL_ARTIKEL_TIDAK_VALID),
-  gambarUrl: skemaUrlGambarNullable,
   sudahTerbit: z.boolean().default(false),
   sumber: skemaSumberAdmin,
 });

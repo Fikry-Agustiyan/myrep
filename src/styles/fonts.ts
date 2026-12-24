@@ -1,15 +1,10 @@
-import { Inter, Sora } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-export const sora = Sora({
+export const sora = Plus_Jakarta_Sans({
   variable: "--font-sora",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
 });
 
-export const inter = Inter({
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
+export const inter = sora;

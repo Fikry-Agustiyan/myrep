@@ -12,6 +12,7 @@ describe("pemuatan gambar layar pertama", () => {
     const { container } = render(
       <>
         <LogoMyRepublic />
+        <LogoMyRepublic loading="lazy" />
         <GambarKonten
           gambarUrl="https://example.com/banner.jpg"
           alt="Banner utama"
@@ -24,9 +25,9 @@ describe("pemuatan gambar layar pertama", () => {
       </>
     );
     const gambar = [...container.querySelectorAll("img")];
-    expect(gambar).toHaveLength(2);
-    expect(gambar.map((item) => item.getAttribute("loading"))).toEqual(["eager", "eager"]);
-    expect(gambar[1].getAttribute("fetchpriority")).toBe("high");
+    expect(gambar).toHaveLength(3);
+    expect(gambar.map((item) => item.getAttribute("loading"))).toEqual(["eager", "lazy", "eager"]);
+    expect(gambar[2].getAttribute("fetchpriority")).toBe("high");
   });
 
   it("harus lazy thumbnail promo ott channel dan badge di bawah layar pertama", () => {

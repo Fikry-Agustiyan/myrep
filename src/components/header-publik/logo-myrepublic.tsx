@@ -1,6 +1,6 @@
 import styles from "./logo-myrepublic.module.css";
 
-export function LogoMyRepublic() {
+export function LogoMyRepublic({ loading = "eager" }: { loading?: "lazy" | "eager" }) {
   return (
     <span className={styles["permukaan-logo"]}>
       <img
@@ -8,7 +8,7 @@ export function LogoMyRepublic() {
         width={480}
         height={95}
         alt="MyRepublic Indonesia"
-        loading="eager"
+        loading={loading}
         decoding="async"
         className={styles["gambar-logo"]}
       />

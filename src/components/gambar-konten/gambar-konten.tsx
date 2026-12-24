@@ -20,6 +20,14 @@ export interface PropsGambarKonten {
   sizes?: string;
 }
 
+export function dekodeLaluTandai(elemen: HTMLImageElement, selesai: () => void) {
+  if (typeof elemen.decode === "function") {
+    elemen.decode().then(selesai).catch(selesai);
+  } else {
+    selesai();
+  }
+}
+
 export function GambarKonten({
   gambarUrl: gambarUrlAwal,
   kategori,
@@ -63,7 +71,7 @@ export function GambarKonten({
       return;
     }
     if (elemen.complete) {
-      queueMicrotask(() => setUrlMuat(gambarUrl));
+      queueMicrotask(() => dekodeLaluTandai(elemen, () => setUrlMuat(gambarUrl)));
       return;
     }
     elemen.addEventListener("error", tandaiGagal);
@@ -98,7 +106,7 @@ export function GambarKonten({
     <div
       className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
     >
-      {pakaiSupabaseImage || pakaiGambarLokal || pakaiGambarEksternal ? (
+      {(pakaiSupabaseImage || pakaiGambarLokal || pakaiGambarEksternal) && urlMuat !== gambarUrl ? (
         <div className={styles["poster-latar"]} aria-hidden="true">
           {labelTampil ? <span className={styles["label-poster"]}>{labelTampil}</span> : null}
           <span className={styles["judul-poster"]}>{judulTampil}</span>
@@ -115,7 +123,7 @@ export function GambarKonten({
           draggable={false}
           priority={prioritas}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
-          onLoad={() => setUrlMuat(gambarUrl)}
+          onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           onError={() => setUrlGagal(gambarUrl)}
         />
       ) : pakaiGambarLokal && gambarUrl ? (
@@ -129,7 +137,7 @@ export function GambarKonten({
           referrerPolicy="no-referrer"
           draggable={false}
           style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
-          onLoad={() => setUrlMuat(gambarUrl)}
+          onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           className={kelasMedia}
           onError={() => {
             const cadangan = GAMBAR_CADANGAN_RESMI[gambarUrl];
@@ -151,7 +159,7 @@ export function GambarKonten({
           referrerPolicy="no-referrer"
           draggable={false}
           style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
-          onLoad={() => setUrlMuat(gambarUrl)}
+          onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}
         />

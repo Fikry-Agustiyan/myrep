@@ -1,4 +1,6 @@
-import { cleanup, render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
@@ -86,5 +88,34 @@ describe("pemuatan gambar layar pertama", () => {
     expect(gambar.slice(0, 3).every((item) => item.getAttribute("fetchpriority") === "low")).toBe(
       true
     );
+  });
+  it("harus menampilkan poster sampai gambar selesai didekode", async () => {
+    const { container } = render(
+      <GambarKonten
+        gambarUrl="https://example.com/promo-400.jpg"
+        alt="Promo 400 Mbps"
+        judul="Bebas Buffering 400 Mbps"
+        kategori="promo"
+        labelKategori="Promo"
+      />
+    );
+    const gambar = container.querySelector("img");
+    expect(container.textContent).toContain("Bebas Buffering 400 Mbps");
+    expect(gambar?.style.opacity).toBe("0");
+    if (gambar) {
+      gambar.decode = () => Promise.resolve();
+      fireEvent.load(gambar);
+    }
+    await waitFor(() => expect(gambar?.style.opacity).toBe("1"));
+    expect(container.textContent).not.toContain("Bebas Buffering 400 Mbps");
+  });
+
+  it("harus tanpa content-visibility pada kartu channel", () => {
+    const css = readFileSync(
+      resolve(process.cwd(), "src/components/channel/direktori-channel-tv.module.css"),
+      "utf8"
+    );
+    expect(css).not.toContain("content-visibility");
+    expect(css).not.toContain("contain-intrinsic-size");
   });
 });

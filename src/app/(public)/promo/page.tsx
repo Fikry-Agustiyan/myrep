@@ -3,8 +3,11 @@ import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DaftarPromo } from "@/components/promo/daftar-promo";
-import { ambilKontakSalesAktif, ambilPromoTerbit } from "@/lib/katalog/ambil-konten-terbit";
-import { ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
+import {
+  ambilKontakSalesAktif,
+  ambilPromoTerbit,
+  ambilTanggalHariIniTerbit,
+} from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./promo-page.module.css";
 
 export const metadata: Metadata = {
@@ -26,7 +29,7 @@ async function KontenPromo() {
     ambilPromoTerbit(),
     ambilKontakSalesAktif(),
   ]);
-  const tanggalHariIni = ambilTanggalHariIniJakarta();
+  const tanggalHariIni = await ambilTanggalHariIniTerbit();
 
   if (daftarPromo.length === 0) {
     return (

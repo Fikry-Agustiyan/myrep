@@ -107,6 +107,13 @@ export async function ambilPaketBySlug(slug: string): Promise<PaketPublik | null
   return baris ?? null;
 }
 
+export async function ambilTanggalHariIniTerbit(): Promise<string> {
+  "use cache";
+  cacheTag("promo");
+  cacheLife("hours");
+  return ambilTanggalHariIniJakarta();
+}
+
 export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
   "use cache";
   cacheTag("promo");

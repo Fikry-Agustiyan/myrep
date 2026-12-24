@@ -130,3 +130,9 @@
     color: var(--primary);
   }
 }
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .kartu-promo:hover {
+    transform: none;
+  }
+}

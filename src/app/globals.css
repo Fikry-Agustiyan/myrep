@@ -1,6 +1,14 @@
 @import "../styles/tokens.css";
 @import "tailwindcss";
 
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 :root {
   --radius: 0.75rem;
   --background: #ffffff;

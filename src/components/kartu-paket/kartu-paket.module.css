@@ -19,7 +19,7 @@
   border: 2px solid var(--rds-primary-200);
 }
 
-@media (hover: hover) and (min-width: 1024px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .kartu-paket:hover {
     transform: translateY(-4px);
     border-color: var(--rds-primary-200);
@@ -294,6 +294,12 @@
 
 .benefit-lainnya[open] .ikon-chevron {
   transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .kartu-paket:hover {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -210,7 +210,7 @@ export default async function BantuanPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   {topik}
                 </CtaWa>

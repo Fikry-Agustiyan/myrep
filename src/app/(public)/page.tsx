@@ -102,7 +102,7 @@ export default async function BerandaPage() {
             </div>
             <Link
               href="/paket"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
             >
               <span>Lihat Semua Paket</span>
               <ArrowRight size={16} aria-hidden="true" />
@@ -136,7 +136,7 @@ export default async function BerandaPage() {
               </div>
               <Link
                 href="/promo"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 bg-base-white px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 bg-base-white px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
               >
                 <span>Lihat Semua Promo</span>
                 <ArrowRight size={16} aria-hidden="true" />
@@ -180,7 +180,7 @@ export default async function BerandaPage() {
             href={tautanKetersediaan}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-md bg-base-white px-5 py-3 text-sm font-semibold text-rds-primary-200 hover:bg-rds-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-white"
+            className="inline-flex min-h-[44px] items-center rounded-md bg-base-white px-5 py-3 text-sm font-semibold text-rds-primary-200 hover:bg-rds-primary-300 hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-white"
           >
             Tanyakan ketersediaan via WhatsApp
           </CtaWa>

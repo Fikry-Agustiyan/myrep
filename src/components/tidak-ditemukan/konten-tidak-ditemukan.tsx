@@ -26,7 +26,7 @@ export function KontenTidakDitemukan() {
           </Link>
           <Link
             href="/paket"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-rds-primary-200 px-6 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-rds-primary-200 px-6 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
           >
             Lihat Paket
           </Link>

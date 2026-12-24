@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
-import { Building2, ExternalLink, Info, MessageCircle } from "lucide-react";
+import { ArrowDown, Building2, Info, MessageCircle } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
@@ -72,13 +72,11 @@ export default async function BisnisPage() {
               <span>Hubungi Sales Business</span>
             </CtaWa>
             <a
-              href="https://forbusiness.myrepublic.co.id/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#judul-katalog-bisnis"
               className={styles["tombol-hero-sekunder"]}
             >
-              <span>Portal Resmi MyRepublic Business</span>
-              <ExternalLink size={16} aria-hidden="true" />
+              <span>Lihat Paket Business</span>
+              <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -170,7 +170,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                   key={item.id}
                   type="button"
                   size="sm"
-                  variant={aktif ? "default" : "outline"}
+                  variant={aktif ? "secondary" : "outline"}
                   aria-pressed={aktif}
                   onClick={() => {
                     setKelompokId(item.id);

@@ -108,3 +108,31 @@ body {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
 }
+
+button:not(:disabled):hover,
+a[class*="tombol"]:hover,
+a[class*="cta"]:hover,
+a[class*="opsi-kuis"]:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+button:not(:disabled):hover *,
+a[class*="tombol"]:hover *,
+a[class*="cta"]:hover * {
+  color: #ffffff !important;
+}
+button[aria-pressed="true"]:not([aria-label*="banner" i]),
+button[aria-current="page"],
+button[aria-current="step"],
+[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+button[aria-pressed="true"]:not([aria-label*="banner" i]) *,
+button[aria-current="page"] *,
+button[aria-current="step"] *,
+[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) * {
+  color: #ffffff !important;
+}

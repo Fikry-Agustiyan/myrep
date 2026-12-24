@@ -214,18 +214,10 @@
   color: var(--base-white);
 }
 
-.tombol-utama:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-sekunder {
   background: var(--surface-light-muted);
   border: 1px solid var(--border-specular);
   color: var(--rds-primary-200);
-}
-
-.tombol-sekunder:hover {
-  background: var(--base-white);
 }
 
 .tombol-utama:active,
@@ -257,5 +249,16 @@
 
   .grid-hak {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-utama:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-sekunder:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
   }
 }

@@ -131,6 +131,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`MyRepublic di ${nama}`}
+                    className={styles["tautan-sosial"]}
                   >
                     <GambarResmi
                       src={src}

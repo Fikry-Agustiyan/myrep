@@ -48,10 +48,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tautan-kontak:hover {
-  text-decoration: underline;
-}
-
 .tautan-kontak:focus-visible,
 .tautan-footer:focus-visible {
   outline: 2px solid var(--base-white);
@@ -101,11 +97,6 @@
   border-radius: var(--radius-sm);
 }
 
-.tautan-footer:hover {
-  color: var(--rds-ocean-700);
-  text-decoration: underline;
-}
-
 .baris-bawah {
   display: flex;
   flex-wrap: wrap;
@@ -128,10 +119,6 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-}
-.tautan-ke-atas:hover {
-  color: var(--rds-ocean-700);
-  text-decoration: underline;
 }
 .tautan-ke-atas:focus-visible {
   outline: 2px solid var(--base-white);
@@ -216,4 +203,42 @@
   padding: 10px 14px;
   border-radius: var(--radius-lg);
   background: var(--base-white);
+}
+
+.tautan-sosial {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border-radius: 999px;
+  transition: background-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.tautan-sosial:focus-visible {
+  outline: 2px solid var(--base-white);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-kontak:hover {
+    color: var(--base-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tautan-footer:hover {
+    color: var(--rds-ocean-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tautan-ke-atas:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: rgb(255 255 255 / 0.55);
+    color: var(--base-white);
+  }
+
+  .tautan-sosial:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
 }

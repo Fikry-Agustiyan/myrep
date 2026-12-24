@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
@@ -18,6 +19,7 @@ const TAUTAN_PAKET = [
 ];
 
 export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
+  const pathname = usePathname();
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -84,13 +86,25 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
                 </div>
               ) : null}
             </div>
-            <Link href="/promo" className={styles["tautan-nav"]}>
+            <Link
+              href="/promo"
+              aria-current={pathname === "/promo" ? "page" : undefined}
+              className={`${styles["tautan-nav"]} ${pathname === "/promo" ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Promo
             </Link>
-            <Link href="/bisnis" className={styles["tautan-nav"]}>
+            <Link
+              href="/bisnis"
+              aria-current={pathname === "/bisnis" ? "page" : undefined}
+              className={`${styles["tautan-nav"]} ${pathname === "/bisnis" ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Business
             </Link>
-            <Link href="/bantuan" className={styles["tautan-nav"]}>
+            <Link
+              href="/bantuan"
+              aria-current={pathname === "/bantuan" ? "page" : undefined}
+              className={`${styles["tautan-nav"]} ${pathname === "/bantuan" ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Bantuan
             </Link>
             <CtaWa
@@ -140,21 +154,24 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
           </div>
           <Link
             href="/promo"
-            className={styles["tautan-drawer"]}
+            aria-current={pathname === "/promo" ? "page" : undefined}
+            className={`${styles["tautan-drawer"]} ${pathname === "/promo" ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Promo
           </Link>
           <Link
             href="/bisnis"
-            className={styles["tautan-drawer"]}
+            aria-current={pathname === "/bisnis" ? "page" : undefined}
+            className={`${styles["tautan-drawer"]} ${pathname === "/bisnis" ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Business
           </Link>
           <Link
             href="/bantuan"
-            className={styles["tautan-drawer"]}
+            aria-current={pathname === "/bantuan" ? "page" : undefined}
+            className={`${styles["tautan-drawer"]} ${pathname === "/bantuan" ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Bantuan

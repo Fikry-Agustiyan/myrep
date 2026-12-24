@@ -39,10 +39,6 @@
   font-weight: 600;
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -105,10 +101,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-hero-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-hero-primary:active {
   transform: scale(0.97);
 }
@@ -130,10 +122,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-hero-sekunder:hover {
-  background: var(--base-white);
 }
 
 .tombol-hero-sekunder:active {
@@ -299,10 +287,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-primary:active {
   transform: scale(0.97);
 }
@@ -324,12 +308,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-outline:hover {
-  background: var(--base-white);
-  border-color: var(--rds-primary-300);
-  color: var(--rds-primary-300);
 }
 
 .tombol-outline:active {
@@ -355,5 +333,32 @@
 @media (min-width: 768px) {
   .grid-info {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tombol-hero-primary:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-hero-sekunder:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+  }
+
+  .tombol-primary:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-outline:hover {
+    background: var(--secondary);
+    border-color: var(--rds-primary-200);
+    color: var(--rds-primary-200);
   }
 }

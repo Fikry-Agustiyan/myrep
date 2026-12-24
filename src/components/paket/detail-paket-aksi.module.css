@@ -109,10 +109,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-primary:active {
   transform: scale(0.97);
 }
@@ -136,10 +132,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-sekunder:hover {
-  background: var(--surface-light-muted);
 }
 
 .tombol-sekunder:active {
@@ -167,10 +159,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-wa:hover {
-  background: var(--base-white);
-}
-
 .tombol-wa:active {
   transform: scale(0.97);
 }
@@ -189,4 +177,18 @@
   font-variant-numeric: tabular-nums;
   color: var(--base-ink);
   overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-primary:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-sekunder:hover {
+    background: var(--secondary);
+  }
+
+  .tombol-wa:hover {
+    background: var(--base-white);
+  }
 }

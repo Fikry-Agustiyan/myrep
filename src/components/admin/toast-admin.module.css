@@ -60,10 +60,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-tutup:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-tutup:active {
   transform: scale(0.97);
 }
@@ -78,5 +74,11 @@
     left: auto;
     right: 24px;
     bottom: 24px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-tutup:hover {
+    background: var(--secondary);
   }
 }

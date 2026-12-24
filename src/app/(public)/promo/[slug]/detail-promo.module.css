@@ -39,10 +39,6 @@
   font-weight: 600;
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -198,10 +194,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-primary:active {
   transform: scale(0.97);
 }
@@ -226,12 +218,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-outline:hover {
-  background: var(--base-white);
-  border-color: var(--rds-primary-300);
-  color: var(--rds-primary-300);
 }
 
 .tombol-outline:active {
@@ -276,10 +262,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tautan-semua:hover {
-  background: var(--surface-light-muted);
 }
 
 .tautan-semua:active {
@@ -333,5 +315,27 @@
 
   .grid-lainnya {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tombol-primary:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-outline:hover {
+    background: var(--secondary);
+    border-color: var(--rds-primary-200);
+    color: var(--rds-primary-200);
+  }
+
+  .tautan-semua:hover {
+    background: var(--secondary);
   }
 }

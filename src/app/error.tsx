@@ -38,7 +38,7 @@ export default function HalamanError({
         <button
           type="button"
           onClick={() => reset()}
-          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
         >
           Coba Lagi
         </button>

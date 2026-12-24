@@ -57,8 +57,10 @@
   transition: background-color var(--duration-fast) var(--ease-out-expo);
 }
 
-.tautan-nav:hover {
-  background-color: var(--surface-light-muted);
+.tautan-nav-aktif {
+  background-color: var(--secondary);
+  color: var(--primary);
+  box-shadow: inset 0 -3px 0 var(--primary);
 }
 
 .wadah-dropdown {
@@ -81,10 +83,6 @@
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--duration-fast) var(--ease-out-expo);
-}
-
-.tombol-dropdown:hover {
-  background-color: var(--surface-light-muted);
 }
 
 .ikon-panah {
@@ -125,10 +123,6 @@
   transition: background-color var(--duration-fast) var(--ease-out-expo);
 }
 
-.item-dropdown:hover {
-  background-color: var(--surface-light-muted);
-}
-
 .tombol-cta {
   display: inline-flex;
   align-items: center;
@@ -146,10 +140,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-cta:hover {
-  background: var(--rds-primary-300);
 }
 
 .tombol-cta:active {
@@ -218,10 +208,6 @@
   border-radius: var(--radius-md);
 }
 
-.tautan-drawer:hover {
-  background: var(--surface-light-muted);
-}
-
 .cta-drawer {
   margin-top: 12px;
 }
@@ -240,5 +226,37 @@
   .tombol-hamburger,
   .drawer-mobile {
     display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-nav:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+  }
+
+  .tombol-dropdown:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+  }
+
+  .item-dropdown:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+  }
+
+  .tombol-cta:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tautan-drawer:hover {
+    background: var(--secondary);
+    color: var(--primary);
+  }
+
+  .tombol-hamburger:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 }

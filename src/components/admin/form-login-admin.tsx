@@ -109,7 +109,7 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
             onClick={() => setTampilkanSandi((sebelum) => !sebelum)}
             aria-label={tampilkanSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
             aria-pressed={tampilkanSandi}
-            className="absolute right-1 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="absolute right-1 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             {tampilkanSandi ? (
               <EyeOff size={18} aria-hidden="true" />

@@ -107,10 +107,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-ubah-nomor:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-ubah-nomor:active {
   transform: scale(0.97);
 }
@@ -199,5 +195,11 @@
   .grid-kpi,
   .skeleton-grid-kpi {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-ubah-nomor:hover {
+    background: var(--rds-primary-100);
   }
 }

@@ -101,7 +101,11 @@ export default async function BantuanPage() {
                     <CardDescription className="text-[15px]">{pilihan.deskripsi}</CardDescription>
                   </CardHeader>
                   <CardFooter className="mt-auto flex-col items-stretch gap-2 px-5 sm:px-7">
-                    <Button asChild size="lg" className="h-auto min-h-11 w-full whitespace-normal text-center">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="h-auto min-h-11 w-full whitespace-normal text-center"
+                    >
                       <CtaWa
                         href={buatTautanWa(kontakSales.nomorWa, pilihan.pesanWa)}
                         target="_blank"
@@ -210,7 +214,7 @@ export default async function BantuanPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-[#e9ddf5] hover:text-primary hover:ring-1 hover:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   {topik}
                 </CtaWa>

@@ -39,10 +39,6 @@
   font-weight: 600;
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -313,10 +309,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tautan-semua:hover {
-  background: var(--surface-light-muted);
-}
-
 .tautan-semua:active {
   transform: scale(0.97);
 }
@@ -376,5 +368,17 @@
 
   .grid-terkait {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tautan-semua:hover {
+    background: var(--secondary);
   }
 }

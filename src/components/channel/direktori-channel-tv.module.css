@@ -78,10 +78,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-hapus-cari:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-hapus-cari:active {
   transform: scale(0.97);
 }
@@ -243,5 +239,12 @@
 @media (min-width: 1600px) {
   .grid-channel {
     grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-hapus-cari:hover {
+    background: #fef3f2;
+    color: var(--error-700);
   }
 }

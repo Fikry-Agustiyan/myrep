@@ -39,10 +39,6 @@
   font-weight: 600;
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -100,5 +96,13 @@
   }
   .deskripsi-halaman {
     display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }

@@ -80,10 +80,6 @@
   text-align: center;
 }
 
-.tombol-ambil-promo:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-ambil-promo:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
@@ -108,11 +104,17 @@
   text-align: center;
 }
 
-.tombol-detail:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-detail:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-ambil-promo:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-detail:hover {
+    background: var(--secondary);
+  }
 }

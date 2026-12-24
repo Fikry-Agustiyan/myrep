@@ -90,10 +90,6 @@
   color: var(--rds-primary-200);
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:active {
   transform: scale(0.97);
 }
@@ -209,18 +205,10 @@
   color: var(--base-white);
 }
 
-.tombol-wa:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-ulang {
   border: 1px solid var(--border-input);
   background: var(--base-white);
   color: var(--base-ink);
-}
-
-.tombol-ulang:hover {
-  background: var(--surface-light-muted);
 }
 
 .tombol-wa:active,
@@ -237,5 +225,21 @@
 @media (min-width: 640px) {
   .header-halaman {
     padding: 40px var(--container-padding-desktop);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tombol-wa:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-ulang:hover {
+    background: var(--secondary);
   }
 }

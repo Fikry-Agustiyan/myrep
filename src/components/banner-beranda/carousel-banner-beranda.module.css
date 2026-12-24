@@ -71,7 +71,7 @@
   color: var(--rds-primary-200);
   opacity: 0.75;
 }
-.tombol-jeda:hover,
+
 .tombol-jeda:focus-visible {
   opacity: 1;
   background: var(--base-white);
@@ -102,5 +102,14 @@
     border-right: 0;
     border-left: 0;
     border-radius: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-jeda:hover {
+    opacity: 1;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--base-white);
   }
 }

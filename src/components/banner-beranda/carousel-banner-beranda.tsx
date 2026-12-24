@@ -524,6 +524,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 sublabel="Lihat penawaran"
                 rasio="banner"
                 prioritas={indeks === 0}
+                muatSegera={tetangga}
                 sizes="(max-width: 768px) 100vw, 1212px"
               />
             ) : null;

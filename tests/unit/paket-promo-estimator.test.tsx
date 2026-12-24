@@ -151,6 +151,10 @@ describe("paket, promo, dan estimator", () => {
     expect(details).toBeTruthy();
     expect(details?.hasAttribute("open")).toBe(false);
     expect(within(details as HTMLElement).getByText("Promo berakhir (1)")).toBeTruthy();
+    expect(within(details as HTMLElement).queryByRole("img")).toBeNull();
+    fireEvent.click(within(details as HTMLElement).getByText("Promo berakhir (1)"));
+    expect(details?.hasAttribute("open")).toBe(true);
+    fireEvent(details as HTMLElement, new Event("toggle"));
     expect(
       within(details as HTMLElement).getByRole("heading", { name: "Promo Lama" })
     ).toBeTruthy();

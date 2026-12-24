@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import styles from "./gambar-konten.module.css";
@@ -12,20 +15,31 @@ interface PropsGambarLogo {
   rasio?: "poster" | "kartu";
 }
 
-export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGambarLogo) {
+export function GambarLogo({
+  gambarUrl: awal,
+  alt,
+  judul,
+  labelKategori,
+  rasio = "kartu",
+}: PropsGambarLogo) {
   const gambarUrl = sumberGambarLangsung(awal);
+  const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const lokal =
     gambarUrl !== null && /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const supabase = gambarUrl !== null && isUrlStorageMediaProyek(gambarUrl);
   const valid = gambarUrl !== null && (lokal || supabase || isUrlGambarLangsungValid(gambarUrl));
   const kelasRasio = rasio === "poster" ? styles["rasio-poster"] : styles["rasio-kartu"];
   const kelasMedia = `${styles["media-gambar"]} ${styles["media-logo"]} ${styles["media-logo-tumpuk"]}`;
+  const gaya = { opacity: urlMuat === gambarUrl ? 1 : 0 };
   return (
     <div
       className={`${styles["wadah"]} ${kelasRasio}`}
       {...(!valid ? { role: "img", "aria-label": alt } : {})}
     >
-      <div className={styles["poster"]} aria-hidden="true" />
+      <div className={styles["poster-latar"]} aria-hidden="true">
+        <span className={styles["label-poster"]}>{labelKategori}</span>
+        <span className={styles["judul-poster"]}>{judul}</span>
+      </div>
       {valid && gambarUrl ? (
         supabase ? (
           <Image
@@ -37,6 +51,8 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
             fetchPriority="low"
             draggable={false}
             className={kelasMedia}
+            style={gaya}
+            onLoad={() => setUrlMuat(gambarUrl)}
           />
         ) : (
           <img
@@ -48,6 +64,13 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
             referrerPolicy="no-referrer"
             draggable={false}
             className={kelasMedia}
+            style={gaya}
+            ref={(elemen) => {
+              if (elemen?.complete && elemen.naturalWidth > 0 && urlMuat !== gambarUrl) {
+                setUrlMuat(gambarUrl);
+              }
+            }}
+            onLoad={() => setUrlMuat(gambarUrl)}
           />
         )
       ) : null}

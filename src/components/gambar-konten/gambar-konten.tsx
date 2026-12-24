@@ -16,6 +16,7 @@ export interface PropsGambarKonten {
   nomorChannel?: number;
   rasio?: "poster" | "kartu" | "persegi" | "banner";
   prioritas?: boolean;
+  muatSegera?: boolean;
   sizes?: string;
 }
 
@@ -29,6 +30,7 @@ export function GambarKonten({
   nomorChannel,
   rasio = "kartu",
   prioritas = false,
+  muatSegera = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
@@ -96,6 +98,12 @@ export function GambarKonten({
     <div
       className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
     >
+      {pakaiSupabaseImage || pakaiGambarLokal || pakaiGambarEksternal ? (
+        <div className={styles["poster-latar"]} aria-hidden="true">
+          {labelTampil ? <span className={styles["label-poster"]}>{labelTampil}</span> : null}
+          <span className={styles["judul-poster"]}>{judulTampil}</span>
+        </div>
+      ) : null}
       {pakaiSupabaseImage && gambarUrl ? (
         <Image
           src={gambarUrl}
@@ -106,7 +114,7 @@ export function GambarKonten({
           style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
-          loading={prioritas ? "eager" : "lazy"}
+          loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={() => setUrlMuat(gambarUrl)}
           onError={() => setUrlGagal(gambarUrl)}
         />
@@ -115,7 +123,7 @@ export function GambarKonten({
           ref={imgRef}
           src={urlCadangan ?? gambarUrl}
           alt={alt}
-          loading={prioritas ? "eager" : "lazy"}
+          loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"
@@ -137,7 +145,7 @@ export function GambarKonten({
           ref={imgRef}
           src={gambarUrl}
           alt={alt}
-          loading={prioritas ? "eager" : "lazy"}
+          loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"

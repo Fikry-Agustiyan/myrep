@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import type { PromoPublik } from "@/lib/katalog/tipe-katalog";
@@ -17,6 +20,7 @@ export function DaftarPromo({
   tanggalHariIni,
   tingkatJudul = 3,
 }: PropsDaftarPromo) {
+  const [arsipTerbuka, setArsipTerbuka] = useState(false);
   const promoBerjalan = daftarPromo.filter(
     (promo) =>
       ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) !== "berakhir"
@@ -42,22 +46,27 @@ export function DaftarPromo({
       ) : null}
 
       {promoBerakhir.length > 0 ? (
-        <details className={styles["promo-berakhir"]}>
+        <details
+          className={styles["promo-berakhir"]}
+          onToggle={(event) => setArsipTerbuka(event.currentTarget.open)}
+        >
           <summary className={styles["ringkasan-promo-berakhir"]}>
             <span>Promo berakhir ({promoBerakhir.length})</span>
             <ChevronDown size={18} aria-hidden="true" className={styles["ikon-chevron"]} />
           </summary>
-          <div className={styles["grid-promo"]}>
-            {promoBerakhir.map((promo) => (
-              <KartuPromo
-                key={promo.id}
-                promo={promo}
-                tingkatJudul={tingkatJudul}
-                nomorWaSales={nomorWaSales}
-                berakhir
-              />
-            ))}
-          </div>
+          {arsipTerbuka ? (
+            <div className={styles["grid-promo"]}>
+              {promoBerakhir.map((promo) => (
+                <KartuPromo
+                  key={promo.id}
+                  promo={promo}
+                  tingkatJudul={tingkatJudul}
+                  nomorWaSales={nomorWaSales}
+                  berakhir
+                />
+              ))}
+            </div>
+          ) : null}
         </details>
       ) : null}
     </div>

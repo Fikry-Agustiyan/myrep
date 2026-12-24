@@ -154,11 +154,47 @@
     padding: 40px var(--container-padding-desktop);
   }
 
-
   .section-direktori {
     padding: 48px var(--container-padding-desktop) 96px;
   }
 }
 
 @media (min-width: 1024px) {
+}
+
+@media (max-width: 639px) {
+  .header-halaman {
+    padding: 12px var(--container-padding-mobile) 16px;
+  }
+  .wadah-header {
+    gap: 8px;
+  }
+  .breadcrumb-daftar {
+    display: none;
+  }
+  .judul-halaman {
+    font-size: 24px;
+  }
+  .deskripsi-halaman {
+    display: none;
+  }
+  .strip-statistik {
+    flex-wrap: nowrap;
+    margin-top: 4px;
+  }
+  .strip-statistik li {
+    flex: 1 1 0;
+    padding: 8px;
+  }
+  .strip-statistik strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .strip-statistik span {
+    display: none;
+  }
+  .section-direktori {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
 }

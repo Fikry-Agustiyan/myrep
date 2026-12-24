@@ -1436,3 +1436,47 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+@media (max-width: 639px) {
+  .wadah-utama {
+    padding-top: 12px;
+    padding-bottom: 48px;
+    gap: 14px;
+  }
+  .section-katalog {
+    gap: 12px;
+  }
+  .panel-kontrol {
+    gap: 10px;
+    padding: 12px;
+  }
+  .baris-filter-atas {
+    gap: 10px;
+  }
+  .kontrol-kanan {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .grup-sort {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .label-sort {
+    font-size: 12px;
+  }
+  .catatan-ppn {
+    display: none;
+  }
+  .daftar-kategori {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tombol-kategori {
+    flex: 0 0 auto;
+  }
+}

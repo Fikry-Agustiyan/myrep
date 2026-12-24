@@ -34,7 +34,7 @@ const KELOMPOK_NOMOR: ReadonlyArray<KelompokNomor> = [
   { id: "900-999", label: "900-999", min: 900, max: 999 },
 ];
 
-const JUMLAH_PER_HALAMAN = 36;
+const JUMLAH_PER_HALAMAN = 12;
 
 export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
   const [kataKunci, setKataKunci] = useState("");

@@ -1,6 +1,5 @@
 import { FooterPublik } from "@/components/footer-publik/footer-publik";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
-import { StickyCtaMobile } from "@/components/sticky-cta-mobile/sticky-cta-mobile";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 
 export default async function LayoutPublik({
@@ -22,7 +21,6 @@ export default async function LayoutPublik({
         {children}
       </main>
       <FooterPublik nomorWaSales={kontakSales.nomorWa} />
-      <StickyCtaMobile nomorWaSales={kontakSales.nomorWa} />
     </>
   );
 }

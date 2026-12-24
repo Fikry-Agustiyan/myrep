@@ -519,6 +519,8 @@
 }
 
 .tombol-kategori {
+  flex: none;
+  width: fit-content;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -563,6 +565,8 @@
 }
 
 .badge-segmen-business {
+  flex: none;
+  width: fit-content;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
   background: var(--warning-700);
@@ -1338,7 +1342,8 @@
 
 @media (min-width: 1024px) {
   .daftar-kategori .tombol-kategori {
-    flex: 1 1 auto;
+    flex: none;
+    width: fit-content;
     justify-content: center;
   }
 }

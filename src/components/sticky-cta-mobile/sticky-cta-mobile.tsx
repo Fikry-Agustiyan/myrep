@@ -2,10 +2,12 @@
 
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import styles from "./sticky-cta-mobile.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string | null }) {
+  const pathname = usePathname();
   const [footerTerlihat, setFooterTerlihat] = useState(false);
   useEffect(() => {
     const elemenFooter = document.getElementById("footer-publik");
@@ -30,7 +32,7 @@ export function StickyCtaMobile({ nomorWaSales }: { nomorWaSales: string | null 
     };
   }, []);
 
-  if (footerTerlihat) {
+  if (footerTerlihat || /^\/(promo|bisnis|bantuan)(\/|$)/.test(pathname)) {
     return null;
   }
 

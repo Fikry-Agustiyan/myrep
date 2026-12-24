@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 
 vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
+  ambilTanggalHariIniTerbit: async () => "2026-12-24",
   ambilPaketTerbit: async () => [
     {
       id: "paket-1",

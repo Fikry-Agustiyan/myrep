@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
-import { Card, CardContent } from "@/components/ui/card";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilChannelOttTerbit,
@@ -65,40 +64,24 @@ export default async function ChannelOttPage() {
             {daftarChannelOtt.length} platform streaming untuk keluarga dan penggemar olahraga.
           </p>
 
-          <div className={styles["baris-ringkasan"]}>
-            <Card className="gap-1 py-4">
-              <CardContent className="flex flex-col gap-1 px-4">
-                <span className={styles["angka-ringkasan"]}>
-                  {daftarChannelTv.length} channel TV
-                </span>
-                <span className={styles["label-ringkasan"]}>
-                  Tersedia untuk pencarian nama, filter kategori, dan kelompok nomor
-                </span>
-              </CardContent>
-            </Card>
-            <Card className="gap-1 py-4">
-              <CardContent className="flex flex-col gap-1 px-4">
-                <span className={styles["angka-ringkasan"]}>
-                  {daftarChannelOtt.length} Platform Streaming
-                </span>
-                <span className={styles["label-ringkasan"]}>
-                  Platform pada direktori Channel TV & OTT
-                </span>
-              </CardContent>
-            </Card>
-            <Card className="gap-1 py-4">
-              <CardContent className="flex flex-col gap-1 px-4">
-                <span className={styles["angka-ringkasan"]}>
-                  {daftarPaketStreaming.length} Paket Streaming
-                </span>
-                <span className={styles["label-ringkasan"]}>
-                  {hargaStreamingTermurah !== null
-                    ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan`
-                    : "Tersedia di katalog paket"}
-                </span>
-              </CardContent>
-            </Card>
-          </div>
+          <ul className={styles["strip-statistik"]} aria-label="Ringkasan hiburan">
+            <li>
+              <strong>{daftarChannelTv.length} channel TV</strong>
+              <span>Pencarian, filter kategori, kelompok nomor</span>
+            </li>
+            <li>
+              <strong>{daftarChannelOtt.length} Platform Streaming</strong>
+              <span>Direktori Channel TV & OTT</span>
+            </li>
+            <li>
+              <strong>{daftarPaketStreaming.length} Paket Streaming</strong>
+              <span>
+                {hargaStreamingTermurah !== null
+                  ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan`
+                  : "Tersedia di katalog paket"}
+              </span>
+            </li>
+          </ul>
         </div>
       </header>
 

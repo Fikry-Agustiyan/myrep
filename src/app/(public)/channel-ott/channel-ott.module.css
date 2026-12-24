@@ -66,11 +66,42 @@
   color: var(--rds-primary-200);
 }
 
-.baris-ringkasan {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 8px;
+.strip-statistik {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  background: var(--surface-light-muted);
+  overflow: hidden;
+}
+
+.strip-statistik li {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+}
+
+.strip-statistik li + li {
+  border-left: 1px solid var(--border-dark);
+}
+
+.strip-statistik strong {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--rds-primary-200);
+}
+
+.strip-statistik span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--base-ink);
 }
 
 .angka-ringkasan {
@@ -123,9 +154,6 @@
     padding: 40px var(--container-padding-desktop);
   }
 
-  .baris-ringkasan {
-    grid-template-columns: repeat(3, 1fr);
-  }
 
   .section-direktori {
     padding: 48px var(--container-padding-desktop) 96px;

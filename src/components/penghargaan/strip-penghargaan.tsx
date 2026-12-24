@@ -17,6 +17,7 @@ export function StripPenghargaan() {
                 alt={item.nama}
                 width={180}
                 height={120}
+                loading="eager"
                 className={styles["gambar"]}
               />
               <span className={styles["nama"]}>{item.nama}</span>

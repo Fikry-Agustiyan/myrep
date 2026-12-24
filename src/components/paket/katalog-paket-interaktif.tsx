@@ -387,6 +387,11 @@ export function KatalogPaketInteraktif({
   const [aktivitasKuis, setAktivitasKuis] = useState<AktivitasKuis | null>(null);
   const [anggaranKuis, setAnggaranKuis] = useState<number | null>(null);
   const [kuisSelesai, setKuisSelesai] = useState<boolean>(false);
+  const [kuisTerbuka, setKuisTerbuka] = useState<boolean>(false);
+  const [halamanKatalog, setHalamanKatalog] = useState<{ tanda: string; halaman: number }>({
+    tanda: "",
+    halaman: 1,
+  });
 
   const [paketEstimatorSlug, setPaketEstimatorSlug] = useState<string>(() =>
     pilihPaketEstimatorDefault(daftarPaket, paketEstimatorAwal)
@@ -697,6 +702,25 @@ export function KatalogPaketInteraktif({
     );
   })();
 
+  const PAKET_PER_HALAMAN = 12;
+  const totalHalamanKatalog = Math.max(1, Math.ceil(paketTersaring.length / PAKET_PER_HALAMAN));
+  const tandaFilterKatalog = [
+    kategoriAktif,
+    subTabAktif,
+    sortAktif,
+    pencarian,
+    segmenFilter,
+    kecepatanFilter,
+  ].join("|");
+  const halamanAktif = Math.min(
+    halamanKatalog.tanda === tandaFilterKatalog ? halamanKatalog.halaman : 1,
+    totalHalamanKatalog
+  );
+  const paketHalamanIni = paketTersaring.slice(
+    (halamanAktif - 1) * PAKET_PER_HALAMAN,
+    halamanAktif * PAKET_PER_HALAMAN
+  );
+
   const judulSegmenAktif =
     segmenFilter === "apartemen" ? "Paket Internet Apartemen" : "Paket Internet Residensial";
 
@@ -726,284 +750,302 @@ export function KatalogPaketInteraktif({
         </div>
       ) : null}
 
-      <section aria-labelledby="judul-kuis-paket" className={styles["panel-kuis"]}>
-        <div className={styles["kepala-kuis"]}>
-          <div className={styles["blok-judul-kuis"]}>
-            <span className={styles["label-kuis"]}>Rekomendasi Cepat 3 Langkah</span>
-            <h2 id="judul-kuis-paket" className={styles["judul-kuis"]}>
-              Bantu Pilih Paket
-            </h2>
-            <p className={styles["subjudul-kuis"]}>
-              Jawab 3 pertanyaan singkat untuk menemukan maksimal 3 paket yang paling sesuai.
-            </p>
-          </div>
+      <button
+        type="button"
+        aria-expanded={kuisTerbuka}
+        onClick={() => setKuisTerbuka((sebelum) => !sebelum)}
+        className={styles["tombol-buka-kuis"]}
+      >
+        {kuisTerbuka
+          ? "Tutup Bantu Pilih Paket"
+          : "Bantu Pilih Paket — Rekomendasi Cepat 3 Langkah"}
+      </button>
 
-          <nav aria-label="Langkah kuis pemilihan paket" className={styles["nav-langkah-kuis"]}>
-            <button
-              type="button"
-              aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
-              onClick={() => {
-                setKuisSelesai(false);
-                setLangkahKuis(1);
-              }}
-              className={`${styles["tab-langkah"]} ${
-                !kuisSelesai && langkahKuis === 1 ? styles["tab-langkah-aktif"] : ""
-              }`}
-            >
-              1. Perangkat
-            </button>
-            <button
-              type="button"
-              aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
-              onClick={() => {
-                setKuisSelesai(false);
-                setLangkahKuis(2);
-              }}
-              className={`${styles["tab-langkah"]} ${
-                !kuisSelesai && langkahKuis === 2 ? styles["tab-langkah-aktif"] : ""
-              }`}
-            >
-              2. Aktivitas
-            </button>
-            <button
-              type="button"
-              aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
-              onClick={() => {
-                setKuisSelesai(false);
-                setLangkahKuis(3);
-              }}
-              className={`${styles["tab-langkah"]} ${
-                !kuisSelesai && langkahKuis === 3 ? styles["tab-langkah-aktif"] : ""
-              }`}
-            >
-              3. Anggaran
-            </button>
-          </nav>
-        </div>
-
-        {!kuisSelesai ? (
-          <div className={styles["blok-pertanyaan-kuis"]}>
-            {langkahKuis === 1 ? (
-              <>
-                <h3 className={styles["judul-pertanyaan"]}>
-                  Langkah 1 dari 3: Berapa jumlah perangkat yang sering terhubung?
-                </h3>
-                <div className={styles["grid-opsi-kuis"]}>
-                  {OPSI_PERANGKAT_KUIS.map((opsi) => (
-                    <button
-                      key={opsi.nilai}
-                      type="button"
-                      aria-pressed={jumlahPerangkatKuis === opsi.nilai}
-                      onClick={() => {
-                        setJumlahPerangkatKuis(opsi.nilai);
-                        setLangkahKuis(2);
-                      }}
-                      className={`${styles["opsi-kuis"]} ${
-                        jumlahPerangkatKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                      }`}
-                    >
-                      <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                      <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : langkahKuis === 2 ? (
-              <>
-                <h3 className={styles["judul-pertanyaan"]}>
-                  Langkah 2 dari 3: Apa aktivitas internet utama Anda?
-                </h3>
-                <div className={styles["grid-opsi-kuis"]}>
-                  {OPSI_AKTIVITAS_KUIS.map((opsi) => (
-                    <button
-                      key={opsi.nilai}
-                      type="button"
-                      aria-pressed={aktivitasKuis === opsi.nilai}
-                      onClick={() => {
-                        setAktivitasKuis(opsi.nilai);
-                        setLangkahKuis(3);
-                      }}
-                      className={`${styles["opsi-kuis"]} ${
-                        aktivitasKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                      }`}
-                    >
-                      <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                      <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className={styles["baris-aksi-kuis"]}>
-                  <button
-                    type="button"
-                    onClick={() => setLangkahKuis(1)}
-                    className={styles["tombol-kembali-kuis"]}
-                  >
-                    Kembali ke Langkah 1
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <h3 className={styles["judul-pertanyaan"]}>
-                  Langkah 3 dari 3: Berapa anggaran maksimal bulanan sebelum PPN 11%?
-                </h3>
-                <div className={styles["grid-opsi-kuis"]}>
-                  {OPSI_ANGGARAN_KUIS.map((opsi) => (
-                    <button
-                      key={opsi.nilai}
-                      type="button"
-                      aria-pressed={anggaranKuis === opsi.nilai}
-                      onClick={() => {
-                        if (jumlahPerangkatKuis === null) {
-                          setJumlahPerangkatKuis(5);
-                        }
-                        if (aktivitasKuis === null) {
-                          setAktivitasKuis("streaming");
-                        }
-                        setAnggaranKuis(opsi.nilai);
-                        setKuisSelesai(true);
-                      }}
-                      className={`${styles["opsi-kuis"]} ${
-                        anggaranKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                      }`}
-                    >
-                      <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                      <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className={styles["baris-aksi-kuis"]}>
-                  <button
-                    type="button"
-                    onClick={() => setLangkahKuis(2)}
-                    className={styles["tombol-kembali-kuis"]}
-                  >
-                    Kembali ke Langkah 2
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className={styles["blok-pertanyaan-kuis"]} aria-live="polite">
-            <div className={styles["ringkasan-jawaban-kuis"]}>
-              <span>
-                Pilihan Anda: <strong>{labelPerangkatTerpilih}</strong> ·{" "}
-                <strong>{labelAktivitasTerpilih}</strong> · <strong>{labelAnggaranTerpilih}</strong>
-              </span>
-              <button type="button" onClick={ulangiKuis} className={styles["tombol-kembali-kuis"]}>
-                Ubah Jawaban Kuis
-              </button>
+      {kuisTerbuka ? (
+        <section aria-labelledby="judul-kuis-paket" className={styles["panel-kuis"]}>
+          <div className={styles["kepala-kuis"]}>
+            <div className={styles["blok-judul-kuis"]}>
+              <span className={styles["label-kuis"]}>Rekomendasi Cepat 3 Langkah</span>
+              <h2 id="judul-kuis-paket" className={styles["judul-kuis"]}>
+                Bantu Pilih Paket
+              </h2>
+              <p className={styles["subjudul-kuis"]}>
+                Jawab 3 pertanyaan singkat untuk menemukan maksimal 3 paket yang paling sesuai.
+              </p>
             </div>
 
-            {hasilKuis.length > 0 ? (
-              <div className={styles["grid-hasil-kuis"]}>
-                {hasilKuis.map((item) => {
-                  const akhiranPeriode =
-                    item.paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
-                  const hargaDasarKuis = item.paket.hargaBulananIdr;
-                  return (
-                    <article key={item.paket.id} className={styles["kartu-hasil-kuis"]}>
-                      <h3 className={styles["nama-hasil-kuis"]}>
-                        {formatNamaPaketLengkap(item.paket)}
-                      </h3>
-                      <span className={styles["kecepatan-hasil-kuis"]}>
-                        {formatKecepatan(item.paket.kecepatanMbps)}
-                      </span>
-                      <p className={styles["alasan-hasil-kuis"]}>{item.alasan}</p>
-                      <p className={styles["estimasi-hasil-kuis"]}>
-                        Total termasuk PPN 11%: {formatRupiah(item.estimasiDenganPpnIdr)}
-                        {akhiranPeriode}
-                      </p>
-                      {hargaDasarKuis !== null && !item.paket.hargaTermasukPpn ? (
-                        <p className={styles["rincian-hasil-kuis"]}>
-                          Harga dasar {formatRupiah(hargaDasarKuis)} + PPN 11% (
-                          {formatRupiah(item.estimasiDenganPpnIdr - hargaDasarKuis)}) ={" "}
-                          {formatRupiah(item.estimasiDenganPpnIdr)}
+            <nav aria-label="Langkah kuis pemilihan paket" className={styles["nav-langkah-kuis"]}>
+              <button
+                type="button"
+                aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
+                onClick={() => {
+                  setKuisSelesai(false);
+                  setLangkahKuis(1);
+                }}
+                className={`${styles["tab-langkah"]} ${
+                  !kuisSelesai && langkahKuis === 1 ? styles["tab-langkah-aktif"] : ""
+                }`}
+              >
+                1. Perangkat
+              </button>
+              <button
+                type="button"
+                aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
+                onClick={() => {
+                  setKuisSelesai(false);
+                  setLangkahKuis(2);
+                }}
+                className={`${styles["tab-langkah"]} ${
+                  !kuisSelesai && langkahKuis === 2 ? styles["tab-langkah-aktif"] : ""
+                }`}
+              >
+                2. Aktivitas
+              </button>
+              <button
+                type="button"
+                aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
+                onClick={() => {
+                  setKuisSelesai(false);
+                  setLangkahKuis(3);
+                }}
+                className={`${styles["tab-langkah"]} ${
+                  !kuisSelesai && langkahKuis === 3 ? styles["tab-langkah-aktif"] : ""
+                }`}
+              >
+                3. Anggaran
+              </button>
+            </nav>
+          </div>
+
+          {!kuisSelesai ? (
+            <div className={styles["blok-pertanyaan-kuis"]}>
+              {langkahKuis === 1 ? (
+                <>
+                  <h3 className={styles["judul-pertanyaan"]}>
+                    Langkah 1 dari 3: Berapa jumlah perangkat yang sering terhubung?
+                  </h3>
+                  <div className={styles["grid-opsi-kuis"]}>
+                    {OPSI_PERANGKAT_KUIS.map((opsi) => (
+                      <button
+                        key={opsi.nilai}
+                        type="button"
+                        aria-pressed={jumlahPerangkatKuis === opsi.nilai}
+                        onClick={() => {
+                          setJumlahPerangkatKuis(opsi.nilai);
+                          setLangkahKuis(2);
+                        }}
+                        className={`${styles["opsi-kuis"]} ${
+                          jumlahPerangkatKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
+                        }`}
+                      >
+                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
+                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : langkahKuis === 2 ? (
+                <>
+                  <h3 className={styles["judul-pertanyaan"]}>
+                    Langkah 2 dari 3: Apa aktivitas internet utama Anda?
+                  </h3>
+                  <div className={styles["grid-opsi-kuis"]}>
+                    {OPSI_AKTIVITAS_KUIS.map((opsi) => (
+                      <button
+                        key={opsi.nilai}
+                        type="button"
+                        aria-pressed={aktivitasKuis === opsi.nilai}
+                        onClick={() => {
+                          setAktivitasKuis(opsi.nilai);
+                          setLangkahKuis(3);
+                        }}
+                        className={`${styles["opsi-kuis"]} ${
+                          aktivitasKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
+                        }`}
+                      >
+                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
+                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles["baris-aksi-kuis"]}>
+                    <button
+                      type="button"
+                      onClick={() => setLangkahKuis(1)}
+                      className={styles["tombol-kembali-kuis"]}
+                    >
+                      Kembali ke Langkah 1
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3 className={styles["judul-pertanyaan"]}>
+                    Langkah 3 dari 3: Berapa anggaran maksimal bulanan sebelum PPN 11%?
+                  </h3>
+                  <div className={styles["grid-opsi-kuis"]}>
+                    {OPSI_ANGGARAN_KUIS.map((opsi) => (
+                      <button
+                        key={opsi.nilai}
+                        type="button"
+                        aria-pressed={anggaranKuis === opsi.nilai}
+                        onClick={() => {
+                          if (jumlahPerangkatKuis === null) {
+                            setJumlahPerangkatKuis(5);
+                          }
+                          if (aktivitasKuis === null) {
+                            setAktivitasKuis("streaming");
+                          }
+                          setAnggaranKuis(opsi.nilai);
+                          setKuisSelesai(true);
+                        }}
+                        className={`${styles["opsi-kuis"]} ${
+                          anggaranKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
+                        }`}
+                      >
+                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
+                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles["baris-aksi-kuis"]}>
+                    <button
+                      type="button"
+                      onClick={() => setLangkahKuis(2)}
+                      className={styles["tombol-kembali-kuis"]}
+                    >
+                      Kembali ke Langkah 2
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className={styles["blok-pertanyaan-kuis"]} aria-live="polite">
+              <div className={styles["ringkasan-jawaban-kuis"]}>
+                <span>
+                  Pilihan Anda: <strong>{labelPerangkatTerpilih}</strong> ·{" "}
+                  <strong>{labelAktivitasTerpilih}</strong> ·{" "}
+                  <strong>{labelAnggaranTerpilih}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={ulangiKuis}
+                  className={styles["tombol-kembali-kuis"]}
+                >
+                  Ubah Jawaban Kuis
+                </button>
+              </div>
+
+              {hasilKuis.length > 0 ? (
+                <div className={styles["grid-hasil-kuis"]}>
+                  {hasilKuis.map((item) => {
+                    const akhiranPeriode =
+                      item.paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
+                    const hargaDasarKuis = item.paket.hargaBulananIdr;
+                    return (
+                      <article key={item.paket.id} className={styles["kartu-hasil-kuis"]}>
+                        <h3 className={styles["nama-hasil-kuis"]}>
+                          {formatNamaPaketLengkap(item.paket)}
+                        </h3>
+                        <span className={styles["kecepatan-hasil-kuis"]}>
+                          {formatKecepatan(item.paket.kecepatanMbps)}
+                        </span>
+                        <p className={styles["alasan-hasil-kuis"]}>{item.alasan}</p>
+                        <p className={styles["estimasi-hasil-kuis"]}>
+                          Total termasuk PPN 11%: {formatRupiah(item.estimasiDenganPpnIdr)}
                           {akhiranPeriode}
                         </p>
-                      ) : null}
-                      <div className={styles["aksi-hasil-kuis"]}>
-                        <CtaWa
-                          href={buatTautanWa(
-                            nomorWaSales,
-                            `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(item.paket)} (total termasuk PPN 11%: ${formatRupiah(item.estimasiDenganPpnIdr)}${akhiranPeriode}).`
-                          )}
-                          className={styles["tombol-kuis-primary"]}
-                        >
-                          Langganan Sekarang
-                        </CtaWa>
-                        <button
-                          type="button"
-                          onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
-                          className={styles["tombol-kuis-sekunder"]}
-                        >
-                          Pilih di Estimator
-                        </button>
-                        <Link
-                          href={`/paket/${item.paket.slug}`}
-                          className={styles["tombol-kuis-sekunder"]}
-                        >
-                          Lihat Detail Paket
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className={styles["fallback-kuis"]}>
-                <h3 className={styles["judul-fallback"]}>
-                  Belum ada paket yang persis cocok dengan kombinasi kriteria Anda
-                </h3>
-                <p className={styles["teks-fallback"]}>
-                  Untuk kombinasi jumlah perangkat, aktivitas, dan anggaran yang dipilih, belum
-                  tersedia paket residensial yang memenuhi seluruh kriteria secara langsung. Anda
-                  dapat menaikkan batas anggaran, ubah aktivitas utama, atau kurangi jumlah
-                  perangkat, maupun berkonsultasi dengan Sales kami.
-                </p>
-                <div className={styles["baris-aksi-kuis"]}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setKuisSelesai(false);
-                      setLangkahKuis(3);
-                    }}
-                    className={styles["tombol-terang-kuis"]}
-                  >
-                    Ubah Anggaran
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setKuisSelesai(false);
-                      setLangkahKuis(2);
-                    }}
-                    className={styles["tombol-kembali-kuis"]}
-                  >
-                    Ubah Aktivitas
-                  </button>
-                  <button
-                    type="button"
-                    onClick={ulangiKuis}
-                    className={styles["tombol-kembali-kuis"]}
-                  >
-                    Reset Kuis
-                  </button>
-                  <CtaWa
-                    href={pesanWaKuis}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles["tombol-kuis-primary"]}
-                  >
-                    Konsultasi via WhatsApp Sales
-                  </CtaWa>
+                        {hargaDasarKuis !== null && !item.paket.hargaTermasukPpn ? (
+                          <p className={styles["rincian-hasil-kuis"]}>
+                            Harga dasar {formatRupiah(hargaDasarKuis)} + PPN 11% (
+                            {formatRupiah(item.estimasiDenganPpnIdr - hargaDasarKuis)}) ={" "}
+                            {formatRupiah(item.estimasiDenganPpnIdr)}
+                            {akhiranPeriode}
+                          </p>
+                        ) : null}
+                        <div className={styles["aksi-hasil-kuis"]}>
+                          <CtaWa
+                            href={buatTautanWa(
+                              nomorWaSales,
+                              `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(item.paket)} (total termasuk PPN 11%: ${formatRupiah(item.estimasiDenganPpnIdr)}${akhiranPeriode}).`
+                            )}
+                            className={styles["tombol-kuis-primary"]}
+                          >
+                            Langganan Sekarang
+                          </CtaWa>
+                          <button
+                            type="button"
+                            onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
+                            className={styles["tombol-kuis-sekunder"]}
+                          >
+                            Pilih di Estimator
+                          </button>
+                          <Link
+                            href={`/paket/${item.paket.slug}`}
+                            className={styles["tombol-kuis-sekunder"]}
+                          >
+                            Lihat Detail Paket
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-      </section>
+              ) : (
+                <div className={styles["fallback-kuis"]}>
+                  <h3 className={styles["judul-fallback"]}>
+                    Belum ada paket yang persis cocok dengan kombinasi kriteria Anda
+                  </h3>
+                  <p className={styles["teks-fallback"]}>
+                    Untuk kombinasi jumlah perangkat, aktivitas, dan anggaran yang dipilih, belum
+                    tersedia paket residensial yang memenuhi seluruh kriteria secara langsung. Anda
+                    dapat menaikkan batas anggaran, ubah aktivitas utama, atau kurangi jumlah
+                    perangkat, maupun berkonsultasi dengan Sales kami.
+                  </p>
+                  <div className={styles["baris-aksi-kuis"]}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setKuisSelesai(false);
+                        setLangkahKuis(3);
+                      }}
+                      className={styles["tombol-terang-kuis"]}
+                    >
+                      Ubah Anggaran
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setKuisSelesai(false);
+                        setLangkahKuis(2);
+                      }}
+                      className={styles["tombol-kembali-kuis"]}
+                    >
+                      Ubah Aktivitas
+                    </button>
+                    <button
+                      type="button"
+                      onClick={ulangiKuis}
+                      className={styles["tombol-kembali-kuis"]}
+                    >
+                      Reset Kuis
+                    </button>
+                    <CtaWa
+                      href={pesanWaKuis}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles["tombol-kuis-primary"]}
+                    >
+                      Konsultasi via WhatsApp Sales
+                    </CtaWa>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      ) : null}
 
       <section aria-labelledby="judul-daftar-katalog" className={styles["section-katalog"]}>
         <h2 id="judul-daftar-katalog" className="sr-only">
@@ -1163,7 +1205,7 @@ export function KatalogPaketInteraktif({
 
         <div className={styles["baris-info-hasil"]}>
           <p className={styles["teks-jumlah-hasil"]}>
-            Menampilkan {paketTersaring.length} paket
+            Menampilkan {paketHalamanIni.length} dari {paketTersaring.length} paket
             {kategoriAktif === "semua" ? " rumah" : kategoriAktif === "business" ? " Business" : ""}
           </p>
         </div>
@@ -1179,7 +1221,7 @@ export function KatalogPaketInteraktif({
           </div>
         ) : (
           <div className={styles["grid-paket"]}>
-            {paketTersaring.map((paket) => (
+            {paketHalamanIni.map((paket) => (
               <KartuPaket
                 key={paket.id}
                 paket={paket}
@@ -1192,6 +1234,34 @@ export function KatalogPaketInteraktif({
             ))}
           </div>
         )}
+
+        {totalHalamanKatalog > 1 ? (
+          <nav aria-label="Halaman katalog paket" className={styles["navigasi-halaman"]}>
+            <button
+              type="button"
+              disabled={halamanAktif <= 1}
+              onClick={() =>
+                setHalamanKatalog({ tanda: tandaFilterKatalog, halaman: halamanAktif - 1 })
+              }
+              className={styles["tombol-kuis-sekunder"]}
+            >
+              Sebelumnya
+            </button>
+            <span aria-live="polite">
+              Halaman {halamanAktif} dari {totalHalamanKatalog}
+            </span>
+            <button
+              type="button"
+              disabled={halamanAktif >= totalHalamanKatalog}
+              onClick={() =>
+                setHalamanKatalog({ tanda: tandaFilterKatalog, halaman: halamanAktif + 1 })
+              }
+              className={styles["tombol-kuis-sekunder"]}
+            >
+              Berikutnya
+            </button>
+          </nav>
+        ) : null}
       </section>
 
       <section

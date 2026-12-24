@@ -1404,3 +1404,35 @@
   line-height: 1.5;
   color: var(--placeholder);
 }
+
+.tombol-buka-kuis {
+  align-self: flex-start;
+  min-height: var(--touch-target-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tombol-buka-kuis:hover {
+  background: var(--rds-primary-300, var(--rds-primary-200));
+}
+
+.navigasi-halaman {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navigasi-halaman button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

@@ -94,7 +94,7 @@ describe("paket, promo, dan estimator", () => {
     expect(screen.getByRole("button", { name: /Semua Rumah/ }).getAttribute("aria-pressed")).toBe(
       "true"
     );
-    expect(screen.getByText("Menampilkan 1 paket rumah")).toBeTruthy();
+    expect(screen.getByText("Menampilkan 1 dari 1 paket rumah")).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Business 50" })).toBeNull();
     expect(screen.getByLabelText("Pilih Paket Rumah")).toBeTruthy();
     expect((screen.getByLabelText("Pilih Paket Rumah") as HTMLSelectElement).value).toBe(

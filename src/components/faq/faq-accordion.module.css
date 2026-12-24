@@ -197,13 +197,6 @@
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ikon-plus,
-  .tombol-pertanyaan {
-    transition: none;
-  }
-}
-
 summary.tombol-pertanyaan {
   list-style: none;
   cursor: pointer;
@@ -250,6 +243,11 @@ details[open] .ikon-plus {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ikon-plus,
+  .tombol-pertanyaan {
+    transition: none;
+  }
+
   .konten-jawaban {
     animation: none;
   }

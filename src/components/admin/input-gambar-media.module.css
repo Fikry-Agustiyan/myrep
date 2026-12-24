@@ -95,7 +95,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.label-upload:active {
+.label-upload:active:not(.label-upload-nonaktif) {
   transform: scale(0.97);
 }
 
@@ -210,8 +210,10 @@
     background: var(--rds-primary-100);
   }
 
-  .label-upload:hover {
-    background: var(--secondary);
+  .label-upload:hover:not(.label-upload-nonaktif) {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 
   .tombol-hapus-gambar:hover {

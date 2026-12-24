@@ -127,16 +127,11 @@
     transform: translate(-50%, -50%) scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .backdrop,
-  .dialog {
-    animation: none;
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .tombol-batal:hover {
-    background: var(--secondary);
+  .tombol-batal:hover:not(:disabled) {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 
   .tombol-hapus:hover:not(:disabled) {

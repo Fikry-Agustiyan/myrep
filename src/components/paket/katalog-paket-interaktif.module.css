@@ -139,8 +139,14 @@
 }
 
 .opsi-kuis-aktif {
-  background: var(--rds-primary-200);
-  border-color: var(--rds-ocean-600);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--base-white);
+}
+
+.opsi-kuis-aktif .judul-opsi,
+.opsi-kuis-aktif .subteks-opsi {
+  color: var(--base-white);
 }
 
 .judul-opsi {
@@ -295,8 +301,13 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-kuis-sekunder:active {
+.tombol-kuis-sekunder:active:not(:disabled) {
   transform: scale(0.97);
+}
+
+.tombol-kuis-sekunder:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .fallback-kuis {
@@ -1446,7 +1457,23 @@
 
 @media (hover: hover) and (pointer: fine) {
   .opsi-kuis:hover {
-    background: var(--rds-primary-50);
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .opsi-kuis:hover .judul-opsi {
+    color: var(--primary);
+  }
+
+  .opsi-kuis-aktif:hover .judul-opsi {
+    color: var(--base-white);
+  }
+
+  .opsi-kuis-aktif:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--base-white);
   }
 
   .tombol-kembali-kuis:hover {
@@ -1457,8 +1484,10 @@
     background: var(--rds-primary-100);
   }
 
-  .tombol-kuis-sekunder:hover {
-    background: var(--secondary);
+  .tombol-kuis-sekunder:hover:not(:disabled) {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 
   .tombol-terang-kuis:hover {
@@ -1484,7 +1513,7 @@
   }
 
   .tombol-subtab-aktif:hover {
-    background: #e9ddf5;
+    background: var(--primary-tint-kuat);
   }
 
   .tombol-reset:hover {

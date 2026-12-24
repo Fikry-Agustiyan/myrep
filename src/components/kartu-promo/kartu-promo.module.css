@@ -9,6 +9,9 @@
   border-radius: var(--radius-xl);
   background: var(--base-white);
   border: 1px solid var(--border-light);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
 }
 
 .angka-utama {
@@ -109,12 +112,21 @@
   outline-offset: 2px;
 }
 
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .kartu-promo:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .tombol-ambil-promo:hover {
-    background: var(--rds-primary-100);
+    background: var(--primary-hover);
   }
 
   .tombol-detail:hover {
-    background: var(--secondary);
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 }

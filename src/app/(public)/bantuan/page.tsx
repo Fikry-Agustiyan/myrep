@@ -203,9 +203,17 @@ export default async function BantuanPage() {
           <ul className="flex flex-wrap gap-2.5">
             {DAFTAR_TOPIK_BANTUAN.map((topik) => (
               <li key={topik}>
-                <Badge variant="secondary" className="px-4 py-2 text-sm">
+                <CtaWa
+                  href={buatTautanWa(
+                    kontakSales.nomorWa,
+                    `Halo MyRepublic, saya butuh bantuan terkait topik ${topik}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                >
                   {topik}
-                </Badge>
+                </CtaWa>
               </li>
             ))}
           </ul>

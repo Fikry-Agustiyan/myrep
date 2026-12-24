@@ -594,7 +594,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             <div
               role="group"
               aria-label="Pilih banner"
-              className="absolute right-0 bottom-0 left-11 z-10 flex justify-start pl-1 md:inset-x-0 md:justify-center md:pl-0"
+              className="absolute bottom-0 left-11 z-10 flex w-fit justify-start pl-1 md:inset-x-0 md:w-auto md:justify-center md:pl-0"
             >
               {bannerTerbit.map((banner, indeks) => (
                 <button

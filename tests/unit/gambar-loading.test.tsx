@@ -128,6 +128,13 @@ describe("pemuatan gambar layar pertama", () => {
       "utf8"
     );
     expect(css).toContain("padding: 0 0 48px");
+    const tsx = readFileSync(
+      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-beranda.tsx"),
+      "utf8"
+    );
+    expect(tsx).toContain("bottom-0.5 left-0");
+    expect(tsx).toContain("right-14 bottom-0.5");
+    expect(tsx).not.toContain("top-[calc(50%-24px)]");
     expect(css).not.toContain("opacity: 0.72");
     expect(css).not.toContain("transition: opacity");
   });

@@ -579,7 +579,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner sebelumnya"
               onClick={() => pindahKe(indeksAman - 1)}
-              className="absolute top-[calc(50%-24px)] z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/60 md:top-1/2 md:bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none left-2 md:left-10"
+              className="absolute bottom-0.5 left-0 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-1/2 md:bottom-auto md:left-10 md:-translate-y-1/2 md:bg-base-white/80 md:shadow-sm md:backdrop-blur-sm md:hover:bg-base-white"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -587,14 +587,14 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner berikutnya"
               onClick={() => pindahKe(indeksAman + 1)}
-              className="absolute top-[calc(50%-24px)] z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/60 md:top-1/2 md:bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none right-2 md:right-10"
+              className="absolute right-14 bottom-0.5 z-10 inline-flex size-11 items-center justify-center rounded-full border border-border-light bg-base-white text-rds-primary-200 transition hover:bg-surface-light-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none md:top-1/2 md:right-10 md:bottom-auto md:-translate-y-1/2 md:bg-base-white/80 md:shadow-sm md:backdrop-blur-sm md:hover:bg-base-white"
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>
             <div
               role="group"
               aria-label="Pilih banner"
-              className="absolute inset-x-0 bottom-0 z-10 flex justify-center"
+              className="absolute right-0 bottom-0 left-11 z-10 flex justify-start pl-1 md:inset-x-0 md:justify-center md:pl-0"
             >
               {bannerTerbit.map((banner, indeks) => (
                 <button

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Plus, Search } from "lucide-react";
+import * as Accordion from "@radix-ui/react-accordion";
 import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-accordion.module.css";
 
@@ -17,7 +18,7 @@ export function FaqAccordion({
   tampilkanTautanSemua = true,
   tampilkanPencarian = false,
 }: PropsFaqAccordion) {
-  const [idTerbuka, setIdTerbuka] = useState<string | null>(null);
+  const [idTerbuka, setIdTerbuka] = useState("");
   const [kataKunci, setKataKunci] = useState("");
   const inputPencarian = useRef<HTMLInputElement>(null);
   const kunci = kataKunci.trim().toLowerCase();
@@ -56,7 +57,7 @@ export function FaqAccordion({
                 value={kataKunci}
                 onChange={(event) => {
                   setKataKunci(event.target.value);
-                  setIdTerbuka(null);
+                  setIdTerbuka("");
                 }}
                 placeholder="Contoh: tagihan, instalasi, TV"
                 className={styles["input-pencarian"]}
@@ -84,38 +85,30 @@ export function FaqAccordion({
           </div>
         ) : null}
 
-        <div className={styles["daftar-faq"]}>
-          {daftarTampil.map((item) => {
-            const terbuka = idTerbuka === item.id;
-            const idJawaban = `jawaban-faq-${item.id}`;
-            return (
-              <div key={item.id} className={styles["item-faq"]}>
-                <button
-                  type="button"
-                  aria-expanded={terbuka}
-                  aria-controls={idJawaban}
-                  onClick={() => setIdTerbuka((sebelum) => (sebelum === item.id ? null : item.id))}
-                  className={styles["tombol-pertanyaan"]}
-                >
+        <Accordion.Root
+          type="single"
+          collapsible
+          value={idTerbuka}
+          onValueChange={setIdTerbuka}
+          className={styles["daftar-faq"]}
+        >
+          {daftarTampil.map((item) => (
+            <Accordion.Item key={item.id} value={item.id} className={styles["item-faq"]}>
+              <Accordion.Header className={styles["kepala-item"]}>
+                <Accordion.Trigger className={styles["tombol-pertanyaan"]}>
                   <span>
                     <span className={styles["label-topik"]}>{item.topik}</span>
                     {item.pertanyaan}
                   </span>
-                  <Plus
-                    size={20}
-                    aria-hidden="true"
-                    className={`${styles["ikon-plus"]} ${
-                      terbuka ? styles["ikon-plus-terbuka"] : ""
-                    }`}
-                  />
-                </button>
-                <div id={idJawaban} hidden={!terbuka} className={styles["panel-jawaban"]}>
-                  {item.jawaban}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                  <Plus size={20} aria-hidden="true" className={styles["ikon-plus"]} />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Content className={styles["konten-jawaban"]}>
+                <div className={styles["panel-jawaban"]}>{item.jawaban}</div>
+              </Accordion.Content>
+            </Accordion.Item>
+          ))}
+        </Accordion.Root>
       </div>
     </section>
   );

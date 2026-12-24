@@ -74,7 +74,7 @@
 
 .deskripsi-halaman {
   margin: 0;
-  max-width: 760px;
+  max-width: 920px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--rds-primary-200);
@@ -152,7 +152,7 @@
   padding: 36px var(--container-padding-mobile) 88px;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
 }
 
 .panel-transparansi {
@@ -241,6 +241,7 @@
 
 @media (min-width: 1024px) {
   .grid-bisnis {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
   }
 }

@@ -669,6 +669,12 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+  align-items: stretch;
+}
+
+.grid-paket > * {
+  min-width: 0;
+  height: 100%;
 }
 
 .keadaan-kosong {
@@ -1325,5 +1331,12 @@
   .kartu-ringkasan-estimator {
     position: sticky;
     top: var(--scroll-margin-header);
+  }
+}
+
+@media (min-width: 1024px) {
+  .daftar-kategori .tombol-kategori {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }

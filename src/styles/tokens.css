@@ -76,6 +76,13 @@
   --z-modal: 60;
 }
 
+@media (min-width: 1600px) {
+  :root {
+    --container-max-width: 1440px;
+    --section-gap-desktop: 64px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

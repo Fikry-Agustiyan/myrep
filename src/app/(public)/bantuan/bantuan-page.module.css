@@ -9,7 +9,7 @@
   padding: 32px var(--container-padding-mobile) 40px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
 }
 
 .wadah-bawah {
@@ -268,6 +268,7 @@
 }
 
 .blok-aplikasi {
+  border-top: 1px solid var(--border-light);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -289,7 +290,19 @@
 }
 
 .badge-toko {
-  width: auto;
-  height: 44px;
+  width: 168px;
+  height: 50px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--base-black);
   object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .kartu-topik {
+    justify-content: center;
+    text-align: center;
+    min-height: 72px;
+  }
 }

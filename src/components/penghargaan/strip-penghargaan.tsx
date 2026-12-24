@@ -5,9 +5,19 @@ import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { DAFTAR_PENGHARGAAN } from "@/lib/katalog/gambar-resmi";
 import styles from "./strip-penghargaan.module.css";
 
+const LOGO_PUTIH_KOSONG = new Set([
+  "/images/penghargaan/excellent-service-experience-award-2024.webp",
+  "/images/penghargaan/indonesia-brand-champion-2024.webp",
+  "/images/penghargaan/indonesia-digital-popular-brand-award.webp",
+  "/images/penghargaan/digital-user-experience-award.webp",
+  "/images/bantuan/morarepublic.webp",
+]);
+
 export function StripPenghargaan() {
   const [tanpaLogo, setTanpaLogo] = useState<ReadonlySet<string>>(new Set());
-  const daftarBerlogo = DAFTAR_PENGHARGAAN.filter((item) => !tanpaLogo.has(item.gambar));
+  const daftarBerlogo = DAFTAR_PENGHARGAAN.filter(
+    (item) => !LOGO_PUTIH_KOSONG.has(item.gambar) && !tanpaLogo.has(item.gambar)
+  );
 
   if (daftarBerlogo.length === 0) {
     return null;

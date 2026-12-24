@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
@@ -702,7 +702,19 @@ export function KatalogPaketInteraktif({
     );
   })();
 
-  const PAKET_PER_HALAMAN = 6;
+  const layarDesktop = useSyncExternalStore(
+    (beriTahu) => {
+      if (typeof window.matchMedia !== "function") return () => {};
+      const kueri = window.matchMedia("(min-width: 1024px)");
+      kueri.addEventListener("change", beriTahu);
+      return () => kueri.removeEventListener("change", beriTahu);
+    },
+    () =>
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(min-width: 1024px)").matches,
+    () => false
+  );
+  const PAKET_PER_HALAMAN = layarDesktop ? 12 : 6;
   const totalHalamanKatalog = Math.max(1, Math.ceil(paketTersaring.length / PAKET_PER_HALAMAN));
   const tandaFilterKatalog = [
     kategoriAktif,

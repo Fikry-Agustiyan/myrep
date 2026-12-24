@@ -63,35 +63,24 @@
 
 .tombol-jeda {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.tombol-jeda:focus-visible {
-  top: 8px;
-  left: 8px;
+  right: 8px;
+  bottom: 8px;
   z-index: 20;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--touch-target-min);
   height: var(--touch-target-min);
-  margin: 0;
-  overflow: visible;
-  clip: auto;
+  border-radius: 999px;
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
-  background: var(--base-white);
+  background: rgb(255 255 255 / 0.8);
   color: var(--rds-primary-200);
-  cursor: pointer;
-  outline: 2px solid var(--focus-ring-dark);
-  outline-offset: 2px;
+  opacity: 0.75;
+}
+.tombol-jeda:hover,
+.tombol-jeda:focus-visible {
+  opacity: 1;
+  background: var(--base-white);
 }
 
 @media (min-width: 768px) {
@@ -101,10 +90,6 @@
 
   .wadah-banner {
     padding: 0 var(--container-padding-desktop);
-  }
-
-  .tombol-jeda:focus-visible {
-    left: calc(var(--container-padding-desktop) + 8px);
   }
 }
 

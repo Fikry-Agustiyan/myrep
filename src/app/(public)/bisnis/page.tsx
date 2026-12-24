@@ -85,6 +85,30 @@ export default async function BisnisPage() {
       </header>
 
       <div className={styles["wadah-konten"]}>
+        <section aria-labelledby="judul-katalog-bisnis" className={styles["section-blok"]}>
+          <div className={styles["kepala-section"]}>
+            <h2 id="judul-katalog-bisnis" className={styles["judul-section"]}>
+              Harga Paket Business ({daftarPaketBisnis.length} Paket)
+            </h2>
+            <p className={styles["subjudul-section"]}>
+              Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi, dengan rincian harga
+              dasar + PPN di tiap kartu, kecuali paket tanpa harga diterbitkan. Klik Hubungi Sales
+              pada masing-masing paket untuk pemesanan.
+            </p>
+          </div>
+
+          <div className={styles["grid-bisnis"]}>
+            {daftarPaketBisnis.map((paket) => (
+              <KartuPaket
+                key={paket.id}
+                paket={paket}
+                nomorWaSales={kontakSales.nomorWa}
+                modePpn="termasuk"
+                tampilkanSublabelKategori
+              />
+            ))}
+          </div>
+        </section>
         <section
           aria-labelledby="judul-transparansi-bisnis"
           className={styles["panel-transparansi"]}
@@ -109,31 +133,6 @@ export default async function BisnisPage() {
             ketersediaan area langsung melalui Sales Business MyRepublic sebelum melakukan
             pemesanan.
           </p>
-        </section>
-
-        <section aria-labelledby="judul-katalog-bisnis" className={styles["section-blok"]}>
-          <div className={styles["kepala-section"]}>
-            <h2 id="judul-katalog-bisnis" className={styles["judul-section"]}>
-              Harga Paket Business ({daftarPaketBisnis.length} Paket)
-            </h2>
-            <p className={styles["subjudul-section"]}>
-              Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi, dengan rincian harga
-              dasar + PPN di tiap kartu, kecuali paket tanpa harga diterbitkan. Klik Hubungi Sales
-              pada masing-masing paket untuk pemesanan.
-            </p>
-          </div>
-
-          <div className={styles["grid-bisnis"]}>
-            {daftarPaketBisnis.map((paket) => (
-              <KartuPaket
-                key={paket.id}
-                paket={paket}
-                nomorWaSales={kontakSales.nomorWa}
-                modePpn="termasuk"
-                tampilkanSublabelKategori
-              />
-            ))}
-          </div>
         </section>
       </div>
       <StripPenghargaan />

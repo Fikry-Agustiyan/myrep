@@ -9,17 +9,27 @@ interface PropsGambarResmi {
   width: number;
   height: number;
   className?: string;
+  loading?: "lazy" | "eager";
 }
 
-export function GambarResmi({ src, alt, width, height, className }: PropsGambarResmi) {
+export function GambarResmi({
+  src,
+  alt,
+  width,
+  height,
+  className,
+  loading = "lazy",
+}: PropsGambarResmi) {
   const [sumber, setSumber] = useState(() => sumberGambarLangsung(src) ?? src);
+  const [rusak, setRusak] = useState(false);
+  if (rusak) return null;
   return (
     <img
       src={sumber}
       alt={alt}
       width={width}
       height={height}
-      loading="lazy"
+      loading={loading}
       decoding="async"
       referrerPolicy="no-referrer"
       className={className}
@@ -27,6 +37,8 @@ export function GambarResmi({ src, alt, width, height, className }: PropsGambarR
         const cadangan = GAMBAR_CADANGAN_RESMI[src];
         if (cadangan && sumber !== cadangan) {
           setSumber(cadangan);
+        } else {
+          setRusak(true);
         }
       }}
     />

@@ -110,21 +110,21 @@ body {
 }
 
 button:not(:disabled):hover,
-a[class*="tombol"]:hover,
-a[class*="cta"]:hover,
-a[class*="opsi-kuis"]:hover {
+[role="button"]:hover,
+a[href]:not([class*="tautan-logo"]):not([class*="tautan-banner"]):hover {
   background-color: var(--primary) !important;
   border-color: var(--primary) !important;
   color: #ffffff !important;
 }
 button:not(:disabled):hover *,
-a[class*="tombol"]:hover *,
-a[class*="cta"]:hover * {
+[role="button"]:hover *,
+a[href]:not([class*="tautan-logo"]):not([class*="tautan-banner"]):hover * {
   color: #ffffff !important;
 }
 button[aria-pressed="true"]:not([aria-label*="banner" i]),
 button[aria-current="page"],
 button[aria-current="step"],
+a[aria-current="page"],
 [class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) {
   background-color: var(--primary) !important;
   border-color: var(--primary) !important;
@@ -133,6 +133,31 @@ button[aria-current="step"],
 button[aria-pressed="true"]:not([aria-label*="banner" i]) *,
 button[aria-current="page"] *,
 button[aria-current="step"] *,
+a[aria-current="page"] *,
 [class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) * {
+  color: #ffffff !important;
+}
+button[aria-pressed="true"]:not([aria-label*="banner" i]):hover,
+button[aria-current="page"]:hover,
+button[aria-current="step"]:hover,
+a[aria-current="page"]:hover,
+[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]):hover,
+button[class*="primary"]:not(:disabled):hover,
+button[class*="utama"]:not(:disabled):hover,
+button[class*="bg-primary"]:not(:disabled):hover,
+button[class*="bg-rds-primary-200"]:not(:disabled):hover,
+a[class*="primary"]:hover,
+a[class*="utama"]:hover,
+a[class*="bg-primary"]:hover,
+a[class*="bg-rds-primary-200"]:hover,
+a[class*="tombol-cta"]:hover {
+  background-color: #522178 !important;
+  border-color: #522178 !important;
+  color: #ffffff !important;
+}
+button[class*="hapus"]:not(:disabled):hover,
+button[class*="destructive"]:not(:disabled):hover {
+  background-color: #912018 !important;
+  border-color: #912018 !important;
   color: #ffffff !important;
 }

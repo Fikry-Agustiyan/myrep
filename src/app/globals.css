@@ -111,14 +111,14 @@ body {
 
 button:not(:disabled):hover,
 [role="button"]:hover,
-a[href]:not([class*="tautan-logo"]):not([class*="tautan-banner"]):hover {
+a[href]:hover {
   background-color: var(--primary) !important;
   border-color: var(--primary) !important;
   color: #ffffff !important;
 }
 button:not(:disabled):hover *,
 [role="button"]:hover *,
-a[href]:not([class*="tautan-logo"]):not([class*="tautan-banner"]):hover * {
+a[href]:hover * {
   color: #ffffff !important;
 }
 button[aria-pressed="true"]:not([aria-label*="banner" i]),
@@ -159,6 +159,7 @@ button[class*="bg-primary"]:hover:hover {
   border-color: #522178 !important;
   color: #ffffff !important;
 }
+a[class*="tautan-logo"]:hover,a[class*="tautan-banner"]:hover{background-color:transparent !important;border-color:transparent !important;color:inherit !important}
 button[class*="hapus"]:not(:disabled):hover,
 button[class*="destructive"]:not(:disabled):hover {
   background-color: #912018 !important;

@@ -122,4 +122,13 @@ describe("pemuatan gambar layar pertama", () => {
     expect(css).not.toContain("content-visibility");
     expect(css).not.toContain("contain-intrinsic-size");
   });
+  it("harus menaruh kontrol banner mobile di bawah artwork", () => {
+    const css = readFileSync(
+      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-beranda.module.css"),
+      "utf8"
+    );
+    expect(css).toContain("padding: 0 0 48px");
+    expect(css).not.toContain("opacity: 0.72");
+    expect(css).not.toContain("transition: opacity");
+  });
 });

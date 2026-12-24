@@ -89,7 +89,13 @@
 
 @media (max-width: 767px) {
   .wadah-banner {
-    padding: 0;
+    padding: 0 0 48px;
+  }
+
+  .tombol-jeda {
+    right: 8px;
+    bottom: 2px;
+    opacity: 1;
   }
 
   .trek-banner {

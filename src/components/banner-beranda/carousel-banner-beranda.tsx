@@ -579,7 +579,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner sebelumnya"
               onClick={() => pindahKe(indeksAman - 1)}
-              className="absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none left-2 md:left-10"
+              className="absolute top-[calc(50%-24px)] z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/60 md:top-1/2 md:bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none left-2 md:left-10"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -587,7 +587,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               type="button"
               aria-label="Banner berikutnya"
               onClick={() => pindahKe(indeksAman + 1)}
-              className="absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none right-2 md:right-10"
+              className="absolute top-[calc(50%-24px)] z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-light bg-base-white/60 md:top-1/2 md:bg-base-white/80 text-rds-primary-200 shadow-sm backdrop-blur-sm transition hover:bg-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light active:scale-95 motion-reduce:transition-none right-2 md:right-10"
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>
@@ -603,14 +603,14 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 w-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="group inline-flex h-11 w-6 items-center justify-center md:w-7 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
                     aria-hidden="true"
                     className={
                       indeks === indeksAman
-                        ? "h-2 w-6 rounded-full bg-base-white ring-1 ring-black/40 shadow-sm transition-all motion-reduce:transition-none"
-                        : "h-2 w-2 rounded-full bg-base-white/70 ring-1 ring-black/40 shadow-sm transition-all group-hover:bg-base-white/90 motion-reduce:transition-none"
+                        ? "h-2 w-6 rounded-full bg-rds-primary-200 ring-1 ring-black/40 shadow-sm transition-all motion-reduce:transition-none md:bg-base-white"
+                        : "h-2 w-2 rounded-full bg-rds-primary-200/30 ring-1 ring-black/40 shadow-sm transition-all group-hover:bg-rds-primary-200/60 motion-reduce:transition-none md:bg-base-white/70 md:group-hover:bg-base-white/90"
                     }
                   />
                 </button>

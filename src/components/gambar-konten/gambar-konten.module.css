@@ -17,8 +17,8 @@
 }
 
 .rasio-kartu.wadah-promo {
-  aspect-ratio: 2 / 1;
-  background: var(--surface-light-muted);
+  aspect-ratio: 4 / 1;
+  background: var(--base-white);
 }
 
 .rasio-persegi {
@@ -55,10 +55,10 @@
 }
 
 .media-promo {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   padding: 0;
-  background: var(--surface-light-muted);
+  background: var(--base-white);
 }
 
 .poster {

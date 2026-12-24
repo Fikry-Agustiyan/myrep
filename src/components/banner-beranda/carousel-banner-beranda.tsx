@@ -528,7 +528,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 sizes="(max-width: 768px) 100vw, 1212px"
               />
             ) : null;
-            const kelasSlide = `${styles["slide-banner"]} ${aktif ? styles["slide-aktif"] : ""}`;
+            const kelasSlide = styles["slide-banner"];
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
             const tautanInternal = tautanValid && banner.tautan_tujuan.startsWith("/");

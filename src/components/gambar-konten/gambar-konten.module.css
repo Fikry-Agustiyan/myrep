@@ -30,7 +30,7 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: var(--primary);
+  background: var(--surface-light-muted);
 }
 
 .poster-latar {

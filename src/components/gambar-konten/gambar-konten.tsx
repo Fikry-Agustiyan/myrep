@@ -42,6 +42,7 @@ export function GambarKonten({
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
 }: PropsGambarKonten) {
   const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
+  const instan = kategori === "banner";
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
@@ -106,7 +107,9 @@ export function GambarKonten({
     <div
       className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
     >
-      {(pakaiSupabaseImage || pakaiGambarLokal || pakaiGambarEksternal) && urlMuat !== gambarUrl ? (
+      {!instan &&
+      (pakaiSupabaseImage || pakaiGambarLokal || pakaiGambarEksternal) &&
+      urlMuat !== gambarUrl ? (
         <div className={styles["poster-latar"]} aria-hidden="true">
           {labelTampil ? <span className={styles["label-poster"]}>{labelTampil}</span> : null}
           <span className={styles["judul-poster"]}>{judulTampil}</span>
@@ -119,7 +122,7 @@ export function GambarKonten({
           fill
           sizes={sizes}
           className={kelasMedia}
-          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
+          style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
@@ -133,10 +136,10 @@ export function GambarKonten({
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding="async"
+          decoding={prioritas ? "sync" : "async"}
           referrerPolicy="no-referrer"
           draggable={false}
-          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
+          style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           className={kelasMedia}
           onError={() => {
@@ -155,10 +158,10 @@ export function GambarKonten({
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding="async"
+          decoding={prioritas ? "sync" : "async"}
           referrerPolicy="no-referrer"
           draggable={false}
-          style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
+          style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           className={kelasMedia}
           onError={() => setUrlGagal(gambarUrl)}

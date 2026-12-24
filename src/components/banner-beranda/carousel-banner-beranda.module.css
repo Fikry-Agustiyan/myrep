@@ -36,12 +36,6 @@
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  opacity: 0.72;
-  transition: opacity var(--duration-normal) var(--ease-out-expo);
-}
-
-.slide-aktif {
-  opacity: 1;
 }
 
 .tautan-banner {
@@ -90,12 +84,6 @@
 
   .wadah-banner {
     padding: 0 var(--container-padding-desktop);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide-banner {
-    transition: none;
   }
 }
 

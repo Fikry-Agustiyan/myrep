@@ -18,6 +18,7 @@ import {
   ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -52,6 +53,7 @@ export default async function BerandaPage() {
   const promoBerjalan = daftarPromo.filter(
     (promo) => ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni) !== "berakhir"
   );
+  const gambarBannerPertama = sumberGambarLangsung(daftarBanner[0]?.gambarUrl);
   const tautanKetersediaan = buatTautanWa(
     kontakSales.nomorWa,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
@@ -59,6 +61,9 @@ export default async function BerandaPage() {
 
   return (
     <>
+      {gambarBannerPertama ? (
+        <link rel="preload" as="image" href={gambarBannerPertama} fetchPriority="high" />
+      ) : null}
       <section aria-label="Promo dan layanan MyRepublic" className="bg-base-white">
         <CarouselBannerBeranda
           daftarBanner={daftarBanner.map((banner) => ({

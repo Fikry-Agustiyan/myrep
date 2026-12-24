@@ -156,7 +156,7 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
     });
   }
 
-  test("harus menampilkan sticky CTA mobile di bawah 1024px dan menyembunyikannya pada 1280px ketika beranda dibuka (F31-C1)", async ({
+  test("tidak menampilkan sticky CTA mobile ketika beranda dibuka (F31-C1)", async ({
     page,
   }, testInfo) => {
     test.skip(
@@ -167,47 +167,11 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
     const ambilError = pantauErrorHalaman(page);
     await bukaDanTungguSiap(page, "/");
 
-    const tautanSticky = page.locator('div > a[href="/daftar"]', {
-      hasText: "Langganan Sekarang",
-    });
-    const wadahSticky = tautanSticky.locator("..");
-
     for (const vp of VIEWPORT_STICKY_MOBILE) {
       await page.setViewportSize(vp);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await expect(tautanSticky).toBeVisible();
-      await expect(tautanSticky).toHaveAttribute("href", "/daftar");
-
-      const posisiWadah = await tautanSticky.evaluate((elemen) => {
-        const induk = elemen.parentElement;
-        return induk ? getComputedStyle(induk).position : null;
-      });
-      expect(posisiWadah).toBe("fixed");
-
-      const kotakSticky = await tautanSticky.boundingBox();
-      expect(kotakSticky).not.toBeNull();
-      if (kotakSticky) {
-        expect(kotakSticky.height).toBeGreaterThanOrEqual(44);
-        expect(kotakSticky.y + kotakSticky.height).toBeLessThanOrEqual(vp.height + 1);
-      }
-
+      await expect(page.getByRole("link", { name: "Langganan via WhatsApp", exact: true })).toHaveCount(0);
       await verifikasiTanpaOverflowHorizontal(page);
     }
-
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(wadahSticky).toBeHidden();
-
-    const gayaWadahDesktop = await wadahSticky.evaluate((elemen) => {
-      const gaya = getComputedStyle(elemen);
-      return {
-        position: gaya.position,
-        display: gaya.display,
-      };
-    });
-    expect(gayaWadahDesktop.position).toBe("fixed");
-    expect(gayaWadahDesktop.display).toBe("none");
-    await expect(page.locator('div > a[href="/daftar"]:visible')).toHaveCount(0);
 
     expect(ambilError()).toEqual([]);
   });

@@ -1,8 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { DAFTAR_PENGHARGAAN } from "@/lib/katalog/gambar-resmi";
 import styles from "./strip-penghargaan.module.css";
 
 export function StripPenghargaan() {
+  const [tanpaLogo, setTanpaLogo] = useState<ReadonlySet<string>>(new Set());
+  const daftarBerlogo = DAFTAR_PENGHARGAAN.filter((item) => !tanpaLogo.has(item.gambar));
+
+  if (daftarBerlogo.length === 0) {
+    return null;
+  }
+
   return (
     <section aria-labelledby="judul-penghargaan" className={styles["section-penghargaan"]}>
       <div className={styles["wadah"]}>
@@ -10,7 +20,7 @@ export function StripPenghargaan() {
           Penghargaan & Sertifikasi
         </h2>
         <ul className={styles["grid"]}>
-          {DAFTAR_PENGHARGAAN.map((item) => (
+          {daftarBerlogo.map((item) => (
             <li key={item.gambar} className={styles["kartu"]}>
               <GambarResmi
                 src={item.gambar}
@@ -19,6 +29,7 @@ export function StripPenghargaan() {
                 height={120}
                 loading="eager"
                 className={styles["gambar"]}
+                onGagal={() => setTanpaLogo((sebelum) => new Set(sebelum).add(item.gambar))}
               />
               <span className={styles["nama"]}>{item.nama}</span>
             </li>

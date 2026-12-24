@@ -702,7 +702,7 @@ export function KatalogPaketInteraktif({
     );
   })();
 
-  const PAKET_PER_HALAMAN = 12;
+  const PAKET_PER_HALAMAN = 6;
   const totalHalamanKatalog = Math.max(1, Math.ceil(paketTersaring.length / PAKET_PER_HALAMAN));
   const tandaFilterKatalog = [
     kategoriAktif,

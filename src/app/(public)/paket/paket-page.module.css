@@ -84,3 +84,21 @@
     padding: 40px var(--container-padding-desktop);
   }
 }
+
+@media (max-width: 639px) {
+  .header-halaman {
+    padding: 12px var(--container-padding-mobile);
+  }
+  .wadah-header {
+    gap: 6px;
+  }
+  .breadcrumb-daftar {
+    display: none;
+  }
+  .judul-halaman {
+    font-size: 24px;
+  }
+  .deskripsi-halaman {
+    display: none;
+  }
+}

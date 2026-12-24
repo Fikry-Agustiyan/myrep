@@ -11,8 +11,8 @@ export interface PropsRailOtt {
 
 export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRailOtt) {
   return (
-    <section aria-labelledby="judul-rail-ott" className="bg-base-white py-12 lg:py-16">
-      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
+    <section aria-labelledby="judul-rail-ott" className="bg-base-white py-6 lg:py-16">
+      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-4 px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="judul-rail-ott" className="text-xl font-bold text-base-ink sm:text-2xl">
             {daftarOtt.length} Platform Streaming
@@ -31,7 +31,7 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
           {daftarOtt.map((item) => (
             <article
               key={item.id}
-              className="flex shrink-0 basis-[72%] snap-start flex-col gap-2.5 rounded-2xl border border-border-light bg-surface-light-muted p-3 sm:basis-[calc((100%-48px)/3.4)] lg:basis-[calc((100%-112px)/4)]"
+              className="flex shrink-0 basis-[58%] snap-start flex-col gap-2.5 rounded-2xl border border-border-light bg-surface-light-muted p-3 sm:basis-[calc((100%-48px)/3.4)] lg:basis-[calc((100%-112px)/4)]"
             >
               <div className="relative flex items-end">
                 <GambarLogo

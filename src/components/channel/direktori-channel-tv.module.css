@@ -300,3 +300,13 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+@media (min-width: 1600px) {
+  .grid-channel {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .kartu-channel {
+    contain-intrinsic-size: auto 230px;
+  }
+}

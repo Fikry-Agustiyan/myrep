@@ -137,20 +137,24 @@ a[aria-current="page"] *,
 [class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) * {
   color: #ffffff !important;
 }
-button[aria-pressed="true"]:not([aria-label*="banner" i]):hover,
-button[aria-current="page"]:hover,
-button[aria-current="step"]:hover,
-a[aria-current="page"]:hover,
-[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]):hover,
-button[class*="primary"]:not(:disabled):hover,
-button[class*="utama"]:not(:disabled):hover,
-button[class*="bg-primary"]:not(:disabled):hover,
-button[class*="bg-rds-primary-200"]:not(:disabled):hover,
-a[class*="primary"]:hover,
-a[class*="utama"]:hover,
-a[class*="bg-primary"]:hover,
-a[class*="bg-rds-primary-200"]:hover,
-a[class*="tombol-cta"]:hover {
+button[aria-pressed="true"]:not([aria-label*="banner" i]):hover:hover,
+button[aria-current="page"]:hover:hover,
+button[aria-current="step"]:hover:hover,
+a[aria-current="page"]:hover:hover,
+[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]):hover:hover,
+button[class*="primary"]:not(:disabled):hover:hover,
+button[class*="utama"]:not(:disabled):hover:hover,
+button[class*="bg-primary"]:not(:disabled):hover:hover,
+button[class*="bg-rds-primary-200"]:not(:disabled):hover:hover,
+a[class*="primary"]:hover:hover,
+a[class*="utama"]:hover:hover,
+a[class*="bg-primary"]:hover:hover,
+a[class*="bg-rds-primary-200"]:hover:hover,
+a[class*="tombol-cta"]:hover:hover,
+a[class*="tombol-ambil-promo"]:hover:hover,
+a[class*="cta-estimator"]:hover:hover,
+button[class*="tombol-buka-kuis"]:hover:hover,
+button[class*="bg-primary"]:hover:hover {
   background-color: #522178 !important;
   border-color: #522178 !important;
   color: #ffffff !important;

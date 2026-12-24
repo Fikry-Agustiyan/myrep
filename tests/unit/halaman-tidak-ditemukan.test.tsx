@@ -16,7 +16,9 @@ beforeAll(() => {
     configurable: true,
     value: class {
       observe() {}
+      unobserve() {}
       disconnect() {}
+      takeRecords() { return []; }
     },
   });
 });

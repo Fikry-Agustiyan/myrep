@@ -87,7 +87,7 @@ describe("CarouselBannerBeranda", () => {
     ]);
   });
 
-  it("harus merender banner aktif pertama dengan tautan internal dan eksternal yang aman", () => {
+  it("harus merender banner aktif pertama dengan tautan internal tanpa mengarah web asli", () => {
     render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
 
     expect(screen.getByRole("link", { name: "Gambar promo pertama" })).toHaveProperty(
@@ -102,9 +102,8 @@ describe("CarouselBannerBeranda", () => {
     const tautanEksternal = screen.getByRole("link", {
       name: "Gambar promo kedua",
     });
-    expect(tautanEksternal.getAttribute("href")).toBe("https://www.myrepublic.co.id/promo-kedua");
-    expect(tautanEksternal.getAttribute("target")).toBe("_blank");
-    expect(tautanEksternal.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(tautanEksternal.getAttribute("href")).toBe("/promo");
+    expect(tautanEksternal.getAttribute("target")).toBeNull();
   });
 
   it("harus mendukung indikator dan tombol panah keyboard", () => {

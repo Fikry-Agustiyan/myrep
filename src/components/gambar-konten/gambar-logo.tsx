@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
+import { dekodeLaluTandai } from "./gambar-konten";
 import styles from "./gambar-konten.module.css";
 
 interface PropsGambarLogo {
@@ -36,10 +37,12 @@ export function GambarLogo({
       className={`${styles["wadah"]} ${kelasRasio}`}
       {...(!valid ? { role: "img", "aria-label": alt } : {})}
     >
-      <div className={styles["poster-latar"]} aria-hidden="true">
-        <span className={styles["label-poster"]}>{labelKategori}</span>
-        <span className={styles["judul-poster"]}>{judul}</span>
-      </div>
+      {urlMuat !== gambarUrl ? (
+        <div className={styles["poster-latar"]} aria-hidden="true">
+          <span className={styles["label-poster"]}>{labelKategori}</span>
+          <span className={styles["judul-poster"]}>{judul}</span>
+        </div>
+      ) : null}
       {valid && gambarUrl ? (
         supabase ? (
           <Image
@@ -52,7 +55,7 @@ export function GambarLogo({
             draggable={false}
             className={kelasMedia}
             style={gaya}
-            onLoad={() => setUrlMuat(gambarUrl)}
+            onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           />
         ) : (
           <img
@@ -67,10 +70,10 @@ export function GambarLogo({
             style={gaya}
             ref={(elemen) => {
               if (elemen?.complete && elemen.naturalWidth > 0 && urlMuat !== gambarUrl) {
-                setUrlMuat(gambarUrl);
+                dekodeLaluTandai(elemen, () => setUrlMuat(gambarUrl));
               }
             }}
-            onLoad={() => setUrlMuat(gambarUrl)}
+            onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           />
         )
       ) : null}

@@ -129,8 +129,6 @@
 }
 
 .kartu-channel {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -221,9 +219,6 @@
 }
 
 @media (min-width: 640px) {
-  .kartu-channel {
-    contain-intrinsic-size: auto 263px;
-  }
   .panel-kontrol {
     padding: 20px;
   }
@@ -240,9 +235,6 @@
 }
 
 @media (min-width: 1024px) {
-  .kartu-channel {
-    contain-intrinsic-size: auto 220px;
-  }
   .grid-channel {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -251,9 +243,5 @@
 @media (min-width: 1600px) {
   .grid-channel {
     grid-template-columns: repeat(6, 1fr);
-  }
-
-  .kartu-channel {
-    contain-intrinsic-size: auto 230px;
   }
 }

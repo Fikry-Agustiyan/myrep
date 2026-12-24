@@ -230,6 +230,7 @@ export default async function BantuanPage() {
             <div className="mt-3.5 flex flex-wrap gap-3">
               <GambarResmi
                 src="/images/badge/app-store.webp"
+                loading="eager"
                 alt="Unduh aplikasi MyRepublic di App Store"
                 width={160}
                 height={48}
@@ -237,6 +238,7 @@ export default async function BantuanPage() {
               />
               <GambarResmi
                 src="/images/badge/play-store.webp"
+                loading="eager"
                 alt="Unduh aplikasi MyRepublic di Google Play Store"
                 width={160}
                 height={48}

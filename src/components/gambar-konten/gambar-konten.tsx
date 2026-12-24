@@ -106,7 +106,7 @@ export function GambarKonten({
           style={{ opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
           priority={prioritas}
-          loading={prioritas || kategori === "promo" || kategori === "ott" ? "eager" : "lazy"}
+          loading={prioritas ? "eager" : "lazy"}
           onLoad={() => setUrlMuat(gambarUrl)}
           onError={() => setUrlGagal(gambarUrl)}
         />
@@ -115,7 +115,7 @@ export function GambarKonten({
           ref={imgRef}
           src={urlCadangan ?? gambarUrl}
           alt={alt}
-          loading={prioritas || kategori === "promo" || kategori === "ott" ? "eager" : "lazy"}
+          loading={prioritas ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"
@@ -137,7 +137,7 @@ export function GambarKonten({
           ref={imgRef}
           src={gambarUrl}
           alt={alt}
-          loading={prioritas || kategori === "promo" || kategori === "ott" ? "eager" : "lazy"}
+          loading={prioritas ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
           decoding="async"
           referrerPolicy="no-referrer"

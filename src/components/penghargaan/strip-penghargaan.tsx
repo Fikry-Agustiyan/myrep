@@ -37,7 +37,7 @@ export function StripPenghargaan() {
                 alt={item.nama}
                 width={180}
                 height={120}
-                loading="eager"
+                loading="lazy"
                 className={styles["gambar"]}
                 onGagal={() => setTanpaLogo((sebelum) => new Set(sebelum).add(item.gambar))}
               />

@@ -15,6 +15,7 @@ import {
   ambilKontakSalesAktif,
   ambilPaketTerbit,
   ambilPromoTerbit,
+  ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
@@ -29,17 +30,25 @@ const SHORTCUT = [
 ];
 
 export default async function BerandaPage() {
-  const [daftarPaket, daftarPromo, daftarOtt, daftarChannel, daftarFaq, kontakSales, daftarBanner] =
-    await Promise.all([
-      ambilPaketTerbit("internet_only"),
-      ambilPromoTerbit(),
-      ambilChannelOttTerbit(),
-      ambilChannelTvTerbit(),
-      ambilFaqTerbit(),
-      ambilKontakSalesAktif(),
-      ambilBannerBerandaTerbit(),
-    ]);
-  const hariIni = new Date().toISOString().slice(0, 10);
+  const [
+    daftarPaket,
+    daftarPromo,
+    daftarOtt,
+    daftarChannel,
+    daftarFaq,
+    kontakSales,
+    daftarBanner,
+    hariIni,
+  ] = await Promise.all([
+    ambilPaketTerbit("internet_only"),
+    ambilPromoTerbit(),
+    ambilChannelOttTerbit(),
+    ambilChannelTvTerbit(),
+    ambilFaqTerbit(),
+    ambilKontakSalesAktif(),
+    ambilBannerBerandaTerbit(),
+    ambilTanggalHariIniTerbit(),
+  ]);
   const promoBerjalan = daftarPromo.filter(
     (promo) => ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni) !== "berakhir"
   );

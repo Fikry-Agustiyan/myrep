@@ -11,10 +11,11 @@ import {
   ambilKontakSalesAktif,
   ambilPromoBySlug,
   ambilPromoTerbit,
+  ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo, ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
+import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -81,7 +82,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
   }
 
   const promoLainnya = semuaPromo.filter((item) => item.slug !== promo.slug);
-  const tanggalHariIni = ambilTanggalHariIniJakarta();
+  const tanggalHariIni = await ambilTanggalHariIniTerbit();
   const promoBerakhir =
     ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) === "berakhir";
   const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);

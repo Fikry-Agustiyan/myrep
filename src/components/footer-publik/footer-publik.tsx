@@ -92,7 +92,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
           <div className={styles["daftar-badge"]}>
             <GambarResmi
               src="/images/badge/app-store.webp"
-              loading="eager"
+              loading="lazy"
               alt="Unduh aplikasi MyRepublic di App Store"
               width={160}
               height={48}
@@ -100,7 +100,7 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             />
             <GambarResmi
               src="/images/badge/play-store.webp"
-              loading="eager"
+              loading="lazy"
               alt="Unduh aplikasi MyRepublic di Google Play Store"
               width={160}
               height={48}

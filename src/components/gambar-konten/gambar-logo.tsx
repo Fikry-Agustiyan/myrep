@@ -33,7 +33,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
             alt={alt}
             fill
             sizes="(max-width: 640px) 40vw, 200px"
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             draggable={false}
             className={kelasMedia}
@@ -42,7 +42,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
           <img
             src={gambarUrl}
             alt={alt}
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             decoding="async"
             referrerPolicy="no-referrer"

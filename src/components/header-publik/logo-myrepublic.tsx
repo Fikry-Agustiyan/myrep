@@ -8,6 +8,7 @@ export function LogoMyRepublic() {
         width={480}
         height={95}
         alt="MyRepublic Indonesia"
+        loading="eager"
         decoding="async"
         className={styles["gambar-logo"]}
       />

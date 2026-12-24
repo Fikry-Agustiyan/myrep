@@ -36,12 +36,25 @@ describe("kartu paket rumah yang terhubung", () => {
     expect(screen.getAllByText("Unlimited")).toHaveLength(1);
   });
 
-  it("harus menampilkan formula harga transparan ketika harga belum termasuk PPN", () => {
-    render(<KartuPaket paket={paketDasar} nomorWaSales="6281234567890" modePpn="termasuk" />);
+  it("harus menampilkan total termasuk PPN dominan dan rincian dasar secara default", () => {
+    const { container } = render(
+      <KartuPaket
+        paket={{ ...paketDasar, addonGratis: ["vidio-platinum"] }}
+        nomorWaSales="6281234567890"
+      />
+    );
 
+    expect(screen.getByText("Rp277.500")).toBeTruthy();
+    expect(screen.getByText("Termasuk PPN 11%")).toBeTruthy();
     expect(
-      screen.getByText(/Rp250\.000 \+ PPN 11% \(Rp27\.500\) = Rp277\.500\/bulan/)
+      screen.getByText(/Harga dasar Rp250\.000 \+ PPN 11% \(Rp27\.500\) = Rp277\.500\/bulan/)
     ).toBeTruthy();
+    expect(screen.getByText("Vidio Platinum")).toBeTruthy();
+    expect(screen.getByText("Gratis")).toBeTruthy();
+    const tautanWa = container.querySelector('a[href^="https://wa.me/"]');
+    expect(decodeURIComponent(tautanWa?.getAttribute("href") ?? "")).toContain(
+      "Rp277.500/bulan total termasuk PPN 11%"
+    );
   });
 
   it("harus jujur tanpa persona dan formula ketika harga null dan persona kosong", () => {
@@ -70,13 +83,20 @@ describe("kartu paket rumah yang terhubung", () => {
     expect(screen.queryByText(/\+ PPN 11% \(/)).toBeNull();
   });
 
+  it("harus menampilkan rincian dasar juga pada kartu business", () => {
+    render(
+      <KartuPaket paket={{ ...paketDasar, kategori: "business" }} nomorWaSales="6281234567890" />
+    );
+    expect(screen.getByText("Rp277.500")).toBeTruthy();
+    expect(screen.getByText(/Harga dasar Rp250\.000 \+ PPN 11%/)).toBeTruthy();
+  });
+
   it.each([
-    ["business", { kategori: "business" as const }],
     ["harga nol", { hargaBulananIdr: 0 }],
     ["sumber sekunder", { sumberSekunder: true }],
-  ])("harus tidak menampilkan formula ketika %s", (_nama, perubahan) => {
+  ])("harus tidak menampilkan formula turunan ketika %s", (_nama, perubahan) => {
     render(<KartuPaket paket={{ ...paketDasar, ...perubahan }} nomorWaSales="6281234567890" />);
-    expect(screen.queryByText(/\+ PPN 11% \(/)).toBeNull();
+    expect(screen.queryByText(/Harga dasar .*\+ PPN 11% \(/)).toBeNull();
   });
 
   it("harus tanpa disclosure dan membersihkan spasi ketika manfaat bersih maksimal tiga", () => {

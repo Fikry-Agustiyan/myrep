@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
 import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
+import { Card, CardContent } from "@/components/ui/card";
 import { RailOtt } from "@/components/rail/rail-ott";
 import {
   ambilChannelOttTerbit,
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   ...metadataSeo("/channel-ott"),
   title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
   description:
-    "Jelajahi direktori channel TV dan platform streaming MyRepublic Indonesia lengkap dengan pencarian serta filter kelompok nomor.",
+    "Jelajahi direktori channel TV dan platform streaming MyRepublic Indonesia lengkap dengan pencarian serta filter kategori dan kelompok nomor.",
   openGraph: {
     title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
     description:
@@ -65,30 +66,38 @@ export default async function ChannelOttPage() {
           </p>
 
           <div className={styles["baris-ringkasan"]}>
-            <div className={styles["kartu-ringkasan"]}>
-              <span className={styles["angka-ringkasan"]}>{daftarChannelTv.length} channel TV</span>
-              <span className={styles["label-ringkasan"]}>
-                Tersedia untuk pencarian nama dan kelompok nomor
-              </span>
-            </div>
-            <div className={styles["kartu-ringkasan"]}>
-              <span className={styles["angka-ringkasan"]}>
-                {daftarChannelOtt.length} Platform Streaming
-              </span>
-              <span className={styles["label-ringkasan"]}>
-                Platform pada direktori Channel TV & OTT
-              </span>
-            </div>
-            <div className={styles["kartu-ringkasan"]}>
-              <span className={styles["angka-ringkasan"]}>
-                {daftarPaketStreaming.length} Paket Streaming
-              </span>
-              <span className={styles["label-ringkasan"]}>
-                {hargaStreamingTermurah !== null
-                  ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan`
-                  : "Tersedia di katalog paket"}
-              </span>
-            </div>
+            <Card className="gap-1 py-4">
+              <CardContent className="flex flex-col gap-1 px-4">
+                <span className={styles["angka-ringkasan"]}>
+                  {daftarChannelTv.length} channel TV
+                </span>
+                <span className={styles["label-ringkasan"]}>
+                  Tersedia untuk pencarian nama, filter kategori, dan kelompok nomor
+                </span>
+              </CardContent>
+            </Card>
+            <Card className="gap-1 py-4">
+              <CardContent className="flex flex-col gap-1 px-4">
+                <span className={styles["angka-ringkasan"]}>
+                  {daftarChannelOtt.length} Platform Streaming
+                </span>
+                <span className={styles["label-ringkasan"]}>
+                  Platform pada direktori Channel TV & OTT
+                </span>
+              </CardContent>
+            </Card>
+            <Card className="gap-1 py-4">
+              <CardContent className="flex flex-col gap-1 px-4">
+                <span className={styles["angka-ringkasan"]}>
+                  {daftarPaketStreaming.length} Paket Streaming
+                </span>
+                <span className={styles["label-ringkasan"]}>
+                  {hargaStreamingTermurah !== null
+                    ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan`
+                    : "Tersedia di katalog paket"}
+                </span>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </header>
@@ -102,7 +111,7 @@ export default async function ChannelOttPage() {
           </h2>
           <p className={styles["subjudul-section"]}>
             Cari channel favorit berdasarkan nama atau nomor saluran, lalu saring cepat menggunakan
-            kelompok nomor.
+            kategori atau kelompok nomor.
           </p>
         </div>
 

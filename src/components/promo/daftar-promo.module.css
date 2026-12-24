@@ -1,0 +1,72 @@
+.wadah-daftar-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid-promo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+.promo-berakhir {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background: var(--surface-light-muted);
+  padding: 8px 16px 16px;
+}
+
+.ringkasan-promo-berakhir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  list-style: none;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--base-ink);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.ringkasan-promo-berakhir:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.ringkasan-promo-berakhir::-webkit-details-marker {
+  display: none;
+}
+
+.ikon-chevron {
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.promo-berakhir[open] .ikon-chevron {
+  transform: rotate(180deg);
+}
+
+.promo-berakhir .grid-promo {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ikon-chevron {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .grid-promo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-promo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

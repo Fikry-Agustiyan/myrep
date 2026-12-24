@@ -30,7 +30,7 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: linear-gradient(135deg, var(--rds-primary-200), var(--rds-primary-25));
+  background: var(--primary);
 }
 
 .media-gambar {
@@ -69,7 +69,7 @@
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: linear-gradient(135deg, var(--rds-primary-200), var(--rds-primary-25));
+  background: var(--primary);
   color: var(--base-white);
   overflow: hidden;
 }

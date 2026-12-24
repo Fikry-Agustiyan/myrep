@@ -1,9 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { ChannelTvPublik } from "@/lib/katalog/tipe-katalog";
+import { DAFTAR_KATEGORI_CHANNEL, kategoriChannelDariNomor } from "./kategori-channel";
 import styles from "./direktori-channel-tv.module.css";
 
 export interface PropsDirektoriChannelTv {
@@ -31,21 +34,41 @@ const KELOMPOK_NOMOR: ReadonlyArray<KelompokNomor> = [
   { id: "900-999", label: "900-999", min: 900, max: 999 },
 ];
 
+const JUMLAH_PER_HALAMAN = 36;
+
 export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
   const [kataKunci, setKataKunci] = useState("");
+  const [kategoriId, setKategoriId] = useState("semua");
   const [kelompokId, setKelompokId] = useState("semua");
+  const [jumlahTampil, setJumlahTampil] = useState(JUMLAH_PER_HALAMAN);
+
+  const kategoriTerpilih = useMemo(
+    () =>
+      DAFTAR_KATEGORI_CHANNEL.find((item) => item.id === kategoriId) ?? DAFTAR_KATEGORI_CHANNEL[0],
+    [kategoriId]
+  );
 
   const kelompokTerpilih = useMemo(
     () => KELOMPOK_NOMOR.find((item) => item.id === kelompokId) ?? KELOMPOK_NOMOR[0],
     [kelompokId]
   );
 
+  const jumlahPerKategori = useMemo(() => {
+    const jumlah = new Map<string, number>();
+    for (const item of daftarChannel) {
+      const id = kategoriChannelDariNomor(item.nomor).id;
+      jumlah.set(id, (jumlah.get(id) ?? 0) + 1);
+    }
+    return jumlah;
+  }, [daftarChannel]);
+
   const daftarTersaring = useMemo(() => {
     const kueri = kataKunci.trim().toLowerCase();
     return daftarChannel.filter((item) => {
-      const cocokKelompok =
-        item.nomor >= kelompokTerpilih.min && item.nomor <= kelompokTerpilih.max;
-      if (!cocokKelompok) {
+      if (item.nomor < kategoriTerpilih.min || item.nomor > kategoriTerpilih.max) {
+        return false;
+      }
+      if (item.nomor < kelompokTerpilih.min || item.nomor > kelompokTerpilih.max) {
         return false;
       }
       if (!kueri) {
@@ -53,11 +76,16 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
       }
       return item.nama.toLowerCase().includes(kueri) || String(item.nomor).includes(kueri);
     });
-  }, [daftarChannel, kataKunci, kelompokTerpilih]);
+  }, [daftarChannel, kataKunci, kategoriTerpilih, kelompokTerpilih]);
+
+  const daftarDitampilkan = daftarTersaring.slice(0, jumlahTampil);
+  const sisaBelumTampil = daftarTersaring.length - daftarDitampilkan.length;
 
   function resetFilter() {
     setKataKunci("");
+    setKategoriId("semua");
     setKelompokId("semua");
+    setJumlahTampil(JUMLAH_PER_HALAMAN);
   }
 
   return (
@@ -73,7 +101,10 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
               id="cari-channel-tv"
               type="search"
               value={kataKunci}
-              onChange={(event) => setKataKunci(event.target.value)}
+              onChange={(event) => {
+                setKataKunci(event.target.value);
+                setJumlahTampil(JUMLAH_PER_HALAMAN);
+              }}
               placeholder="Contoh: Indosiar, 560, HBO..."
               className={styles["input-cari"]}
             />
@@ -81,7 +112,10 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
               <button
                 type="button"
                 aria-label="Hapus pencarian channel"
-                onClick={() => setKataKunci("")}
+                onClick={() => {
+                  setKataKunci("");
+                  setJumlahTampil(JUMLAH_PER_HALAMAN);
+                }}
                 className={styles["tombol-hapus-cari"]}
               >
                 <X size={18} aria-hidden="true" />
@@ -91,26 +125,61 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
         </div>
 
         <div className={styles["blok-kelompok"]}>
-          <span id="label-filter-nomor" className={styles["label-kelompok"]}>
-            Filter Kelompok Nomor
+          <span id="label-filter-kategori" className={styles["label-kelompok"]}>
+            Filter Kategori Channel
           </span>
           <div
             role="group"
-            aria-labelledby="label-filter-nomor"
-            className={styles["daftar-chip-nomor"]}
+            aria-labelledby="label-filter-kategori"
+            className={styles["daftar-chip"]}
           >
+            {DAFTAR_KATEGORI_CHANNEL.map((item) => {
+              const aktif = kategoriId === item.id;
+              const jumlah =
+                item.id === "semua" ? daftarChannel.length : (jumlahPerKategori.get(item.id) ?? 0);
+              return (
+                <Button
+                  key={item.id}
+                  type="button"
+                  size="sm"
+                  variant={aktif ? "default" : "outline"}
+                  aria-pressed={aktif}
+                  onClick={() => {
+                    setKategoriId(item.id);
+                    setJumlahTampil(JUMLAH_PER_HALAMAN);
+                  }}
+                  className="rounded-full"
+                >
+                  <span>{item.label}</span>
+                  <span className="tabular-nums opacity-80">{jumlah}</span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className={styles["blok-kelompok"]}>
+          <span id="label-filter-nomor" className={styles["label-kelompok"]}>
+            Filter Kelompok Nomor
+          </span>
+          <div role="group" aria-labelledby="label-filter-nomor" className={styles["daftar-chip"]}>
             {KELOMPOK_NOMOR.map((item) => {
               const aktif = kelompokId === item.id;
               return (
-                <button
+                <Button
                   key={item.id}
                   type="button"
+                  size="sm"
+                  variant={aktif ? "default" : "outline"}
                   aria-pressed={aktif}
-                  onClick={() => setKelompokId(item.id)}
-                  className={`${styles["chip-nomor"]} ${aktif ? styles["chip-nomor-aktif"] : ""}`}
+                  onClick={() => {
+                    setKelompokId(item.id);
+                    setJumlahTampil(JUMLAH_PER_HALAMAN);
+                  }}
+                  className="rounded-full tabular-nums"
                 >
                   {item.label}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -119,38 +188,59 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
 
       <div className={styles["baris-status"]} aria-live="polite">
         <p className={styles["teks-jumlah"]}>
-          Menampilkan {daftarTersaring.length} dari {daftarChannel.length} channel TV
+          Menampilkan {daftarDitampilkan.length} dari {daftarChannel.length} channel TV
         </p>
       </div>
 
       {daftarTersaring.length > 0 ? (
-        <div className={styles["grid-channel"]}>
-          {daftarTersaring.map((item) => (
-            <article key={item.id} className={styles["kartu-channel"]}>
-              <GambarLogo
-                gambarUrl={item.gambarUrl}
-                alt={`Channel ${item.nomor} ${item.nama}`}
-                judul={item.nama}
-                labelKategori="Channel TV"
-                nomorChannel={item.nomor}
-                rasio="kartu"
-              />
-              <div className={styles["info-channel"]}>
-                <span className={styles["nomor-channel"]}>Ch. {item.nomor}</span>
-                <h3 className={styles["nama-channel"]}>{item.nama}</h3>
-              </div>
-            </article>
-          ))}
-        </div>
+        <>
+          <div className={styles["grid-channel"]}>
+            {daftarDitampilkan.map((item) => {
+              const kategori = kategoriChannelDariNomor(item.nomor);
+              return (
+                <article key={item.id} className={styles["kartu-channel"]}>
+                  <GambarLogo
+                    gambarUrl={item.gambarUrl}
+                    alt={`Channel ${item.nomor} ${item.nama}`}
+                    judul={item.nama}
+                    labelKategori={kategori.label}
+                    nomorChannel={item.nomor}
+                    rasio="kartu"
+                  />
+                  <div className={styles["info-channel"]}>
+                    <Badge variant="secondary" className="tabular-nums">
+                      Ch. {item.nomor}
+                    </Badge>
+                    <h3 className={styles["nama-channel"]}>{item.nama}</h3>
+                  </div>
+                  <p className={styles["kategori-channel"]}>{kategori.label}</p>
+                </article>
+              );
+            })}
+          </div>
+          {sisaBelumTampil > 0 ? (
+            <div className={styles["baris-lebih-banyak"]}>
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                onClick={() => setJumlahTampil((sebelum) => sebelum + JUMLAH_PER_HALAMAN)}
+              >
+                <span>Tampilkan Lebih Banyak ({sisaBelumTampil} lagi)</span>
+                <ChevronDown aria-hidden="true" />
+              </Button>
+            </div>
+          ) : null}
+        </>
       ) : (
         <div className={styles["keadaan-kosong"]}>
           <h3 className={styles["judul-kosong"]}>Channel TV tidak ditemukan</h3>
           <p className={styles["deskripsi-kosong"]}>
-            Tidak ada channel yang sesuai dengan kata kunci atau kelompok nomor terpilih.
+            Tidak ada channel yang sesuai dengan kata kunci, kategori, atau kelompok nomor terpilih.
           </p>
-          <button type="button" onClick={resetFilter} className={styles["tombol-reset"]}>
+          <Button type="button" onClick={resetFilter}>
             Reset Filter
-          </button>
+          </Button>
         </div>
       )}
     </div>

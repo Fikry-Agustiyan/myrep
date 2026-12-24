@@ -427,7 +427,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     );
     expect(cssGambar).not.toContain("linear-gradient");
     expect(cssGambar).not.toContain("inisial");
-    expect(cssGambar).toContain("aspect-ratio: 4 / 1");
+    expect(cssGambar).toContain("aspect-ratio: 2 / 1");
     const manajemenBanner = readFileSync(
       resolve(process.cwd(), "src/components/admin/manajemen-banner.tsx"),
       "utf8"

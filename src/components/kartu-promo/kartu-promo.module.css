@@ -57,9 +57,12 @@
 .blok-aksi {
   margin-top: auto;
   padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.tombol-detail {
+.tombol-ambil-promo {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -77,8 +80,36 @@
   text-align: center;
 }
 
-.tombol-detail:hover {
+.tombol-ambil-promo:hover {
   background: var(--rds-primary-300);
+}
+
+.tombol-ambil-promo:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.tombol-detail {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.tombol-detail:hover {
+  background: var(--surface-light-muted);
 }
 
 .tombol-detail:focus-visible {

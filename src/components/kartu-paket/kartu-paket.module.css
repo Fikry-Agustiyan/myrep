@@ -313,3 +313,50 @@
     transition: none;
   }
 }
+
+.blok-chip-addon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-chip-addon {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--placeholder);
+}
+
+.daftar-chip-addon {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-addon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--surface-light-muted);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ikon-chip-addon {
+  flex-shrink: 0;
+  color: var(--rds-primary-200);
+}
+
+.label-gratis-chip {
+  color: var(--success-25);
+  font-weight: 700;
+}

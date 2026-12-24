@@ -3,13 +3,17 @@
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
+import { Button } from "@/components/ui/button";
 import { masukAdmin } from "@/lib/admin/aksi-auth";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
-import styles from "./form-login-admin.module.css";
+import { cn } from "@/lib/utils";
 
 export interface PropsFormLoginAdmin {
   nextPath?: string;
 }
+
+const KELAS_INPUT =
+  "box-border min-h-11 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-base leading-snug text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none aria-invalid:border-destructive";
 
 function isErrorRedirectNext(error: unknown): boolean {
   if (typeof error !== "object" || error === null || !("digest" in error)) {
@@ -52,10 +56,10 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
   }
 
   return (
-    <form noValidate onSubmit={tanganiSubmit} className={styles["formulir"]}>
-      <div className={styles["grup-field"]}>
-        <label htmlFor="login-admin-email" className={styles["label-field"]}>
-          Email Admin
+    <form noValidate onSubmit={tanganiSubmit} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="login-admin-email" className="text-sm font-semibold">
+          Email
         </label>
         <input
           id="login-admin-email"
@@ -73,15 +77,15 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
           aria-invalid={Boolean(errorForm)}
           aria-describedby={errorForm ? "error-login-admin" : undefined}
           placeholder="Masukkan email"
-          className={styles["input-teks"]}
+          className={KELAS_INPUT}
         />
       </div>
 
-      <div className={styles["grup-field"]}>
-        <label htmlFor="login-admin-sandi" className={styles["label-field"]}>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="login-admin-sandi" className="text-sm font-semibold">
           Kata Sandi
         </label>
-        <div className={styles["wadah-sandi"]}>
+        <div className="relative flex items-center">
           <input
             id="login-admin-sandi"
             name="kataSandi"
@@ -98,14 +102,14 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
             aria-invalid={Boolean(errorForm)}
             aria-describedby={errorForm ? "error-login-admin" : undefined}
             placeholder="Masukkan kata sandi"
-            className={`${styles["input-teks"]} ${styles["input-sandi"]}`}
+            className={cn(KELAS_INPUT, "pr-[50px]")}
           />
           <button
             type="button"
             onClick={() => setTampilkanSandi((sebelum) => !sebelum)}
             aria-label={tampilkanSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
             aria-pressed={tampilkanSandi}
-            className={styles["tombol-toggle-sandi"]}
+            className="absolute right-1 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             {tampilkanSandi ? (
               <EyeOff size={18} aria-hidden="true" />
@@ -118,10 +122,10 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
 
       {errorForm ? <PesanErrorField id="error-login-admin" error={errorForm} /> : null}
 
-      <button type="submit" disabled={sedangMemproses} className={styles["tombol-masuk"]}>
-        <LogIn size={18} aria-hidden="true" />
+      <Button type="submit" size="lg" disabled={sedangMemproses} className="w-full">
+        <LogIn aria-hidden="true" />
         <span>{sedangMemproses ? "Memeriksa kredensial..." : "Masuk"}</span>
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
-import type { PromoPublik } from "@/lib/katalog/tipe-katalog";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
+import { buatTautanWaPromo, type PromoPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./kartu-promo.module.css";
 
 export function ambilAngkaUtamaPromo(nama: string): string | null {
@@ -12,15 +13,22 @@ export function ambilAngkaUtamaPromo(nama: string): string | null {
   return cocok ? (prioritas ? cocok[1] : cocok[0]).replace(/\s+/g, " ").trim() : null;
 }
 
+export interface PropsKartuPromo {
+  promo: PromoPublik;
+  tingkatJudul?: 2 | 3;
+  nomorWaSales?: string | null;
+  berakhir?: boolean;
+}
+
 export function KartuPromo({
   promo,
   tingkatJudul = 3,
-}: {
-  promo: PromoPublik;
-  tingkatJudul?: 2 | 3;
-}) {
+  nomorWaSales = null,
+  berakhir = false,
+}: PropsKartuPromo) {
   const angkaUtama = ambilAngkaUtamaPromo(promo.nama);
   const Judul = tingkatJudul === 2 ? "h2" : "h3";
+  const tautanWaPromo = buatTautanWaPromo(promo, nomorWaSales);
 
   return (
     <article className={styles["kartu-promo"]}>
@@ -47,6 +55,18 @@ export function KartuPromo({
       <p className={styles["periode-promo"]}>{promo.periode}</p>
       <p className={styles["deskripsi-promo"]}>{promo.catatanPublik ?? promo.deskripsi}</p>
       <div className={styles["blok-aksi"]}>
+        {berakhir ? null : (
+          <CtaWa
+            href={tautanWaPromo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles["tombol-ambil-promo"]}
+            aria-label={`Ambil promo ${promo.nama} via WhatsApp`}
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>Ambil promo</span>
+          </CtaWa>
+        )}
         <Link
           href={`/promo/${promo.slug}`}
           className={styles["tombol-detail"]}

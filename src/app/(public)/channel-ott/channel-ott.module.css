@@ -73,16 +73,6 @@
   margin-top: 8px;
 }
 
-.kartu-ringkasan {
-  padding: 14px 16px;
-  border-radius: var(--radius-lg);
-  background: var(--base-white);
-  border: 1px solid var(--border-dark);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .angka-ringkasan {
   font-family: var(--font-sora), sans-serif;
   font-size: 20px;

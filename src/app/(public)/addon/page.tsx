@@ -4,7 +4,11 @@ import Link from "next/link";
 import { ArrowRight, Calculator, Check } from "lucide-react";
 import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
-import { formatRupiah, hitungDiskonPersen } from "@/lib/validasi/harga-dan-ppn";
+import {
+  formatRupiah,
+  hitungDiskonPersen,
+  hitungHargaDenganPpn,
+} from "@/lib/validasi/harga-dan-ppn";
 import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { GAMBAR_OTT_RESMI } from "@/lib/katalog/gambar-resmi";
 import styles from "./addon-page.module.css";
@@ -34,6 +38,11 @@ interface PropsKartuAddon {
 
 function KartuAddon({ item }: PropsKartuAddon) {
   const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, item.hargaCoretIdr);
+  const totalTermasukPpn = hitungHargaDenganPpn(item.hargaBulananIdr, item.hargaTermasukPpn);
+  const totalCoret =
+    item.hargaCoretIdr !== null
+      ? hitungHargaDenganPpn(item.hargaCoretIdr, item.hargaTermasukPpn)
+      : null;
 
   return (
     <article className={styles["kartu-addon"]}>
@@ -54,16 +63,21 @@ function KartuAddon({ item }: PropsKartuAddon) {
       </div>
 
       <div className={styles["blok-harga"]}>
-        {item.hargaCoretIdr !== null ? (
-          <del className={styles["harga-coret"]}>{formatRupiah(item.hargaCoretIdr)}/bulan</del>
+        {totalCoret !== null ? (
+          <del className={styles["harga-coret"]}>{formatRupiah(totalCoret)}/bulan</del>
         ) : null}
         <div className={styles["baris-harga"]}>
-          <span className={styles["nilai-harga"]}>{formatRupiah(item.hargaBulananIdr)}</span>
+          <span className={styles["nilai-harga"]}>{formatRupiah(totalTermasukPpn)}</span>
           <span className={styles["periode-harga"]}>/bulan</span>
         </div>
-        <span className={styles["keterangan-ppn"]}>
-          {item.hargaTermasukPpn ? "Termasuk PPN 11%" : "Belum termasuk PPN 11%"}
-        </span>
+        <span className={styles["keterangan-ppn"]}>Total termasuk PPN 11%</span>
+        {!item.hargaTermasukPpn ? (
+          <span className={styles["formula-harga"]}>
+            Harga dasar {formatRupiah(item.hargaBulananIdr)} + PPN 11% (
+            {formatRupiah(totalTermasukPpn - item.hargaBulananIdr)}) ={" "}
+            {formatRupiah(totalTermasukPpn)}/bulan
+          </span>
+        ) : null}
       </div>
 
       {item.benefit && item.benefit.length > 0 ? (

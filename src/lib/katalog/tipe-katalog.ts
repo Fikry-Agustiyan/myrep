@@ -65,6 +65,9 @@ export interface RincianHargaTampil {
   diskonPersen: number | null;
   akhiranPeriode: "/30 hari" | "/bulan";
   labelPpn: string;
+  hargaDasarIdr: number | null;
+  nominalPpnIdr: number | null;
+  totalTermasukPpnIdr: number | null;
 }
 
 const NAMA_ADDON_BAWAAN: Record<string, string> = {
@@ -135,6 +138,9 @@ export function ambilRincianHargaTampil(
       diskonPersen: null,
       akhiranPeriode,
       labelPpn: "Hubungi Sales untuk harga",
+      hargaDasarIdr: null,
+      nominalPpnIdr: null,
+      totalTermasukPpnIdr: null,
     };
   }
 
@@ -145,13 +151,15 @@ export function ambilRincianHargaTampil(
       diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
       akhiranPeriode,
       labelPpn: "Estimasi harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business",
+      hargaDasarIdr: null,
+      nominalPpnIdr: null,
+      totalTermasukPpnIdr: paket.hargaBulananIdr,
     };
   }
 
   const termasukPpn = modePpn === true || modePpn === "termasuk";
-  const hargaTampil = termasukPpn
-    ? hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
-    : paket.hargaBulananIdr;
+  const totalTermasukPpnIdr = hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn);
+  const hargaTampil = termasukPpn ? totalTermasukPpnIdr : paket.hargaBulananIdr;
   const hargaCoretTampil =
     paket.hargaCoretIdr !== null
       ? termasukPpn
@@ -165,6 +173,9 @@ export function ambilRincianHargaTampil(
     diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
     akhiranPeriode,
     labelPpn: termasukPpn || paket.hargaTermasukPpn ? "Termasuk PPN 11%" : "Belum termasuk PPN 11%",
+    hargaDasarIdr: paket.hargaTermasukPpn ? null : paket.hargaBulananIdr,
+    nominalPpnIdr: paket.hargaTermasukPpn ? null : totalTermasukPpnIdr - paket.hargaBulananIdr,
+    totalTermasukPpnIdr,
   };
 }
 
@@ -201,9 +212,13 @@ export function buatTautanWaPaket(
     );
   }
 
+  const keteranganTotal =
+    modePpn === true || modePpn === "termasuk" || paket.hargaTermasukPpn
+      ? " total termasuk PPN 11%"
+      : " belum termasuk PPN 11%";
   return buatTautanWa(
     nomorWaSales,
-    `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${namaLengkap} (${kecepatan}, ${formatRupiah(hargaTampil)}${akhiranPeriode}).`
+    `Halo Sales MyRepublic, saya ingin bertanya tentang paket ${namaLengkap} (${kecepatan}, ${formatRupiah(hargaTampil)}${akhiranPeriode}${keteranganTotal}).`
   );
 }
 
@@ -217,6 +232,16 @@ export interface PromoPublik {
   catatanPublik: string | null;
   deskripsi: string;
   gambarUrl: string | null;
+}
+
+export function buatTautanWaPromo(
+  promo: Pick<PromoPublik, "nama" | "periode">,
+  nomorWaSales: string | null
+): string | null {
+  return buatTautanWa(
+    nomorWaSales,
+    `Halo Sales MyRepublic, saya ingin mengambil promo "${promo.nama}" (periode: ${promo.periode}). Mohon info cara klaimnya.`
+  );
 }
 
 export interface BannerBerandaPublik {

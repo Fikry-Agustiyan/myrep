@@ -2,10 +2,11 @@
   overflow: hidden;
   background: var(--base-white);
   color: var(--base-ink);
-  padding: 20px 0 24px;
+  padding: 20px 0 12px;
 }
 
 .wadah-banner {
+  position: relative;
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
@@ -55,155 +56,60 @@
   background: var(--surface-light-muted);
 }
 
-.tautan-banner:focus-visible,
-.tombol-kontrol:focus-visible,
-.indikator:focus-visible {
+.tautan-banner:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 3px;
 }
 
-.bilah-kontrol {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px 16px;
-  padding-top: 14px;
+.tombol-jeda {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.kelompok-kontrol {
-  display: flex;
-  gap: 8px;
-}
-
-.tombol-kontrol {
+.tombol-jeda:focus-visible {
+  top: 8px;
+  left: 8px;
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--touch-target-min);
   height: var(--touch-target-min);
-  padding: 0;
-  border: 1px solid var(--border-input);
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-pill);
   background: var(--base-white);
-  color: var(--base-ink);
+  color: var(--rds-primary-200);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-kontrol:hover {
-  background: var(--rds-primary-200);
-}
-
-.tombol-kontrol:active {
-  transform: scale(0.96);
-}
-
-.judul-aktif {
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  color: var(--base-ink);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.daftar-indikator {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.indikator {
-  position: relative;
-  width: 32px;
-  height: var(--touch-target-min);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.indikator::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22px;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--border-light);
-  transform: translate(-50%, -50%);
-  transition:
-    width var(--duration-normal) var(--ease-out-expo),
-    background-color var(--duration-fast) var(--ease-out-expo);
-}
-
-.indikator:hover::before {
-  background: var(--placeholder);
-}
-
-.indikator-aktif::before {
-  width: 30px;
-  background: var(--rds-primary-200);
-}
-
-.penghitung {
-  grid-column: 3;
-  grid-row: 1;
-  margin: 0;
-  color: var(--placeholder);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
 }
 
 @media (min-width: 768px) {
-  .tautan-banner {
-    aspect-ratio: 4 / 1;
-  }
-
   .section-banner {
-    padding: 28px 0 32px;
+    padding: 28px 0 16px;
   }
 
   .wadah-banner {
     padding: 0 var(--container-padding-desktop);
   }
 
-  .bilah-kontrol {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-  }
-
-  .daftar-indikator {
-    grid-column: auto;
-    grid-row: auto;
-    justify-content: flex-end;
-  }
-
-  .penghitung {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .indikator {
-    width: 28px;
+  .tombol-jeda:focus-visible {
+    left: calc(var(--container-padding-desktop) + 8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide-banner,
-  .tombol-kontrol,
-  .indikator::before {
+  .slide-banner {
     transition: none;
   }
 }
@@ -217,10 +123,5 @@
     border-right: 0;
     border-left: 0;
     border-radius: 0;
-  }
-
-  .bilah-kontrol {
-    padding-right: var(--container-padding-mobile);
-    padding-left: var(--container-padding-mobile);
   }
 }

@@ -286,51 +286,6 @@
   transform: scale(0.97);
 }
 
-.grid-lainnya {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--card-gap);
-}
-
-.kartu-lainnya {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: var(--card-padding);
-  border-radius: var(--radius-xl);
-  background: var(--base-white);
-  border: 1px solid var(--border-light);
-}
-
-.kepala-kartu-lainnya {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.judul-kartu-lainnya {
-  margin: 0;
-  font-family: var(--font-sora), sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--base-ink);
-}
-
-.periode-kartu-lainnya {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--placeholder);
-}
-
-.blok-bawah-kartu {
-  margin-top: auto;
-}
-
 .tombol-primary:focus-visible,
 .tombol-outline:focus-visible,
 .tautan-semua:focus-visible {

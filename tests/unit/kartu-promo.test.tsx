@@ -21,12 +21,22 @@ const promoDasar: PromoPublik = {
 describe("kartu promo rumah yang terhubung", () => {
   afterEach(cleanup);
 
-  it("harus menampilkan satu angka besar dari judul dan satu CTA ketika promo aktif", () => {
-    const { container } = render(<KartuPromo promo={promoDasar} />);
+  it("harus menampilkan angka besar, CTA Ambil promo via WhatsApp, dan detail ketika promo aktif", () => {
+    render(<KartuPromo promo={promoDasar} nomorWaSales="6281234567890" />);
     expect(ambilAngkaUtamaPromo(promoDasar.nama)).toBe("Rp121.226");
-    expect(container.querySelectorAll("a")).toHaveLength(1);
+    const tautanAmbil = screen.getByRole("link", { name: /Ambil promo .* via WhatsApp/ });
+    expect(tautanAmbil.textContent).toContain("Ambil promo");
+    expect(decodeURIComponent(tautanAmbil.getAttribute("href") ?? "")).toContain(
+      "saya ingin mengambil promo"
+    );
     expect(screen.getByRole("link", { name: /Lihat Detail Promo/ })).toBeTruthy();
     expect(screen.getByText("12–31 Des 2026")).toBeTruthy();
+  });
+
+  it("harus tanpa CTA Ambil promo ketika promo berakhir", () => {
+    render(<KartuPromo promo={promoDasar} nomorWaSales="6281234567890" berakhir />);
+    expect(screen.queryByRole("link", { name: /Ambil promo/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Lihat Detail Promo/ })).toBeTruthy();
   });
 
   it("harus tanpa angka karangan ketika judul tidak memuat angka", () => {

@@ -12,14 +12,7 @@ interface PropsGambarLogo {
   rasio?: "poster" | "kartu";
 }
 
-export function GambarLogo({
-  gambarUrl: awal,
-  alt,
-  judul,
-  labelKategori,
-  nomorChannel,
-  rasio = "kartu",
-}: PropsGambarLogo) {
+export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGambarLogo) {
   const gambarUrl = sumberGambarLangsung(awal);
   const lokal =
     gambarUrl !== null && /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
@@ -28,18 +21,11 @@ export function GambarLogo({
   const kelasRasio = rasio === "poster" ? styles["rasio-poster"] : styles["rasio-kartu"];
   const kelasMedia = `${styles["media-gambar"]} ${styles["media-logo"]} ${styles["media-logo-tumpuk"]}`;
   return (
-    <div className={`${styles["wadah"]} ${kelasRasio}`}>
-      <div className={styles["poster"]} aria-hidden="true">
-        {nomorChannel !== undefined ? (
-          <div className={styles["kepala-poster"]}>
-            <span className={styles["nomor-channel"]}>{String(nomorChannel).padStart(2, "0")}</span>
-          </div>
-        ) : null}
-        <div className={styles["konten-bawah"]}>
-          <span className={styles["label-kategori"]}>{labelKategori}</span>
-          <span className={styles["judul-poster"]}>{judul}</span>
-        </div>
-      </div>
+    <div
+      className={`${styles["wadah"]} ${kelasRasio}`}
+      {...(!valid ? { role: "img", "aria-label": alt } : {})}
+    >
+      <div className={styles["poster"]} aria-hidden="true" />
       {valid && gambarUrl ? (
         supabase ? (
           <Image

@@ -126,8 +126,8 @@ export default async function MyGamerPage() {
               Pilihan Paket MyGamer
             </h2>
             <p className={styles["subjudul-section"]}>
-              Lihat paket Silver, Gold, Diamond, dan Platinum lengkap dengan toggle tampilan harga
-              sebelum dan sesudah PPN 11%.
+              Lihat paket Silver, Gold, Diamond, dan Platinum dengan harga besar total termasuk PPN
+              11% dan rincian harga dasar + PPN di tiap kartu.
             </p>
           </div>
 

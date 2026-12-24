@@ -441,7 +441,11 @@ export function hitungRingkasanAddonDanTagihan(
 
   const hasilEstimasi = paketTerpilih
     ? hitungEstimasiTagihan(
-        { ...paketTerpilih, addonGratis: [...setAddonGratisPaketEfektif] },
+        {
+          ...paketTerpilih,
+          hargaTermasukPpn: paketTerpilih.hargaTermasukPpn || paketTerpilih.sumberSekunder,
+          addonGratis: [...setAddonGratisPaketEfektif],
+        },
         daftarAddonUntukHitung
       )
     : null;

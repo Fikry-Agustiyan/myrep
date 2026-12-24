@@ -79,7 +79,7 @@ export default async function BantuanPage() {
             <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
               Dua pilihan ini terhubung ke nomor WhatsApp yang sama
               {kontakSales.nomorWa ? ` (${nomorWaLokal})` : ""}. Pesan pembukanya berbeda supaya
-              kebutuhanmu langsung diteruskan ke tim yang tepat.
+              pesanmu langsung jelas sejak awal.
             </p>
           </div>
 

@@ -608,8 +608,8 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                     aria-hidden="true"
                     className={
                       indeks === indeksAman
-                        ? "h-1.5 w-5 rounded-full bg-base-white shadow-sm transition-all motion-reduce:transition-none"
-                        : "h-1.5 w-1.5 rounded-full bg-base-white/60 shadow-sm transition-all group-hover:bg-base-white/90 motion-reduce:transition-none"
+                        ? "h-2 w-6 rounded-full bg-base-white ring-1 ring-black/40 shadow-sm transition-all motion-reduce:transition-none"
+                        : "h-2 w-2 rounded-full bg-base-white/70 ring-1 ring-black/40 shadow-sm transition-all group-hover:bg-base-white/90 motion-reduce:transition-none"
                     }
                   />
                 </button>

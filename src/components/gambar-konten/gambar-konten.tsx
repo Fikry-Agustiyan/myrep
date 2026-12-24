@@ -54,6 +54,11 @@ export function GambarKonten({
     !gagalMuat &&
     /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const pakaiSupabaseImage = gambarUrl !== null && !gagalMuat && isUrlStorageMediaProyek(gambarUrl);
+  const pakaiGambarSapi =
+    gambarUrl !== null &&
+    !gagalMuat &&
+    urlCadangan !== gambarUrl &&
+    gambarUrl.startsWith("https://sapi.myrepublic.net.id/uploads/");
   const pakaiGambarEksternal =
     gambarUrl !== null &&
     !gagalMuat &&
@@ -115,7 +120,7 @@ export function GambarKonten({
           <span className={styles["judul-poster"]}>{judulTampil}</span>
         </div>
       ) : null}
-      {pakaiSupabaseImage && gambarUrl ? (
+      {(pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
         <Image
           src={gambarUrl}
           alt={alt}
@@ -127,7 +132,13 @@ export function GambarKonten({
           priority={prioritas}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
-          onError={() => setUrlGagal(gambarUrl)}
+          onError={() => {
+            if (pakaiGambarSapi && gambarUrl) {
+              setUrlCadangan(gambarUrl);
+            } else {
+              setUrlGagal(gambarUrl);
+            }
+          }}
         />
       ) : pakaiGambarLokal && gambarUrl ? (
         <img

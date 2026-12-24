@@ -124,7 +124,7 @@ export default async function BisnisPage() {
             MyRepublic for Business saat ini telah terintegrasi bersama Moratelindo untuk
             menghadirkan layanan korporasi yang lebih luas. Harga resmi Business 50, Business 100,
             Business 300, BusinessPro 150, dan BusinessPro 500 adalah harga dasar belum termasuk PPN
-            11%; harga besar pada kartu di bawah adalah total setelah ditambah PPN 11%, dengan
+            11%; harga besar pada kartu di atas adalah total setelah ditambah PPN 11%, dengan
             rincian harga dasar + PPN di tiap kartu. Business 20 tidak diterbitkan harganya,
             sehingga ditampilkan Hubungi Sales tanpa estimasi.
           </p>

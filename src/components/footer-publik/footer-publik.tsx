@@ -108,25 +108,40 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             />
           </div>
           <ul className={styles["daftar-sosial"]} aria-label="Media sosial MyRepublic">
-            {[
-              ["Facebook", "/images/sosial/facebook.svg"],
-              ["Instagram", "/images/sosial/instagram.svg"],
-              ["X", "/images/sosial/x-twitter.svg"],
-              ["YouTube", "/images/sosial/youtube.svg"],
-              ["LinkedIn", "/images/sosial/linkedin.svg"],
-              ["Telegram", "/images/sosial/telegram.svg"],
-              ["TikTok", "/images/sosial/tiktok.svg"],
-            ].map(([nama, src]) => (
-              <li key={nama}>
-                <GambarResmi
-                  src={src}
-                  alt={`MyRepublic di ${nama}`}
-                  width={28}
-                  height={28}
-                  className={styles["ikon-sosial"]}
-                />
-              </li>
-            ))}
+            {(
+              [
+                ["Facebook", "/images/sosial/facebook.svg", null],
+                [
+                  "Instagram",
+                  "/images/sosial/instagram.svg",
+                  "https://www.instagram.com/myrepublicindonesia",
+                ],
+                ["X", "/images/sosial/x-twitter.svg", null],
+                ["YouTube", "/images/sosial/youtube.svg", null],
+                ["LinkedIn", "/images/sosial/linkedin.svg", null],
+                ["Telegram", "/images/sosial/telegram.svg", "https://t.me/myrepublicidbot"],
+                ["TikTok", "/images/sosial/tiktok.svg", null],
+              ] as const
+            )
+              .filter(([, , href]) => href !== null)
+              .map(([nama, src, href]) => (
+                <li key={nama}>
+                  <a
+                    href={href ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`MyRepublic di ${nama}`}
+                  >
+                    <GambarResmi
+                      src={src}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className={styles["ikon-sosial"]}
+                    />
+                  </a>
+                </li>
+              ))}
           </ul>
         </div>
 

@@ -87,8 +87,8 @@ export default async function BantuanPage() {
             {PILIHAN_BANTUAN.map((pilihan) => {
               const Ikon = pilihan.ikon;
               return (
-                <Card key={pilihan.judul} className="gap-5 py-7">
-                  <CardHeader className="gap-3 px-7">
+                <Card key={pilihan.judul} className="min-w-0 gap-5 py-7">
+                  <CardHeader className="gap-3 px-5 sm:px-7">
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
                         <Ikon size={24} aria-hidden="true" />
@@ -100,8 +100,8 @@ export default async function BantuanPage() {
                     </CardTitle>
                     <CardDescription className="text-[15px]">{pilihan.deskripsi}</CardDescription>
                   </CardHeader>
-                  <CardFooter className="mt-auto flex-col items-stretch gap-2 px-7">
-                    <Button asChild size="lg" className="w-full">
+                  <CardFooter className="mt-auto flex-col items-stretch gap-2 px-5 sm:px-7">
+                    <Button asChild size="lg" className="h-auto min-h-11 w-full whitespace-normal text-center">
                       <CtaWa
                         href={buatTautanWa(kontakSales.nomorWa, pilihan.pesanWa)}
                         target="_blank"
@@ -203,9 +203,17 @@ export default async function BantuanPage() {
           <ul className="flex flex-wrap gap-2.5">
             {DAFTAR_TOPIK_BANTUAN.map((topik) => (
               <li key={topik}>
-                <Badge variant="secondary" className="px-4 py-2 text-sm">
+                <CtaWa
+                  href={buatTautanWa(
+                    kontakSales.nomorWa,
+                    `Halo MyRepublic, saya butuh bantuan terkait topik ${topik}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                >
                   {topik}
-                </Badge>
+                </CtaWa>
               </li>
             ))}
           </ul>

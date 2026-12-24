@@ -50,7 +50,11 @@
 }
 
 .lencana-hero {
+  flex: none;
+  width: fit-content;
   align-self: flex-start;
+  max-width: 100%;
+  line-height: 1.4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -219,10 +223,12 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--card-gap);
+  align-items: stretch;
 }
 
 .grid-bisnis > * {
   min-width: 0;
+  height: 100%;
 }
 
 @media (min-width: 640px) {
@@ -244,4 +250,8 @@
     grid-template-columns: repeat(3, 1fr);
     align-items: stretch;
   }
+}
+
+.lencana-hero svg {
+  flex: none;
 }

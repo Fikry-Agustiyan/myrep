@@ -148,7 +148,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                     setKategoriId(item.id);
                     setJumlahTampil(JUMLAH_PER_HALAMAN);
                   }}
-                  className="rounded-full"
+                  className="min-h-11 rounded-full"
                 >
                   <span>{item.label}</span>
                   <span className="tabular-nums opacity-80">{jumlah}</span>
@@ -176,7 +176,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                     setKelompokId(item.id);
                     setJumlahTampil(JUMLAH_PER_HALAMAN);
                   }}
-                  className="rounded-full tabular-nums"
+                  className="min-h-11 rounded-full tabular-nums"
                 >
                   {item.label}
                 </Button>
@@ -224,6 +224,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                 type="button"
                 size="lg"
                 variant="outline"
+                className="h-auto min-h-11 max-w-full whitespace-normal"
                 onClick={() => setJumlahTampil((sebelum) => sebelum + JUMLAH_PER_HALAMAN)}
               >
                 <span>Tampilkan Lebih Banyak ({sisaBelumTampil} lagi)</span>

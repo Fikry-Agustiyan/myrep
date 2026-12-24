@@ -28,7 +28,7 @@ export function GeserRail({
     kontainer.scrollBy({ left: jarak, behavior: prefersReduced ? "auto" : "smooth" });
   }
   return (
-    <div className="relative min-w-0 max-w-full">
+    <div className="relative min-w-0 max-w-full overflow-x-clip">
       <button
         type="button"
         aria-label={labelKiri}

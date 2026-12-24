@@ -10,7 +10,7 @@
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 var(--container-padding-mobile);
+  padding: 0 var(--container-padding-mobile) 48px;
 }
 
 .trek-banner {
@@ -58,7 +58,7 @@
 .tombol-jeda {
   position: absolute;
   right: 8px;
-  bottom: 8px;
+  bottom: 2px;
   z-index: 20;
   display: inline-flex;
   align-items: center;
@@ -83,7 +83,7 @@
   }
 
   .wadah-banner {
-    padding: 0 var(--container-padding-desktop);
+    padding: 0 56px 48px;
   }
 }
 

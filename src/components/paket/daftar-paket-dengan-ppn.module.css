@@ -28,10 +28,12 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--card-gap);
+  align-items: stretch;
 }
 
 .grid-paket > * {
   min-width: 0;
+  height: 100%;
 }
 
 @media (min-width: 640px) {

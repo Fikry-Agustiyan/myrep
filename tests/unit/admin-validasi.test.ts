@@ -211,6 +211,11 @@ describe("isUrlStorageMediaProyek", () => {
         port: "54321",
         pathname: "/storage/v1/object/public/media/**",
       },
+      {
+        protocol: "https",
+        hostname: "sapi.myrepublic.net.id",
+        pathname: "/uploads/**",
+      },
     ]);
     expect(konfigurasi.images?.dangerouslyAllowLocalIP).toBe(true);
   });

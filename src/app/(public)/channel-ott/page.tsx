@@ -8,7 +8,7 @@ import {
   ambilChannelTvTerbit,
   ambilPaketTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
-import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
+import { formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./channel-ott.module.css";
 
 export const metadata: Metadata = {
@@ -36,8 +36,9 @@ export default async function ChannelOttPage() {
     if (item.hargaBulananIdr === null) {
       return terendah;
     }
-    if (terendah === null || item.hargaBulananIdr < terendah) {
-      return item.hargaBulananIdr;
+    const total = hitungHargaDenganPpn(item.hargaBulananIdr, item.hargaTermasukPpn);
+    if (terendah === null || total < terendah) {
+      return total;
     }
     return terendah;
   }, null);
@@ -77,7 +78,7 @@ export default async function ChannelOttPage() {
               <strong>{daftarPaketStreaming.length} Paket Streaming</strong>
               <span>
                 {hargaStreamingTermurah !== null
-                  ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan`
+                  ? `Mulai dari ${formatRupiah(hargaStreamingTermurah)}/bulan termasuk PPN 11%`
                   : "Tersedia di katalog paket"}
               </span>
             </li>

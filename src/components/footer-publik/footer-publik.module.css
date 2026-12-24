@@ -188,10 +188,19 @@
 
 .daftar-sosial {
   list-style: none;
+  align-items: center;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.daftar-sosial li {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
 }
 
 .ikon-sosial {

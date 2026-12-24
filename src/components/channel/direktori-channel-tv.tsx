@@ -224,6 +224,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                 type="button"
                 size="lg"
                 variant="outline"
+                className="h-auto min-h-11 max-w-full whitespace-normal"
                 onClick={() => setJumlahTampil((sebelum) => sebelum + JUMLAH_PER_HALAMAN)}
               >
                 <span>Tampilkan Lebih Banyak ({sisaBelumTampil} lagi)</span>

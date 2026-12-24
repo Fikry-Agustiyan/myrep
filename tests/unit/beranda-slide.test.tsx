@@ -161,12 +161,12 @@ describe("beranda slide", () => {
     render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
 
     expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain("bottom-0.5 left-0");
-    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain("md:left-10");
+    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain("md:left-1");
     expect(screen.getByRole("button", { name: "Banner berikutnya" }).className).toContain(
       "right-14 bottom-0.5"
     );
     expect(screen.getByRole("button", { name: "Banner berikutnya" }).className).toContain(
-      "md:right-10"
+      "md:right-1"
     );
     expect(screen.getAllByRole("button", { name: /^Tampilkan banner/ })).toHaveLength(7);
     expect(screen.getByText("Banner 1 dari 7: Banner 1").className).toBe("sr-only");

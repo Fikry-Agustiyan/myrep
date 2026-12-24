@@ -18,7 +18,6 @@ import {
   ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
-import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -53,7 +52,6 @@ export default async function BerandaPage() {
   const promoBerjalan = daftarPromo.filter(
     (promo) => ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni) !== "berakhir"
   );
-  const gambarBannerPertama = sumberGambarLangsung(daftarBanner[0]?.gambarUrl);
   const tautanKetersediaan = buatTautanWa(
     kontakSales.nomorWa,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
@@ -61,9 +59,6 @@ export default async function BerandaPage() {
 
   return (
     <>
-      {gambarBannerPertama ? (
-        <link rel="preload" as="image" href={gambarBannerPertama} fetchPriority="high" />
-      ) : null}
       <h1 className="sr-only">Internet Fiber MyRepublic untuk Rumah dan Hiburan</h1>
       <section aria-label="Promo dan layanan MyRepublic" className="bg-base-white">
         <CarouselBannerBeranda
@@ -113,7 +108,7 @@ export default async function BerandaPage() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {daftarPaket.slice(0, 3).map((paket) => (
               <KartuPaket key={paket.id} paket={paket} nomorWaSales={kontakSales.nomorWa} />
             ))}

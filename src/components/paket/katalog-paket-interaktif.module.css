@@ -287,6 +287,8 @@
 }
 
 .tombol-kuis-sekunder {
+  box-sizing: border-box;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;

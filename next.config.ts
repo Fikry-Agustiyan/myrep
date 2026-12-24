@@ -32,7 +32,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 86400,
-    remotePatterns: [...supabaseRemotePattern],
+    remotePatterns: [
+      ...supabaseRemotePattern,
+      { protocol: "https", hostname: "sapi.myrepublic.net.id", pathname: "/uploads/**" },
+    ],
     dangerouslyAllowLocalIP: ["127.0.0.1", "localhost", "::1"].includes(hostnameSupabase),
   },
   async redirects() {

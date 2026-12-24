@@ -89,11 +89,15 @@
   --font-inter: var(--font-sora);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sora), sans-serif;
-  overflow-x: clip;
 }
 
 [id] {

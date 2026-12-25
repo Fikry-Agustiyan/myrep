@@ -26,10 +26,15 @@ describe("revisi temuan audit publik", () => {
     expect(screen.queryByRole("link", { name: /Ambil promo/ })).toBeNull();
     expect(screen.getByText(/Periode promo belum tercantum/)).toBeTruthy();
   });
-  it("promo 400 Mbps menampilkan harga final termasuk PPN", () => {
+  it("promo 400 Mbps menampilkan harga dari deskripsi CMS, bukan hardcode slug", () => {
     render(
       <KartuPromo
-        promo={{ ...promo, slug: "bebas-buffering-400-mbps", periodeMulai: "2026-01-01" }}
+        promo={{
+          ...promo,
+          slug: "bebas-buffering-400-mbps",
+          periodeMulai: "2026-01-01",
+          deskripsi: "Harga final Rp333.000/bulan termasuk PPN 11% dari CMS.",
+        }}
         nomorWaSales="6281234567890"
       />
     );
@@ -37,7 +42,7 @@ describe("revisi temuan audit publik", () => {
   });
   it("recommender mengunci langkah dan estimator menyembunyikan OTT untuk Business", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
-    expect(s).toContain("disabled={jumlahPerangkatKuis === null}");
+    expect(s).toContain("aria-disabled={jumlahPerangkatKuis === null || undefined}");
     expect(s).toContain('paketTerpilihEstimator.kategori === "business"');
     expect(s).toContain("item-checkbox-addon-terpilih");
   });
@@ -50,6 +55,7 @@ describe("revisi temuan audit publik", () => {
           nama: "Bebas Buffering 400 Mbps",
           gambarUrl: null,
           periodeMulai: "2026-01-01",
+          deskripsi: "Harga final Rp333.000/bulan termasuk PPN 11% dari CMS.",
         }}
         nomorWaSales="6281234567890"
       />
@@ -83,7 +89,7 @@ describe("revisi temuan audit publik", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
     expect(s).not.toContain('? "total termasuk PPN" : "total termasuk PPN"');
     expect(s).not.toMatch(/total \$\{formatRupiah\([^)]+\)\} total termasuk PPN/);
-    expect(s).toContain("total termasuk PPN`");
+    expect(s).toContain("total termasuk PPN 11%`");
   });
   it("skeleton loading detail tersedia dan statistik memakai koma desimal", () => {
     expect(baca("src/app/(public)/paket/[slug]/loading.tsx")).toContain("aria-busy");

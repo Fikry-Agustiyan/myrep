@@ -16,26 +16,22 @@ import {
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/tentang-kami", {
-    title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
-    description:
-      "Beroperasi sejak 2015 melayani 2.000.000+ pelanggan dengan jaringan fiber dan layanan internet di 162 kota/kabupaten Indonesia.",
-  }),
-  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/tentang-kami", {
+  title: "Tentang Kami | MyRepublic Indonesia",
   description:
     "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
-};
+});
 
 export default async function TentangKamiPage() {
   const kontakSales = await ambilKontakSalesAktif();
-  const tautanWa = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
+  const tautanWa = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",
+    "Saya ingin menanyakan ketersediaan layanan MyRepublic."
   );
   const namaPerusahaan = "PT Eka Mas Republik";
   const beroperasiSejak = 2015;

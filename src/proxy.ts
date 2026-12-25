@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { paket, promo } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
+import { amankanOpsiCookie } from "@/lib/supabase/opsi-cookie";
 import { PANJANG_MAKSIMAL_SLUG, REGEX_SLUG } from "@/lib/validasi/slug";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
 
@@ -129,6 +130,7 @@ export async function proxy(request: NextRequest) {
   const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY } = getEnvPublik();
 
   const supabase = createServerClient(NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    cookieOptions: amankanOpsiCookie(),
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -141,7 +143,7 @@ export async function proxy(request: NextRequest) {
           request,
         });
         cookiesToSet.forEach(({ name, value, options }) => {
-          respons.cookies.set(name, value, options);
+          respons.cookies.set(name, value, amankanOpsiCookie(options));
         });
       },
     },
@@ -150,6 +152,10 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  if (path === "/admin/reset-sandi") {
+    return respons;
+  }
 
   if (path === "/admin/login") {
     const nextMentah = request.nextUrl.searchParams.get("next");

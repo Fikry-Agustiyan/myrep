@@ -348,18 +348,35 @@ const SLUG_PROMO_ARTWORK_DICABUT = new Set([
   "android-entertainment-box-85-ribu",
   "gaspol-11-11-gratis-speed-booster",
 ]);
-const URL_ARTWORK_PROMO_TIDAK_COCOK = [
+const URL_ARTWORK_TIDAK_COCOK = [
   "Web_Banner_FIN_02_e74831f2f1.jpg",
   "Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
+  "MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
 ];
+
+function isArtworkTidakCocok(gambarUrl: string | null | undefined): boolean {
+  return Boolean(gambarUrl && URL_ARTWORK_TIDAK_COCOK.some((url) => gambarUrl.includes(url)));
+}
+
+function isGambarUrlCmsTerisi(gambarUrl: string | null | undefined): boolean {
+  const url = gambarUrl?.trim();
+  return Boolean(
+    url &&
+    !url.endsWith("/images/image-x.png") &&
+    url !== "/channel-ott" &&
+    !url.endsWith("myrepublic.co.id/channel-ott")
+  );
+}
 
 export function gambarPromoPublik(
   slug: string,
   nama: string,
   gambarUrl: string | null | undefined
 ): string | null {
-  if (SLUG_PROMO_ARTWORK_DICABUT.has(slug)) return null;
-  if (gambarUrl && URL_ARTWORK_PROMO_TIDAK_COCOK.some((url) => gambarUrl.includes(url))) {
+  if (isArtworkTidakCocok(gambarUrl)) {
+    return null;
+  }
+  if (SLUG_PROMO_ARTWORK_DICABUT.has(slug) && !isGambarUrlCmsTerisi(gambarUrl)) {
     return null;
   }
   return pilihGambarUrl(gambarUrl, gambarPromoResmi(slug, nama));
@@ -372,13 +389,25 @@ export function isBannerBerandaDicabut(banner: {
   gambarUrl: string;
   tautanTujuan: string;
 }): boolean {
-  const teks = `${banner.slug} ${banner.judul} ${banner.alt} ${banner.gambarUrl}`.toLowerCase();
-  return (
-    teks.includes("mgm") ||
-    banner.tautanTujuan.includes("bebas-buffering-400-mbps") ||
-    teks.includes("hanya 300 ribu") ||
-    teks.includes("promo_home_of_speed")
-  );
+  if (isArtworkTidakCocok(banner.gambarUrl)) {
+    return true;
+  }
+  const teks = `${banner.judul} ${banner.alt}`.toLowerCase();
+  return teks.includes("hanya 300 ribu");
+}
+
+let petaGambarLokalDariEksternal: Map<string, string> | null = null;
+
+export function gambarLokalCadangan(url: string | null | undefined): string | null {
+  const bersih = url?.trim();
+  if (!bersih) return null;
+  if (bersih.startsWith("/images/")) return bersih;
+  if (!petaGambarLokalDariEksternal) {
+    petaGambarLokalDariEksternal = new Map(
+      Object.entries(GAMBAR_CADANGAN_RESMI).map(([lokal, eksternal]) => [eksternal, lokal])
+    );
+  }
+  return petaGambarLokalDariEksternal.get(bersih) ?? null;
 }
 
 export const GAMBAR_CADANGAN_RESMI: Record<string, string> = {

@@ -1,6 +1,7 @@
 export default function LoadingAdmin() {
   return (
     <div
+      role="status"
       aria-busy="true"
       aria-label="Memuat panel admin"
       className="flex min-h-screen flex-col bg-surface-light-muted lg:flex-row"

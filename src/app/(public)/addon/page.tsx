@@ -140,16 +140,11 @@ function KeadaanKosongAddon({
   );
 }
 
-export const metadata: Metadata = {
-  ...metadataSeo("/addon", {
-    title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
-    description:
-      "Lengkapi paket internet MyRepublic dengan tambahan perangkat jaringan dan langganan hiburan OTT.",
-  }),
-  title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/addon", {
+  title: "Add-on Perangkat & Streaming OTT | MyRepublic",
   description:
-    "Daftar add-on perangkat Wi-Fi Router, Wi-Fi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
-};
+    "Daftar add-on Wi-Fi Router, Wi-Fi Mesh, IP Public Static V4, Android Entertainment Box, dan streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
+});
 
 export default async function AddonPage() {
   const [daftarPerangkat, daftarOtt, kontakSales] = await Promise.all([

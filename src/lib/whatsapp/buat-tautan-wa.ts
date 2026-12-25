@@ -38,3 +38,37 @@ export function buatTautanWa(nomorWa: string | null | undefined, pesan: string):
   const pesanTerbatas = pesan.slice(0, BATAS_KARAKTER_PESAN_WA);
   return `https://wa.me/${nomor}?text=${encodeURIComponent(pesanTerbatas)}`;
 }
+
+export interface KontakWaUmum {
+  nomorWa: string | null | undefined;
+  namaKontak?: string | null;
+  pesanPembukaUmum?: string | null;
+}
+
+export function buatPesanWaUmum(
+  kontak: Pick<KontakWaUmum, "namaKontak" | "pesanPembukaUmum">,
+  pesanCadangan: string,
+  konteks?: string
+): string {
+  const pembuka = kontak.pesanPembukaUmum?.trim();
+  if (pembuka) {
+    const konteksBersih = konteks?.trim();
+    if (konteksBersih && !pembuka.toLowerCase().includes(konteksBersih.toLowerCase())) {
+      return `${pembuka} ${konteksBersih}`;
+    }
+    return pembuka;
+  }
+  const namaKontak = kontak.namaKontak?.trim();
+  if (namaKontak) {
+    return pesanCadangan.replace(/^Halo [^,]+,/i, `Halo ${namaKontak},`);
+  }
+  return pesanCadangan;
+}
+
+export function buatTautanWaUmum(
+  kontak: KontakWaUmum,
+  pesanCadangan: string,
+  konteks?: string
+): string | null {
+  return buatTautanWa(kontak.nomorWa, buatPesanWaUmum(kontak, pesanCadangan, konteks));
+}

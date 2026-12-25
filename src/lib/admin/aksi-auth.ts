@@ -1,6 +1,8 @@
 "use server";
 
+import { isIP } from "node:net";
 import { eq } from "drizzle-orm";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { adminUser } from "@/db/schema";
@@ -9,10 +11,10 @@ import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
 import {
-  bersihkanGagalLogin,
+  bersihkanPercobaanLogin,
   catatAuditAdmin,
-  catatGagalLogin,
-  loginTerlaluSering,
+  lepasReservasiLogin,
+  reservasiPercobaanLogin,
 } from "@/lib/admin/keamanan";
 
 export interface MasukanMasukAdmin {
@@ -28,6 +30,22 @@ export type HasilMasukAdmin = {
 
 const skemaEmailLogin = z.string().trim().min(1).max(254).pipe(z.email());
 const skemaKataSandiLogin = z.string().min(1).max(200);
+
+async function ambilAlamatIp(): Promise<string | null> {
+  try {
+    const kepala = await headers();
+    const kandidat = [kepala.get("x-real-ip"), kepala.get("x-forwarded-for")?.split(",")[0]];
+    for (const nilai of kandidat) {
+      const alamatIp = nilai?.trim();
+      if (alamatIp && isIP(alamatIp)) {
+        return alamatIp;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
 
 export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise<HasilMasukAdmin> {
   const mentah =
@@ -56,11 +74,14 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
   }
 
   const kunciLogin = hasilEmail.data.toLowerCase();
-  if (loginTerlaluSering(kunciLogin)) {
-    catatAuditAdmin("login_dibatasi", kunciLogin);
-    return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
-  }
+  const alamatIp = await ambilAlamatIp();
+  let tereservasi = false;
   try {
+    if (!(await reservasiPercobaanLogin(kunciLogin, alamatIp))) {
+      catatAuditAdmin("login_dibatasi", kunciLogin);
+      return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
+    }
+    tereservasi = true;
     const supabase = await buatKlienSupabaseServer();
     const { data, error } = await supabase.auth.signInWithPassword({
       email: hasilEmail.data,
@@ -68,7 +89,6 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     });
 
     if (error || !data.user) {
-      catatGagalLogin(kunciLogin);
       catatAuditAdmin("login_gagal", kunciLogin);
       return {
         sukses: false,
@@ -83,7 +103,6 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
       .limit(1);
 
     if (!barisAdmin) {
-      catatGagalLogin(kunciLogin);
       catatAuditAdmin("login_non_admin_ditolak", kunciLogin);
       await supabase.auth.signOut();
       return {
@@ -92,6 +111,9 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
       };
     }
   } catch {
+    if (tereservasi) {
+      await lepasReservasiLogin(kunciLogin, alamatIp).catch(() => undefined);
+    }
     console.error(
       JSON.stringify({
         waktu: new Date().toISOString(),
@@ -105,7 +127,7 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     };
   }
 
-  bersihkanGagalLogin(kunciLogin);
+  await bersihkanPercobaanLogin(kunciLogin, alamatIp).catch(() => undefined);
   catatAuditAdmin("login_berhasil", kunciLogin);
   redirect(validasiNextAdmin(mentah.next));
 }

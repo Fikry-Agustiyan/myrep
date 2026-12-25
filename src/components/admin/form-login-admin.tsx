@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, LogIn } from "lucide-react";
+import { pindahFokusKeTombolSubmit } from "@/components/admin/fokus-form-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { Button } from "@/components/ui/button";
 import { masukAdmin } from "@/lib/admin/aksi-auth";
@@ -32,6 +33,10 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
 
   async function tanganiSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sedangMemproses) {
+      return;
+    }
+    pindahFokusKeTombolSubmit(event);
     setErrorForm(null);
     setSedangMemproses(true);
 
@@ -122,7 +127,12 @@ export function FormLoginAdmin({ nextPath = "/admin" }: PropsFormLoginAdmin) {
 
       {errorForm ? <PesanErrorField id="error-login-admin" error={errorForm} /> : null}
 
-      <Button type="submit" size="lg" disabled={sedangMemproses} className="w-full">
+      <Button
+        type="submit"
+        size="lg"
+        aria-disabled={sedangMemproses || undefined}
+        className="w-full"
+      >
         <LogIn aria-hidden="true" />
         <span>{sedangMemproses ? "Memeriksa kredensial..." : "Masuk"}</span>
       </Button>

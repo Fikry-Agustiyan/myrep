@@ -84,6 +84,11 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
+.tab-langkah[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .tab-langkah:active {
   transform: scale(0.97);
 }
@@ -100,6 +105,11 @@
   gap: 12px;
 }
 
+.judul-pertanyaan:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
 .judul-pertanyaan {
   margin: 0;
   font-family: var(--font-sora), sans-serif;
@@ -305,7 +315,8 @@
   transform: scale(0.97);
 }
 
-.tombol-kuis-sekunder:disabled {
+.tombol-kuis-sekunder:disabled,
+.tombol-kuis-sekunder[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -1406,7 +1417,8 @@
   font-weight: 600;
 }
 
-.navigasi-halaman button:disabled {
+.navigasi-halaman button:disabled,
+.navigasi-halaman button[aria-disabled="true"] {
   opacity: 0.65;
   cursor: not-allowed;
 }

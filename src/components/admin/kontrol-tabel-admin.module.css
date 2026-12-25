@@ -144,7 +144,9 @@
 }
 
 .tombol-halaman:disabled,
-.tombol-nav-halaman:disabled {
+.tombol-nav-halaman:disabled,
+.tombol-halaman[aria-disabled="true"],
+.tombol-nav-halaman[aria-disabled="true"] {
   opacity: 0.65;
   cursor: not-allowed;
 }

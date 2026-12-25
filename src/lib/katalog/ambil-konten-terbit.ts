@@ -24,6 +24,8 @@ import {
 import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
+  isPromoAktif,
+  isPromoLayakBanner,
   urutkanPromoPublik,
 } from "@/lib/validasi/promo";
 import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
@@ -88,6 +90,15 @@ export async function ambilPaketTerbit(kategori?: KategoriPaket): Promise<PaketP
     .from(paket)
     .where(kondisi)
     .orderBy(
+      sql`CASE ${paket.kategori}
+        WHEN 'internet_only' THEN 0
+        WHEN 'internet_streaming' THEN 1
+        WHEN 'internet_tv' THEN 2
+        WHEN 'mygamer' THEN 3
+        WHEN 'myrepublic_air' THEN 4
+        WHEN 'business' THEN 5
+        ELSE 6
+      END`,
       asc(paket.kecepatanMbps),
       sql`${paket.hargaBulananIdr} IS NULL ASC`,
       asc(paket.hargaBulananIdr),
@@ -175,10 +186,22 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
       .from(bannerBeranda)
       .where(eq(bannerBeranda.sudahTerbit, true))
       .orderBy(asc(bannerBeranda.urutan), asc(bannerBeranda.slug)),
-    db.select({ slug: promo.slug }).from(promo).where(eq(promo.sudahTerbit, true)),
+    db
+      .select({
+        slug: promo.slug,
+        periodeMulai: promo.periodeMulai,
+        periodeSelesai: promo.periodeSelesai,
+      })
+      .from(promo)
+      .where(eq(promo.sudahTerbit, true)),
     db.select({ slug: paket.slug }).from(paket).where(eq(paket.sudahTerbit, true)),
   ]);
-  const slugPromoTerbit = new Set(daftarPromoTerbit.map((item) => item.slug));
+  const hariIni = ambilTanggalHariIniJakarta();
+  const slugPromoTerbit = new Set(
+    daftarPromoTerbit
+      .filter((item) => isPromoLayakBanner(item.periodeMulai, item.periodeSelesai, hariIni))
+      .map((item) => item.slug)
+  );
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
 
   return daftarBanner.filter((banner) => {
@@ -380,9 +403,20 @@ export async function ambilEntriSitemapTerbit(): Promise<{
       .from(paket)
       .where(eq(paket.sudahTerbit, true)),
     db
-      .select({ slug: promo.slug, updatedAt: promo.updatedAt })
+      .select({
+        slug: promo.slug,
+        updatedAt: promo.updatedAt,
+        periodeMulai: promo.periodeMulai,
+        periodeSelesai: promo.periodeSelesai,
+      })
       .from(promo)
       .where(eq(promo.sudahTerbit, true)),
   ]);
-  return { paket: daftarPaket, promo: daftarPromo };
+  const hariIniJakarta = ambilTanggalHariIniJakarta();
+  return {
+    paket: daftarPaket,
+    promo: daftarPromo
+      .filter((item) => isPromoAktif(item.periodeMulai, item.periodeSelesai, hariIniJakarta))
+      .map((item) => ({ slug: item.slug, updatedAt: item.updatedAt })),
+  };
 }

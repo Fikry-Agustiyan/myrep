@@ -60,12 +60,18 @@
   transform: scale(0.97);
 }
 
+.tombol-tambah[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .tombol-tambah:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
 }
 
 .kartu-tabel {
+  container-type: inline-size;
   border-radius: var(--radius-xl);
   background: var(--base-white);
   border: 1px solid var(--border-light);
@@ -197,7 +203,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  max-width: 232px;
+  max-width: 184px;
 }
 
 .tombol-aksi,
@@ -248,7 +254,10 @@
 
 .tombol-aksi:disabled,
 .tombol-aksi-terbit:disabled,
-.tombol-aksi-hapus:disabled {
+.tombol-aksi-hapus:disabled,
+.tombol-aksi[aria-disabled="true"],
+.tombol-aksi-terbit[aria-disabled="true"],
+.tombol-aksi-hapus[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -456,7 +465,9 @@
 }
 
 .tombol-batal:disabled,
-.tombol-simpan:disabled {
+.tombol-simpan:disabled,
+.tombol-batal[aria-disabled="true"],
+.tombol-simpan[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -640,6 +651,11 @@
   transform: scale(0.97);
 }
 
+.tombol-tab[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .tombol-tab:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
@@ -743,25 +759,88 @@
   }
 }
 
-.tabel-admin th:last-child,
-.tabel-admin td:last-child {
+.tabel-admin th.kolom-aksi,
+.tabel-admin td.kolom-aksi {
   position: sticky;
   right: 0;
   z-index: 4;
   box-sizing: border-box;
-  width: 264px;
-  min-width: 264px;
-  max-width: 264px;
+  width: 216px;
+  min-width: 216px;
+  max-width: 216px;
   background: var(--base-white);
   border-left: 1px solid var(--border-light);
   box-shadow: -8px 0 12px -12px rgb(0 0 0 / 35%);
 }
-.tabel-admin thead th:last-child {
+
+.tabel-admin thead th.kolom-aksi {
   z-index: 5;
   background: var(--surface-light-muted);
 }
+
 @media (hover: hover) and (pointer: fine) {
-  .tabel-admin tbody tr:hover td:last-child {
+  .tabel-admin tbody tr:hover td.kolom-aksi {
     background: var(--secondary);
+  }
+}
+
+@container (max-width: 1199px) {
+  .tabel-admin {
+    min-width: 840px;
+  }
+
+  .tabel-admin thead th,
+  .tabel-admin tbody td {
+    padding: 12px;
+  }
+
+  .sel-utama {
+    min-width: 128px;
+  }
+
+  .tabel-admin th.kolom-aksi,
+  .tabel-admin td.kolom-aksi {
+    width: 208px;
+    min-width: 208px;
+    max-width: 208px;
+  }
+}
+
+@container (max-width: 930px) {
+  .tabel-admin {
+    min-width: 700px;
+  }
+
+  .tabel-admin thead th,
+  .tabel-admin tbody td {
+    padding: 10px;
+  }
+
+  .sel-utama {
+    min-width: 96px;
+    max-width: 128px;
+  }
+
+  .tabel-admin th.kolom-aksi,
+  .tabel-admin td.kolom-aksi {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+  }
+}
+
+@container (max-width: 779px) {
+  .tabel-admin td.kolom-aksi {
+    position: static;
+    background: transparent;
+    border-left: 0;
+    box-shadow: none;
+  }
+
+  .tabel-admin thead th.kolom-aksi {
+    right: auto;
+    z-index: 3;
+    border-left: 0;
+    box-shadow: none;
   }
 }

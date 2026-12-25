@@ -5,14 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   ...metadataSeo("/", {
-    title: "MyRepublic Indonesia — Internet Fiber Ultra Cepat & Unlimited",
+    title: "MyRepublic Indonesia — Internet Fiber Unlimited",
     description:
       "Layanan internet fiber ultra cepat, 1:1 simetris, dan 100% unlimited dari MyRepublic Indonesia.",
   }),
   metadataBase: new URL(situsUrl),
-  title: "MyRepublic Indonesia — Internet Fiber Ultra Cepat & Unlimited",
-  description:
-    "Layanan internet fiber ultra cepat, 1:1 simetris, dan 100% unlimited dari MyRepublic Indonesia.",
 };
 
 export default function RootLayout({

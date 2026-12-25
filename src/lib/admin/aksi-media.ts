@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { catatAuditAdmin } from "@/lib/admin/keamanan";
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { catatLogErrorServer, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
@@ -72,6 +73,7 @@ export async function buatSignedUploadMedia(
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }
+  const aktorAudit = akses.sesi?.email ?? "admin-tidak-diketahui";
 
   const hasilValidasi = skemaSignedUploadMedia.safeParse(masukan);
   if (!hasilValidasi.success) {
@@ -84,6 +86,11 @@ export async function buatSignedUploadMedia(
   const masukanValid = hasilValidasi.data;
 
   if (masukanValid.ukuranByte > UKURAN_FILE_MAKS_BYTE) {
+    catatAuditAdmin("media_signed_upload_ditolak", aktorAudit, {
+      folder: masukanValid.folder,
+      ukuranByte: masukanValid.ukuranByte,
+      kode: KODE_ERROR.UKURAN_FILE_TERLALU_BESAR,
+    });
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.UKURAN_FILE_TERLALU_BESAR),
@@ -92,6 +99,11 @@ export async function buatSignedUploadMedia(
 
   const ekstensiBersih = masukanValid.ekstensi.toLowerCase().replace(/^\./, "");
   if (ekstensiBersih.includes(".") || !petakanEkstensiKeMime(ekstensiBersih)) {
+    catatAuditAdmin("media_signed_upload_ditolak", aktorAudit, {
+      folder: masukanValid.folder,
+      ekstensi: ekstensiBersih.slice(0, 16),
+      kode: KODE_ERROR.TIPE_FILE_TIDAK_DIDUKUNG,
+    });
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.TIPE_FILE_TIDAK_DIDUKUNG),
@@ -107,6 +119,10 @@ export async function buatSignedUploadMedia(
       .createSignedUploadUrl(pathFile);
 
     if (error || !data) {
+      catatAuditAdmin("media_signed_upload_gagal", aktorAudit, {
+        pathFile,
+        kode: KODE_ERROR.KESALAHAN_SERVER,
+      });
       catatLogErrorServer("buatSignedUploadMedia");
       return {
         sukses: false,
@@ -114,6 +130,12 @@ export async function buatSignedUploadMedia(
       };
     }
 
+    catatAuditAdmin("media_signed_upload_dibuat", aktorAudit, {
+      pathFile: data.path,
+      folder: masukanValid.folder,
+      ekstensi: ekstensiBersih,
+      ukuranByte: masukanValid.ukuranByte,
+    });
     return {
       sukses: true,
       data: {
@@ -123,6 +145,10 @@ export async function buatSignedUploadMedia(
       },
     };
   } catch {
+    catatAuditAdmin("media_signed_upload_gagal", aktorAudit, {
+      pathFile,
+      kode: KODE_ERROR.KESALAHAN_SERVER,
+    });
     catatLogErrorServer("buatSignedUploadMedia");
     return {
       sukses: false,
@@ -138,9 +164,13 @@ export async function verifikasiUploadMedia(
   if (!akses.sukses) {
     return { sukses: false, error: akses.error };
   }
+  const aktorAudit = akses.sesi?.email ?? "admin-tidak-diketahui";
 
   const hasilPath = skemaPathMedia.safeParse(pathFile);
   if (!hasilPath.success || !isPathMediaAman(hasilPath.data)) {
+    catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+      kode: KODE_ERROR.DATA_TIDAK_VALID,
+    });
     return {
       sukses: false,
       error: buatResponsError(KODE_ERROR.DATA_TIDAK_VALID),
@@ -160,6 +190,10 @@ export async function verifikasiUploadMedia(
         .from("media")
         .list(folder, { limit: batasPerHalaman, offset, search: namaFile });
       if (errorDaftar || !daftarObjek) {
+        catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+          pathFile: pathBersih,
+          kode: KODE_ERROR.DATA_TIDAK_DITEMUKAN,
+        });
         return {
           sukses: false,
           error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
@@ -179,12 +213,21 @@ export async function verifikasiUploadMedia(
     }
 
     if (!objekDitemukan) {
+      catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+        pathFile: pathBersih,
+        kode: KODE_ERROR.DATA_TIDAK_DITEMUKAN,
+      });
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
       };
     }
     if (ukuranMetadata === null || ukuranMetadata > UKURAN_FILE_MAKS_BYTE) {
+      catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+        pathFile: pathBersih,
+        ukuranByte: ukuranMetadata,
+        kode: KODE_ERROR.UKURAN_FILE_TERLALU_BESAR,
+      });
       await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
@@ -197,12 +240,21 @@ export async function verifikasiUploadMedia(
       .download(pathBersih);
 
     if (errorDownload || !blob) {
+      catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+        pathFile: pathBersih,
+        kode: KODE_ERROR.DATA_TIDAK_DITEMUKAN,
+      });
       return {
         sukses: false,
         error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
       };
     }
     if (blob.size > UKURAN_FILE_MAKS_BYTE) {
+      catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+        pathFile: pathBersih,
+        ukuranByte: blob.size,
+        kode: KODE_ERROR.UKURAN_FILE_TERLALU_BESAR,
+      });
       await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
@@ -216,6 +268,11 @@ export async function verifikasiUploadMedia(
     const ekstensiPath = pathBersih.split(".").pop()?.toLowerCase() ?? "";
     const mimeEkstensi = petakanEkstensiKeMime(ekstensiPath);
     if (!mime || !mimeEkstensi || mime !== mimeEkstensi) {
+      catatAuditAdmin("media_verifikasi_ditolak", aktorAudit, {
+        pathFile: pathBersih,
+        ukuranByte: blob.size,
+        kode: KODE_ERROR.TIPE_FILE_TIDAK_DIDUKUNG,
+      });
       await supabaseService.storage.from("media").remove([pathBersih]);
       return {
         sukses: false,
@@ -225,6 +282,11 @@ export async function verifikasiUploadMedia(
 
     const { data: publik } = supabaseService.storage.from("media").getPublicUrl(pathBersih);
 
+    catatAuditAdmin("media_verifikasi_berhasil", aktorAudit, {
+      pathFile: pathBersih,
+      mime,
+      ukuranByte: blob.size,
+    });
     return {
       sukses: true,
       data: {
@@ -234,6 +296,10 @@ export async function verifikasiUploadMedia(
       },
     };
   } catch {
+    catatAuditAdmin("media_verifikasi_gagal", aktorAudit, {
+      pathFile: pathBersih,
+      kode: KODE_ERROR.KESALAHAN_SERVER,
+    });
     catatLogErrorServer("verifikasiUploadMedia");
     return {
       sukses: false,

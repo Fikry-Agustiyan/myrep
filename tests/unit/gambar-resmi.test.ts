@@ -95,14 +95,15 @@ describe("nama produksi preview", () => {
 });
 
 describe("artwork promo dicabut revisi2", () => {
-  it("promo400 dan android tidak menampilkan artwork mismatch", () => {
+  it("promo400 dan android tidak menampilkan artwork mismatch, tetapi menghormati gambar CMS baru", () => {
     expect(
       gambarPromoPublik(
         "bebas-buffering-400-mbps",
         "400 Mbps",
-        "https://sapi.myrepublic.net.id/uploads/x.jpg"
+        "https://sapi.myrepublic.net.id/uploads/artwork-baru-400.jpg"
       )
-    ).toBeNull();
+    ).toContain("artwork-baru-400.jpg");
+    expect(gambarPromoPublik("bebas-buffering-400-mbps", "400 Mbps", null)).toBeNull();
     expect(
       gambarPromoPublik(
         "android-entertainment-box-85-ribu",
@@ -118,16 +119,26 @@ describe("artwork promo dicabut revisi2", () => {
       )
     ).toBeNull();
   });
-  it("banner MGM dicabut", () => {
+  it("banner MGM artwork lama dicabut, gambar CMS baru dihormati", () => {
     expect(
       isBannerBerandaDicabut({
         slug: "promo-mgm",
         judul: "Promo MGM",
         alt: "MGM",
-        gambarUrl: "https://x/MGM.jpg",
+        gambarUrl:
+          "https://sapi.myrepublic.net.id/uploads/MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
         tautanTujuan: "/promo",
       })
     ).toBe(true);
+    expect(
+      isBannerBerandaDicabut({
+        slug: "promo-mgm",
+        judul: "Promo MGM",
+        alt: "MGM",
+        gambarUrl: "https://cdn.example.com/mgm-baru.jpg",
+        tautanTujuan: "/promo",
+      })
+    ).toBe(false);
     expect(
       isBannerBerandaDicabut({
         slug: "air",

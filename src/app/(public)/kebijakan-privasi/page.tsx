@@ -4,16 +4,11 @@ import { FileText, Lock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import styles from "./kebijakan-privasi.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/kebijakan-privasi", {
-    title: "Kebijakan Privasi & Perlindungan Data Pribadi (UU PDP) | MyRepublic Indonesia",
-    description:
-      "Transparansi pemrosesan data pribadi pelanggan MyRepublic Indonesia sesuai UU PDP tanpa penyimpanan di database situs web.",
-  }),
-  title: "Kebijakan Privasi & Perlindungan Data Pribadi (UU PDP) | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/kebijakan-privasi", {
+  title: "Kebijakan Privasi (UU PDP) | MyRepublic",
   description:
     "Penjelasan pemrosesan data pribadi sesuai UU No. 27 Tahun 2022 (UU PDP) pada website MyRepublic Indonesia dan percakapan WhatsApp resmi.",
-};
+});
 
 const HAK_PENGGUNA_PDP = [
   {

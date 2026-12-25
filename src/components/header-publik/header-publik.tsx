@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "./logo-myrepublic";
 import styles from "./header-publik.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
+import { useKunciDrawer } from "@/components/drawer/use-kunci-drawer";
 
 const TAUTAN_PAKET = [
   { label: "Internet Fiber", href: "/paket" },
@@ -26,7 +27,15 @@ function statusNav(pathname: string, href: string): "page" | "true" | undefined 
   return undefined;
 }
 
-export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
+export function HeaderPublik({
+  nomorWaSales,
+  namaKontak,
+  pesanPembukaUmum,
+}: {
+  nomorWaSales: string | null;
+  namaKontak?: string | null;
+  pesanPembukaUmum?: string | null;
+}) {
   const pathname = usePathname() ?? "";
   const paketAktif =
     statusNav(pathname, "/paket") !== undefined ||
@@ -34,12 +43,13 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const tombolDropdownRef = useRef<HTMLButtonElement | null>(null);
   const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
   const tautanLogoRef = useRef<HTMLAnchorElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const drawerPernahTerbukaRef = useRef(false);
-  const tautanWa = buatTautanWa(
-    nomorWaSales,
+  const tautanWa = buatTautanWaUmum(
+    { nomorWa: nomorWaSales, namaKontak, pesanPembukaUmum },
     "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo MyRepublic."
   );
 
@@ -50,10 +60,16 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
       }
     }
     function tanganiEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setDropdownTerbuka(false);
-        setDrawerTerbuka(false);
+      if (event.key !== "Escape") {
+        return;
       }
+      if (dropdownRef.current?.contains(document.activeElement)) {
+        setDropdownTerbuka(false);
+        tombolDropdownRef.current?.focus();
+      } else {
+        setDropdownTerbuka(false);
+      }
+      setDrawerTerbuka(false);
     }
     document.addEventListener("mousedown", tanganiKlikLuar);
     document.addEventListener("keydown", tanganiEscape);
@@ -71,6 +87,13 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
       tombolDrawerRef.current?.focus();
     }
   }, [drawerTerbuka]);
+
+  useKunciDrawer(
+    drawerTerbuka,
+    drawerRef,
+    tombolDrawerRef,
+    "#konten-utama, footer, a[href='#konten-utama'], header a[href='/']"
+  );
 
   useEffect(() => {
     if (!drawerTerbuka || typeof window.matchMedia !== "function") {
@@ -108,9 +131,54 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             <LogoMyRepublic />
           </Link>
           <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
-            <div ref={dropdownRef} className={styles["wadah-dropdown"]}>
+            <div
+              ref={dropdownRef}
+              className={styles["wadah-dropdown"]}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setDropdownTerbuka(false);
+                }
+              }}
+              onKeyDown={(event) => {
+                const item = Array.from(
+                  dropdownRef.current?.querySelectorAll<HTMLAnchorElement>(
+                    "#menu-dropdown-paket a[href]"
+                  ) ?? []
+                );
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  if (!dropdownTerbuka) {
+                    setDropdownTerbuka(true);
+                    const arahBawah = event.key === "ArrowDown";
+                    requestAnimationFrame(() => {
+                      const itemBaru = Array.from(
+                        dropdownRef.current?.querySelectorAll<HTMLAnchorElement>(
+                          "#menu-dropdown-paket a[href]"
+                        ) ?? []
+                      );
+                      (arahBawah ? itemBaru[0] : itemBaru[itemBaru.length - 1])?.focus();
+                    });
+                    return;
+                  }
+                  const indeks = item.indexOf(document.activeElement as HTMLAnchorElement);
+                  const berikut =
+                    event.key === "ArrowDown"
+                      ? item[(indeks + 1) % item.length]
+                      : item[indeks <= 0 ? item.length - 1 : indeks - 1];
+                  berikut?.focus();
+                } else if (event.key === "Home" && dropdownTerbuka) {
+                  event.preventDefault();
+                  item[0]?.focus();
+                } else if (event.key === "End" && dropdownTerbuka) {
+                  event.preventDefault();
+                  item[item.length - 1]?.focus();
+                }
+              }}
+            >
               <button
+                ref={tombolDropdownRef}
                 type="button"
+                aria-haspopup="true"
                 className={`${styles["tombol-dropdown"]} ${paketAktif ? styles["tombol-dropdown-aktif"] : ""}`}
                 aria-current={paketAktif ? "true" : undefined}
                 aria-expanded={dropdownTerbuka}

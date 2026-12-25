@@ -12,6 +12,7 @@ import { getDb, jalankanTransaksiDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
 import { buatKlienSupabaseService } from "@/lib/supabase/klien-service";
 import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
+import { ambilOriginHttpsMurni } from "@/lib/validasi/origin-situs";
 import {
   buatResponsErrorValidasi,
   skemaResetSandiPenggunaAdmin,
@@ -272,9 +273,16 @@ export async function kirimTautanResetSandiAdmin(
       };
     }
 
-    const origin = getEnvPublik().NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+    const origin = ambilOriginHttpsMurni(getEnvPublik().NEXT_PUBLIC_SITE_URL);
+    if (!origin) {
+      catatLogErrorServer("kirimTautanResetSandiAdmin:originTidakValid");
+      return {
+        sukses: false,
+        error: buatResponsError(KODE_ERROR.KESALAHAN_SERVER),
+      };
+    }
     const { error } = await buatKlienSupabaseService().auth.resetPasswordForEmail(target.email, {
-      redirectTo: `${origin}/admin/login`,
+      redirectTo: `${origin}/admin/reset-sandi`,
     });
 
     if (error) {

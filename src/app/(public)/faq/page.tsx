@@ -8,16 +8,11 @@ import { ambilFaqTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/faq", {
-    title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
-    description:
-      "Kumpulan FAQ resmi dan topik bantuan MyRepublic Indonesia untuk pelanggan dan calon pelanggan.",
-  }),
-  title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/faq", {
+  title: "Pertanyaan Umum (FAQ) | MyRepublic",
   description:
-    "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
-};
+    "Jawaban pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
+});
 
 export default async function FaqPage() {
   const daftarFaq = await ambilFaqTerbit();

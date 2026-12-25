@@ -216,74 +216,6 @@ export const channelTv = pgTable(
   ]
 ).enableRLS();
 
-export const provinsi = pgTable(
-  "provinsi",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    slug: text("slug").notNull().unique(),
-    nama: text("nama").notNull(),
-    urutan: integer("urutan").notNull(),
-    wilayahAir: boolean("wilayah_air").notNull().default(false),
-    sumber: text("sumber").notNull(),
-    ...kolomWaktu(),
-  },
-  () => [
-    pgPolicy("provinsi_baca_anon", {
-      for: "select",
-      to: anonRole,
-      using: sql`true`,
-    }),
-  ]
-).enableRLS();
-
-export const areaKota = pgTable(
-  "area_kota",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    slug: text("slug").notNull().unique(),
-    nama: text("nama").notNull(),
-    jenis: text("jenis").notNull(),
-    provinsiId: uuid("provinsi_id")
-      .notNull()
-      .references(() => provinsi.id),
-    terjangkau: boolean("terjangkau").notNull().default(false),
-    sudahTerbit: boolean("sudah_terbit").notNull().default(false),
-    sumber: text("sumber").notNull(),
-    ...kolomWaktu(),
-  },
-  (tabel) => [
-    index("idx_area_kota_provinsi_sudah_terbit").on(tabel.provinsiId, tabel.sudahTerbit),
-    pgPolicy("area_kota_baca_anon_terbit", {
-      for: "select",
-      to: anonRole,
-      using: sql`sudah_terbit = true`,
-    }),
-  ]
-).enableRLS();
-
-export const areaKecamatan = pgTable(
-  "area_kecamatan",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    slug: text("slug").notNull().unique(),
-    nama: text("nama").notNull(),
-    kotaId: uuid("kota_id")
-      .notNull()
-      .references(() => areaKota.id, { onDelete: "cascade" }),
-    sudahTerbit: boolean("sudah_terbit").notNull().default(false),
-    catatan: text("catatan"),
-    ...kolomWaktu(),
-  },
-  (tabel) => [
-    index("idx_area_kecamatan_kota_sudah_terbit").on(tabel.kotaId, tabel.sudahTerbit),
-    pgPolicy("area_kecamatan_baca_anon_terbit", {
-      for: "select",
-      to: anonRole,
-      using: sql`sudah_terbit = true`,
-    }),
-  ]
-).enableRLS();
-
 export const faq = pgTable(
   "faq",
   {
@@ -300,47 +232,6 @@ export const faq = pgTable(
   (tabel) => [
     index("idx_faq_sudah_terbit_urutan").on(tabel.sudahTerbit, tabel.urutan),
     pgPolicy("faq_baca_anon_terbit", {
-      for: "select",
-      to: anonRole,
-      using: sql`sudah_terbit = true`,
-    }),
-  ]
-).enableRLS();
-
-export const cabang = pgTable(
-  "cabang",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    slug: text("slug").notNull().unique(),
-    nama: text("nama").notNull(),
-    alamat: text("alamat").notNull(),
-    sudahTerbit: boolean("sudah_terbit").notNull().default(false),
-    sumber: text("sumber").notNull(),
-    ...kolomWaktu(),
-  },
-  () => [
-    pgPolicy("cabang_baca_anon_terbit", {
-      for: "select",
-      to: anonRole,
-      using: sql`sudah_terbit = true`,
-    }),
-  ]
-).enableRLS();
-
-export const artikel = pgTable(
-  "artikel",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    slug: text("slug").notNull().unique(),
-    judul: text("judul").notNull(),
-    url: text("url").notNull(),
-    gambarUrl: text("gambar_url"),
-    sudahTerbit: boolean("sudah_terbit").notNull().default(false),
-    sumber: text("sumber").notNull(),
-    ...kolomWaktu(),
-  },
-  () => [
-    pgPolicy("artikel_baca_anon_terbit", {
       for: "select",
       to: anonRole,
       using: sql`sudah_terbit = true`,
@@ -371,26 +262,6 @@ export const testimoni = pgTable(
   ]
 ).enableRLS();
 
-export const statistikArea = pgTable(
-  "statistik_area",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    kode: text("kode").notNull().unique(),
-    kota: integer("kota").notNull(),
-    kabupaten: integer("kabupaten").notNull(),
-    totalKotaKabupaten: integer("total_kota_kabupaten").notNull(),
-    sumber: text("sumber").notNull(),
-    ...kolomWaktu(),
-  },
-  () => [
-    pgPolicy("statistik_area_baca_anon", {
-      for: "select",
-      to: anonRole,
-      using: sql`true`,
-    }),
-  ]
-).enableRLS();
-
 export const kontakSales = pgTable(
   "kontak_sales",
   {
@@ -417,3 +288,13 @@ export const adminUser = pgTable("admin_user", {
   peran: peranAdminEnum("peran").notNull().default("viewer"),
   ...kolomWaktu(),
 }).enableRLS();
+
+export const percobaanLogin = pgTable(
+  "percobaan_login",
+  {
+    email: text("email").primaryKey(),
+    jumlah: integer("jumlah").notNull().default(0),
+    jendelaMulai: timestamp("jendela_mulai", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (tabel) => [index("idx_percobaan_login_jendela_mulai").on(tabel.jendelaMulai)]
+).enableRLS();

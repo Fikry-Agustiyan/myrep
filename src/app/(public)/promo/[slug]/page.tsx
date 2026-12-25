@@ -15,8 +15,8 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo } from "@/lib/validasi/promo";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { ambilStatusPromo, ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -54,15 +54,17 @@ export async function generateMetadata({
   }
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
-  return {
-    ...metadataSeo("/promo/" + slug, {
-      title: `${promo.nama} | Promo MyRepublic Indonesia`,
-      description: promo.deskripsi,
-      images,
-    }),
-    title: `${promo.nama} | Promo MyRepublic Indonesia`,
-    description: promo.deskripsi,
-  };
+  const berakhir =
+    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, ambilTanggalHariIniJakarta()) ===
+    "berakhir";
+  return metadataSeo("/promo/" + slug, {
+    title: berakhir
+      ? `${promo.nama} (Berakhir) | Promo MyRepublic`
+      : `${promo.nama} | Promo MyRepublic`,
+    description: berakhir ? `Promo ini sudah berakhir. ${promo.deskripsi}` : promo.deskripsi,
+    images,
+    noindex: berakhir,
+  });
 }
 
 async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }> }) {
@@ -80,13 +82,15 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
 
   const promoLainnya = semuaPromo.filter((item) => item.slug !== promo.slug);
   const tanggalHariIni = await ambilTanggalHariIniTerbit();
-  const promoBerakhir =
-    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) === "berakhir";
+  const statusPromo = ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni);
+  const promoBerakhir = statusPromo === "berakhir";
+  const promoBelumDimulai = statusPromo === "belum_dimulai";
   const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
   const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);
-  const tautanWaPromoTerbaru = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku."
+  const tautanWaPromoTerbaru = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku.",
+    "Saya ingin bertanya tentang promo terbaru yang sedang berlaku."
   );
 
   return (
@@ -139,6 +143,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 kategori="promo"
                 labelKategori="Promo"
                 rasio="kartu"
+                prioritas
                 sizes="(max-width: 640px) 100vw, 768px"
               />
             ) : null}
@@ -148,21 +153,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 Ringkasan Promo
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
-              {promo.slug === "bebas-buffering-400-mbps" ? (
-                <p className={styles["teks-deskripsi"]}>
-                  Harga final Rp333.000/bulan termasuk PPN 11% (harga dasar Rp300.000). Gunakan
-                  nomor WhatsApp Sales resmi pada tombol di halaman ini.
-                </p>
-              ) : null}
               <p className={styles["teks-deskripsi"]}>
                 Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum di
                 halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
               </p>
-              {promo.slug === "android-entertainment-box-85-ribu" ? (
-                <p className={styles["teks-deskripsi"]}>
-                  Harga dasar Rp85.000/bulan; total termasuk PPN 11% adalah Rp94.350/bulan.
-                </p>
-              ) : null}
             </section>
 
             {promo.catatanPublik && promo.catatanPublik.trim() !== promo.deskripsi.trim() ? (
@@ -183,27 +177,40 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               <h2 className={styles["judul-blok"]}>
                 {promoBerakhir
                   ? "Promo Ini Sudah Berakhir"
-                  : periodeKosong
-                    ? "Periode Belum Tercantum"
-                    : "Ambil Promo Ini"}
+                  : promoBelumDimulai
+                    ? "Promo Belum Dimulai"
+                    : periodeKosong
+                      ? "Periode Belum Tercantum"
+                      : "Ambil Promo Ini"}
               </h2>
               <p className={styles["deskripsi-aksi"]}>
                 {promoBerakhir
                   ? "Periode promo ini sudah lewat. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic."
-                  : periodeKosong
-                    ? "Periode promo ini belum tercantum. Konfirmasi ketersediaan dan syaratnya ke Sales sebelum berlangganan."
-                    : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
+                  : promoBelumDimulai
+                    ? `Promo ini belum dimulai dan baru dapat diambil mulai ${promo.periode}. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic.`
+                    : periodeKosong
+                      ? "Periode promo ini belum tercantum. Konfirmasi ketersediaan dan syaratnya ke Sales sebelum berlangganan."
+                      : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
               </p>
-              {promoBerakhir ? (
-                <CtaWa
-                  href={tautanWaPromoTerbaru}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles["tombol-primary"]}
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  <span>Tanya Promo Terbaru via WhatsApp</span>
-                </CtaWa>
+              {promoBerakhir || promoBelumDimulai ? (
+                <>
+                  {promoBelumDimulai ? (
+                    <span className={styles["tombol-primary"]} aria-disabled="true">
+                      <span>Belum Dimulai</span>
+                    </span>
+                  ) : null}
+                  <CtaWa
+                    href={tautanWaPromoTerbaru}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      promoBelumDimulai ? styles["tombol-outline"] : styles["tombol-primary"]
+                    }
+                  >
+                    <MessageCircle size={18} aria-hidden="true" />
+                    <span>Tanya Promo Terbaru via WhatsApp</span>
+                  </CtaWa>
+                </>
               ) : (
                 <>
                   <CtaWa

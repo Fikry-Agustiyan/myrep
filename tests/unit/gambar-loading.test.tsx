@@ -35,12 +35,12 @@ describe("pemuatan gambar layar pertama", () => {
     expect(container.textContent).not.toContain("Banner utama");
   });
 
-  it("harus eager prioritas rendah banner tetangga tanpa poster dan tanpa opacity", () => {
+  it("harus eager prioritas rendah banner aktif tanpa poster dan tanpa opacity", () => {
     const { container } = render(
       <GambarKonten
         gambarUrl="https://example.com/tetangga.jpg"
-        alt="Banner tetangga"
-        judul="Banner tetangga"
+        alt="Banner aktif"
+        judul="Banner aktif"
         kategori="banner"
         labelKategori="Promo Pilihan"
         rasio="banner"
@@ -51,7 +51,7 @@ describe("pemuatan gambar layar pertama", () => {
     expect(gambar?.getAttribute("loading")).toBe("eager");
     expect(gambar?.getAttribute("fetchpriority")).toBe("low");
     expect(gambar?.style.opacity).toBe("");
-    expect(container.textContent).not.toContain("Banner tetangga");
+    expect(container.textContent).not.toContain("Banner aktif");
   });
 
   it("harus lazy thumbnail promo ott channel dan badge di bawah layar pertama", () => {
@@ -112,6 +112,61 @@ describe("pemuatan gambar layar pertama", () => {
     }
     await waitFor(() => expect(gambar?.style.opacity).toBe("1"));
     expect(container.textContent).not.toContain("Bebas Buffering 400 Mbps");
+  });
+
+  it("fallback sapi memakai urlCadangan lokal lalu reset saat gambarUrl berubah", () => {
+    const props = {
+      alt: "AFN",
+      judul: "AFN",
+      kategori: "channel" as const,
+      labelKategori: "Channel TV",
+    };
+    const { container, rerender } = render(
+      <GambarKonten
+        {...props}
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/150_AFN_a8b588b9c5.png"
+      />
+    );
+    const gambar = container.querySelector("img");
+    expect(gambar).toBeTruthy();
+    if (gambar) fireEvent.error(gambar);
+    expect(decodeURIComponent(container.querySelector("img")?.getAttribute("src") ?? "")).toContain(
+      "/images/channel/afn.webp"
+    );
+
+    rerender(
+      <GambarKonten
+        {...props}
+        alt="AXN"
+        judul="AXN"
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/Asset_50_9597c1bc17.png"
+      />
+    );
+    const srcBaru = decodeURIComponent(container.querySelector("img")?.getAttribute("src") ?? "");
+    expect(srcBaru).toContain("Asset_50_9597c1bc17.png");
+    expect(srcBaru).not.toContain("afn.webp");
+  });
+
+  it("sapi tanpa cadangan lokal langsung poster dan pulih saat gambarUrl berubah", () => {
+    const props = {
+      alt: "Promo Sapi",
+      judul: "Promo Sapi",
+      kategori: "promo" as const,
+      labelKategori: "Promo",
+    };
+    const { container, rerender } = render(
+      <GambarKonten
+        {...props}
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/tidak-ada-cadangan.jpg"
+      />
+    );
+    const gambar = container.querySelector("img");
+    if (gambar) fireEvent.error(gambar);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.textContent).toContain("Promo Sapi");
+
+    rerender(<GambarKonten {...props} gambarUrl="https://example.com/promo-baru.jpg" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("promo-baru.jpg");
   });
 
   it("harus tanpa content-visibility pada kartu channel", () => {

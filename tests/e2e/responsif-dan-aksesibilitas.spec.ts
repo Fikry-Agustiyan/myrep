@@ -8,7 +8,7 @@ import {
   verifikasiTanpaOverflowHorizontal,
 } from "./helper-publik";
 
-const DAFTAR_RUTE_UTAMA = ["/", "/paket", "/cek-lokasi", "/daftar", "/channel-ott"] as const;
+const DAFTAR_RUTE_UTAMA = ["/", "/paket", "/promo", "/bantuan", "/channel-ott"] as const;
 
 const MATRIKS_VIEWPORT_KRITIS: ReadonlyArray<{ width: number; height: number }> = [
   { width: 360, height: 800 },
@@ -36,8 +36,8 @@ const TARGET_AKSESIBILITAS: ReadonlyArray<{
 }> = [
   { rute: "/", width: 1280, height: 800 },
   { rute: "/paket", width: 1280, height: 800 },
-  { rute: "/cek-lokasi", width: 1280, height: 800 },
-  { rute: "/daftar", width: 1280, height: 800 },
+  { rute: "/promo", width: 1280, height: 800 },
+  { rute: "/bantuan", width: 1280, height: 800 },
   { rute: "/channel-ott", width: 1280, height: 800 },
   { rute: "/", width: 360, height: 800 },
 ];
@@ -48,25 +48,16 @@ async function bukaDanTungguSiap(page: Page, rute: string): Promise<void> {
   await expect(page.locator('[role="status"]').filter({ hasText: /^Memuat / })).toHaveCount(0);
 }
 
-async function geserRailDanAmbilBehavior(page: Page): Promise<ScrollBehavior | null> {
+async function geserRailOttDanPastikanBergerak(page: Page): Promise<void> {
   const railOtt = page.getByRole("region", {
     name: "Daftar platform streaming OTT",
   });
-  await page.evaluate(() => {
-    const jendela = window as unknown as { __opsiScrollRail?: unknown[] };
-    jendela.__opsiScrollRail = [];
-  });
+  const trekRail = railOtt.locator("> div");
+  const transformAwal = await trekRail.evaluate((elemen) => getComputedStyle(elemen).transform);
   await pusatkanDanKlik(page.getByRole("button", { name: "Geser daftar OTT ke kanan" }));
-  await expect.poll(async () => railOtt.evaluate((elemen) => elemen.scrollLeft)).toBeGreaterThan(0);
-
-  return page.evaluate(() => {
-    const jendela = window as unknown as {
-      __opsiScrollRail?: Array<{ behavior?: ScrollBehavior }>;
-    };
-    const daftar = jendela.__opsiScrollRail ?? [];
-    const terakhir = daftar[daftar.length - 1];
-    return terakhir?.behavior ?? null;
-  });
+  await expect
+    .poll(async () => trekRail.evaluate((elemen) => getComputedStyle(elemen).transform))
+    .not.toBe(transformAwal);
 }
 
 async function verifikasiGridKartuPaket(page: Page, jumlahKolom: 2 | 4): Promise<void> {
@@ -201,7 +192,7 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus mematikan animasi dan menggunakan scroll behavior auto ketika prefers-reduced-motion reduce aktif (F32-C1)", async ({
+  test("harus mematikan animasi dan menyembunyikan tombol jeda banner ketika prefers-reduced-motion reduce aktif (F32-C1)", async ({
     page,
   }, testInfo) => {
     test.skip(
@@ -211,27 +202,6 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
 
     const ambilError = pantauErrorHalaman(page);
 
-    await page.addInitScript(() => {
-      const jendela = window as unknown as {
-        __opsiScrollRail?: Array<{ behavior?: ScrollBehavior; left?: number }>;
-      };
-      jendela.__opsiScrollRail = [];
-      const asliScrollBy = Element.prototype.scrollBy;
-      Element.prototype.scrollBy = function (
-        this: Element,
-        ...args: [ScrollToOptions?] | [number, number]
-      ) {
-        const opsi = args[0];
-        if (typeof opsi === "object" && opsi !== null) {
-          jendela.__opsiScrollRail?.push({
-            behavior: opsi.behavior,
-            left: opsi.left,
-          });
-        }
-        return Reflect.apply(asliScrollBy, this, args);
-      } as typeof Element.prototype.scrollBy;
-    });
-
     await page.emulateMedia({ reducedMotion: "reduce" });
     await bukaDanTungguSiap(page, "/");
 
@@ -239,27 +209,27 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
       () => getComputedStyle(document.documentElement).scrollBehavior
     );
     expect(scrollBehaviorDokumen).toBe("auto");
+    await expect(page.getByRole("button", { name: "Jeda banner otomatis" })).toHaveCount(0);
 
-    const tombolCek = page.getByRole("button", { name: "Cek Jangkauan Lokasi" });
-    await expect(tombolCek).toBeVisible();
-    const gayaTombolCek = await tombolCek.evaluate((elemen) => {
+    const tautanKetersediaan = page.getByRole("link", {
+      name: "Tanyakan ketersediaan via WhatsApp",
+    });
+    await expect(tautanKetersediaan).toBeVisible();
+    const gayaTautan = await tautanKetersediaan.evaluate((elemen) => {
       const gaya = getComputedStyle(elemen);
       return {
         animationName: gaya.animationName,
         transitionDuration: gaya.transitionDuration,
       };
     });
-    expect(gayaTombolCek.animationName).toBe("none");
-    expect(gayaTombolCek.transitionDuration).toBe("0s");
+    expect(gayaTautan.animationName).toBe("none");
+    expect(gayaTautan.transitionDuration).toBe("0s");
 
-    const opsiTerakhirReduce = await geserRailDanAmbilBehavior(page);
-    expect(opsiTerakhirReduce).toBe("auto");
+    await geserRailOttDanPastikanBergerak(page);
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await bukaDanTungguSiap(page, "/");
-
-    const opsiTerakhirSmooth = await geserRailDanAmbilBehavior(page);
-    expect(opsiTerakhirSmooth).toBe("smooth");
+    await expect(page.getByRole("button", { name: "Jeda banner otomatis" })).toBeVisible();
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await bukaDanTungguSiap(page, "/paket");

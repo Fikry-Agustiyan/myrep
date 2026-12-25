@@ -6,6 +6,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
   LABEL_KATEGORI_PAKET,
+  bandingkanPaketKatalog,
   buatPetaNamaAddon,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
@@ -92,11 +93,31 @@ const OPSI_AKTIVITAS_KUIS: ReadonlyArray<{
 ];
 
 const OPSI_ANGGARAN_KUIS = [
-  { label: "Maks. Rp50.000/bln", nilai: 50000, keterangan: "Sebelum PPN 11%" },
-  { label: "Maks. Rp250.000/bln", nilai: 250000, keterangan: "Sebelum PPN 11%" },
-  { label: "Maks. Rp400.000/bln", nilai: 400000, keterangan: "Sebelum PPN 11%" },
-  { label: "Maks. Rp650.000/bln", nilai: 650000, keterangan: "Sebelum PPN 11%" },
-  { label: "Maks. Rp1.500.000/bln", nilai: 1500000, keterangan: "Sebelum PPN 11%" },
+  {
+    label: "Maks. Rp50.000",
+    nilai: 50000,
+    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
+  },
+  {
+    label: "Maks. Rp250.000",
+    nilai: 250000,
+    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
+  },
+  {
+    label: "Maks. Rp400.000",
+    nilai: 400000,
+    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
+  },
+  {
+    label: "Maks. Rp650.000",
+    nilai: 650000,
+    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
+  },
+  {
+    label: "Maks. Rp1.500.000",
+    nilai: 1500000,
+    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
+  },
 ] as const;
 
 const KATEGORI_VALID = new Set<string>([
@@ -257,9 +278,6 @@ function ambilHargaUntukSort(paket: PaketPublik): number | null {
   if (paket.hargaBulananIdr === null) {
     return null;
   }
-  if (paket.sumberSekunder) {
-    return paket.hargaBulananIdr;
-  }
   return hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn);
 }
 
@@ -411,6 +429,10 @@ export function KatalogPaketInteraktif({
   const [anggaranKuis, setAnggaranKuis] = useState<number | null>(null);
   const [kuisSelesai, setKuisSelesai] = useState<boolean>(false);
   const [kuisTerbuka, setKuisTerbuka] = useState<boolean>(false);
+  const judulLangkahKuisRef = useRef<HTMLHeadingElement | null>(null);
+  const judulEstimatorRef = useRef<HTMLHeadingElement | null>(null);
+  const hasilFilterKatalogRef = useRef<HTMLParagraphElement | null>(null);
+  const pindahFokusKuisRef = useRef(false);
   const halamanAwalAngka = Number.parseInt(halamanAwal ?? "", 10);
   const [halamanKatalog, setHalamanKatalog] = useState<{ tanda: string; halaman: number }>({
     tanda: buatTandaFilter(
@@ -576,7 +598,7 @@ export function KatalogPaketInteraktif({
     });
 
     if (sortAktif === "utama") {
-      return tersaring;
+      return [...tersaring].sort(bandingkanPaketKatalog);
     }
 
     const hasilUrut = [...tersaring];
@@ -678,6 +700,7 @@ export function KatalogPaketInteraktif({
   );
 
   function resetSemuaFilter() {
+    hasilFilterKatalogRef.current?.focus({ preventScroll: true });
     setKategoriAktif("semua");
     setSubTabAktif("Semua Streaming");
     setSortAktif("utama");
@@ -698,6 +721,7 @@ export function KatalogPaketInteraktif({
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    judulEstimatorRef.current?.focus({ preventScroll: true });
     document
       .getElementById("rincian-tagihan")
       ?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
@@ -709,12 +733,36 @@ export function KatalogPaketInteraktif({
     );
   }
 
+  useEffect(() => {
+    if (kuisTerbuka && pindahFokusKuisRef.current) {
+      pindahFokusKuisRef.current = false;
+      judulLangkahKuisRef.current?.focus();
+    }
+  }, [kuisTerbuka, langkahKuis, kuisSelesai]);
+
   function ulangiKuis() {
+    pindahFokusKuisRef.current = true;
     setJumlahPerangkatKuis(null);
     setAktivitasKuis(null);
     setAnggaranKuis(null);
     setKuisSelesai(false);
     setLangkahKuis(1);
+  }
+
+  function pindahLangkahKuis(langkah: 1 | 2 | 3) {
+    if (
+      (langkah === 2 && jumlahPerangkatKuis === null) ||
+      (langkah === 3 && (jumlahPerangkatKuis === null || aktivitasKuis === null))
+    ) {
+      return;
+    }
+    if (!kuisSelesai && langkahKuis === langkah) {
+      judulLangkahKuisRef.current?.focus();
+      return;
+    }
+    pindahFokusKuisRef.current = true;
+    setKuisSelesai(false);
+    setLangkahKuis(langkah);
   }
 
   const labelPerangkatTerpilih =
@@ -742,7 +790,7 @@ export function KatalogPaketInteraktif({
       label: formatNamaAddonDariSlug(addon.slug, petaNamaAddon),
       keterangan: `${formatRupiah(
         hitungHargaDenganPpn(addon.hargaBulananIdr, addon.hargaTermasukPpn)
-      )}/bulan termasuk PPN`,
+      )}/bulan termasuk PPN 11%`,
     })) ?? []),
     ...(hasilEstimasi?.slugAddonGratisTerdeteksi.map((slug) => ({
       slug,
@@ -832,6 +880,9 @@ export function KatalogPaketInteraktif({
   }, [layarDesktop]);
 
   function pindahHalaman(halaman: number) {
+    if (halaman < 1 || halaman > totalHalamanKatalog) {
+      return;
+    }
     setHalamanKatalog({ tanda: tandaFilterKatalog, halaman });
     const params = new URLSearchParams(window.location.search);
     if (halaman > 1) {
@@ -885,6 +936,7 @@ export function KatalogPaketInteraktif({
           <button
             type="button"
             onClick={() => {
+              hasilFilterKatalogRef.current?.focus({ preventScroll: true });
               setSegmenFilter("semua");
               setKategoriAktif("business");
             }}
@@ -898,7 +950,13 @@ export function KatalogPaketInteraktif({
       <button
         type="button"
         aria-expanded={kuisTerbuka}
-        onClick={() => setKuisTerbuka((sebelum) => !sebelum)}
+        aria-controls={kuisTerbuka ? "panel-kuis-paket" : undefined}
+        onClick={() => {
+          if (!kuisTerbuka) {
+            pindahFokusKuisRef.current = true;
+          }
+          setKuisTerbuka((sebelum) => !sebelum);
+        }}
         className={styles["tombol-buka-kuis"]}
       >
         {kuisTerbuka
@@ -907,7 +965,11 @@ export function KatalogPaketInteraktif({
       </button>
 
       {kuisTerbuka ? (
-        <section aria-labelledby="judul-kuis-paket" className={styles["panel-kuis"]}>
+        <section
+          id="panel-kuis-paket"
+          aria-labelledby="judul-kuis-paket"
+          className={styles["panel-kuis"]}
+        >
           <div className={styles["kepala-kuis"]}>
             <div className={styles["blok-judul-kuis"]}>
               <span className={styles["label-kuis"]}>Rekomendasi Cepat 3 Langkah</span>
@@ -923,10 +985,8 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(1);
-                }}
+                aria-controls="panel-langkah-kuis"
+                onClick={() => pindahLangkahKuis(1)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 1 ? styles["tab-langkah-aktif"] : ""
                 }`}
@@ -936,11 +996,9 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
-                disabled={jumlahPerangkatKuis === null}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(2);
-                }}
+                aria-controls="panel-langkah-kuis"
+                aria-disabled={jumlahPerangkatKuis === null || undefined}
+                onClick={() => pindahLangkahKuis(2)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 2 ? styles["tab-langkah-aktif"] : ""
                 }`}
@@ -950,11 +1008,9 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
-                disabled={jumlahPerangkatKuis === null || aktivitasKuis === null}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(3);
-                }}
+                aria-controls="panel-langkah-kuis"
+                aria-disabled={jumlahPerangkatKuis === null || aktivitasKuis === null || undefined}
+                onClick={() => pindahLangkahKuis(3)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 3 ? styles["tab-langkah-aktif"] : ""
                 }`}
@@ -965,10 +1021,14 @@ export function KatalogPaketInteraktif({
           </div>
 
           {!kuisSelesai ? (
-            <div className={styles["blok-pertanyaan-kuis"]}>
+            <div id="panel-langkah-kuis" className={styles["blok-pertanyaan-kuis"]}>
               {langkahKuis === 1 ? (
                 <>
-                  <h3 className={styles["judul-pertanyaan"]}>
+                  <h3
+                    ref={judulLangkahKuisRef}
+                    tabIndex={-1}
+                    className={styles["judul-pertanyaan"]}
+                  >
                     Langkah 1 dari 3: Berapa jumlah perangkat yang sering terhubung?
                   </h3>
                   <div className={styles["grid-opsi-kuis"]}>
@@ -978,6 +1038,7 @@ export function KatalogPaketInteraktif({
                         type="button"
                         aria-pressed={jumlahPerangkatKuis === opsi.nilai}
                         onClick={() => {
+                          pindahFokusKuisRef.current = true;
                           setJumlahPerangkatKuis(opsi.nilai);
                           setLangkahKuis(2);
                         }}
@@ -993,7 +1054,11 @@ export function KatalogPaketInteraktif({
                 </>
               ) : langkahKuis === 2 ? (
                 <>
-                  <h3 className={styles["judul-pertanyaan"]}>
+                  <h3
+                    ref={judulLangkahKuisRef}
+                    tabIndex={-1}
+                    className={styles["judul-pertanyaan"]}
+                  >
                     Langkah 2 dari 3: Apa aktivitas internet utama Anda?
                   </h3>
                   <div className={styles["grid-opsi-kuis"]}>
@@ -1003,6 +1068,7 @@ export function KatalogPaketInteraktif({
                         type="button"
                         aria-pressed={aktivitasKuis === opsi.nilai}
                         onClick={() => {
+                          pindahFokusKuisRef.current = true;
                           setAktivitasKuis(opsi.nilai);
                           setLangkahKuis(3);
                         }}
@@ -1018,7 +1084,10 @@ export function KatalogPaketInteraktif({
                   <div className={styles["baris-aksi-kuis"]}>
                     <button
                       type="button"
-                      onClick={() => setLangkahKuis(1)}
+                      onClick={() => {
+                        pindahFokusKuisRef.current = true;
+                        setLangkahKuis(1);
+                      }}
                       className={styles["tombol-kembali-kuis"]}
                     >
                       Kembali ke Langkah 1
@@ -1027,8 +1096,13 @@ export function KatalogPaketInteraktif({
                 </>
               ) : (
                 <>
-                  <h3 className={styles["judul-pertanyaan"]}>
-                    Langkah 3 dari 3: Berapa anggaran maksimal bulanan sebelum PPN 11%?
+                  <h3
+                    ref={judulLangkahKuisRef}
+                    tabIndex={-1}
+                    className={styles["judul-pertanyaan"]}
+                  >
+                    Langkah 3 dari 3: Berapa anggaran maksimal sebelum PPN 11% (per bulan, atau per
+                    30 hari untuk MyRepublic Air)?
                   </h3>
                   <div className={styles["grid-opsi-kuis"]}>
                     {OPSI_ANGGARAN_KUIS.map((opsi) => (
@@ -1037,6 +1111,7 @@ export function KatalogPaketInteraktif({
                         type="button"
                         aria-pressed={anggaranKuis === opsi.nilai}
                         onClick={() => {
+                          pindahFokusKuisRef.current = true;
                           if (jumlahPerangkatKuis === null) {
                             setJumlahPerangkatKuis(5);
                           }
@@ -1058,7 +1133,10 @@ export function KatalogPaketInteraktif({
                   <div className={styles["baris-aksi-kuis"]}>
                     <button
                       type="button"
-                      onClick={() => setLangkahKuis(2)}
+                      onClick={() => {
+                        pindahFokusKuisRef.current = true;
+                        setLangkahKuis(2);
+                      }}
                       className={styles["tombol-kembali-kuis"]}
                     >
                       Kembali ke Langkah 2
@@ -1068,7 +1146,10 @@ export function KatalogPaketInteraktif({
               )}
             </div>
           ) : (
-            <div className={styles["blok-pertanyaan-kuis"]} aria-live="polite">
+            <div id="panel-langkah-kuis" className={styles["blok-pertanyaan-kuis"]}>
+              <h3 ref={judulLangkahKuisRef} tabIndex={-1} className={styles["judul-pertanyaan"]}>
+                Hasil Rekomendasi Paket
+              </h3>
               <div className={styles["ringkasan-jawaban-kuis"]}>
                 <span>
                   Pilihan Anda: <strong>{labelPerangkatTerpilih}</strong> ·{" "}
@@ -1154,6 +1235,7 @@ export function KatalogPaketInteraktif({
                     <button
                       type="button"
                       onClick={() => {
+                        pindahFokusKuisRef.current = true;
                         setKuisSelesai(false);
                         setLangkahKuis(3);
                       }}
@@ -1164,6 +1246,7 @@ export function KatalogPaketInteraktif({
                     <button
                       type="button"
                       onClick={() => {
+                        pindahFokusKuisRef.current = true;
                         setKuisSelesai(false);
                         setLangkahKuis(2);
                       }}
@@ -1351,7 +1434,14 @@ export function KatalogPaketInteraktif({
         </div>
 
         <div className={styles["baris-info-hasil"]}>
-          <p className={styles["teks-jumlah-hasil"]}>
+          <p
+            ref={hasilFilterKatalogRef}
+            tabIndex={-1}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className={styles["teks-jumlah-hasil"]}
+          >
             Menampilkan {paketHalamanIni.length} dari {paketTersaring.length} paket
             {kategoriAktif === "semua" ? " rumah" : kategoriAktif === "business" ? " Business" : ""}
           </p>
@@ -1386,7 +1476,7 @@ export function KatalogPaketInteraktif({
           <nav aria-label="Halaman katalog paket" className={styles["navigasi-halaman"]}>
             <button
               type="button"
-              disabled={halamanAktif <= 1}
+              aria-disabled={halamanAktif <= 1 || undefined}
               onClick={() => pindahHalaman(halamanAktif - 1)}
               className={styles["tombol-kuis-sekunder"]}
             >
@@ -1397,7 +1487,7 @@ export function KatalogPaketInteraktif({
             </span>
             <button
               type="button"
-              disabled={halamanAktif >= totalHalamanKatalog}
+              aria-disabled={halamanAktif >= totalHalamanKatalog || undefined}
               onClick={() => pindahHalaman(halamanAktif + 1)}
               className={styles["tombol-kuis-sekunder"]}
             >
@@ -1413,12 +1503,17 @@ export function KatalogPaketInteraktif({
         className={styles["section-estimator"]}
       >
         <div className={styles["kepala-estimator"]}>
-          <h2 id="judul-estimator" className={styles["judul-estimator"]}>
+          <h2
+            ref={judulEstimatorRef}
+            id="judul-estimator"
+            tabIndex={-1}
+            className={styles["judul-estimator"]}
+          >
             Rincian Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>
             Pilih paket dan add-on perangkat maupun hiburan OTT. Rincian harga dasar, PPN 11%, dan
-            total akhir termasuk PPN ditampilkan jelas di ringkasan.
+            total akhir termasuk PPN 11% ditampilkan jelas di ringkasan.
           </p>
         </div>
 
@@ -1440,10 +1535,8 @@ export function KatalogPaketInteraktif({
                       paket.hargaBulananIdr === null
                         ? "Hubungi Sales"
                         : `${formatRupiah(
-                            paket.sumberSekunder
-                              ? paket.hargaBulananIdr
-                              : hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
-                          )}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} total termasuk PPN`;
+                            hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
+                          )}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} total termasuk PPN 11%`;
                     return (
                       <option key={paket.id} value={paket.slug}>
                         {formatNamaPaketLengkap(paket)} — {formatKecepatan(paket.kecepatanMbps)} (
@@ -1482,8 +1575,13 @@ export function KatalogPaketInteraktif({
               )}
             </div>
 
-            <aside aria-live="polite" className={styles["kartu-ringkasan-estimator"]}>
+            <aside className={styles["kartu-ringkasan-estimator"]}>
               <h3 className={styles["judul-ringkasan"]}>Rincian Tagihan</h3>
+              <p role="status" className="sr-only">
+                {hasilEstimasi && paketTerpilihEstimator.hargaBulananIdr !== null
+                  ? `Total rincian tagihan ${formatRupiah(hasilEstimasi.total)} ${hasilEstimasi.labelPeriode === "Total/30 hari" ? "per 30 hari" : "per bulan"} termasuk PPN 11%.`
+                  : "Total rincian tagihan belum dapat dihitung."}
+              </p>
               <p className={styles["nama-paket-estimator"]}>
                 {formatNamaPaketLengkap(paketTerpilihEstimator)} (
                 {formatKecepatan(paketTerpilihEstimator.kecepatanMbps)})
@@ -1524,7 +1622,7 @@ export function KatalogPaketInteraktif({
                       <div key={addon.slug} className={styles["baris-rincian"]}>
                         <dt>
                           {formatNamaAddonDariSlug(addon.slug, petaNamaAddon)}
-                          <span className={styles["label-gratis-struk"]}> termasuk PPN</span>
+                          <span className={styles["label-gratis-struk"]}> termasuk PPN 11%</span>
                         </dt>
                         <dd className={styles["nilai-rincian"]}>
                           {formatRupiah(
@@ -1570,9 +1668,8 @@ export function KatalogPaketInteraktif({
                         <span className={styles["label-gratis-struk"]}>
                           {" "}
                           harga dasar
-                          {paketTerpilihEstimator.hargaTermasukPpn ||
-                          paketTerpilihEstimator.sumberSekunder
-                            ? `, total ${formatRupiah(paketTerpilihEstimator.hargaBulananIdr)} termasuk PPN`
+                          {paketTerpilihEstimator.hargaTermasukPpn
+                            ? `, total ${formatRupiah(paketTerpilihEstimator.hargaBulananIdr)} termasuk PPN 11%`
                             : ""}
                         </span>
                       </dt>
@@ -1580,8 +1677,7 @@ export function KatalogPaketInteraktif({
                         {formatRupiah(
                           hitungHargaDasar(
                             paketTerpilihEstimator.hargaBulananIdr,
-                            paketTerpilihEstimator.hargaTermasukPpn ||
-                              paketTerpilihEstimator.sumberSekunder
+                            paketTerpilihEstimator.hargaTermasukPpn
                           )
                         )}
                       </dd>
@@ -1594,7 +1690,7 @@ export function KatalogPaketInteraktif({
                             {" "}
                             harga dasar
                             {addon.hargaTermasukPpn
-                              ? `, total ${formatRupiah(addon.hargaBulananIdr)} termasuk PPN`
+                              ? `, total ${formatRupiah(addon.hargaBulananIdr)} termasuk PPN 11%`
                               : ""}
                           </span>
                         </dt>

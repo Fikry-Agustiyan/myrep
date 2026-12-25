@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { GAMBAR_CADANGAN_RESMI, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
+import {
+  GAMBAR_CADANGAN_RESMI,
+  gambarLokalCadangan,
+  sumberGambarLangsung,
+} from "@/lib/katalog/gambar-resmi";
 
 interface PropsGambarResmi {
   src: string;
@@ -25,8 +29,11 @@ export function GambarResmi({
   const [sumber, setSumber] = useState(() => sumberGambarLangsung(src) ?? src);
   const [rusak, setRusak] = useState(false);
   const tanganiGagal = () => {
+    const lokal = gambarLokalCadangan(src);
     const cadangan = GAMBAR_CADANGAN_RESMI[src];
-    if (cadangan && sumber !== cadangan) {
+    if (lokal && sumber !== lokal) {
+      setSumber(lokal);
+    } else if (cadangan && sumber !== cadangan) {
       setSumber(cadangan);
     } else {
       setRusak(true);

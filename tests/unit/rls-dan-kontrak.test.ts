@@ -97,7 +97,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     vi.clearAllMocks();
   });
 
-  test("harus memuat jumlah data tepat pada ke-16 koleksi ketika membaca data/seed-data.json (F30-C1)", () => {
+  test("harus memuat jumlah data tepat pada ke-10 koleksi ketika membaca data/seed-data.json (F30-C1)", () => {
     const jalurSeed = resolve(process.cwd(), "data/seed-data.json");
     const isiMentah = JSON.parse(readFileSync(jalurSeed, "utf8")) as {
       paket: unknown[];
@@ -115,16 +115,8 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       addon_ott: unknown[];
       channel_ott: unknown[];
       channel_tv: unknown[];
-      artikel_dan_berita: unknown[];
       faq: unknown[];
-      cabang: unknown[];
       testimoni: unknown[];
-      area_jangkauan: {
-        provinsi: unknown[];
-        kota_utama: unknown[];
-        statistik: Record<string, unknown>;
-      };
-      area_kecamatan: unknown[];
       kontak_sales: Record<string, unknown>;
     };
 
@@ -136,18 +128,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       addon_ott: isiMentah.addon_ott.length,
       channel_ott: isiMentah.channel_ott.length,
       channel_tv: isiMentah.channel_tv.length,
-      artikel: isiMentah.artikel_dan_berita.length,
       faq: isiMentah.faq.length,
-      cabang: isiMentah.cabang.length,
       testimoni: isiMentah.testimoni.length,
-      provinsi: isiMentah.area_jangkauan.provinsi.length,
-      kota_utama: isiMentah.area_jangkauan.kota_utama.length,
-      area_kecamatan: isiMentah.area_kecamatan.length,
-      statistik_area: isiMentah.area_jangkauan.statistik ? 1 : 0,
       kontak_sales: isiMentah.kontak_sales ? 1 : 0,
     };
 
-    expect(Object.keys(ringkasanJumlah)).toHaveLength(16);
+    expect(Object.keys(ringkasanJumlah)).toHaveLength(10);
     expect(ringkasanJumlah).toEqual({
       paket: 44,
       promo: 9,
@@ -156,14 +142,8 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       addon_ott: 10,
       channel_ott: 10,
       channel_tv: 145,
-      artikel: 5,
       faq: 6,
-      cabang: 1,
       testimoni: 5,
-      provinsi: 34,
-      kota_utama: 28,
-      area_kecamatan: 15,
-      statistik_area: 1,
       kontak_sales: 1,
     });
     expect(isiMentah.banner_beranda.map((banner) => banner.urutan)).toEqual([
@@ -304,7 +284,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(isiSeed).toContain("isNull(promo.gambarUrl)");
   });
 
-  test("harus mendefinisikan tepat 17 tabel dan 9 index non-unique eksplisit ketika memeriksa skema Drizzle (F37-C2)", () => {
+  test("harus mendefinisikan tepat 12 tabel dan 8 index non-unique eksplisit ketika memeriksa skema Drizzle (F37-C2)", () => {
     const daftarTabel = ambilSemuaTabelSkema();
     const namaTabel = daftarTabel.map((tabel) => getTableConfig(tabel).name).sort();
     const daftarIndexNonUnique = daftarTabel
@@ -315,42 +295,36 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       )
       .sort();
 
-    expect(daftarTabel).toHaveLength(17);
+    expect(daftarTabel).toHaveLength(12);
     expect(namaTabel).toEqual([
       "addon_ott",
       "addon_perangkat",
       "admin_user",
-      "area_kecamatan",
-      "area_kota",
-      "artikel",
       "banner_beranda",
-      "cabang",
       "channel_ott",
       "channel_tv",
       "faq",
       "kontak_sales",
       "paket",
+      "percobaan_login",
       "promo",
-      "provinsi",
-      "statistik_area",
       "testimoni",
     ]);
 
-    expect(daftarIndexNonUnique).toHaveLength(9);
+    expect(daftarIndexNonUnique).toHaveLength(8);
     expect(daftarIndexNonUnique).toEqual([
-      "idx_area_kecamatan_kota_sudah_terbit",
-      "idx_area_kota_provinsi_sudah_terbit",
       "idx_banner_beranda_sudah_terbit_urutan",
       "idx_channel_tv_sudah_terbit_nomor",
       "idx_faq_sudah_terbit_urutan",
       "idx_paket_harga_bulanan_idr",
       "idx_paket_kategori_sudah_terbit",
       "idx_paket_kecepatan_mbps",
+      "idx_percobaan_login_jendela_mulai",
       "idx_promo_sudah_terbit",
     ]);
   });
 
-  test("harus mengelompokkan kebijakan RLS anon menjadi 13 konten, 3 referensi, dan 1 privat ketika memeriksa konfigurasi pgPolicy skema Drizzle (F37-C3)", () => {
+  test("harus mengelompokkan kebijakan RLS anon menjadi 9 konten, 1 referensi, dan 2 privat ketika memeriksa konfigurasi pgPolicy skema Drizzle (F37-C3)", () => {
     const daftarTabel = ambilSemuaTabelSkema();
     const kontenTerbit: string[] = [];
     const referensiTerbuka: string[] = [];
@@ -388,11 +362,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(kontenTerbit.sort()).toEqual([
       "addon_ott",
       "addon_perangkat",
-      "area_kecamatan",
-      "area_kota",
-      "artikel",
       "banner_beranda",
-      "cabang",
       "channel_ott",
       "channel_tv",
       "faq",
@@ -400,8 +370,8 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       "promo",
       "testimoni",
     ]);
-    expect(referensiTerbuka.sort()).toEqual(["kontak_sales", "provinsi", "statistik_area"]);
-    expect(privat).toEqual(["admin_user"]);
+    expect(referensiTerbuka.sort()).toEqual(["kontak_sales"]);
+    expect(privat.sort()).toEqual(["admin_user", "percobaan_login"]);
   });
 
   test("harus membuat banner_beranda dengan RLS dan seed slug idempotent ketika membaca migration serta seed", () => {

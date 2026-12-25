@@ -160,8 +160,12 @@ describe("beranda slide", () => {
     }));
     render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
 
-    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain("bottom-0.5 left-0");
-    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain("md:left-1");
+    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain(
+      "bottom-0.5 left-0"
+    );
+    expect(screen.getByRole("button", { name: "Banner sebelumnya" }).className).toContain(
+      "md:left-1"
+    );
     expect(screen.getByRole("button", { name: "Banner berikutnya" }).className).toContain(
       "right-14 bottom-0.5"
     );

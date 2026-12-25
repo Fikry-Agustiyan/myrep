@@ -45,6 +45,13 @@ export function hitungHargaDenganPpn(hargaBulananIdr: number, hargaTermasukPpn: 
   return Math.round(hargaBulananIdr * (1 + TARIF_PPN));
 }
 
+export function hitungHargaDasar(hargaBulananIdr: number, hargaTermasukPpn: boolean): number {
+  if (!hargaTermasukPpn) {
+    return hargaBulananIdr;
+  }
+  return Math.round(hargaBulananIdr / (1 + TARIF_PPN));
+}
+
 export function hitungDiskonPersen(
   hargaBulananIdr: number,
   hargaCoretIdr: number | null
@@ -66,20 +73,22 @@ export function hitungEstimasiTagihan(
     .filter((addon) => setGratis.has(addon.slug))
     .map((addon) => addon.slug);
 
-  const subtotalAddon = addonBerbayar.reduce(
-    (akumulasi, addon) => akumulasi + addon.hargaBulananIdr,
-    0
-  );
-  const subtotal = hargaPaket + subtotalAddon;
+  const subtotal =
+    hitungHargaDasar(hargaPaket, paket.hargaTermasukPpn) +
+    addonBerbayar.reduce(
+      (akumulasi, addon) =>
+        akumulasi + hitungHargaDasar(addon.hargaBulananIdr, addon.hargaTermasukPpn),
+      0
+    );
 
-  const dasarPpnPaket = paket.hargaTermasukPpn ? 0 : hargaPaket;
-  const dasarPpnAddon = addonBerbayar.reduce(
-    (akumulasi, addon) => akumulasi + (addon.hargaTermasukPpn ? 0 : addon.hargaBulananIdr),
-    0
-  );
-
-  const ppn = Math.round((dasarPpnPaket + dasarPpnAddon) * TARIF_PPN);
-  const total = subtotal + ppn;
+  const total =
+    hitungHargaDenganPpn(hargaPaket, paket.hargaTermasukPpn) +
+    addonBerbayar.reduce(
+      (akumulasi, addon) =>
+        akumulasi + hitungHargaDenganPpn(addon.hargaBulananIdr, addon.hargaTermasukPpn),
+      0
+    );
+  const ppn = total - subtotal;
   const labelPeriode = paket.kategori === "myrepublic_air" ? "Total/30 hari" : "Total/bulan";
 
   return {

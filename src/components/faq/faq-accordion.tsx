@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus, Search } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
@@ -28,6 +28,46 @@ export function FaqAccordion({
       )
     : daftarFaq;
 
+  useEffect(() => {
+    function bukaDariHash(hash: string) {
+      if (!hash.startsWith("#faq-")) {
+        return;
+      }
+      let id: string;
+      try {
+        id = decodeURIComponent(hash.slice("#faq-".length));
+      } catch {
+        return;
+      }
+      if (!daftarFaq.some((item) => item.id === id)) {
+        return;
+      }
+      setKataKunci("");
+      setIdTerbuka(id);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById(`faq-${id}`)?.scrollIntoView({ block: "start" });
+        });
+      });
+    }
+    function tanganiHashchange() {
+      bukaDariHash(window.location.hash);
+    }
+    function tanganiKlik(event: MouseEvent) {
+      const tautan = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#faq-"]');
+      if (tautan) {
+        bukaDariHash(tautan.hash);
+      }
+    }
+    bukaDariHash(window.location.hash);
+    window.addEventListener("hashchange", tanganiHashchange);
+    document.addEventListener("click", tanganiKlik);
+    return () => {
+      window.removeEventListener("hashchange", tanganiHashchange);
+      document.removeEventListener("click", tanganiKlik);
+    };
+  }, [daftarFaq]);
+
   return (
     <section aria-labelledby="judul-faq" className={styles["section-faq"]}>
       <div className={styles["wadah-section"]}>
@@ -43,7 +83,7 @@ export function FaqAccordion({
           ) : null}
         </div>
 
-        {tampilkanPencarian ? (
+        {tampilkanPencarian && daftarFaq.length > 0 ? (
           <div className={styles["blok-pencarian"]}>
             <label htmlFor="pencarian-faq" className={styles["label-pencarian"]}>
               Cari pertanyaan
@@ -66,6 +106,15 @@ export function FaqAccordion({
             <p role="status" aria-live="polite" className={styles["status-pencarian"]}>
               Menampilkan {daftarTampil.length} dari {daftarFaq.length} pertanyaan
             </p>
+          </div>
+        ) : null}
+
+        {daftarFaq.length === 0 ? (
+          <div className={styles["keadaan-kosong"]}>
+            <p>Belum ada pertanyaan yang diterbitkan saat ini.</p>
+            <Link href="/bantuan" className={styles["tombol-reset"]}>
+              Buka Pusat Bantuan
+            </Link>
           </div>
         ) : null}
 
@@ -93,7 +142,12 @@ export function FaqAccordion({
           className={styles["daftar-faq"]}
         >
           {daftarTampil.map((item) => (
-            <Accordion.Item key={item.id} value={item.id} className={styles["item-faq"]}>
+            <Accordion.Item
+              key={item.id}
+              id={`faq-${item.id}`}
+              value={item.id}
+              className={styles["item-faq"]}
+            >
               <Accordion.Header className={styles["kepala-item"]}>
                 <Accordion.Trigger className={styles["tombol-pertanyaan"]}>
                   <span>

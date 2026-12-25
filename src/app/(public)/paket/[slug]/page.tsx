@@ -65,15 +65,12 @@ export async function generateMetadata({
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
   return {
-    ...metadataSeo("/paket/" + slug),
-    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
-    openGraph: {
+    ...metadataSeo("/paket/" + slug, {
       title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
       description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-      locale: "id_ID",
-      type: "website",
-    },
+    }),
+    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan total tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
   };
 }
 
@@ -206,7 +203,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
               ) : (
                 <p className={styles["teks-muted"]}>
                   Tidak ada add-on tambahan otomatis pada paket ini. Anda dapat menambahkan
-                  perangkat atau layanan streaming OTT melalui Estimator Tagihan.
+                  perangkat atau layanan streaming OTT melalui Rincian Tagihan.
                 </p>
               )}
             </section>

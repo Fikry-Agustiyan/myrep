@@ -21,17 +21,14 @@ import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/tentang-kami"),
-  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
-  description:
-    "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
-  openGraph: {
+  ...metadataSeo("/tentang-kami", {
     title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
     description:
       "Beroperasi sejak 2015 melayani 2.000.000+ pelanggan dengan jaringan fiber dan layanan internet di 162 kota/kabupaten Indonesia.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
+  description:
+    "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
 };
 
 export default async function TentangKamiPage() {
@@ -43,8 +40,8 @@ export default async function TentangKamiPage() {
   const namaPerusahaan = "PT Eka Mas Republik";
   const beroperasiSejak = 2015;
   const pelanggan = "2.000.000+ pelanggan";
-  const rumahTersambung = "1.6 juta rumah tersambung";
-  const penggunaInternet = "lebih dari 2.3 juta pengguna internet";
+  const rumahTersambung = "1,6 juta rumah tersambung";
+  const penggunaInternet = "lebih dari 2,3 juta pengguna internet";
   const misi = "Internet untuk Semua Orang";
 
   return (
@@ -80,7 +77,8 @@ export default async function TentangKamiPage() {
               Pencapaian &amp; Skala Layanan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pertumbuhan layanan MyRepublic Indonesia dalam memperluas akses internet berkualitas.
+              Angka pelanggan aktif, rumah tersambung, dan pengguna internet adalah ukuran berbeda
+              sehingga tidak dijumlahkan.
             </p>
           </div>
 

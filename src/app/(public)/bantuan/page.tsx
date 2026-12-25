@@ -21,17 +21,14 @@ import { metadataSeo } from "@/lib/seo";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/bantuan"),
-  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
-  description:
-    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
-  openGraph: {
+  ...metadataSeo("/bantuan", {
     title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
     description:
       "Pusat bantuan resmi MyRepublic Indonesia untuk gangguan, tagihan, dan berlangganan paket internet.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
+  description:
+    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
 };
 
 const PILIHAN_BANTUAN = [
@@ -224,6 +221,7 @@ export default async function BantuanPage() {
         </section>
 
         <section
+          id="aplikasi-myrepublic"
           aria-label="Aplikasi MyRepublic"
           className="flex flex-wrap items-center gap-5 border-t border-border pt-8"
         >
@@ -243,7 +241,7 @@ export default async function BantuanPage() {
               <GambarResmi
                 src="/images/badge/app-store.webp"
                 loading="lazy"
-                alt="Unduh aplikasi MyRepublic di App Store"
+                alt="Lencana App Store aplikasi MyRepublic"
                 width={160}
                 height={48}
                 className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
@@ -251,7 +249,7 @@ export default async function BantuanPage() {
               <GambarResmi
                 src="/images/badge/play-store.webp"
                 loading="lazy"
-                alt="Unduh aplikasi MyRepublic di Google Play Store"
+                alt="Lencana Google Play Store aplikasi MyRepublic"
                 width={160}
                 height={48}
                 className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"

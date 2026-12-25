@@ -706,9 +706,9 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       void popup.close().catch(() => undefined);
     });
 
-    await page.goto("/paket#estimator");
+    await page.goto("/paket#rincian-tagihan");
 
-    const sectionEstimator = page.locator("#estimator");
+    const sectionEstimator = page.locator("#rincian-tagihan");
     const selectPaket = sectionEstimator.locator("#pilih-paket-estimator");
     const ringkasan = sectionEstimator.locator("aside");
     const nilaiBaris = (label: RegExp) =>
@@ -724,14 +724,14 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await checkboxAndroidBox.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await checkboxAndroidBox.check();
 
-    await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp335.000");
+    await expect(nilaiBaris(/^Subtotal sebelum PPN$/)).toHaveText("Rp335.000");
     await expect(nilaiBaris(/^PPN 11%$/)).toHaveText("Rp36.850");
     await expect(nilaiBaris(/^Total\/bulan$/)).toHaveText("Rp371.850");
 
     await checkboxAndroidBox.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await checkboxAndroidBox.uncheck();
 
-    await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp250.000");
+    await expect(nilaiBaris(/^Subtotal sebelum PPN$/)).toHaveText("Rp250.000");
     await expect(nilaiBaris(/^PPN 11%$/)).toHaveText("Rp27.500");
     await expect(nilaiBaris(/^Total\/bulan$/)).toHaveText("Rp277.500");
 
@@ -747,12 +747,12 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       .getByRole("checkbox");
     await checkboxIpStatic.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await checkboxIpStatic.check();
-    await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp300.000");
+    await expect(nilaiBaris(/^Subtotal sebelum PPN$/)).toHaveText("Rp300.000");
 
     await selectPaket.selectOption("mygamer-silver");
     await expect(checkboxIpStatic).toBeChecked();
     await expect(checkboxIpStatic).toBeDisabled();
-    await expect(nilaiBaris(/^Subtotal$/)).toHaveText("Rp400.000");
+    await expect(nilaiBaris(/^Subtotal sebelum PPN$/)).toHaveText("Rp400.000");
     await expect(nilaiBaris(/^IP Public Static V4/)).toHaveText("Rp0");
     await expect(nilaiBaris(/^PPN 11%$/)).toHaveText("Rp44.000");
     await expect(nilaiBaris(/^Total\/bulan$/)).toHaveText("Rp444.000");

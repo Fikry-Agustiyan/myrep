@@ -214,7 +214,7 @@ export function ManajemenPengguna({
               }}
               aria-invalid={Boolean(errorFieldTambah.email)}
               aria-describedby={errorFieldTambah.email ? "pengguna-email-error" : undefined}
-              placeholder="editor@myrepublic.co.id"
+              placeholder="Masukkan email"
               className={styles["input-teks"]}
             />
             <PesanErrorField id="pengguna-email-error" error={errorFieldTambah.email} />

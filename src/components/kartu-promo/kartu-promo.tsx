@@ -29,17 +29,20 @@ export function KartuPromo({
   const angkaUtama = ambilAngkaUtamaPromo(promo.nama);
   const Judul = tingkatJudul === 2 ? "h2" : "h3";
   const tautanWaPromo = buatTautanWaPromo(promo, nomorWaSales);
+  const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
 
   return (
     <article className={styles["kartu-promo"]}>
-      <GambarKonten
-        gambarUrl={promo.gambarUrl}
-        alt={promo.nama}
-        judul={promo.nama}
-        kategori="promo"
-        labelKategori="Promo"
-        rasio="kartu"
-      />
+      {promo.gambarUrl ? (
+        <GambarKonten
+          gambarUrl={promo.gambarUrl}
+          alt={`Gambar promo ${promo.nama}`}
+          judul={promo.nama}
+          kategori="promo"
+          labelKategori="Promo"
+          rasio="kartu"
+        />
+      ) : null}
       {angkaUtama ? (
         <p className={styles["angka-utama"]} aria-hidden="true">
           {angkaUtama}
@@ -54,8 +57,19 @@ export function KartuPromo({
       </div>
       <p className={styles["periode-promo"]}>{promo.periode}</p>
       <p className={styles["deskripsi-promo"]}>{promo.catatanPublik ?? promo.deskripsi}</p>
+      {promo.slug === "bebas-buffering-400-mbps" ? (
+        <p className={styles["deskripsi-promo"]}>
+          Harga final Rp333.000/bulan termasuk PPN 11% (harga dasar Rp300.000). Nomor kontak resmi
+          ada di tombol WhatsApp di bawah.
+        </p>
+      ) : null}
+      {periodeKosong ? (
+        <p className={styles["deskripsi-promo"]}>
+          Periode promo belum tercantum; konfirmasi ketersediaan ke Sales sebelum berlangganan.
+        </p>
+      ) : null}
       <div className={styles["blok-aksi"]}>
-        {berakhir ? null : (
+        {berakhir || periodeKosong ? null : (
           <CtaWa
             href={tautanWaPromo}
             target="_blank"

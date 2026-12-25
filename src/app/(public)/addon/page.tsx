@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Calculator, Check } from "lucide-react";
-import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
+import { ArrowRight, Calculator, Check, MessageCircle } from "lucide-react";
+import {
+  ambilAddonOttTerbit,
+  ambilAddonPerangkatTerbit,
+  ambilKontakSalesAktif,
+} from "@/lib/katalog/ambil-konten-terbit";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
 import {
   formatRupiah,
@@ -34,14 +40,16 @@ function logoAddon(nama: string): string | null {
 
 interface PropsKartuAddon {
   item: AddonOttPublik & { benefit?: string[] };
+  nomorWaSales: string | null;
 }
 
-function KartuAddon({ item }: PropsKartuAddon) {
-  const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, item.hargaCoretIdr);
+function KartuAddon({ item, nomorWaSales }: PropsKartuAddon) {
+  const hargaCoretTampil = item.slug === "myplay" ? null : item.hargaCoretIdr;
+  const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, hargaCoretTampil);
   const totalTermasukPpn = hitungHargaDenganPpn(item.hargaBulananIdr, item.hargaTermasukPpn);
   const totalCoret =
-    item.hargaCoretIdr !== null
-      ? hitungHargaDenganPpn(item.hargaCoretIdr, item.hargaTermasukPpn)
+    hargaCoretTampil !== null
+      ? hitungHargaDenganPpn(hargaCoretTampil, item.hargaTermasukPpn)
       : null;
 
   return (
@@ -90,28 +98,64 @@ function KartuAddon({ item }: PropsKartuAddon) {
           ))}
         </ul>
       ) : null}
+      <CtaWa
+        href={buatTautanWa(
+          nomorWaSales,
+          `Halo Sales MyRepublic, saya ingin bertanya tentang add-on ${item.nama} (${formatRupiah(totalTermasukPpn)}/bulan total termasuk PPN 11%).`
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles["tombol-primary"]}
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        <span>Tanya Add-on via WhatsApp</span>
+      </CtaWa>
     </article>
   );
 }
 
+function KeadaanKosongAddon({
+  namaSection,
+  nomorWaSales,
+}: {
+  namaSection: string;
+  nomorWaSales: string | null;
+}) {
+  return (
+    <div className={styles["keadaan-kosong"]}>
+      <p>Belum ada pilihan {namaSection} yang diterbitkan saat ini.</p>
+      <CtaWa
+        href={buatTautanWa(
+          nomorWaSales,
+          `Halo Sales MyRepublic, saya ingin bertanya tentang ${namaSection}.`
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles["tombol-primary"]}
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        <span>Tanya via WhatsApp Sales</span>
+      </CtaWa>
+    </div>
+  );
+}
+
 export const metadata: Metadata = {
-  ...metadataSeo("/addon"),
-  title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
-  description:
-    "Daftar add-on perangkat Wi-Fi Router, Wifi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
-  openGraph: {
+  ...metadataSeo("/addon", {
     title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
     description:
       "Lengkapi paket internet MyRepublic dengan tambahan perangkat jaringan dan langganan hiburan OTT.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
+  description:
+    "Daftar add-on perangkat Wi-Fi Router, Wi-Fi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
 };
 
 export default async function AddonPage() {
-  const [daftarPerangkat, daftarOtt] = await Promise.all([
+  const [daftarPerangkat, daftarOtt, kontakSales] = await Promise.all([
     ambilAddonPerangkatTerbit(),
     ambilAddonOttTerbit(),
+    ambilKontakSalesAktif(),
   ]);
 
   return (
@@ -126,7 +170,7 @@ export default async function AddonPage() {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page">Add On</li>
+              <li aria-current="page">Add-on</li>
             </ol>
           </nav>
           <h1 className={styles["judul-halaman"]}>Add-on Perangkat & Streaming OTT</h1>
@@ -149,11 +193,15 @@ export default async function AddonPage() {
             </p>
           </div>
 
-          <div className={styles["grid-addon"]}>
-            {daftarPerangkat.map((item) => (
-              <KartuAddon key={item.id} item={item} />
-            ))}
-          </div>
+          {daftarPerangkat.length === 0 ? (
+            <KeadaanKosongAddon namaSection="add-on perangkat" nomorWaSales={kontakSales.nomorWa} />
+          ) : (
+            <div className={styles["grid-addon"]}>
+              {daftarPerangkat.map((item) => (
+                <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
+              ))}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="judul-addon-ott" className={styles["section-blok"]}>
@@ -162,16 +210,25 @@ export default async function AddonPage() {
               Add-on Streaming OTT ({daftarOtt.length} Pilihan)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili, Genflix, dan Myplay
+              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili, Genflix, dan MyPlay
               ke tagihan bulanan Anda.
             </p>
           </div>
 
-          <div className={styles["grid-addon"]}>
-            {daftarOtt.map((item) => (
-              <KartuAddon key={item.id} item={item} />
-            ))}
-          </div>
+          {daftarOtt.length === 0 ? (
+            <KeadaanKosongAddon
+              namaSection="add-on streaming OTT"
+              nomorWaSales={kontakSales.nomorWa}
+            />
+          ) : (
+            <div className={styles["grid-addon"]}>
+              {[...daftarOtt]
+                .sort((a, b) => a.hargaBulananIdr - b.hargaBulananIdr)
+                .map((item) => (
+                  <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
+                ))}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="judul-cta-addon" className={styles["panel-cta"]}>
@@ -180,15 +237,15 @@ export default async function AddonPage() {
               Simulasikan Total Tagihan Paket + Add-on
             </h2>
             <p className={styles["deskripsi-cta"]}>
-              Cek add-on yang sudah gratis di paket pilihan Anda serta estimasi biaya bulanan
-              termasuk PPN 11% di Estimator Tagihan.
+              Cek add-on yang sudah gratis di paket pilihan Anda serta total biaya bulanan termasuk
+              PPN 11% di Rincian Tagihan.
             </p>
           </div>
 
           <div className={styles["baris-tombol-cta"]}>
-            <Link href="/paket#estimator" className={styles["tombol-primary"]}>
+            <Link href="/paket#rincian-tagihan" className={styles["tombol-primary"]}>
               <Calculator size={16} aria-hidden="true" />
-              <span>Buka Estimator Tagihan</span>
+              <span>Buka Rincian Tagihan</span>
             </Link>
             <Link href="/paket" className={styles["tombol-sekunder"]}>
               <span>Lihat Paket</span>

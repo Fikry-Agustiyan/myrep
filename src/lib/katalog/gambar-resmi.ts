@@ -224,10 +224,6 @@ export const DAFTAR_PENGHARGAAN = [
 ] as const;
 
 export const GAMBAR_PROMO_RESMI: Record<string, string> = {
-  "bebas-buffering-400-mbps":
-    "https://sapi.myrepublic.net.id/uploads/Web_Banner_FIN_02_e74831f2f1.jpg",
-  "android-entertainment-box-85-ribu":
-    "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
   "gratis-vidio-lite": "/images/ott/vidio.webp",
   "gratis-internet-7-bulan-air":
     "https://sapi.myrepublic.net.id/uploads/Web_Banner_My_Republic_Air_jpg_6a02fd75a2.jpeg",
@@ -255,7 +251,7 @@ function slugNama(nama: string): string {
 export function sumberGambarLangsung(url: string | null | undefined): string | null {
   const bersih = url?.trim();
   if (!bersih) return null;
-  return GAMBAR_CADANGAN_RESMI[bersih] ?? bersih;
+  return (GAMBAR_CADANGAN_RESMI[bersih] ?? bersih).replaceAll(" ", "%20");
 }
 
 export function pilihGambarUrl(
@@ -329,15 +325,9 @@ export function gambarChannelResmi(nomor: number, nama: string): string | null {
 export function gambarPromoResmi(slug: string, nama: string): string | null {
   const kunci = `${slugNama(slug)} ${slugNama(nama)}`;
   if (GAMBAR_PROMO_RESMI[slug]) return GAMBAR_PROMO_RESMI[slug];
-  if (kunci.includes("gaspol") || kunci.includes("speed-booster")) {
-    return GAMBAR_PROMO_RESMI["bebas-buffering-400-mbps"];
-  }
   if (kunci.includes("vidio")) return GAMBAR_PROMO_RESMI["gratis-vidio-lite"];
   if (kunci.includes("myrepublic-air") || kunci.includes("internet-7-bulan"))
     return GAMBAR_PROMO_RESMI["gratis-internet-7-bulan-air"];
-  if (kunci.includes("android") || kunci.includes("entertainment-box")) {
-    return GAMBAR_PROMO_RESMI["android-entertainment-box-85-ribu"];
-  }
   if (kunci.includes("121-226") || kunci.includes("121226")) {
     return GAMBAR_PROMO_RESMI["12-12-pesta-promo-internet-hanya-rp121-226-di-bulan-ke-2"];
   }
@@ -350,10 +340,45 @@ export function gambarPromoResmi(slug: string, nama: string): string | null {
   if (kunci.includes("bayar-3") || kunci.includes("dapat-4")) {
     return GAMBAR_PROMO_RESMI["road-to-12-12-bayar-3-dapat-4"];
   }
-  if (kunci.includes("400-mbps") || kunci.includes("bebas-buffering")) {
-    return GAMBAR_PROMO_RESMI["bebas-buffering-400-mbps"];
-  }
   return null;
+}
+
+const SLUG_PROMO_ARTWORK_DICABUT = new Set([
+  "bebas-buffering-400-mbps",
+  "android-entertainment-box-85-ribu",
+  "gaspol-11-11-gratis-speed-booster",
+]);
+const URL_ARTWORK_PROMO_TIDAK_COCOK = [
+  "Web_Banner_FIN_02_e74831f2f1.jpg",
+  "Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
+];
+
+export function gambarPromoPublik(
+  slug: string,
+  nama: string,
+  gambarUrl: string | null | undefined
+): string | null {
+  if (SLUG_PROMO_ARTWORK_DICABUT.has(slug)) return null;
+  if (gambarUrl && URL_ARTWORK_PROMO_TIDAK_COCOK.some((url) => gambarUrl.includes(url))) {
+    return null;
+  }
+  return pilihGambarUrl(gambarUrl, gambarPromoResmi(slug, nama));
+}
+
+export function isBannerBerandaDicabut(banner: {
+  slug: string;
+  judul: string;
+  alt: string;
+  gambarUrl: string;
+  tautanTujuan: string;
+}): boolean {
+  const teks = `${banner.slug} ${banner.judul} ${banner.alt} ${banner.gambarUrl}`.toLowerCase();
+  return (
+    teks.includes("mgm") ||
+    banner.tautanTujuan.includes("bebas-buffering-400-mbps") ||
+    teks.includes("hanya 300 ribu") ||
+    teks.includes("promo_home_of_speed")
+  );
 }
 
 export const GAMBAR_CADANGAN_RESMI: Record<string, string> = {
@@ -623,9 +648,9 @@ export const GAMBAR_CADANGAN_RESMI: Record<string, string> = {
     "https://www.myrepublic.co.id/_next/static/media/visionplus.2trmg6gkz4j8q.jpg",
   "/images/ott/wetv.webp": "https://www.myrepublic.co.id/_next/static/media/wetv.3v-fpokwtt4be.png",
   "/images/penghargaan/asia-s-best-performing-companies.webp":
-    "https://www.myrepublic.co.id/_next/static/media/BPC - Main.266aklf-fbxht.png",
+    "https://www.myrepublic.co.id/_next/static/media/BPC%20-%20Main.266aklf-fbxht.png",
   "/images/penghargaan/asia-s-most-inspiring-executives.webp":
-    "https://www.myrepublic.co.id/_next/static/media/IE - Main.185_2mz07d178.png",
+    "https://www.myrepublic.co.id/_next/static/media/IE%20-%20Main.185_2mz07d178.png",
   "/images/penghargaan/best-managed-companies.webp":
     "https://www.myrepublic.co.id/_next/static/media/BMC.2kizc-wrpstd5.webp",
   "/images/penghargaan/cloud-initiative-of-the-year.webp":

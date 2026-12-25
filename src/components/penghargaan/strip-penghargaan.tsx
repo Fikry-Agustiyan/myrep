@@ -34,7 +34,7 @@ export function StripPenghargaan() {
             <li key={item.gambar} className={styles["kartu"]}>
               <GambarResmi
                 src={item.gambar}
-                alt={item.nama}
+                alt=""
                 width={180}
                 height={120}
                 loading="lazy"

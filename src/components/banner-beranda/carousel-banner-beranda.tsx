@@ -14,6 +14,7 @@ import {
 } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
+import { isBannerBerandaDicabut } from "@/lib/katalog/gambar-resmi";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
 import styles from "./carousel-banner-beranda.module.css";
 
@@ -40,7 +41,17 @@ const AMBANG_RODA_HORIZONTAL = 8;
 
 export function siapkanBannerBeranda(daftarBanner: BannerBeranda[]): BannerBeranda[] {
   return daftarBanner
-    .filter((banner) => banner.sudah_terbit)
+    .filter(
+      (banner) =>
+        banner.sudah_terbit &&
+        !isBannerBerandaDicabut({
+          slug: banner.slug,
+          judul: banner.judul,
+          alt: banner.alt,
+          gambarUrl: banner.gambar_url,
+          tautanTujuan: banner.tautan_tujuan,
+        })
+    )
     .slice()
     .sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
 }
@@ -62,6 +73,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [gerakDikurangiAktif, setGerakDikurangiAktif] = useState(false);
   const [sedangGeserManual, setSedangGeserManual] = useState(false);
   const trekRef = useRef<HTMLDivElement | null>(null);
+  const stripDotRef = useRef<HTMLDivElement | null>(null);
   const tautanSlideRef = useRef<Array<HTMLAnchorElement | null>>([]);
   const tujuanGeserProgramatisRef = useRef<number | null>(null);
   const percobaanGeserProgramatisRef = useRef(0);
@@ -131,6 +143,18 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       geserProgramatisRef.current?.(indeksAman);
     }
   }, [bannerTerbit.length, indeksAman]);
+
+  useEffect(() => {
+    const strip = stripDotRef.current;
+    const dotAktif = strip?.children[indeksAman] as HTMLElement | undefined;
+    if (!strip || !dotAktif || strip.scrollWidth <= strip.clientWidth) {
+      return;
+    }
+    strip.scrollTo({
+      left: dotAktif.offsetLeft - (strip.clientWidth - dotAktif.offsetWidth) / 2,
+      behavior: gerakDikurangi() ? "auto" : "smooth",
+    });
+  }, [indeksAman]);
 
   useEffect(() => {
     const trek = trekRef.current;
@@ -531,18 +555,10 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             const kelasSlide = styles["slide-banner"];
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
-            const tautanInternal = tautanValid;
-            const tujuanInternal = banner.tautan_tujuan.startsWith("/")
-              ? banner.tautan_tujuan
-              : banner.tautan_tujuan.includes("/air")
-                ? "/air"
-                : banner.tautan_tujuan.includes("mygamer") || banner.tautan_tujuan.includes("gamer")
-                  ? "/mygamer"
-                  : banner.tautan_tujuan.includes("business") || banner.tautan_tujuan.includes("bisnis")
-                    ? "/bisnis"
-                    : banner.tautan_tujuan.includes("pers/") || banner.tautan_tujuan.includes("tentang")
-                      ? "/tentang-kami"
-                      : "/promo";
+            const tautanInternal =
+              tautanValid &&
+              !(/mgm/i.test(banner.judul ?? "") && banner.tautan_tujuan === "/promo");
+            const tujuanInternal = banner.tautan_tujuan;
 
             return (
               <article
@@ -590,9 +606,10 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               <ChevronRight size={20} aria-hidden="true" />
             </button>
             <div
+              ref={stripDotRef}
               role="group"
               aria-label="Pilih banner"
-              className="absolute bottom-0 left-11 z-10 flex w-fit justify-start pl-1 md:inset-x-0 md:w-auto md:justify-center md:pl-0"
+              className="absolute right-[6.5rem] bottom-0 left-12 z-10 flex overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto md:right-auto md:left-1/2 md:w-fit md:max-w-[calc(100%-7rem)] md:-translate-x-1/2"
             >
               {bannerTerbit.map((banner, indeks) => (
                 <button
@@ -601,7 +618,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 w-6 items-center justify-center md:w-7 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
                     aria-hidden="true"

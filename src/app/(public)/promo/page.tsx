@@ -11,17 +11,14 @@ import {
 import styles from "./promo-page.module.css";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/promo"),
-  title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
-  description:
-    "Lihat seluruh promo resmi MyRepublic Indonesia termasuk promo speed booster, harga spesial internet fiber, Add-on Android Entertainment Box, dan MyRepublic Air.",
-  openGraph: {
+  ...metadataSeo("/promo", {
     title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
     description:
       "Daftar promo aktif dan arsip penawaran resmi layanan internet fiber MyRepublic Indonesia.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
+  description:
+    "Lihat seluruh promo resmi MyRepublic Indonesia termasuk promo speed booster, harga spesial internet fiber, Add-on Android Entertainment Box, dan MyRepublic Air.",
 };
 
 async function KontenPromo() {

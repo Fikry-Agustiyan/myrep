@@ -14,17 +14,14 @@ import styles from "./mygamer-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/mygamer"),
-  title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
-  description:
-    "Paket internet khusus gamer MyRepublic dengan Ultra-Low Latency, IP Public Static, No FUP, dan pilihan kecepatan Silver 250 Mbps hingga Platinum 1 Gbps.",
-  openGraph: {
+  ...metadataSeo("/mygamer", {
     title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
     description:
       "Pilihan paket Silver, Gold, Diamond, dan Platinum dari MyGamer dengan testimoni gamer console, mobile, dan PC.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
+  description:
+    "Paket internet khusus gamer MyRepublic dengan Ultra-Low Latency, IP Public Static, No FUP, dan pilihan kecepatan Silver 250 Mbps hingga Platinum 1 Gbps.",
 };
 
 function buatInisialNama(nama: string): string {
@@ -171,9 +168,7 @@ export default async function MyGamerPage() {
                   </div>
                 </div>
 
-                <blockquote className={styles["teks-testimoni"]}>
-                  &ldquo;{item.teks}&rdquo;
-                </blockquote>
+                <blockquote className={styles["teks-testimoni"]}>{item.teks}</blockquote>
               </article>
             ))}
           </div>

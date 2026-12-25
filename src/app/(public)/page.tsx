@@ -59,7 +59,9 @@ export default async function BerandaPage() {
 
   return (
     <>
-      <h1 className="sr-only">Internet Fiber MyRepublic untuk Rumah dan Hiburan</h1>
+      <h1 className="px-4 pt-6 text-center text-2xl font-bold text-base-ink sm:text-3xl">
+        Internet Fiber MyRepublic untuk Rumah dan Hiburan
+      </h1>
       <section aria-label="Promo dan layanan MyRepublic" className="bg-base-white">
         <CarouselBannerBeranda
           daftarBanner={daftarBanner.map((banner) => ({

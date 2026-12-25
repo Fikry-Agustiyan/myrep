@@ -25,7 +25,7 @@
   --secondary: #f3ecfa;
   --secondary-foreground: #3b0764;
   --muted: #f7f7f8;
-  --muted-foreground: #595959;
+  --muted-foreground: #4d4d4d;
   --accent: #f3ecfa;
   --accent-foreground: #3b0764;
   --destructive: #b42318;
@@ -95,7 +95,7 @@
   --color-placeholder: var(--placeholder);
   --color-focus-ring-dark: var(--focus-ring-dark);
   --color-focus-ring-light: var(--focus-ring-light);
-  --font-display: var(--font-sora);
+  --font-display: var(--font-sora, "Plus Jakarta Sans", sans-serif);
   --font-sans: var(--font-sora);
   --font-inter: var(--font-sora);
 }
@@ -108,7 +108,7 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sora), sans-serif;
+  font-family: var(--font-sora, "Plus Jakarta Sans"), sans-serif;
 }
 
 [id] {
@@ -132,3 +132,7 @@ body {
   }
 }
 
+[data-cta-wa-nonaktif="true"] {
+  pointer-events: none;
+  opacity: 0.65;
+}

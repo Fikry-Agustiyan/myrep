@@ -84,7 +84,9 @@
 
 .tabel-admin {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 880px;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
@@ -732,5 +734,24 @@
 
   .tombol-tab-aktif:hover:not(:disabled) {
     background: var(--rds-primary-100);
+  }
+}
+
+.tabel-admin th:last-child,
+.tabel-admin td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: var(--base-white);
+  border-left: 1px solid var(--border-light);
+  box-shadow: -8px 0 12px -12px rgb(0 0 0 / 35%);
+}
+.tabel-admin thead th:last-child {
+  z-index: 3;
+  background: var(--surface-light-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabel-admin tbody tr:hover td:last-child {
+    background: var(--secondary);
   }
 }

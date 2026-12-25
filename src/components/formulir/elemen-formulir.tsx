@@ -17,7 +17,6 @@ export function PesanErrorField({ id, error }: PropsPesanErrorField) {
     <p id={id} role="alert" className={styles["pesan-error"]}>
       <AlertCircle size={16} aria-hidden="true" className={styles["ikon-error"]} />
       <span className={styles["isi-error"]}>
-        <code className={styles["kode-error"]}>{error.kode}</code>{" "}
         <span>{error.detail ? `${error.pesan}: ${error.detail}` : error.pesan}</span>
       </span>
     </p>

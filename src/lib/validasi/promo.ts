@@ -193,6 +193,12 @@ export function urutkanPromoPublik<
     if (selisihStatus !== 0) {
       return selisihStatus;
     }
-    return (a.periodeSelesai ?? "9999-12-31").localeCompare(b.periodeSelesai ?? "9999-12-31");
+    const selisihSelesai = (a.periodeSelesai ?? "9999-12-31").localeCompare(
+      b.periodeSelesai ?? "9999-12-31"
+    );
+    if (selisihSelesai !== 0) {
+      return selisihSelesai;
+    }
+    return (a.periodeMulai ?? "9999-12-31").localeCompare(b.periodeMulai ?? "9999-12-31");
   });
 }

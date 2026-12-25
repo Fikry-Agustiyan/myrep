@@ -17,7 +17,8 @@ import { getDb } from "@/lib/drizzle";
 import {
   gambarChannelResmi,
   gambarOttResmi,
-  gambarPromoResmi,
+  gambarPromoPublik,
+  isBannerBerandaDicabut,
   pilihGambarUrl,
 } from "./gambar-resmi";
 import {
@@ -87,9 +88,10 @@ export async function ambilPaketTerbit(kategori?: KategoriPaket): Promise<PaketP
     .from(paket)
     .where(kondisi)
     .orderBy(
-      sql`${paket.hargaBulananIdr} IS NULL ASC`,
       asc(paket.kecepatanMbps),
-      asc(paket.hargaBulananIdr)
+      sql`${paket.hargaBulananIdr} IS NULL ASC`,
+      asc(paket.hargaBulananIdr),
+      asc(paket.nama)
     );
 }
 
@@ -127,7 +129,7 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
     daftarPromo.map((promo) =>
       bersihkanPromoPublik({
         ...promo,
-        gambarUrl: pilihGambarUrl(promo.gambarUrl, gambarPromoResmi(promo.slug, promo.nama)),
+        gambarUrl: gambarPromoPublik(promo.slug, promo.nama, promo.gambarUrl),
       })
     ),
     ambilTanggalHariIniJakarta()
@@ -148,7 +150,7 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
   return baris
     ? bersihkanPromoPublik({
         ...baris,
-        gambarUrl: pilihGambarUrl(baris.gambarUrl, gambarPromoResmi(baris.slug, baris.nama)),
+        gambarUrl: gambarPromoPublik(baris.slug, baris.nama, baris.gambarUrl),
       })
     : null;
 }
@@ -180,6 +182,9 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
 
   return daftarBanner.filter((banner) => {
+    if (isBannerBerandaDicabut(banner)) {
+      return false;
+    }
     if (!isTautanTujuanBannerValid(banner.tautanTujuan)) {
       return false;
     }
@@ -354,4 +359,30 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   } catch {
     return bawaan;
   }
+}
+
+export interface EntriSitemapTerbit {
+  slug: string;
+  updatedAt: Date;
+}
+
+export async function ambilEntriSitemapTerbit(): Promise<{
+  paket: EntriSitemapTerbit[];
+  promo: EntriSitemapTerbit[];
+}> {
+  "use cache";
+  cacheTag("paket", "promo");
+  cacheLife("hours");
+  const db = getDb();
+  const [daftarPaket, daftarPromo] = await Promise.all([
+    db
+      .select({ slug: paket.slug, updatedAt: paket.updatedAt })
+      .from(paket)
+      .where(eq(paket.sudahTerbit, true)),
+    db
+      .select({ slug: promo.slug, updatedAt: promo.updatedAt })
+      .from(promo)
+      .where(eq(promo.sudahTerbit, true)),
+  ]);
+  return { paket: daftarPaket, promo: daftarPromo };
 }

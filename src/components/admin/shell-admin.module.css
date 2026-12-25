@@ -446,7 +446,8 @@
     flex-direction: row;
   }
 
-  .topbar-mobile {
+  .topbar-mobile,
+  .drawer-wadah {
     display: none;
   }
 

@@ -158,8 +158,8 @@ describe("direktori OTT dan channel TV", () => {
     );
     expect(screen.queryByRole("link", { name: /Lihat Semua Channel/ })).toBeNull();
     expect(container.querySelector('a[href="/channel-ott"]')).toBeNull();
-    expect(screen.getByRole("heading", { level: 3, name: "Vidio" }).className).toBe("sr-only");
-    expect(screen.getByRole("img", { name: "Vidio" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "Vidio" })).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "Vidio" })).toBeNull();
   });
 
   it("harus mencari nomor mengumumkan status dan mereset ketika hasil kosong", () => {

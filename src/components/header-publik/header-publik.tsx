@@ -15,7 +15,8 @@ const TAUTAN_PAKET = [
   { label: "Combo TV", href: "/paket?kategori=internet_tv" },
   { label: "MyGamer", href: "/mygamer" },
   { label: "MyRepublic Air", href: "/air" },
-  { label: "Add On", href: "/addon" },
+  { label: "Add-on", href: "/addon" },
+  { label: "Channel TV & OTT", href: "/channel-ott" },
 ];
 
 function statusNav(pathname: string, href: string): "page" | "true" | undefined {
@@ -29,10 +30,14 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
   const pathname = usePathname() ?? "";
   const paketAktif =
     statusNav(pathname, "/paket") !== undefined ||
-    ["/mygamer", "/air", "/addon"].includes(pathname);
+    ["/mygamer", "/air", "/addon", "/channel-ott"].includes(pathname);
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
+  const tautanLogoRef = useRef<HTMLAnchorElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const drawerPernahTerbukaRef = useRef(false);
   const tautanWa = buatTautanWa(
     nomorWaSales,
     "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo MyRepublic."
@@ -58,11 +63,48 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
     };
   }, []);
 
+  useEffect(() => {
+    if (drawerTerbuka) {
+      drawerPernahTerbukaRef.current = true;
+      drawerRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    } else if (drawerPernahTerbukaRef.current) {
+      tombolDrawerRef.current?.focus();
+    }
+  }, [drawerTerbuka]);
+
+  useEffect(() => {
+    if (!drawerTerbuka || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const kueriDesktop = window.matchMedia("(min-width: 1280px)");
+    const tutupDiDesktop = () => {
+      if (!kueriDesktop.matches) {
+        return;
+      }
+      const fokusDiDrawer =
+        drawerRef.current?.contains(document.activeElement) ||
+        document.activeElement === tombolDrawerRef.current;
+      drawerPernahTerbukaRef.current = false;
+      setDrawerTerbuka(false);
+      if (fokusDiDrawer) {
+        tautanLogoRef.current?.focus({ preventScroll: true });
+      }
+    };
+    tutupDiDesktop();
+    kueriDesktop.addEventListener("change", tutupDiDesktop);
+    return () => kueriDesktop.removeEventListener("change", tutupDiDesktop);
+  }, [drawerTerbuka]);
+
   return (
     <>
       <header className={styles["navbar"]}>
         <div className={styles["wadah-dalam"]}>
-          <Link href="/" className={styles["tautan-logo"]} aria-label="Beranda MyRepublic">
+          <Link
+            ref={tautanLogoRef}
+            href="/"
+            className={styles["tautan-logo"]}
+            aria-label="Beranda MyRepublic"
+          >
             <LogoMyRepublic />
           </Link>
           <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
@@ -114,8 +156,8 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             </Link>
             <Link
               href="/bantuan"
-              aria-current={statusNav(pathname, "/bantuan")}
-              className={`${styles["tautan-nav"]} ${statusNav(pathname, "/bantuan") ? styles["tautan-nav-aktif"] : ""}`}
+              aria-current={pathname === "/faq" ? "true" : statusNav(pathname, "/bantuan")}
+              className={`${styles["tautan-nav"]} ${statusNav(pathname, "/bantuan") || pathname === "/faq" ? styles["tautan-nav-aktif"] : ""}`}
             >
               Bantuan
             </Link>
@@ -130,10 +172,11 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             </CtaWa>
           </nav>
           <button
+            ref={tombolDrawerRef}
             type="button"
             className={styles["tombol-hamburger"]}
             aria-expanded={drawerTerbuka}
-            aria-controls={drawerTerbuka ? "drawer-navigasi-publik" : undefined}
+            aria-controls="drawer-navigasi-publik"
             aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
             onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
           >
@@ -147,6 +190,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
       </header>
       {drawerTerbuka ? (
         <nav
+          ref={drawerRef}
           id="drawer-navigasi-publik"
           aria-label="Navigasi Mobile"
           className={styles["drawer-mobile"]}
@@ -187,8 +231,8 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
           </Link>
           <Link
             href="/bantuan"
-            aria-current={statusNav(pathname, "/bantuan")}
-            className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bantuan") ? styles["tautan-nav-aktif"] : ""}`}
+            aria-current={pathname === "/faq" ? "true" : statusNav(pathname, "/bantuan")}
+            className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bantuan") || pathname === "/faq" ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Bantuan

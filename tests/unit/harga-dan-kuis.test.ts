@@ -108,8 +108,8 @@ describe("Helper harga dan PPN", () => {
       [{ slug: "ip-public-static", hargaBulananIdr: 50000, hargaTermasukPpn: false }]
     );
     expect(hasilAir.labelPeriode).toBe("Total/30 hari");
-    expect(hasilCampur.subtotal).toBe(365240);
-    expect(hasilCampur.ppn).toBe(5500);
+    expect(hasilCampur.subtotal).toBe(334000);
+    expect(hasilCampur.ppn).toBe(36740);
     expect(hasilCampur.total).toBe(370740);
   });
 });

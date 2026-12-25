@@ -45,8 +45,8 @@ export function ModalKonfirmasiHapus({
               </>
             ) : (
               <>
-                Apakah Anda yakin ingin menghapus <strong>{namaEntitas}</strong>? Tindakan ini
-                tidak dapat dibatalkan.
+                Apakah Anda yakin ingin menghapus <strong>{namaEntitas}</strong>? Tindakan ini tidak
+                dapat dibatalkan.
               </>
             )}
           </AlertDialog.Description>

@@ -48,9 +48,6 @@ export default function GlobalError({
 
         <main className="flex flex-1 items-center justify-center px-4 py-16 sm:px-6">
           <div className="flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-border-light bg-base-white p-8 text-center">
-            <span className="rounded-full bg-error-700 px-3 py-1 text-xs font-bold tracking-wide text-base-white">
-              {respons.kode}
-            </span>
             <h1 className="font-display text-2xl font-bold leading-tight text-base-ink">
               Terjadi Kesalahan Sistem
             </h1>

@@ -18,12 +18,12 @@ const KOLOM_NAVIGASI = [
     ],
   },
   {
-    judul: "Hiburan & Add On",
+    judul: "Hiburan & Add-on",
     tautan: [
       { label: "Combo TV", href: "/paket?kategori=internet_tv" },
       { label: "MyGamer", href: "/mygamer" },
       { label: "MyRepublic Air", href: "/air" },
-      { label: "Add On", href: "/addon" },
+      { label: "Add-on", href: "/addon" },
       { label: "Channel TV & OTT", href: "/channel-ott" },
     ],
   },
@@ -89,11 +89,15 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
         </div>
 
         <div className={styles["blok-aplikasi"]}>
-          <div className={styles["daftar-badge"]}>
+          <Link
+            href="/bantuan#aplikasi-myrepublic"
+            className={styles["daftar-badge"]}
+            aria-label="Informasi aplikasi MyRepublic di Pusat Bantuan"
+          >
             <GambarResmi
               src="/images/badge/app-store.webp"
               loading="lazy"
-              alt="Unduh aplikasi MyRepublic di App Store"
+              alt="Lencana App Store aplikasi MyRepublic"
               width={160}
               height={48}
               className={styles["badge-toko"]}
@@ -101,12 +105,12 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             <GambarResmi
               src="/images/badge/play-store.webp"
               loading="lazy"
-              alt="Unduh aplikasi MyRepublic di Google Play Store"
+              alt="Lencana Google Play Store aplikasi MyRepublic"
               width={160}
               height={48}
               className={styles["badge-toko"]}
             />
-          </div>
+          </Link>
           <ul className={styles["daftar-sosial"]} aria-label="Media sosial MyRepublic">
             {(
               [

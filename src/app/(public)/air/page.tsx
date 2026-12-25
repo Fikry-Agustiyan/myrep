@@ -10,17 +10,14 @@ import styles from "./air-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/air"),
-  title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
-  description:
-    "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
-  openGraph: {
+  ...metadataSeo("/air", {
     title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
     description:
       "Layanan internet Wi-Fi 6 True 5G Fiber Quality dengan pilihan +27, +44, hingga +63 TV channel dan tarif per 30 hari.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
+  description:
+    "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
 };
 
 export default async function AirPage() {
@@ -74,11 +71,11 @@ export default async function AirPage() {
               <span>Tanyakan ketersediaan via WhatsApp</span>
             </CtaWa>
             <Link
-              href="/paket?kategori=myrepublic_air#estimator"
+              href="/paket?kategori=myrepublic_air#rincian-tagihan"
               className={styles["tombol-hero-sekunder"]}
             >
               <Calculator size={16} aria-hidden="true" />
-              <span>Simulasi Estimator Air</span>
+              <span>Hitung Rincian Air</span>
             </Link>
           </div>
         </div>
@@ -165,11 +162,11 @@ export default async function AirPage() {
 
             <div className={styles["baris-aksi-kartu"]}>
               <Link
-                href="/paket?kategori=myrepublic_air#estimator"
+                href="/paket?kategori=myrepublic_air#rincian-tagihan"
                 className={styles["tombol-primary"]}
               >
                 <Calculator size={16} aria-hidden="true" />
-                <span>Hitung di Estimator</span>
+                <span>Hitung Rincian Tagihan</span>
               </Link>
               <CtaWa
                 href={tautanWaAir}

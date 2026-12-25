@@ -15,7 +15,7 @@ export function KontenTidakDitemukan() {
           Halaman Tidak Ditemukan
         </h1>
         <p className="text-base leading-relaxed text-placeholder">
-          Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.
+          Maaf, halaman yang kamu cari tidak tersedia atau telah dipindahkan.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link

@@ -10,17 +10,14 @@ import styles from "./bisnis-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/bisnis"),
-  title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
-  description:
-    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
-  openGraph: {
+  ...metadataSeo("/bisnis", {
     title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
     description:
       "Daftar harga resmi paket Business MyRepublic dengan CS prioritas 24 jam, Dynamic Private IP, dan konfirmasi penawaran resmi via Sales Business.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
+  description:
+    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
 };
 
 export default async function BisnisPage() {
@@ -71,10 +68,7 @@ export default async function BisnisPage() {
               <MessageCircle size={16} aria-hidden="true" />
               <span>Hubungi Sales Business</span>
             </CtaWa>
-            <a
-              href="#judul-katalog-bisnis"
-              className={styles["tombol-hero-sekunder"]}
-            >
+            <a href="#judul-katalog-bisnis" className={styles["tombol-hero-sekunder"]}>
               <span>Lihat Paket Business</span>
               <ArrowDown size={16} aria-hidden="true" />
             </a>
@@ -96,15 +90,17 @@ export default async function BisnisPage() {
           </div>
 
           <div className={styles["grid-bisnis"]}>
-            {daftarPaketBisnis.map((paket) => (
-              <KartuPaket
-                key={paket.id}
-                paket={paket}
-                nomorWaSales={kontakSales.nomorWa}
-                modePpn="termasuk"
-                tampilkanSublabelKategori
-              />
-            ))}
+            {[...daftarPaketBisnis]
+              .sort((a, b) => a.kecepatanMbps - b.kecepatanMbps)
+              .map((paket) => (
+                <KartuPaket
+                  key={paket.id}
+                  paket={paket}
+                  nomorWaSales={kontakSales.nomorWa}
+                  modePpn="termasuk"
+                  tampilkanSublabelKategori
+                />
+              ))}
           </div>
         </section>
         <section
@@ -124,7 +120,7 @@ export default async function BisnisPage() {
             Business 300, BusinessPro 150, dan BusinessPro 500 adalah harga dasar belum termasuk PPN
             11%; harga besar pada kartu di atas adalah total setelah ditambah PPN 11%, dengan
             rincian harga dasar + PPN di tiap kartu. Business 20 tidak diterbitkan harganya,
-            sehingga ditampilkan Hubungi Sales tanpa estimasi.
+            sehingga ditampilkan Hubungi Sales tanpa harga tampil.
           </p>
           <p className={styles["teks-transparansi"]}>
             Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta

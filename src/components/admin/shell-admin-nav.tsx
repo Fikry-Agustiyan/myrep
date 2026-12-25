@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ExternalLink,
   HelpCircle,
@@ -164,6 +164,10 @@ export function ShellAdminNav({
 }: PropsShellAdminNav) {
   const pathname = usePathname();
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
+  const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const drawerPernahTerbukaRef = useRef(false);
 
   useEffect(() => {
     function tanganiEscape(event: KeyboardEvent) {
@@ -178,6 +182,38 @@ export function ShellAdminNav({
     };
   }, []);
 
+  useEffect(() => {
+    if (drawerTerbuka) {
+      drawerPernahTerbukaRef.current = true;
+      drawerRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    } else if (drawerPernahTerbukaRef.current) {
+      tombolDrawerRef.current?.focus();
+    }
+  }, [drawerTerbuka]);
+
+  useEffect(() => {
+    if (!drawerTerbuka || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const kueriDesktop = window.matchMedia("(min-width: 1024px)");
+    const tutupDiDesktop = () => {
+      if (!kueriDesktop.matches) {
+        return;
+      }
+      const fokusDiDrawer =
+        drawerRef.current?.contains(document.activeElement) ||
+        document.activeElement === tombolDrawerRef.current;
+      drawerPernahTerbukaRef.current = false;
+      setDrawerTerbuka(false);
+      if (fokusDiDrawer) {
+        sidebarRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+      }
+    };
+    tutupDiDesktop();
+    kueriDesktop.addEventListener("change", tutupDiDesktop);
+    return () => kueriDesktop.removeEventListener("change", tutupDiDesktop);
+  }, [drawerTerbuka]);
+
   return (
     <div className={styles["wadah-admin"]}>
       <a href="#konten-admin" className={styles["lewati-konten"]}>
@@ -187,10 +223,11 @@ export function ShellAdminNav({
       <header className={styles["topbar-mobile"]}>
         <div className={styles["topbar-kiri"]}>
           <button
+            ref={tombolDrawerRef}
             type="button"
             className={styles["tombol-menu-mobile"]}
             aria-expanded={drawerTerbuka}
-            aria-controls={drawerTerbuka ? "drawer-admin-nav" : undefined}
+            aria-controls="drawer-admin-nav"
             aria-label={drawerTerbuka ? "Tutup menu admin" : "Buka menu admin"}
             onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
           >
@@ -211,7 +248,7 @@ export function ShellAdminNav({
         </span>
       </header>
 
-      <aside className={styles["sidebar-desktop"]} aria-label="Sidebar Admin CMS">
+      <aside ref={sidebarRef} className={styles["sidebar-desktop"]} aria-label="Sidebar Admin CMS">
         <div className={styles["kepala-sidebar"]}>
           <Link href="/admin" className={styles["tautan-logo"]}>
             <LogoMyRepublic />
@@ -232,6 +269,7 @@ export function ShellAdminNav({
             onClick={() => setDrawerTerbuka(false)}
           />
           <nav
+            ref={drawerRef}
             id="drawer-admin-nav"
             aria-label="Navigasi Admin Mobile"
             className={styles["drawer-panel"]}

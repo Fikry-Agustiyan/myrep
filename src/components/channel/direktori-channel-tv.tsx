@@ -99,7 +99,8 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
             <Search size={18} aria-hidden="true" className={styles["ikon-cari"]} />
             <input
               id="cari-channel-tv"
-              type="search"
+              type="text"
+              inputMode="search"
               value={kataKunci}
               onChange={(event) => {
                 setKataKunci(event.target.value);

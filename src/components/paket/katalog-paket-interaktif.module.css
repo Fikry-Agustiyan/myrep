@@ -1407,7 +1407,7 @@
 }
 
 .navigasi-halaman button:disabled {
-  opacity: 0.45;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
@@ -1535,4 +1535,9 @@
   .tombol-buka-kuis:hover {
     background: var(--rds-primary-100);
   }
+}
+
+.item-checkbox-addon-terpilih {
+  background: var(--primary-tint, #f3ecfa);
+  border-color: var(--rds-primary-200, #662d91);
 }

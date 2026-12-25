@@ -70,7 +70,7 @@ async function KontenDashboardAdmin() {
         <article className={styles["kartu-kpi"]}>
           <h2 className={styles["label-kpi"]}>Promo Aktif</h2>
           <p className={styles["angka-kpi"]}>{jumlahPromoAktif}</p>
-          <p className={styles["keterangan-kpi"]}>Promo terbit yang masih berlaku hari ini</p>
+          <p className={styles["keterangan-kpi"]}>dari {daftarPromoTerbit.length} promo terbit; sisanya belum mulai atau sudah berakhir</p>
         </article>
 
         <article className={styles["kartu-kpi"]}>

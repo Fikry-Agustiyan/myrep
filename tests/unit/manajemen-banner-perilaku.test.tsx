@@ -103,7 +103,7 @@ describe("Perilaku komponen ManajemenBanner", () => {
       ).toBeTruthy();
     });
     expect(mockUbahTerbitBannerAdmin).toHaveBeenCalledWith(ID_DUA, true);
-    expect(screen.getByText(/Total 2 banner terdaftar \(2 terbit\)/)).toBeTruthy();
+    expect(screen.getByText(/Total 2 banner terdaftar \(2 terbit;/)).toBeTruthy();
   });
 
   test("harus menonaktifkan toggle terbit selama aksi pindah urutan berjalan", async () => {

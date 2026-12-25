@@ -39,8 +39,11 @@ describe("header publik penanda halaman aktif", () => {
 });
 
 describe("hover tombol menurut peran", () => {
-  it("secondary memakai tint dan chip aktif dapat menimpanya dengan tint kuat", () => {
-    expect(buttonVariants({ variant: "secondary" })).toContain("hover:bg-[var(--primary-tint)]");
+  it("secondary rest tint hover tint kuat dan chip aktif berborder primary", () => {
+    const sekunder = buttonVariants({ variant: "secondary" });
+    expect(sekunder).toContain("bg-secondary");
+    expect(sekunder).toContain("hover:bg-[var(--primary-tint-kuat)]");
+    expect(sekunder).not.toContain("hover:bg-[var(--primary-tint)]");
     const chip = buttonVariants({
       variant: "secondary",
       className: "border border-primary hover:bg-[var(--primary-tint-kuat)]",

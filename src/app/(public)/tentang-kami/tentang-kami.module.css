@@ -243,6 +243,7 @@
   }
 
   .tautan-sekunder:hover {
+    background: var(--primary-tint);
     border-color: var(--rds-primary-200);
     color: var(--rds-primary-200);
   }

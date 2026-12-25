@@ -7,7 +7,11 @@ import { channelOtt, channelTv, kontakSales, paket, promo } from "@/db/schema";
 import { KerangkaAdmin } from "@/components/admin/kerangka-admin";
 import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
-import { ambilTanggalHariIniJakarta, isPromoAktif } from "@/lib/validasi/promo";
+import {
+  ambilTanggalHariIniJakarta,
+  formatRingkasanStatusPromo,
+  isPromoAktif,
+} from "@/lib/validasi/promo";
 import styles from "./dashboard-admin.module.css";
 
 async function KontenDashboardAdmin() {
@@ -70,7 +74,10 @@ async function KontenDashboardAdmin() {
         <article className={styles["kartu-kpi"]}>
           <h2 className={styles["label-kpi"]}>Promo Aktif</h2>
           <p className={styles["angka-kpi"]}>{jumlahPromoAktif}</p>
-          <p className={styles["keterangan-kpi"]}>dari {daftarPromoTerbit.length} promo terbit; sisanya belum mulai atau sudah berakhir</p>
+          <p className={styles["keterangan-kpi"]}>
+            dari {daftarPromoTerbit.length} promo terbit:{" "}
+            {formatRingkasanStatusPromo(daftarPromoTerbit, hariIniJakarta)}
+          </p>
         </article>
 
         <article className={styles["kartu-kpi"]}>

@@ -14,6 +14,7 @@ import {
   potongDataHalaman,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
@@ -141,6 +142,11 @@ export function ManajemenChannel({
   >({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm
+      ? `${tabAktif}:${modeForm}:${tabAktif === "tv" ? (formTv.id ?? "baru") : (formOtt.id ?? "baru")}`
+      : null
+  );
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{
     tipe: TabChannel;
@@ -260,6 +266,9 @@ export function ManajemenChannel({
   }
 
   function tutupForm() {
+    if (sedangMenyimpan) {
+      return;
+    }
     setModeForm(null);
     setErrorFieldTv({});
     setErrorFieldOtt({});
@@ -268,9 +277,10 @@ export function ManajemenChannel({
 
   async function tanganiSimpanTv(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorFieldTv({});
     setErrorForm(null);
@@ -328,9 +338,10 @@ export function ManajemenChannel({
 
   async function tanganiSimpanOtt(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorFieldOtt({});
     setErrorForm(null);
@@ -387,7 +398,7 @@ export function ManajemenChannel({
   }
 
   async function tanganiToggleTerbitTv(item: BarisChannelTvAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangToggleId !== null) {
       return;
     }
 
@@ -417,7 +428,7 @@ export function ManajemenChannel({
   }
 
   async function tanganiToggleTerbitOtt(item: BarisChannelOttAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangToggleId !== null) {
       return;
     }
 
@@ -447,7 +458,7 @@ export function ManajemenChannel({
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangMenghapus) {
       return;
     }
 
@@ -580,12 +591,12 @@ export function ManajemenChannel({
             <div className={styles["layout-form-preview"]}>
               <form noValidate onSubmit={tanganiSimpanTv} className={styles["kartu-form"]}>
                 <div className={styles["kepala-form"]}>
-                  <h2 className={styles["judul-form"]}>
+                  <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                     {modeForm === "edit" ? "Ubah Channel TV" : "Tambah Channel TV Baru"}
                   </h2>
                   <button
                     type="button"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     onClick={tutupForm}
                     className={styles["tombol-batal"]}
                   >
@@ -723,7 +734,7 @@ export function ManajemenChannel({
                 <div className={styles["aksi-form"]}>
                   <button
                     type="button"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     onClick={tutupForm}
                     className={styles["tombol-batal"]}
                   >
@@ -731,7 +742,7 @@ export function ManajemenChannel({
                   </button>
                   <button
                     type="submit"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     className={styles["tombol-simpan"]}
                   >
                     <Save size={16} aria-hidden="true" />
@@ -774,7 +785,11 @@ export function ManajemenChannel({
                 {bolehUbah ? (
                   <button
                     type="button"
-                    onClick={bukaFormTambahTv}
+                    onClick={(event) => {
+                      catatPemicuForm(event);
+                      bukaFormTambahTv();
+                    }}
+                    data-fokus-setelah-hapus
                     className={styles["tombol-tambah"]}
                   >
                     <Plus size={18} aria-hidden="true" />
@@ -874,7 +889,7 @@ export function ManajemenChannel({
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"
-                                      disabled={sedangToggleId === item.id}
+                                      aria-disabled={sedangToggleId === item.id || undefined}
                                       onClick={() => tanganiToggleTerbitTv(item)}
                                       aria-label={
                                         item.sudahTerbit
@@ -902,7 +917,10 @@ export function ManajemenChannel({
 
                                     <button
                                       type="button"
-                                      onClick={() => bukaFormEditTv(item)}
+                                      onClick={(event) => {
+                                        catatPemicuForm(event);
+                                        bukaFormEditTv(item);
+                                      }}
                                       aria-label={`Ubah channel ${item.nama}`}
                                       className={styles["tombol-aksi"]}
                                     >
@@ -950,12 +968,12 @@ export function ManajemenChannel({
             <div className={styles["layout-form-preview"]}>
               <form noValidate onSubmit={tanganiSimpanOtt} className={styles["kartu-form"]}>
                 <div className={styles["kepala-form"]}>
-                  <h2 className={styles["judul-form"]}>
+                  <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                     {modeForm === "edit" ? "Ubah Platform OTT" : "Tambah Platform OTT Baru"}
                   </h2>
                   <button
                     type="button"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     onClick={tutupForm}
                     className={styles["tombol-batal"]}
                   >
@@ -1095,7 +1113,7 @@ export function ManajemenChannel({
                 <div className={styles["aksi-form"]}>
                   <button
                     type="button"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     onClick={tutupForm}
                     className={styles["tombol-batal"]}
                   >
@@ -1103,7 +1121,7 @@ export function ManajemenChannel({
                   </button>
                   <button
                     type="submit"
-                    disabled={sedangMenyimpan}
+                    aria-disabled={sedangMenyimpan || undefined}
                     className={styles["tombol-simpan"]}
                   >
                     <Save size={16} aria-hidden="true" />
@@ -1145,7 +1163,11 @@ export function ManajemenChannel({
                 {bolehUbah ? (
                   <button
                     type="button"
-                    onClick={bukaFormTambahOtt}
+                    onClick={(event) => {
+                      catatPemicuForm(event);
+                      bukaFormTambahOtt();
+                    }}
+                    data-fokus-setelah-hapus
                     className={styles["tombol-tambah"]}
                   >
                     <Plus size={18} aria-hidden="true" />
@@ -1250,7 +1272,7 @@ export function ManajemenChannel({
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"
-                                      disabled={sedangToggleId === item.id}
+                                      aria-disabled={sedangToggleId === item.id || undefined}
                                       onClick={() => tanganiToggleTerbitOtt(item)}
                                       aria-label={
                                         item.sudahTerbit
@@ -1278,7 +1300,10 @@ export function ManajemenChannel({
 
                                     <button
                                       type="button"
-                                      onClick={() => bukaFormEditOtt(item)}
+                                      onClick={(event) => {
+                                        catatPemicuForm(event);
+                                        bukaFormEditOtt(item);
+                                      }}
                                       aria-label={`Ubah platform ${item.nama}`}
                                       className={styles["tombol-aksi"]}
                                     >

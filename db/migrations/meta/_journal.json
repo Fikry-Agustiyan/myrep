@@ -29,6 +29,13 @@
       "when": 1798202450220,
       "tag": "0003_amankan-default-privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798203539269,
+      "tag": "0004_batasi-bucket-media",
+      "breakpoints": true
     }
   ]
 }

@@ -122,7 +122,8 @@ describe("Perilaku komponen ManajemenBanner", () => {
     const tombolToggle = screen.getByRole("button", {
       name: "Terbitkan banner Judul banner-dua",
     }) as HTMLButtonElement;
-    expect(tombolToggle.disabled).toBe(true);
+    expect(tombolToggle.getAttribute("aria-disabled")).toBe("true");
+    expect(tombolToggle.disabled).toBe(false);
     fireEvent.click(tombolToggle);
     expect(mockUbahTerbitBannerAdmin).not.toHaveBeenCalled();
 
@@ -139,8 +140,8 @@ describe("Perilaku komponen ManajemenBanner", () => {
           screen.getByRole("button", {
             name: "Terbitkan banner Judul banner-dua",
           }) as HTMLButtonElement
-        ).disabled
-      ).toBe(false);
+        ).getAttribute("aria-disabled")
+      ).toBeNull();
     });
     expect(mockPindahBannerAdmin).toHaveBeenCalledWith(ID_SATU, "turun");
   });

@@ -14,6 +14,7 @@ import {
   potongDataHalaman,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import {
@@ -167,6 +168,11 @@ export function ManajemenAddon({
   >({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm
+      ? `${tabAktif}:${modeForm}:${tabAktif === "perangkat" ? (formPerangkat.id ?? "baru") : (formOtt.id ?? "baru")}`
+      : null
+  );
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{
     tipe: TabAddon;
@@ -291,6 +297,9 @@ export function ManajemenAddon({
   }
 
   function tutupForm() {
+    if (sedangMenyimpan) {
+      return;
+    }
     setModeForm(null);
     setErrorFieldPerangkat({});
     setErrorFieldOtt({});
@@ -299,9 +308,10 @@ export function ManajemenAddon({
 
   async function tanganiSimpanPerangkat(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorFieldPerangkat({});
     setErrorForm(null);
@@ -365,9 +375,10 @@ export function ManajemenAddon({
 
   async function tanganiSimpanOtt(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorFieldOtt({});
     setErrorForm(null);
@@ -427,7 +438,7 @@ export function ManajemenAddon({
   }
 
   async function tanganiToggleTerbitPerangkat(item: BarisAddonPerangkatAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangToggleId !== null) {
       return;
     }
 
@@ -457,7 +468,7 @@ export function ManajemenAddon({
   }
 
   async function tanganiToggleTerbitOtt(item: BarisAddonOttAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangToggleId !== null) {
       return;
     }
 
@@ -487,7 +498,7 @@ export function ManajemenAddon({
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangMenghapus) {
       return;
     }
 
@@ -611,12 +622,12 @@ export function ManajemenAddon({
           {modeForm ? (
             <form noValidate onSubmit={tanganiSimpanPerangkat} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
-                <h2 className={styles["judul-form"]}>
+                <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                   {modeForm === "edit" ? "Ubah Add-on Perangkat" : "Tambah Add-on Perangkat Baru"}
                 </h2>
                 <button
                   type="button"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   onClick={tutupForm}
                   className={styles["tombol-batal"]}
                 >
@@ -885,7 +896,7 @@ export function ManajemenAddon({
               <div className={styles["aksi-form"]}>
                 <button
                   type="button"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   onClick={tutupForm}
                   className={styles["tombol-batal"]}
                 >
@@ -893,7 +904,7 @@ export function ManajemenAddon({
                 </button>
                 <button
                   type="submit"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
@@ -912,7 +923,11 @@ export function ManajemenAddon({
                 {bolehUbah ? (
                   <button
                     type="button"
-                    onClick={bukaFormTambahPerangkat}
+                    onClick={(event) => {
+                      catatPemicuForm(event);
+                      bukaFormTambahPerangkat();
+                    }}
+                    data-fokus-setelah-hapus
                     className={styles["tombol-tambah"]}
                   >
                     <Plus size={18} aria-hidden="true" />
@@ -1025,7 +1040,7 @@ export function ManajemenAddon({
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"
-                                      disabled={sedangToggleId === item.id}
+                                      aria-disabled={sedangToggleId === item.id || undefined}
                                       onClick={() => tanganiToggleTerbitPerangkat(item)}
                                       aria-label={
                                         item.sudahTerbit
@@ -1053,7 +1068,10 @@ export function ManajemenAddon({
 
                                     <button
                                       type="button"
-                                      onClick={() => bukaFormEditPerangkat(item)}
+                                      onClick={(event) => {
+                                        catatPemicuForm(event);
+                                        bukaFormEditPerangkat(item);
+                                      }}
                                       aria-label={`Ubah add-on perangkat ${item.nama}`}
                                       className={styles["tombol-aksi"]}
                                     >
@@ -1100,12 +1118,12 @@ export function ManajemenAddon({
           {modeForm ? (
             <form noValidate onSubmit={tanganiSimpanOtt} className={styles["kartu-form"]}>
               <div className={styles["kepala-form"]}>
-                <h2 className={styles["judul-form"]}>
+                <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                   {modeForm === "edit" ? "Ubah Add-on OTT" : "Tambah Add-on OTT Baru"}
                 </h2>
                 <button
                   type="button"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   onClick={tutupForm}
                   className={styles["tombol-batal"]}
                 >
@@ -1320,7 +1338,7 @@ export function ManajemenAddon({
               <div className={styles["aksi-form"]}>
                 <button
                   type="button"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   onClick={tutupForm}
                   className={styles["tombol-batal"]}
                 >
@@ -1328,7 +1346,7 @@ export function ManajemenAddon({
                 </button>
                 <button
                   type="submit"
-                  disabled={sedangMenyimpan}
+                  aria-disabled={sedangMenyimpan || undefined}
                   className={styles["tombol-simpan"]}
                 >
                   <Save size={16} aria-hidden="true" />
@@ -1347,7 +1365,11 @@ export function ManajemenAddon({
                 {bolehUbah ? (
                   <button
                     type="button"
-                    onClick={bukaFormTambahOtt}
+                    onClick={(event) => {
+                      catatPemicuForm(event);
+                      bukaFormTambahOtt();
+                    }}
+                    data-fokus-setelah-hapus
                     className={styles["tombol-tambah"]}
                   >
                     <Plus size={18} aria-hidden="true" />
@@ -1458,7 +1480,7 @@ export function ManajemenAddon({
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"
-                                      disabled={sedangToggleId === item.id}
+                                      aria-disabled={sedangToggleId === item.id || undefined}
                                       onClick={() => tanganiToggleTerbitOtt(item)}
                                       aria-label={
                                         item.sudahTerbit
@@ -1486,7 +1508,10 @@ export function ManajemenAddon({
 
                                     <button
                                       type="button"
-                                      onClick={() => bukaFormEditOtt(item)}
+                                      onClick={(event) => {
+                                        catatPemicuForm(event);
+                                        bukaFormEditOtt(item);
+                                      }}
                                       aria-label={`Ubah add-on OTT ${item.nama}`}
                                       className={styles["tombol-aksi"]}
                                     >

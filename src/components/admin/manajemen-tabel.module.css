@@ -249,7 +249,10 @@
 
 .tombol-aksi:disabled,
 .tombol-aksi-terbit:disabled,
-.tombol-aksi-hapus:disabled {
+.tombol-aksi-hapus:disabled,
+.tombol-aksi[aria-disabled="true"],
+.tombol-aksi-terbit[aria-disabled="true"],
+.tombol-aksi-hapus[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -457,7 +460,9 @@
 }
 
 .tombol-batal:disabled,
-.tombol-simpan:disabled {
+.tombol-simpan:disabled,
+.tombol-batal[aria-disabled="true"],
+.tombol-simpan[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
 }

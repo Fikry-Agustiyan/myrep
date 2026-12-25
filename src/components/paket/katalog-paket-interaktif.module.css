@@ -84,6 +84,11 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
+.tab-langkah[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .tab-langkah:active {
   transform: scale(0.97);
 }
@@ -310,7 +315,8 @@
   transform: scale(0.97);
 }
 
-.tombol-kuis-sekunder:disabled {
+.tombol-kuis-sekunder:disabled,
+.tombol-kuis-sekunder[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -1411,7 +1417,8 @@
   font-weight: 600;
 }
 
-.navigasi-halaman button:disabled {
+.navigasi-halaman button:disabled,
+.navigasi-halaman button[aria-disabled="true"] {
   opacity: 0.65;
   cursor: not-allowed;
 }

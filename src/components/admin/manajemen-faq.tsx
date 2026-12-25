@@ -13,6 +13,7 @@ import {
   type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import {
@@ -89,6 +90,9 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   const [errorField, setErrorField] = useState<Partial<Record<KunciFieldFaq, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm ? `${modeForm}:${form.id ?? "baru"}` : null
+  );
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{
     id: string;
@@ -174,6 +178,9 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   function tutupForm() {
+    if (sedangMenyimpan) {
+      return;
+    }
     setModeForm(null);
     setErrorField({});
     setErrorForm(null);
@@ -181,9 +188,10 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorField({});
     setErrorForm(null);
@@ -242,7 +250,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   async function tanganiToggleTerbit(item: BarisFaqAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangToggleId !== null) {
       return;
     }
 
@@ -270,7 +278,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangMenghapus) {
       return;
     }
 
@@ -314,12 +322,12 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
       {modeForm ? (
         <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
           <div className={styles["kepala-form"]}>
-            <h2 className={styles["judul-form"]}>
+            <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
               {modeForm === "edit" ? "Ubah Data FAQ" : "Tambah FAQ Baru"}
             </h2>
             <button
               type="button"
-              disabled={sedangMenyimpan}
+              aria-disabled={sedangMenyimpan || undefined}
               onClick={tutupForm}
               className={styles["tombol-batal"]}
             >
@@ -511,13 +519,17 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
           <div className={styles["aksi-form"]}>
             <button
               type="button"
-              disabled={sedangMenyimpan}
+              aria-disabled={sedangMenyimpan || undefined}
               onClick={tutupForm}
               className={styles["tombol-batal"]}
             >
               Batal
             </button>
-            <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
+            <button
+              type="submit"
+              aria-disabled={sedangMenyimpan || undefined}
+              className={styles["tombol-simpan"]}
+            >
               <Save size={16} aria-hidden="true" />
               <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan FAQ"}</span>
             </button>
@@ -532,7 +544,15 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             </p>
 
             {bolehUbah ? (
-              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
+              <button
+                type="button"
+                onClick={(event) => {
+                  catatPemicuForm(event);
+                  bukaFormTambah();
+                }}
+                data-fokus-setelah-hapus
+                className={styles["tombol-tambah"]}
+              >
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah FAQ</span>
               </button>
@@ -651,7 +671,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  disabled={sedangToggleId === item.id}
+                                  aria-disabled={sedangToggleId === item.id || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -679,7 +699,10 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
                                 <button
                                   type="button"
-                                  onClick={() => bukaFormEdit(item)}
+                                  onClick={(event) => {
+                                    catatPemicuForm(event);
+                                    bukaFormEdit(item);
+                                  }}
                                   aria-label={`Ubah FAQ ${item.pertanyaan}`}
                                   className={styles["tombol-aksi"]}
                                 >

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "./logo-myrepublic";
 import styles from "./header-publik.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -27,7 +27,15 @@ function statusNav(pathname: string, href: string): "page" | "true" | undefined 
   return undefined;
 }
 
-export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
+export function HeaderPublik({
+  nomorWaSales,
+  namaKontak,
+  pesanPembukaUmum,
+}: {
+  nomorWaSales: string | null;
+  namaKontak?: string | null;
+  pesanPembukaUmum?: string | null;
+}) {
   const pathname = usePathname() ?? "";
   const paketAktif =
     statusNav(pathname, "/paket") !== undefined ||
@@ -40,8 +48,8 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
   const tautanLogoRef = useRef<HTMLAnchorElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const drawerPernahTerbukaRef = useRef(false);
-  const tautanWa = buatTautanWa(
-    nomorWaSales,
+  const tautanWa = buatTautanWaUmum(
+    { nomorWa: nomorWaSales, namaKontak, pesanPembukaUmum },
     "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo MyRepublic."
   );
 

@@ -16,6 +16,7 @@ const { mockGetDb, mockSetSession, mockUpdateUser, mockSignOut, mockReplace, uru
       jumlahIp: 1,
       jumlahGlobal: 1,
       gagalBersih: false,
+      gagalInsertEmail: false,
       kunciInsert: [] as string[],
     },
   }));
@@ -65,6 +66,13 @@ function siapkanDbPalsu(): void {
         onConflictDoUpdate: () => ({
           returning: async () => {
             urutanDb.push(`insert:${nilai.email}`);
+            if (
+              keadaanDb.gagalInsertEmail &&
+              !nilai.email.startsWith("ip:") &&
+              nilai.email !== "__global__"
+            ) {
+              throw new Error("insert email gagal");
+            }
             keadaanDb.kunciInsert.push(nilai.email);
             const jumlah =
               nilai.email === "__global__"
@@ -94,6 +102,7 @@ beforeEach(() => {
   keadaanDb.jumlahIp = 1;
   keadaanDb.jumlahGlobal = 1;
   keadaanDb.gagalBersih = false;
+  keadaanDb.gagalInsertEmail = false;
   keadaanDb.kunciInsert = [];
   siapkanDbPalsu();
   window.history.replaceState(null, "", "/admin/reset-sandi");
@@ -111,28 +120,45 @@ describe("reservasi percobaan login", () => {
     keadaanDb.jumlahGlobal = 2;
     keadaanDb.jumlahIp = 20;
     await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(true);
-    expect(keadaanDb.kunciInsert[1]).toMatch(/^ip:[0-9a-f]{64}$/);
+    expect(keadaanDb.kunciInsert[0]).toMatch(/^ip:[0-9a-f]{64}$/);
     expect(keadaanDb.kunciInsert.join(" ")).not.toContain("203.0.113.7");
     urutanDb.length = 0;
     keadaanDb.jumlahIp = 21;
     await expect(reservasiPercobaanLogin("lain@contoh.id", "203.0.113.7")).resolves.toBe(false);
-    expect(urutanDb).toHaveLength(2);
-    expect(urutanDb[1]).toMatch(/^insert:ip:/);
+    expect(urutanDb).toHaveLength(1);
+    expect(urutanDb[0]).toMatch(/^insert:ip:/);
   });
 
-  test("cap global menolak sebelum bucket IP dan email disentuh", async () => {
-    keadaanDb.jumlahGlobal = 100;
+  test("cap global minimal 1000 dan penolakannya mengompensasi bucket IP dan email", async () => {
+    keadaanDb.jumlahGlobal = 1000;
     await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(true);
     urutanDb.length = 0;
-    keadaanDb.jumlahGlobal = 101;
+    keadaanDb.jumlahGlobal = 1001;
     await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(false);
-    expect(urutanDb).toEqual(["insert:__global__"]);
+    expect(urutanDb[0]).toMatch(/^insert:ip:/);
+    expect(urutanDb.slice(1)).toEqual(["insert:admin@contoh.id", "insert:__global__", "update"]);
+  });
+
+  test("penolakan bucket email tidak menghitung bucket global dan mengompensasi bucket IP", async () => {
+    keadaanDb.jumlahEmail = 6;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(false);
+    expect(urutanDb).not.toContain("insert:__global__");
+    expect(urutanDb[urutanDb.length - 1]).toBe("update");
+  });
+
+  test("exception reservasi mengompensasi bucket yang sudah tereservasi lalu melempar ulang", async () => {
+    keadaanDb.gagalInsertEmail = true;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).rejects.toThrow(
+      "insert email gagal"
+    );
+    expect(urutanDb[urutanDb.length - 1]).toBe("update");
+    expect(urutanDb).not.toContain("insert:__global__");
   });
 
   test("tanpa alamat IP hanya bucket global dan email yang dipakai", async () => {
     keadaanDb.jumlahGlobal = 2;
     await expect(reservasiPercobaanLogin("admin@contoh.id", null)).resolves.toBe(true);
-    expect(urutanDb).toEqual(["insert:__global__", "insert:admin@contoh.id"]);
+    expect(urutanDb).toEqual(["insert:admin@contoh.id", "insert:__global__"]);
   });
 
   test("cleanup kedaluwarsa batched berkala, bukan tiap request, dan gagalnya tidak menolak login", async () => {
@@ -146,7 +172,7 @@ describe("reservasi percobaan login", () => {
     urutanDb.length = 0;
     keadaanDb.jumlahGlobal = 25;
     await reservasiPercobaanLogin("admin@contoh.id");
-    expect(urutanDb).toEqual(["insert:__global__", "execute", "insert:admin@contoh.id"]);
+    expect(urutanDb).toEqual(["insert:admin@contoh.id", "insert:__global__", "execute"]);
     keadaanDb.jumlahGlobal = 50;
     keadaanDb.gagalBersih = true;
     await expect(reservasiPercobaanLogin("admin@contoh.id")).resolves.toBe(true);

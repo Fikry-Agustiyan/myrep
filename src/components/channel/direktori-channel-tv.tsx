@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import { GambarLogo } from "@/components/gambar-konten/gambar-logo";
 import { Badge } from "@/components/ui/badge";
@@ -41,6 +41,8 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
   const [kategoriId, setKategoriId] = useState("semua");
   const [kelompokId, setKelompokId] = useState("semua");
   const [jumlahTampil, setJumlahTampil] = useState(JUMLAH_PER_HALAMAN);
+  const refInputCari = useRef<HTMLInputElement>(null);
+  const refStatusHasil = useRef<HTMLParagraphElement>(null);
 
   const kategoriTerpilih = useMemo(
     () =>
@@ -82,6 +84,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
   const sisaBelumTampil = daftarTersaring.length - daftarDitampilkan.length;
 
   function resetFilter() {
+    refInputCari.current?.focus({ preventScroll: true });
     setKataKunci("");
     setKategoriId("semua");
     setKelompokId("semua");
@@ -98,6 +101,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
           <div className={styles["kotak-input"]}>
             <Search size={18} aria-hidden="true" className={styles["ikon-cari"]} />
             <input
+              ref={refInputCari}
               id="cari-channel-tv"
               type="text"
               inputMode="search"
@@ -114,6 +118,7 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                 type="button"
                 aria-label="Hapus pencarian channel"
                 onClick={() => {
+                  refInputCari.current?.focus({ preventScroll: true });
                   setKataKunci("");
                   setJumlahTampil(JUMLAH_PER_HALAMAN);
                 }}
@@ -191,9 +196,9 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
         </div>
       </div>
 
-      <div className={styles["baris-status"]} aria-live="polite">
-        <p className={styles["teks-jumlah"]}>
-          Menampilkan {daftarDitampilkan.length} dari {daftarChannel.length} channel TV
+      <div className={styles["baris-status"]} aria-live="polite" aria-atomic="true">
+        <p ref={refStatusHasil} tabIndex={-1} className={styles["teks-jumlah"]}>
+          Menampilkan {daftarDitampilkan.length} dari {daftarTersaring.length} channel TV
         </p>
       </div>
 
@@ -230,7 +235,12 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                 size="lg"
                 variant="outline"
                 className="h-auto min-h-11 max-w-full whitespace-normal"
-                onClick={() => setJumlahTampil((sebelum) => sebelum + JUMLAH_PER_HALAMAN)}
+                onClick={() => {
+                  if (sisaBelumTampil <= JUMLAH_PER_HALAMAN) {
+                    refStatusHasil.current?.focus({ preventScroll: true });
+                  }
+                  setJumlahTampil((sebelum) => sebelum + JUMLAH_PER_HALAMAN);
+                }}
               >
                 <span>Tampilkan Lebih Banyak ({sisaBelumTampil} lagi)</span>
                 <ChevronDown aria-hidden="true" />

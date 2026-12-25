@@ -95,7 +95,9 @@
 }
 
 .tombol-batal:disabled,
-.tombol-hapus:disabled {
+.tombol-hapus:disabled,
+.tombol-batal[aria-disabled="true"],
+.tombol-hapus[aria-disabled="true"] {
   opacity: 0.65;
   cursor: not-allowed;
 }

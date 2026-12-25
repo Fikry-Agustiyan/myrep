@@ -16,7 +16,7 @@ import {
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -28,9 +28,10 @@ export const metadata: Metadata = metadataSeo("/tentang-kami", {
 
 export default async function TentangKamiPage() {
   const kontakSales = await ambilKontakSalesAktif();
-  const tautanWa = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
+  const tautanWa = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",
+    "Saya ingin menanyakan ketersediaan layanan MyRepublic."
   );
   const namaPerusahaan = "PT Eka Mas Republik";
   const beroperasiSejak = 2015;

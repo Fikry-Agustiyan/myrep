@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
-import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
+import { gambarLokalCadangan, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import { dekodeLaluTandai } from "./gambar-konten";
 import styles from "./gambar-konten.module.css";
 
@@ -20,6 +20,16 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
   const gambarUrl = sumberGambarLangsung(awal);
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
+  const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
+  const urlLokal = gambarLokalCadangan(awal) ?? gambarLokalCadangan(gambarUrl);
+  const cadanganLokal = urlLokal && urlLokal !== gambarUrl ? urlLokal : null;
+  const tanganiGagal = () => {
+    if (cadanganLokal && urlCadangan !== cadanganLokal) {
+      setUrlCadangan(cadanganLokal);
+    } else {
+      setUrlGagal(gambarUrl);
+    }
+  };
   const lokal =
     gambarUrl !== null && /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const supabase = gambarUrl !== null && isUrlStorageMediaProyek(gambarUrl);
@@ -37,7 +47,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
       {supabase ? (
         <Image
-          src={gambarUrl}
+          src={urlCadangan ?? gambarUrl}
           alt={alt}
           fill
           sizes="(max-width: 640px) 40vw, 200px"
@@ -47,11 +57,11 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
           className={kelasMedia}
           style={gaya}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
-          onError={() => setUrlGagal(gambarUrl)}
+          onError={tanganiGagal}
         />
       ) : (
         <img
-          src={gambarUrl}
+          src={urlCadangan ?? gambarUrl}
           alt={alt}
           loading="lazy"
           fetchPriority="low"
@@ -66,7 +76,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
             }
           }}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
-          onError={() => setUrlGagal(gambarUrl)}
+          onError={tanganiGagal}
         />
       )}
     </div>

@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
-import { GAMBAR_CADANGAN_RESMI, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
+import {
+  GAMBAR_CADANGAN_RESMI,
+  gambarLokalCadangan,
+  sumberGambarLangsung,
+} from "@/lib/katalog/gambar-resmi";
 import styles from "./gambar-konten.module.css";
 
 export interface PropsGambarKonten {
@@ -49,6 +53,8 @@ export function GambarKonten({
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
+  const urlLokal = gambarLokalCadangan(gambarUrlAwal) ?? gambarLokalCadangan(gambarUrl);
+  const cadanganLokal = urlLokal && urlLokal !== gambarUrl ? urlLokal : null;
   const pakaiGambarLokal =
     gambarUrl !== null &&
     !gagalMuat &&
@@ -71,7 +77,13 @@ export function GambarKonten({
     if (!elemen || !gambarUrl) {
       return;
     }
-    const tandaiGagal = () => setUrlGagal(gambarUrl);
+    const tandaiGagal = () => {
+      if (cadanganLokal && urlCadangan !== cadanganLokal) {
+        setUrlCadangan(cadanganLokal);
+      } else {
+        setUrlGagal(gambarUrl);
+      }
+    };
     if (elemen.complete && elemen.naturalWidth === 0) {
       queueMicrotask(tandaiGagal);
       return;
@@ -82,7 +94,7 @@ export function GambarKonten({
     }
     elemen.addEventListener("error", tandaiGagal);
     return () => elemen.removeEventListener("error", tandaiGagal);
-  }, [gambarUrl]);
+  }, [gambarUrl, cadanganLokal, urlCadangan]);
 
   const kelasRasio =
     rasio === "poster"
@@ -135,7 +147,9 @@ export function GambarKonten({
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           onError={() => {
-            if (pakaiGambarSapi && gambarUrl) {
+            if (cadanganLokal && urlCadangan !== cadanganLokal) {
+              setUrlCadangan(cadanganLokal);
+            } else if (pakaiGambarSapi && gambarUrl) {
               setUrlCadangan(gambarUrl);
             } else {
               setUrlGagal(gambarUrl);
@@ -167,7 +181,7 @@ export function GambarKonten({
       ) : pakaiGambarEksternal && gambarUrl ? (
         <img
           ref={imgRef}
-          src={gambarUrl}
+          src={urlCadangan ?? gambarUrl}
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
@@ -177,7 +191,13 @@ export function GambarKonten({
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           className={kelasMedia}
-          onError={() => setUrlGagal(gambarUrl)}
+          onError={() => {
+            if (cadanganLokal && urlCadangan !== cadanganLokal) {
+              setUrlCadangan(cadanganLokal);
+            } else {
+              setUrlGagal(gambarUrl);
+            }
+          }}
         />
       ) : (
         <div className={styles["poster"]} role="img" aria-label={altTampil}>

@@ -556,9 +556,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             const kelasSlide = styles["slide-banner"];
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
-            const tautanInternal =
-              tautanValid &&
-              !(/mgm/i.test(banner.judul ?? "") && banner.tautan_tujuan === "/promo");
+            const tautanInternal = tautanValid;
             const tujuanInternal = banner.tautan_tujuan;
 
             return (

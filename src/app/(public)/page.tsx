@@ -18,7 +18,7 @@ import {
   ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
 import { pilihPaketUnggulanBeranda } from "@/lib/katalog/tipe-katalog";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -50,12 +50,14 @@ export default async function BerandaPage() {
     ambilBannerBerandaTerbit(),
     ambilTanggalHariIniTerbit(),
   ]);
-  const promoBerjalan = daftarPromo.filter(
-    (promo) => ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni) !== "berakhir"
-  );
-  const tautanKetersediaan = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
+  const promoBerjalan = daftarPromo.filter((promo) => {
+    const status = ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni);
+    return status !== "berakhir" && status !== "belum_dimulai";
+  });
+  const tautanKetersediaan = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",
+    "Saya ingin menanyakan ketersediaan layanan MyRepublic."
   );
 
   return (

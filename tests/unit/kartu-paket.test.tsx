@@ -93,7 +93,7 @@ describe("kartu paket rumah yang terhubung", () => {
 
   it.each([
     ["harga nol", { hargaBulananIdr: 0 }],
-    ["sumber sekunder", { sumberSekunder: true }],
+    ["sumber sekunder termasuk PPN", { sumberSekunder: true, hargaTermasukPpn: true }],
   ])("harus tidak menampilkan formula turunan ketika %s", (_nama, perubahan) => {
     render(<KartuPaket paket={{ ...paketDasar, ...perubahan }} nomorWaSales="6281234567890" />);
     expect(screen.queryByText(/Harga dasar .*\+ PPN 11% \(/)).toBeNull();

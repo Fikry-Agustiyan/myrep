@@ -7,18 +7,24 @@ import { getDb } from "@/lib/drizzle";
 
 const MAKS_EMAIL = 5;
 const MAKS_IP = 20;
-const MAKS_GLOBAL = 100;
+export const MAKS_PERCOBAAN_LOGIN_GLOBAL = 1000;
+const MAKS_GLOBAL = MAKS_PERCOBAAN_LOGIN_GLOBAL;
 const KUNCI_GLOBAL = "__global__";
 const SELANG_BERSIH = 25;
 const BATAS_BERSIH = 100;
 const JENDELA = sql`interval '15 minutes'`;
 
-export function catatAuditAdmin(peristiwa: string, aktor: string): void {
+export function catatAuditAdmin(
+  peristiwa: string,
+  aktor: string,
+  detail?: Record<string, string | number | boolean | null>
+): void {
   console.info(
     JSON.stringify({
       waktu: new Date().toISOString(),
       audit: peristiwa,
       aktor,
+      ...(detail ? { detail } : {}),
     })
   );
 }
@@ -54,21 +60,54 @@ async function bersihkanKedaluwarsa(): Promise<void> {
     .catch(() => undefined);
 }
 
+async function kompensasiReservasi(daftarKunciTereservasi: readonly string[]): Promise<void> {
+  if (daftarKunciTereservasi.length === 0) {
+    return;
+  }
+  await getDb()
+    .update(percobaanLogin)
+    .set({ jumlah: sql`greatest(${percobaanLogin.jumlah} - 1, 0)` })
+    .where(
+      and(
+        inArray(percobaanLogin.email, [...daftarKunciTereservasi]),
+        gt(percobaanLogin.jendelaMulai, sql`now() - ${JENDELA}`)
+      )
+    );
+}
+
 export async function reservasiPercobaanLogin(
   kunciEmail: string,
   alamatIp?: string | null
 ): Promise<boolean> {
-  const jumlahGlobal = await reservasiKunci(KUNCI_GLOBAL, MAKS_GLOBAL);
-  if (jumlahGlobal > MAKS_GLOBAL) {
-    return false;
+  const tereservasi: string[] = [];
+  try {
+    if (alamatIp) {
+      const kunciAlamatIp = kunciIp(alamatIp);
+      if ((await reservasiKunci(kunciAlamatIp, MAKS_IP)) > MAKS_IP) {
+        return false;
+      }
+      tereservasi.push(kunciAlamatIp);
+    }
+    if ((await reservasiKunci(kunciEmail, MAKS_EMAIL)) > MAKS_EMAIL) {
+      await kompensasiReservasi(tereservasi);
+      tereservasi.length = 0;
+      return false;
+    }
+    tereservasi.push(kunciEmail);
+    const jumlahGlobal = await reservasiKunci(KUNCI_GLOBAL, MAKS_GLOBAL);
+    if (jumlahGlobal > MAKS_GLOBAL) {
+      await kompensasiReservasi(tereservasi);
+      tereservasi.length = 0;
+      return false;
+    }
+    if (jumlahGlobal === 1 || jumlahGlobal % SELANG_BERSIH === 0) {
+      await bersihkanKedaluwarsa();
+    }
+    return true;
+  } catch (error) {
+    await kompensasiReservasi(tereservasi).catch(() => undefined);
+    throw error;
   }
-  if (jumlahGlobal === 1 || jumlahGlobal % SELANG_BERSIH === 0) {
-    await bersihkanKedaluwarsa();
-  }
-  if (alamatIp && (await reservasiKunci(kunciIp(alamatIp), MAKS_IP)) > MAKS_IP) {
-    return false;
-  }
-  return (await reservasiKunci(kunciEmail, MAKS_EMAIL)) <= MAKS_EMAIL;
 }
 
 export async function lepasReservasiLogin(

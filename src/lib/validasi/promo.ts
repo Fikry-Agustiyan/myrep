@@ -48,6 +48,15 @@ export function ambilStatusPromo(
   return "aktif";
 }
 
+export function isPromoLayakBanner(
+  periodeMulai: string | null,
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): boolean {
+  const status = ambilStatusPromo(periodeMulai, periodeSelesai, hariIniJakarta);
+  return status === "aktif" || status === "periode_belum_tercantum";
+}
+
 export function isPromoAktif(
   periodeMulai: string | null,
   periodeSelesai: string | null,

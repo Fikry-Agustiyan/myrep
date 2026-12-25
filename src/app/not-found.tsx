@@ -18,11 +18,19 @@ export default async function HalamanTidakDitemukan() {
       >
         Lewati ke konten utama
       </a>
-      <HeaderPublik nomorWaSales={kontakSales.nomorWa} />
+      <HeaderPublik
+        nomorWaSales={kontakSales.nomorWa}
+        namaKontak={kontakSales.namaKontak}
+        pesanPembukaUmum={kontakSales.pesanPembukaUmum}
+      />
       <main id="konten-utama" className="flex flex-1">
         <KontenTidakDitemukan />
       </main>
-      <FooterPublik nomorWaSales={kontakSales.nomorWa} />
+      <FooterPublik
+        nomorWaSales={kontakSales.nomorWa}
+        namaKontak={kontakSales.namaKontak}
+        pesanPembukaUmum={kontakSales.pesanPembukaUmum}
+      />
     </>
   );
 }

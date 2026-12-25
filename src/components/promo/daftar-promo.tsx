@@ -40,6 +40,11 @@ export function DaftarPromo({
               promo={promo}
               tingkatJudul={tingkatJudul}
               nomorWaSales={nomorWaSales}
+              statusPromo={ambilStatusPromo(
+                promo.periodeMulai,
+                promo.periodeSelesai,
+                tanggalHariIni
+              )}
             />
           ))}
         </div>
@@ -63,6 +68,7 @@ export function DaftarPromo({
                   tingkatJudul={tingkatJudul}
                   nomorWaSales={nomorWaSales}
                   berakhir
+                  statusPromo="berakhir"
                 />
               ))}
             </div>

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, MessageCircle, Save, ShieldAlert } from "lucide-react";
+import { pindahFokusKeTombolSubmit } from "@/components/admin/fokus-form-admin";
 import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
@@ -46,9 +47,10 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
 
   async function tanganiSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bisaUbah) {
+    if (!bisaUbah || sedangMenyimpan) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorField({});
     setErrorForm(null);
@@ -158,7 +160,11 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
                   bersihkanErrorField("nomor_wa");
                 }}
                 aria-invalid={Boolean(errorField.nomor_wa)}
-                aria-describedby="kontak-nomor-wa-petunjuk kontak-nomor-wa-error"
+                aria-describedby={
+                  errorField.nomor_wa
+                    ? "kontak-nomor-wa-petunjuk kontak-nomor-wa-error"
+                    : "kontak-nomor-wa-petunjuk"
+                }
                 placeholder="Masukkan nomor WhatsApp"
                 className={styles["input-teks"]}
               />
@@ -203,7 +209,11 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
 
           {bisaUbah ? (
             <div className={styles["aksi-form"]}>
-              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
+              <button
+                type="submit"
+                aria-disabled={sedangMenyimpan || undefined}
+                className={styles["tombol-simpan"]}
+              >
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Pengaturan"}</span>
               </button>

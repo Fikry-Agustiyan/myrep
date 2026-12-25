@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { Link2, Trash2, Upload } from "lucide-react";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
@@ -53,6 +53,8 @@ export function InputGambarMedia({
     return nilaiAwal.length > 0 && !isUrlStorageMediaProyek(nilaiAwal) ? "link" : "upload";
   });
   const [sedangUnggah, setSedangUnggah] = useState(false);
+  const refTombolModeUpload = useRef<HTMLButtonElement>(null);
+  const refInputLink = useRef<HTMLInputElement>(null);
   const [errorUpload, setErrorUpload] = useState<ResponsError | null>(null);
 
   const nilaiBersih = nilai?.trim() ?? "";
@@ -67,6 +69,10 @@ export function InputGambarMedia({
   const urlPreviewAman = nilaiUrlValid ? nilaiBersih : null;
 
   async function tanganiPilihFile(event: ChangeEvent<HTMLInputElement>) {
+    if (disabled || sedangUnggah) {
+      event.target.value = "";
+      return;
+    }
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) {
@@ -87,6 +93,7 @@ export function InputGambarMedia({
       return;
     }
 
+    refTombolModeUpload.current?.focus({ preventScroll: true });
     setSedangUnggah(true);
 
     try {
@@ -132,10 +139,13 @@ export function InputGambarMedia({
     <div className={styles["wadah-media"]}>
       <div role="group" aria-label="Pilih mode input gambar" className={styles["tab-mode"]}>
         <button
+          ref={refTombolModeUpload}
           type="button"
-          disabled={disabled || sedangUnggah}
+          disabled={disabled}
+          aria-disabled={sedangUnggah || undefined}
           aria-pressed={mode === "upload"}
           onClick={() => {
+            if (sedangUnggah) return;
             if (mode === "link" && nilaiBersih.length > 0 && !nilaiUrlValid) {
               onUbahNilai(null);
             }
@@ -152,9 +162,11 @@ export function InputGambarMedia({
 
         <button
           type="button"
-          disabled={disabled || sedangUnggah}
+          disabled={disabled}
+          aria-disabled={sedangUnggah || undefined}
           aria-pressed={mode === "link"}
           onClick={() => {
+            if (sedangUnggah) return;
             setMode("link");
             setErrorUpload(null);
           }}
@@ -194,6 +206,7 @@ export function InputGambarMedia({
                 onClick={() => {
                   setErrorUpload(null);
                   onUbahNilai(null);
+                  refTombolModeUpload.current?.focus({ preventScroll: true });
                 }}
                 className={styles["tombol-hapus-gambar"]}
               >
@@ -210,6 +223,7 @@ export function InputGambarMedia({
       ) : (
         <div className={styles["panel-upload"]}>
           <input
+            ref={refInputLink}
             id={id}
             type="url"
             disabled={disabled}
@@ -232,6 +246,7 @@ export function InputGambarMedia({
                 onClick={() => {
                   setErrorUpload(null);
                   onUbahNilai(null);
+                  refInputLink.current?.focus({ preventScroll: true });
                 }}
                 className={styles["tombol-hapus-gambar"]}
               >

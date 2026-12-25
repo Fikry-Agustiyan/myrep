@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { pindahFokusKeTombolSubmit } from "@/components/admin/fokus-form-admin";
 import { Button } from "@/components/ui/button";
 import { buatKlienSupabaseBrowser } from "@/lib/supabase/klien-browser";
 
@@ -59,6 +60,10 @@ export function FormResetSandi() {
 
   async function tanganiSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sedangMemproses) {
+      return;
+    }
+    pindahFokusKeTombolSubmit(event);
     setPesanError(null);
     if (kataSandiBaru.length < 8) {
       setPesanError("Kata sandi baru minimal 8 karakter.");
@@ -153,7 +158,11 @@ export function FormResetSandi() {
           {pesanError}
         </p>
       ) : null}
-      <Button type="submit" disabled={sedangMemproses} className="min-h-11 w-full">
+      <Button
+        type="submit"
+        aria-disabled={sedangMemproses || undefined}
+        className="min-h-11 w-full"
+      >
         {sedangMemproses ? "Menyimpan..." : "Simpan Kata Sandi Baru"}
       </Button>
     </form>

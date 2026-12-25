@@ -189,19 +189,6 @@ export function ambilRincianHargaTampil(
     };
   }
 
-  if (paket.sumberSekunder) {
-    return {
-      hargaTampil: paket.hargaBulananIdr,
-      hargaCoretTampil: paket.hargaCoretIdr,
-      diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
-      akhiranPeriode,
-      labelPpn: "Harga termasuk PPN 11% · Konfirmasi penawaran resmi melalui Sales Business",
-      hargaDasarIdr: null,
-      nominalPpnIdr: null,
-      totalTermasukPpnIdr: paket.hargaBulananIdr,
-    };
-  }
-
   const termasukPpn = modePpn === true || modePpn === "termasuk";
   const totalTermasukPpnIdr = hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn);
   const hargaTampil = termasukPpn ? totalTermasukPpnIdr : paket.hargaBulananIdr;
@@ -217,7 +204,13 @@ export function ambilRincianHargaTampil(
     hargaCoretTampil,
     diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
     akhiranPeriode,
-    labelPpn: termasukPpn || paket.hargaTermasukPpn ? "Termasuk PPN 11%" : "Belum termasuk PPN 11%",
+    labelPpn: paket.sumberSekunder
+      ? termasukPpn || paket.hargaTermasukPpn
+        ? "Harga termasuk PPN 11% · Konfirmasi penawaran resmi melalui Sales Business"
+        : "Belum termasuk PPN 11% · Konfirmasi penawaran resmi melalui Sales Business"
+      : termasukPpn || paket.hargaTermasukPpn
+        ? "Termasuk PPN 11%"
+        : "Belum termasuk PPN 11%",
     hargaDasarIdr: paket.hargaTermasukPpn ? null : paket.hargaBulananIdr,
     nominalPpnIdr: paket.hargaTermasukPpn ? null : totalTermasukPpnIdr - paket.hargaBulananIdr,
     totalTermasukPpnIdr,
@@ -251,9 +244,13 @@ export function buatTautanWaPaket(
   }
 
   if (paket.sumberSekunder) {
+    const keteranganPpn =
+      modePpn === true || modePpn === "termasuk" || paket.hargaTermasukPpn
+        ? "termasuk PPN 11%"
+        : "belum termasuk PPN 11%";
     return buatTautanWa(
       nomorWaSales,
-      `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatan}, total ${formatRupiah(hargaTampil)}/bulan termasuk PPN 11%).`
+      `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatan}, ${formatRupiah(hargaTampil)}/bulan ${keteranganPpn}).`
     );
   }
 
@@ -488,7 +485,7 @@ export function hitungRingkasanAddonDanTagihan(
     ? hitungEstimasiTagihan(
         {
           ...paketTerpilih,
-          hargaTermasukPpn: paketTerpilih.hargaTermasukPpn || paketTerpilih.sumberSekunder,
+          hargaTermasukPpn: paketTerpilih.hargaTermasukPpn,
           addonGratis: [...setAddonGratisPaketEfektif],
         },
         daftarAddonUntukHitung

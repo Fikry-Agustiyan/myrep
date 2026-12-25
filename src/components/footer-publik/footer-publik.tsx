@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
-import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 import { GambarResmi } from "@/components/gambar-resmi/gambar-resmi";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
 import styles from "./footer-publik.module.css";
@@ -46,7 +46,15 @@ const KOLOM_NAVIGASI = [
   },
 ];
 
-export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
+export function FooterPublik({
+  nomorWaSales,
+  namaKontak,
+  pesanPembukaUmum,
+}: {
+  nomorWaSales: string | null;
+  namaKontak?: string | null;
+  pesanPembukaUmum?: string | null;
+}) {
   return (
     <footer id="footer-publik" className={styles["footer-publik"]}>
       <div className={styles["wadah-dalam"]}>
@@ -65,13 +73,13 @@ export function FooterPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
               <span>Call Center 1500-818</span>
             </a>
             <CtaWa
-              href={buatTautanWa(
-                nomorWaSales,
+              href={buatTautanWaUmum(
+                { nomorWa: nomorWaSales, namaKontak, pesanPembukaUmum },
                 "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan MyRepublic."
               )}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`WhatsApp ${formatNomorWaLokal(nomorWaSales)} Sales`}
+              aria-label={`WhatsApp ${formatNomorWaLokal(nomorWaSales)} ${namaKontak?.trim() || "Sales"}`}
               className={styles["tautan-kontak"]}
             >
               <MessageCircle size={16} aria-hidden="true" />

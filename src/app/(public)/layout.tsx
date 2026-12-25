@@ -16,11 +16,19 @@ export default async function LayoutPublik({
       >
         Lewati ke konten utama
       </a>
-      <HeaderPublik nomorWaSales={kontakSales.nomorWa} />
+      <HeaderPublik
+        nomorWaSales={kontakSales.nomorWa}
+        namaKontak={kontakSales.namaKontak}
+        pesanPembukaUmum={kontakSales.pesanPembukaUmum}
+      />
       <main id="konten-utama" tabIndex={-1} className="flex-1">
         {children}
       </main>
-      <FooterPublik nomorWaSales={kontakSales.nomorWa} />
+      <FooterPublik
+        nomorWaSales={kontakSales.nomorWa}
+        namaKontak={kontakSales.namaKontak}
+        pesanPembukaUmum={kontakSales.pesanPembukaUmum}
+      />
     </>
   );
 }

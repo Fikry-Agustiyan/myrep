@@ -65,15 +65,12 @@ export async function generateMetadata({
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
   return {
-    ...metadataSeo("/paket/" + slug),
-    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
-    openGraph: {
+    ...metadataSeo("/paket/" + slug, {
       title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
       description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-      locale: "id_ID",
-      type: "website",
-    },
+    }),
+    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
   };
 }
 

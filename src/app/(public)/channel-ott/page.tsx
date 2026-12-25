@@ -12,17 +12,14 @@ import { formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn
 import styles from "./channel-ott.module.css";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/channel-ott"),
-  title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
-  description:
-    "Jelajahi direktori channel TV dan platform streaming MyRepublic Indonesia lengkap dengan pencarian serta filter kategori dan kelompok nomor.",
-  openGraph: {
+  ...metadataSeo("/channel-ott", {
     title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
     description:
       "Cari channel TV berdasarkan nama atau nomor dan lihat platform streaming yang tersedia pada paket MyRepublic.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Direktori Channel TV & Platform Streaming OTT | MyRepublic Indonesia",
+  description:
+    "Jelajahi direktori channel TV dan platform streaming MyRepublic Indonesia lengkap dengan pencarian serta filter kategori dan kelompok nomor.",
 };
 
 export default async function ChannelOttPage() {

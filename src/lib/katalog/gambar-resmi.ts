@@ -255,7 +255,7 @@ function slugNama(nama: string): string {
 export function sumberGambarLangsung(url: string | null | undefined): string | null {
   const bersih = url?.trim();
   if (!bersih) return null;
-  return GAMBAR_CADANGAN_RESMI[bersih] ?? bersih;
+  return (GAMBAR_CADANGAN_RESMI[bersih] ?? bersih).replaceAll(" ", "%20");
 }
 
 export function pilihGambarUrl(
@@ -623,9 +623,9 @@ export const GAMBAR_CADANGAN_RESMI: Record<string, string> = {
     "https://www.myrepublic.co.id/_next/static/media/visionplus.2trmg6gkz4j8q.jpg",
   "/images/ott/wetv.webp": "https://www.myrepublic.co.id/_next/static/media/wetv.3v-fpokwtt4be.png",
   "/images/penghargaan/asia-s-best-performing-companies.webp":
-    "https://www.myrepublic.co.id/_next/static/media/BPC - Main.266aklf-fbxht.png",
+    "https://www.myrepublic.co.id/_next/static/media/BPC%20-%20Main.266aklf-fbxht.png",
   "/images/penghargaan/asia-s-most-inspiring-executives.webp":
-    "https://www.myrepublic.co.id/_next/static/media/IE - Main.185_2mz07d178.png",
+    "https://www.myrepublic.co.id/_next/static/media/IE%20-%20Main.185_2mz07d178.png",
   "/images/penghargaan/best-managed-companies.webp":
     "https://www.myrepublic.co.id/_next/static/media/BMC.2kizc-wrpstd5.webp",
   "/images/penghargaan/cloud-initiative-of-the-year.webp":

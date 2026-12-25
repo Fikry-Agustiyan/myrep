@@ -10,17 +10,14 @@ import styles from "./bisnis-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/bisnis"),
-  title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
-  description:
-    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
-  openGraph: {
+  ...metadataSeo("/bisnis", {
     title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
     description:
       "Daftar harga resmi paket Business MyRepublic dengan CS prioritas 24 jam, Dynamic Private IP, dan konfirmasi penawaran resmi via Sales Business.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "MyRepublic Business — Solusi Internet Bisnis & Moratelindo | MyRepublic Indonesia",
+  description:
+    "Informasi layanan internet bisnis MyRepublic yang terintegrasi bersama Moratelindo beserta harga resmi paket Business dan kontak Sales Business.",
 };
 
 export default async function BisnisPage() {

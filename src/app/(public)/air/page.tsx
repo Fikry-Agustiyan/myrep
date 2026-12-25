@@ -10,17 +10,14 @@ import styles from "./air-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/air"),
-  title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
-  description:
-    "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
-  openGraph: {
+  ...metadataSeo("/air", {
     title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
     description:
       "Layanan internet Wi-Fi 6 True 5G Fiber Quality dengan pilihan +27, +44, hingga +63 TV channel dan tarif per 30 hari.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
+  description:
+    "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
 };
 
 export default async function AirPage() {

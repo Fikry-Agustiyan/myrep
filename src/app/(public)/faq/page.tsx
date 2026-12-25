@@ -9,17 +9,14 @@ import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/faq"),
-  title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
-  description:
-    "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
-  openGraph: {
+  ...metadataSeo("/faq", {
     title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
     description:
       "Kumpulan FAQ resmi dan topik bantuan MyRepublic Indonesia untuk pelanggan dan calon pelanggan.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
+  description:
+    "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
 };
 
 export default async function FaqPage() {

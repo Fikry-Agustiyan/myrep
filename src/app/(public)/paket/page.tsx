@@ -14,17 +14,14 @@ import {
 import styles from "./paket-page.module.css";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/paket"),
-  title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
-  description:
-    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
-  openGraph: {
+  ...metadataSeo("/paket", {
     title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
     description:
       "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan rekomendasi cepat dan estimator PPN 11%.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
+  description:
+    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
 };
 
 type SearchParamsPaket = Promise<{

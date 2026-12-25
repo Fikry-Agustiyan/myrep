@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -11,6 +11,9 @@ import type { PaketPublik } from "@/lib/katalog/tipe-katalog";
 import { hitungEstimasiTagihan } from "@/lib/validasi/harga-dan-ppn";
 import { rekomendasiPaketKuis } from "@/lib/validasi/kuis-paket";
 import AddonPage from "@/app/(public)/addon/page";
+import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
+import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
+import { metadataSeo } from "@/lib/seo";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/admin/faq" }));
 vi.mock("@/lib/admin/aksi-auth", () => ({ keluarAdmin: vi.fn() }));
@@ -318,5 +321,57 @@ describe("temuan adversarial", () => {
     expect(hasil.ppn).toBe(36740);
     expect(hasil.subtotal + hasil.ppn).toBe(hasil.total);
     expect(hasil.total).toBe(370740);
+  });
+
+  it("metadataSeo selalu memberi og:url dan og:image", () => {
+    const bawaan = metadataSeo("/paket", { title: "Paket", description: "Deskripsi" });
+    expect(bawaan.openGraph).toMatchObject({
+      url: "/paket",
+      title: "Paket",
+      siteName: "MyRepublic Indonesia",
+      locale: "id_ID",
+      type: "website",
+    });
+    expect(bawaan.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "/opengraph-image", width: 1200, height: 630 }),
+    ]);
+    const khusus = metadataSeo("/promo/x", {
+      images: [{ url: "https://cdn.example.com/banner promo.jpg", alt: "Promo" }],
+    });
+    expect(khusus.openGraph?.url).toBe("/promo/x");
+    expect(khusus.openGraph?.images).toEqual([
+      { url: "https://cdn.example.com/banner%20promo.jpg", alt: "Promo" },
+    ]);
+    const berkasHalaman = [
+      resolve(process.cwd(), "src/app/layout.tsx"),
+      ...readdirSync(resolve(process.cwd(), "src/app/(public)"), {
+        recursive: true,
+        encoding: "utf8",
+      })
+        .filter((nama) => nama.endsWith("page.tsx"))
+        .map((nama) => resolve(process.cwd(), "src/app/(public)", nama)),
+    ];
+    for (const berkas of berkasHalaman) {
+      const isi = readFileSync(berkas, "utf8");
+      if (isi.includes("metadataSeo(")) {
+        expect(isi, berkas).not.toContain("openGraph:");
+      }
+    }
+  });
+
+  it("URL gambar penghargaan berspasi ter-encode dan alt tidak redundan", () => {
+    const bpc = sumberGambarLangsung("/images/penghargaan/asia-s-best-performing-companies.webp");
+    const ie = sumberGambarLangsung("/images/penghargaan/asia-s-most-inspiring-executives.webp");
+    expect(bpc).toContain("BPC%20-%20Main");
+    expect(ie).toContain("IE%20-%20Main");
+    expect(bpc).not.toContain(" ");
+    expect(ie).not.toContain(" ");
+    const { container } = render(<StripPenghargaan />);
+    const gambar = [...container.querySelectorAll("img")];
+    expect(gambar.length).toBeGreaterThan(0);
+    for (const item of gambar) {
+      expect(item.getAttribute("alt")).toBe("");
+    }
+    expect(screen.getByRole("heading", { name: "Penghargaan & Sertifikasi" })).toBeTruthy();
   });
 });

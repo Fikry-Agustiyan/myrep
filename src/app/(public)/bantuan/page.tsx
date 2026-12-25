@@ -21,17 +21,14 @@ import { metadataSeo } from "@/lib/seo";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/bantuan"),
-  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
-  description:
-    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
-  openGraph: {
+  ...metadataSeo("/bantuan", {
     title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
     description:
       "Pusat bantuan resmi MyRepublic Indonesia untuk gangguan, tagihan, dan berlangganan paket internet.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
+  description:
+    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
 };
 
 const PILIHAN_BANTUAN = [

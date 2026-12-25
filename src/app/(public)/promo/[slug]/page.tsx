@@ -55,16 +55,13 @@ export async function generateMetadata({
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
   return {
-    ...metadataSeo("/promo/" + slug),
-    title: `${promo.nama} | Promo MyRepublic Indonesia`,
-    description: promo.deskripsi,
-    openGraph: {
+    ...metadataSeo("/promo/" + slug, {
       title: `${promo.nama} | Promo MyRepublic Indonesia`,
       description: promo.deskripsi,
-      locale: "id_ID",
-      type: "website",
-      ...(images ? { images } : {}),
-    },
+      images,
+    }),
+    title: `${promo.nama} | Promo MyRepublic Indonesia`,
+    description: promo.deskripsi,
   };
 }
 

@@ -21,17 +21,14 @@ import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 export const metadata: Metadata = {
-  ...metadataSeo("/tentang-kami"),
-  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
-  description:
-    "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
-  openGraph: {
+  ...metadataSeo("/tentang-kami", {
     title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
     description:
       "Beroperasi sejak 2015 melayani 2.000.000+ pelanggan dengan jaringan fiber dan layanan internet di 162 kota/kabupaten Indonesia.",
-    locale: "id_ID",
-    type: "website",
-  },
+  }),
+  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
+  description:
+    "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
 };
 
 export default async function TentangKamiPage() {

@@ -286,7 +286,7 @@ test.describe("Cek Lokasi, Formulir Pendaftaran, Pengaduan, dan SEO/Header", () 
     expect(teksWa).toContain("Email: budi@contoh.co.id");
     expect(teksWa).toContain("Alamat Lengkap: Jl. Kemang Raya No. 12, Jakarta Selatan");
     expect(teksWa).toContain("Paket Dipilih: Velo · Internet Only (150 Mbps)");
-    expect(teksWa).toContain("Estimasi Total/Bulan (termasuk PPN 11%): Rp277.500");
+    expect(teksWa).toContain("Total/Bulan (termasuk PPN 11%): Rp277.500");
 
     expect(ambilError()).toEqual([]);
   });

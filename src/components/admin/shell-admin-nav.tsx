@@ -165,6 +165,7 @@ export function ShellAdminNav({
   const pathname = usePathname();
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
+  const sidebarRef = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const drawerPernahTerbukaRef = useRef(false);
 
@@ -188,6 +189,24 @@ export function ShellAdminNav({
     } else if (drawerPernahTerbukaRef.current) {
       tombolDrawerRef.current?.focus();
     }
+  }, [drawerTerbuka]);
+
+  useEffect(() => {
+    if (!drawerTerbuka || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const kueriDesktop = window.matchMedia("(min-width: 1024px)");
+    const tutupDiDesktop = () => {
+      if (!kueriDesktop.matches) {
+        return;
+      }
+      drawerPernahTerbukaRef.current = false;
+      setDrawerTerbuka(false);
+      sidebarRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+    };
+    tutupDiDesktop();
+    kueriDesktop.addEventListener("change", tutupDiDesktop);
+    return () => kueriDesktop.removeEventListener("change", tutupDiDesktop);
   }, [drawerTerbuka]);
 
   return (
@@ -224,7 +243,7 @@ export function ShellAdminNav({
         </span>
       </header>
 
-      <aside className={styles["sidebar-desktop"]} aria-label="Sidebar Admin CMS">
+      <aside ref={sidebarRef} className={styles["sidebar-desktop"]} aria-label="Sidebar Admin CMS">
         <div className={styles["kepala-sidebar"]}>
           <Link href="/admin" className={styles["tautan-logo"]}>
             <LogoMyRepublic />

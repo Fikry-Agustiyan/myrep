@@ -9,6 +9,7 @@ export function CtaWa({ href, children, className, ...props }: PropsCtaWa) {
   if (!href) {
     return (
       <span
+        role="link"
         aria-disabled="true"
         data-cta-wa-nonaktif="true"
         className={className}

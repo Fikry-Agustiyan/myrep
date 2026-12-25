@@ -35,6 +35,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
+  const tautanLogoRef = useRef<HTMLAnchorElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const drawerPernahTerbukaRef = useRef(false);
   const tautanWa = buatTautanWa(
@@ -71,11 +72,34 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
     }
   }, [drawerTerbuka]);
 
+  useEffect(() => {
+    if (!drawerTerbuka || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const kueriDesktop = window.matchMedia("(min-width: 1280px)");
+    const tutupDiDesktop = () => {
+      if (!kueriDesktop.matches) {
+        return;
+      }
+      drawerPernahTerbukaRef.current = false;
+      setDrawerTerbuka(false);
+      tautanLogoRef.current?.focus({ preventScroll: true });
+    };
+    tutupDiDesktop();
+    kueriDesktop.addEventListener("change", tutupDiDesktop);
+    return () => kueriDesktop.removeEventListener("change", tutupDiDesktop);
+  }, [drawerTerbuka]);
+
   return (
     <>
       <header className={styles["navbar"]}>
         <div className={styles["wadah-dalam"]}>
-          <Link href="/" className={styles["tautan-logo"]} aria-label="Beranda MyRepublic">
+          <Link
+            ref={tautanLogoRef}
+            href="/"
+            className={styles["tautan-logo"]}
+            aria-label="Beranda MyRepublic"
+          >
             <LogoMyRepublic />
           </Link>
           <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>

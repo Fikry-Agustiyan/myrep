@@ -62,6 +62,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [gerakDikurangiAktif, setGerakDikurangiAktif] = useState(false);
   const [sedangGeserManual, setSedangGeserManual] = useState(false);
   const trekRef = useRef<HTMLDivElement | null>(null);
+  const stripDotRef = useRef<HTMLDivElement | null>(null);
   const tautanSlideRef = useRef<Array<HTMLAnchorElement | null>>([]);
   const tujuanGeserProgramatisRef = useRef<number | null>(null);
   const percobaanGeserProgramatisRef = useRef(0);
@@ -131,6 +132,18 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       geserProgramatisRef.current?.(indeksAman);
     }
   }, [bannerTerbit.length, indeksAman]);
+
+  useEffect(() => {
+    const strip = stripDotRef.current;
+    const dotAktif = strip?.children[indeksAman] as HTMLElement | undefined;
+    if (!strip || !dotAktif || strip.scrollWidth <= strip.clientWidth) {
+      return;
+    }
+    strip.scrollTo({
+      left: dotAktif.offsetLeft - (strip.clientWidth - dotAktif.offsetWidth) / 2,
+      behavior: gerakDikurangi() ? "auto" : "smooth",
+    });
+  }, [indeksAman]);
 
   useEffect(() => {
     const trek = trekRef.current;
@@ -580,9 +593,10 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               <ChevronRight size={20} aria-hidden="true" />
             </button>
             <div
+              ref={stripDotRef}
               role="group"
               aria-label="Pilih banner"
-              className="absolute bottom-0 left-11 z-10 flex w-fit justify-start pl-1 md:inset-x-0 md:w-auto md:justify-center md:pl-0"
+              className="absolute right-[6.5rem] bottom-0 left-12 z-10 flex overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto md:right-auto md:left-1/2 md:w-fit md:max-w-[calc(100%-7rem)] md:-translate-x-1/2"
             >
               {bannerTerbit.map((banner, indeks) => (
                 <button
@@ -591,7 +605,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
                     aria-hidden="true"

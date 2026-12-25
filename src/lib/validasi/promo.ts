@@ -65,6 +65,22 @@ export function isPromoAktif(
   return ambilStatusPromo(periodeMulai, periodeSelesai, hariIniJakarta) === "aktif";
 }
 
+export function formatRingkasanStatusPromo(
+  daftarPromo: ReadonlyArray<{ periodeMulai: string | null; periodeSelesai: string | null }>,
+  hariIniJakarta: string
+): string {
+  const jumlah: Record<StatusPromo, number> = {
+    aktif: 0,
+    periode_belum_tercantum: 0,
+    belum_dimulai: 0,
+    berakhir: 0,
+  };
+  for (const promo of daftarPromo) {
+    jumlah[ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIniJakarta)] += 1;
+  }
+  return `${jumlah.aktif} aktif, ${jumlah.periode_belum_tercantum} cek periode, ${jumlah.belum_dimulai} belum mulai, ${jumlah.berakhir} berakhir`;
+}
+
 function parseTanggalIso(tanggal: string | null): [number, number, number] | null {
   if (!tanggal || !/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
     return null;

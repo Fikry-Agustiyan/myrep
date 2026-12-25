@@ -15,7 +15,7 @@ vi.mock("@/lib/admin/aksi-promo", () => ({
 import { ManajemenPromo } from "@/components/admin/manajemen-promo";
 import type { BarisPromoAdmin } from "@/lib/admin/aksi-promo";
 
-function barisPromo(periode: string): BarisPromoAdmin {
+function barisPromo(periode: string, tambahan: Partial<BarisPromoAdmin> = {}): BarisPromoAdmin {
   return {
     id: "00000000-0000-4000-8000-000000000201",
     slug: "promo-label-periode",
@@ -29,6 +29,7 @@ function barisPromo(periode: string): BarisPromoAdmin {
     gambarUrl: null,
     sumber: "Admin CMS",
     sudahTerbit: true,
+    ...tambahan,
   };
 }
 
@@ -37,6 +38,57 @@ afterEach(() => {
 });
 
 describe("Label periode ManajemenPromo", () => {
+  test("harus menampilkan hitungan status promo terbit termasuk cek periode dan mengabaikan draf ketika daftar promo dirender", () => {
+    render(
+      <ManajemenPromo
+        daftarPromoAwal={[
+          barisPromo("Aktif", {
+            id: "00000000-0000-4000-8000-000000000211",
+            slug: "promo-aktif",
+            nama: "Promo Aktif",
+            periodeMulai: "2000-01-01",
+            periodeSelesai: "2999-12-31",
+          }),
+          barisPromo("Cek periode", {
+            id: "00000000-0000-4000-8000-000000000212",
+            slug: "promo-cek-periode",
+            nama: "Promo Cek Periode",
+          }),
+          barisPromo("Belum mulai", {
+            id: "00000000-0000-4000-8000-000000000213",
+            slug: "promo-belum-mulai",
+            nama: "Promo Belum Mulai",
+            periodeMulai: "2999-01-01",
+            periodeSelesai: "2999-12-31",
+          }),
+          barisPromo("Berakhir", {
+            id: "00000000-0000-4000-8000-000000000214",
+            slug: "promo-berakhir",
+            nama: "Promo Berakhir",
+            periodeMulai: "2000-01-01",
+            periodeSelesai: "2000-01-31",
+          }),
+          barisPromo("Draf aktif", {
+            id: "00000000-0000-4000-8000-000000000215",
+            slug: "promo-draf",
+            nama: "Promo Draf",
+            periodeMulai: "2000-01-01",
+            periodeSelesai: "2999-12-31",
+            sudahTerbit: false,
+          }),
+        ]}
+        peran="admin"
+      />
+    );
+
+    expect(
+      screen.getByText(
+        /Total 5 promo terdaftar \(4 terbit: 1 aktif, 1 cek periode, 1 belum mulai, 1 berakhir\)/
+      )
+    ).toBeTruthy();
+    expect(screen.queryByText(/promo publik hanya yang aktif/)).toBeNull();
+  });
+
   test("harus menampilkan label periode sah tanpa tanggal terstruktur di tabel dan preview ketika admin mengedit promo", async () => {
     render(
       <ManajemenPromo daftarPromoAwal={[barisPromo("Selama persediaan masih ada")]} peran="admin" />

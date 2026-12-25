@@ -46,7 +46,7 @@ import {
   isUrlStorageMediaProyek,
   normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
-import { ambilTanggalHariIniJakarta, isPromoAktif } from "@/lib/validasi/promo";
+import { ambilTanggalHariIniJakarta, formatRingkasanStatusPromo } from "@/lib/validasi/promo";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenPromo {
@@ -720,7 +720,12 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
           <div className={styles["baris-kepala-aksi"]}>
             <p className={styles["ringkasan-baris"]}>
               Total {daftarPromo.length} promo terdaftar (
-              {daftarPromo.filter((item) => item.sudahTerbit).length} terbit, {daftarPromo.filter((item) => item.sudahTerbit && isPromoAktif(item.periodeMulai, item.periodeSelesai, ambilTanggalHariIniJakarta())).length} aktif hari ini; promo publik hanya yang aktif)
+              {daftarPromo.filter((item) => item.sudahTerbit).length} terbit:{" "}
+              {formatRingkasanStatusPromo(
+                daftarPromo.filter((item) => item.sudahTerbit),
+                ambilTanggalHariIniJakarta()
+              )}
+              )
             </p>
 
             {bolehUbah ? (

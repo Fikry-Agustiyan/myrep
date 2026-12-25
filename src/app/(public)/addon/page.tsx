@@ -237,15 +237,15 @@ export default async function AddonPage() {
               Simulasikan Total Tagihan Paket + Add-on
             </h2>
             <p className={styles["deskripsi-cta"]}>
-              Cek add-on yang sudah gratis di paket pilihan Anda serta estimasi biaya bulanan
-              termasuk PPN 11% di Estimator Tagihan.
+              Cek add-on yang sudah gratis di paket pilihan Anda serta total biaya bulanan termasuk
+              PPN 11% di Rincian Tagihan.
             </p>
           </div>
 
           <div className={styles["baris-tombol-cta"]}>
-            <Link href="/paket#estimator" className={styles["tombol-primary"]}>
+            <Link href="/paket#rincian-tagihan" className={styles["tombol-primary"]}>
               <Calculator size={16} aria-hidden="true" />
-              <span>Buka Estimator Tagihan</span>
+              <span>Buka Rincian Tagihan</span>
             </Link>
             <Link href="/paket" className={styles["tombol-sekunder"]}>
               <span>Lihat Paket</span>

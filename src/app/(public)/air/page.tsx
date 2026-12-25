@@ -71,11 +71,11 @@ export default async function AirPage() {
               <span>Tanyakan ketersediaan via WhatsApp</span>
             </CtaWa>
             <Link
-              href="/paket?kategori=myrepublic_air#estimator"
+              href="/paket?kategori=myrepublic_air#rincian-tagihan"
               className={styles["tombol-hero-sekunder"]}
             >
               <Calculator size={16} aria-hidden="true" />
-              <span>Simulasi Estimator Air</span>
+              <span>Hitung Rincian Air</span>
             </Link>
           </div>
         </div>
@@ -162,11 +162,11 @@ export default async function AirPage() {
 
             <div className={styles["baris-aksi-kartu"]}>
               <Link
-                href="/paket?kategori=myrepublic_air#estimator"
+                href="/paket?kategori=myrepublic_air#rincian-tagihan"
                 className={styles["tombol-primary"]}
               >
                 <Calculator size={16} aria-hidden="true" />
-                <span>Hitung di Estimator</span>
+                <span>Hitung Rincian Tagihan</span>
               </Link>
               <CtaWa
                 href={tautanWaAir}

@@ -120,7 +120,7 @@ export default async function BisnisPage() {
             Business 300, BusinessPro 150, dan BusinessPro 500 adalah harga dasar belum termasuk PPN
             11%; harga besar pada kartu di atas adalah total setelah ditambah PPN 11%, dengan
             rincian harga dasar + PPN di tiap kartu. Business 20 tidak diterbitkan harganya,
-            sehingga ditampilkan Hubungi Sales tanpa estimasi.
+            sehingga ditampilkan Hubungi Sales tanpa harga tampil.
           </p>
           <p className={styles["teks-transparansi"]}>
             Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta

@@ -117,7 +117,7 @@ describe("paket, promo, dan estimator", () => {
     );
 
     const ringkasan = screen.getByRole("heading", {
-      name: "Rincian Estimasi Tagihan",
+      name: "Rincian Tagihan",
     }).parentElement as HTMLElement;
     expect(within(ringkasan).getAllByText("Vidio Platinum").length).toBeGreaterThanOrEqual(2);
     expect(within(ringkasan).getByText("Gratis termasuk paket")).toBeTruthy();
@@ -133,7 +133,7 @@ describe("paket, promo, dan estimator", () => {
     expect(ringkasan.textContent).toContain("Total/bulanRp310.800");
     const tautanWa = within(ringkasan).getByRole("link", { name: "Langganan via WhatsApp" });
     expect(decodeURIComponent(tautanWa.getAttribute("href") ?? "")).toContain(
-      "Estimasi total termasuk PPN 11%: Rp310.800/bulan"
+      "Total termasuk PPN 11%: Rp310.800/bulan"
     );
   });
 

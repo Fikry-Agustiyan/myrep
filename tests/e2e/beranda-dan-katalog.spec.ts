@@ -706,9 +706,9 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       void popup.close().catch(() => undefined);
     });
 
-    await page.goto("/paket#estimator");
+    await page.goto("/paket#rincian-tagihan");
 
-    const sectionEstimator = page.locator("#estimator");
+    const sectionEstimator = page.locator("#rincian-tagihan");
     const selectPaket = sectionEstimator.locator("#pilih-paket-estimator");
     const ringkasan = sectionEstimator.locator("aside");
     const nilaiBaris = (label: RegExp) =>

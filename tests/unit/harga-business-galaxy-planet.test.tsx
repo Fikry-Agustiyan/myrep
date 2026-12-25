@@ -173,7 +173,7 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
     expect(urutanKartu()).toEqual(["Business 50", "Business 20"]);
 
     const ringkasan = screen.getByRole("heading", {
-      name: "Rincian Estimasi Tagihan",
+      name: "Rincian Tagihan",
     }).parentElement;
     expect(ringkasan?.textContent).toContain("Harga PaketHubungi Sales");
     expect(ringkasan?.textContent).toContain("Total belum dapat dihitung");

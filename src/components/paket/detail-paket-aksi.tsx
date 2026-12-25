@@ -88,11 +88,11 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
               <span>Hubungi Sales Business</span>
             </CtaWa>
             <Link
-              href={`/paket?paket=${paket.slug}#estimator`}
+              href={`/paket?paket=${paket.slug}#rincian-tagihan`}
               className={styles["tombol-sekunder"]}
             >
               <Calculator size={18} aria-hidden="true" />
-              <span>Simulasi di Estimator</span>
+              <span>Hitung Rincian Tagihan</span>
             </Link>
           </>
         ) : paket.hargaBulananIdr === null ? (
@@ -123,11 +123,11 @@ export function DetailPaketAksi({ paket, nomorWaSales }: PropsDetailPaketAksi) {
               <span>Langganan via WhatsApp</span>
             </CtaWa>
             <Link
-              href={`/paket?paket=${paket.slug}#estimator`}
+              href={`/paket?paket=${paket.slug}#rincian-tagihan`}
               className={styles["tombol-sekunder"]}
             >
               <Calculator size={18} aria-hidden="true" />
-              <span>Simulasi di Estimator</span>
+              <span>Hitung Rincian Tagihan</span>
             </Link>
           </>
         )}

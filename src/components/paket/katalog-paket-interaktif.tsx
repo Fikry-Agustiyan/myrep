@@ -699,7 +699,7 @@ export function KatalogPaketInteraktif({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document
-      .getElementById("estimator")
+      .getElementById("rincian-tagihan")
       ?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
   }
 
@@ -776,7 +776,7 @@ export function KatalogPaketInteraktif({
       : "Halo Sales MyRepublic, saya ingin berlangganan paket";
     return buatTautanWa(
       nomorWaSales,
-      `${pembuka} ${namaPaket}${daftarAddonBerbayar ? ` dengan add-on ${daftarAddonBerbayar}` : " tanpa add-on berbayar"}. Estimasi total termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}${periodeTotal} (subtotal sebelum PPN ${formatRupiah(hasilEstimasi.subtotal)} + PPN ${formatRupiah(hasilEstimasi.ppn)}).`
+      `${pembuka} ${namaPaket}${daftarAddonBerbayar ? ` dengan add-on ${daftarAddonBerbayar}` : " tanpa add-on berbayar"}. Total termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}${periodeTotal} (subtotal sebelum PPN ${formatRupiah(hasilEstimasi.subtotal)} + PPN ${formatRupiah(hasilEstimasi.ppn)}).`
     );
   })();
 
@@ -1126,7 +1126,7 @@ export function KatalogPaketInteraktif({
                             onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
                             className={styles["tombol-kuis-sekunder"]}
                           >
-                            Pilih di Estimator
+                            Pilih di Rincian Tagihan
                           </button>
                           <Link
                             href={`/paket/${item.paket.slug}`}
@@ -1408,13 +1408,13 @@ export function KatalogPaketInteraktif({
       </section>
 
       <section
-        id="estimator"
+        id="rincian-tagihan"
         aria-labelledby="judul-estimator"
         className={styles["section-estimator"]}
       >
         <div className={styles["kepala-estimator"]}>
           <h2 id="judul-estimator" className={styles["judul-estimator"]}>
-            Estimator Tagihan Bulanan
+            Rincian Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>
             Pilih paket dan add-on perangkat maupun hiburan OTT. Rincian harga dasar, PPN 11%, dan
@@ -1444,7 +1444,7 @@ export function KatalogPaketInteraktif({
                               ? paket.hargaBulananIdr
                               : hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
                           )}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} ${
-                            paket.sumberSekunder ? "estimasi termasuk PPN" : "total termasuk PPN"
+                            paket.sumberSekunder ? "total termasuk PPN" : "total termasuk PPN"
                           }`;
                     return (
                       <option key={paket.id} value={paket.slug}>
@@ -1485,7 +1485,7 @@ export function KatalogPaketInteraktif({
             </div>
 
             <aside aria-live="polite" className={styles["kartu-ringkasan-estimator"]}>
-              <h3 className={styles["judul-ringkasan"]}>Rincian Estimasi Tagihan</h3>
+              <h3 className={styles["judul-ringkasan"]}>Rincian Tagihan</h3>
               <p className={styles["nama-paket-estimator"]}>
                 {formatNamaPaketLengkap(paketTerpilihEstimator)} (
                 {formatKecepatan(paketTerpilihEstimator.kecepatanMbps)})
@@ -1551,8 +1551,8 @@ export function KatalogPaketInteraktif({
                   </dl>
                   <p className={styles["catatan-estimator"]}>
                     Total belum dapat dihitung karena harga paket tersedia melalui konfirmasi Sales
-                    MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta estimasi
-                    tagihan bulanan.
+                    MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta rincian tagihan
+                    bulanan.
                   </p>
                   <CtaWa
                     href={tautanWaEstimator}
@@ -1576,7 +1576,7 @@ export function KatalogPaketInteraktif({
                           paketTerpilihEstimator.sumberSekunder
                             ? `, total ${formatRupiah(paketTerpilihEstimator.hargaBulananIdr)} ${
                                 paketTerpilihEstimator.sumberSekunder
-                                  ? "estimasi termasuk PPN"
+                                  ? "total termasuk PPN"
                                   : "termasuk PPN"
                               }`
                             : ""}

@@ -20,6 +20,9 @@ vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
   ambilPaketTerbit: vi.fn(),
   ambilPromoBySlug: mockAmbilPromo,
   ambilPromoTerbit: vi.fn(),
+  ambilTanggalHariIniTerbit: vi.fn(async () =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()),
+  ),
 }));
 
 import { generateMetadata as metadataPaket } from "@/app/(public)/paket/[slug]/page";

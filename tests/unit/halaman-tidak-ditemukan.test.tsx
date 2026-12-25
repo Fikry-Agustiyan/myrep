@@ -18,7 +18,9 @@ beforeAll(() => {
       observe() {}
       unobserve() {}
       disconnect() {}
-      takeRecords() { return []; }
+      takeRecords() {
+        return [];
+      }
     },
   });
 });

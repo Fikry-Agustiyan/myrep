@@ -169,7 +169,9 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
 
     for (const vp of VIEWPORT_STICKY_MOBILE) {
       await page.setViewportSize(vp);
-      await expect(page.getByRole("link", { name: "Langganan via WhatsApp", exact: true })).toHaveCount(0);
+      await expect(
+        page.getByRole("link", { name: "Langganan via WhatsApp", exact: true })
+      ).toHaveCount(0);
       await verifikasiTanpaOverflowHorizontal(page);
     }
 

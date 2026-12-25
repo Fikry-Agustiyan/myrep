@@ -13,6 +13,39 @@ const KUNCI_GLOBAL = "__global__";
 const SELANG_BERSIH = 25;
 const BATAS_BERSIH = 100;
 const JENDELA = sql`interval '15 minutes'`;
+const JENDELA_MS = 15 * 60 * 1000;
+const cadanganMemori = new Map<string, { jumlah: number; jendelaMulai: number }>();
+
+function reservasiCadanganMemori(kunciEmail: string, alamatIp?: string | null): boolean {
+  const sekarang = Date.now();
+  const batas: Array<[string, number]> = [
+    ...(alamatIp ? [[kunciIp(alamatIp), MAKS_IP] as [string, number]] : []),
+    [kunciEmail, MAKS_EMAIL],
+    [KUNCI_GLOBAL, MAKS_GLOBAL],
+  ];
+  for (const [kunci, maks] of batas) {
+    const entri = cadanganMemori.get(kunci);
+    if (entri && sekarang - entri.jendelaMulai < JENDELA_MS && entri.jumlah >= maks) {
+      return false;
+    }
+  }
+  for (const [kunci] of batas) {
+    const entri = cadanganMemori.get(kunci);
+    if (!entri || sekarang - entri.jendelaMulai >= JENDELA_MS) {
+      cadanganMemori.set(kunci, { jumlah: 1, jendelaMulai: sekarang });
+    } else {
+      entri.jumlah += 1;
+    }
+  }
+  if (cadanganMemori.size > 10_000) {
+    for (const [kunci, entri] of cadanganMemori) {
+      if (sekarang - entri.jendelaMulai >= JENDELA_MS) {
+        cadanganMemori.delete(kunci);
+      }
+    }
+  }
+  return true;
+}
 
 export function catatAuditAdmin(
   peristiwa: string,
@@ -104,9 +137,10 @@ export async function reservasiPercobaanLogin(
       await bersihkanKedaluwarsa();
     }
     return true;
-  } catch (error) {
+  } catch {
     await kompensasiReservasi(tereservasi).catch(() => undefined);
-    throw error;
+    catatAuditAdmin("login_batas_cadangan_memori", kunciEmail);
+    return reservasiCadanganMemori(kunciEmail, alamatIp);
   }
 }
 

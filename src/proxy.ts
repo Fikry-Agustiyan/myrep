@@ -149,9 +149,13 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    const hasil = await supabase.auth.getUser();
+    user = hasil.data.user;
+  } catch {
+    user = null;
+  }
 
   if (path === "/admin/reset-sandi") {
     return respons;

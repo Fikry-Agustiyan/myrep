@@ -146,13 +146,13 @@ describe("reservasi percobaan login", () => {
     expect(urutanDb[urutanDb.length - 1]).toBe("update");
   });
 
-  test("exception reservasi mengompensasi bucket yang sudah tereservasi lalu melempar ulang", async () => {
+  test("tabel batas login belum termigrasi memakai cadangan memori terbatas, bukan error server", async () => {
     keadaanDb.gagalInsertEmail = true;
-    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).rejects.toThrow(
-      "insert email gagal"
-    );
-    expect(urutanDb[urutanDb.length - 1]).toBe("update");
-    expect(urutanDb).not.toContain("insert:__global__");
+    for (let i = 0; i < 5; i += 1) {
+      await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(true);
+    }
+    await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(false);
+    expect(urutanDb).toContain("update");
   });
 
   test("tanpa alamat IP hanya bucket global dan email yang dipakai", async () => {
@@ -181,7 +181,7 @@ describe("reservasi percobaan login", () => {
     expect(keamanan).toContain("interval '15 minutes'");
     expect(keamanan).toContain("limit ${BATAS_BERSIH}");
     expect(keamanan).toContain('order by "jendela_mulai"');
-    expect(keamanan).not.toContain("new Map");
+    expect(keamanan).toContain("reservasiCadanganMemori");
   });
 
   test("melepas dan membersihkan reservasi melalui basis data", async () => {

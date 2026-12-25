@@ -42,13 +42,7 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
                   rasio="poster"
                 />
               </div>
-              <h3
-                className={
-                  item.gambarUrl ? "text-base font-semibold leading-snug text-base-ink" : "sr-only"
-                }
-              >
-                {item.nama}
-              </h3>
+              <h3 className="text-base font-semibold leading-snug text-base-ink">{item.nama}</h3>
             </article>
           ))}
         </GeserRail>

@@ -131,19 +131,21 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
       <div className={styles["wadah-konten"]}>
         <div className={styles["grid-utama"]}>
           <div className={styles["kolom-utama"]}>
-            <GambarKonten
-              gambarUrl={promo.gambarUrl}
-              alt={`Gambar promo ${promo.nama}`}
-              judul={promo.nama}
-              kategori="promo"
-              labelKategori="Promo"
-              rasio="kartu"
-              sizes="(max-width: 640px) 100vw, 768px"
-            />
+            {promo.gambarUrl ? (
+              <GambarKonten
+                gambarUrl={promo.gambarUrl}
+                alt={`Gambar promo ${promo.nama}`}
+                judul={promo.nama}
+                kategori="promo"
+                labelKategori="Promo"
+                rasio="kartu"
+                sizes="(max-width: 640px) 100vw, 768px"
+              />
+            ) : null}
 
             <section aria-labelledby="judul-deskripsi-promo" className={styles["kartu-rincian"]}>
               <h2 id="judul-deskripsi-promo" className={styles["judul-blok"]}>
-                Ketentuan & Ringkasan Promo
+                Ringkasan Promo
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
               {promo.slug === "bebas-buffering-400-mbps" ? (
@@ -152,6 +154,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                   nomor WhatsApp Sales resmi pada tombol di halaman ini.
                 </p>
               ) : null}
+              <p className={styles["teks-deskripsi"]}>
+                Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum di
+                halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
+              </p>
               {promo.slug === "android-entertainment-box-85-ribu" ? (
                 <p className={styles["teks-deskripsi"]}>
                   Harga dasar Rp85.000/bulan; total termasuk PPN 11% adalah Rp94.350/bulan.
@@ -159,7 +165,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               ) : null}
             </section>
 
-            {promo.catatanPublik ? (
+            {promo.catatanPublik && promo.catatanPublik.trim() !== promo.deskripsi.trim() ? (
               <section
                 aria-labelledby="judul-catatan-promo"
                 className={styles["blok-catatan-publik"]}

@@ -17,7 +17,8 @@ import { getDb } from "@/lib/drizzle";
 import {
   gambarChannelResmi,
   gambarOttResmi,
-  gambarPromoResmi,
+  gambarPromoPublik,
+  isBannerBerandaDicabut,
   pilihGambarUrl,
 } from "./gambar-resmi";
 import {
@@ -128,7 +129,7 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
     daftarPromo.map((promo) =>
       bersihkanPromoPublik({
         ...promo,
-        gambarUrl: pilihGambarUrl(promo.gambarUrl, gambarPromoResmi(promo.slug, promo.nama)),
+        gambarUrl: gambarPromoPublik(promo.slug, promo.nama, promo.gambarUrl),
       })
     ),
     ambilTanggalHariIniJakarta()
@@ -149,7 +150,7 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
   return baris
     ? bersihkanPromoPublik({
         ...baris,
-        gambarUrl: pilihGambarUrl(baris.gambarUrl, gambarPromoResmi(baris.slug, baris.nama)),
+        gambarUrl: gambarPromoPublik(baris.slug, baris.nama, baris.gambarUrl),
       })
     : null;
 }
@@ -181,6 +182,9 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
 
   return daftarBanner.filter((banner) => {
+    if (isBannerBerandaDicabut(banner)) {
+      return false;
+    }
     if (!isTautanTujuanBannerValid(banner.tautanTujuan)) {
       return false;
     }

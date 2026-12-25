@@ -14,6 +14,7 @@ import {
 } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
+import { isBannerBerandaDicabut } from "@/lib/katalog/gambar-resmi";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
 import styles from "./carousel-banner-beranda.module.css";
 
@@ -40,7 +41,17 @@ const AMBANG_RODA_HORIZONTAL = 8;
 
 export function siapkanBannerBeranda(daftarBanner: BannerBeranda[]): BannerBeranda[] {
   return daftarBanner
-    .filter((banner) => banner.sudah_terbit)
+    .filter(
+      (banner) =>
+        banner.sudah_terbit &&
+        !isBannerBerandaDicabut({
+          slug: banner.slug,
+          judul: banner.judul,
+          alt: banner.alt,
+          gambarUrl: banner.gambar_url,
+          tautanTujuan: banner.tautan_tujuan,
+        })
+    )
     .slice()
     .sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
 }

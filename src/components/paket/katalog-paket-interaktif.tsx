@@ -299,11 +299,12 @@ function GrupCheckboxAddon({
           const termasukGratis =
             setAddonGratisPaket.has(addon.slug) || setAddonGratisTerdeteksi.has(addon.slug);
           const tercentang = termasukGratis || setAddonDipilihManual.has(addon.slug);
-          const diskon = hitungDiskonPersen(addon.hargaBulananIdr, addon.hargaCoretIdr);
+          const hargaCoretTampil = addon.slug === "myplay" ? null : addon.hargaCoretIdr;
+          const diskon = hitungDiskonPersen(addon.hargaBulananIdr, hargaCoretTampil);
           const totalAddon = hitungHargaDenganPpn(addon.hargaBulananIdr, addon.hargaTermasukPpn);
           const totalCoretAddon =
-            addon.hargaCoretIdr !== null
-              ? hitungHargaDenganPpn(addon.hargaCoretIdr, addon.hargaTermasukPpn)
+            hargaCoretTampil !== null
+              ? hitungHargaDenganPpn(hargaCoretTampil, addon.hargaTermasukPpn)
               : null;
 
           return (

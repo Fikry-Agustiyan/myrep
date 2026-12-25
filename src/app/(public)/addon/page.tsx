@@ -44,11 +44,12 @@ interface PropsKartuAddon {
 }
 
 function KartuAddon({ item, nomorWaSales }: PropsKartuAddon) {
-  const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, item.hargaCoretIdr);
+  const hargaCoretTampil = item.slug === "myplay" ? null : item.hargaCoretIdr;
+  const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, hargaCoretTampil);
   const totalTermasukPpn = hitungHargaDenganPpn(item.hargaBulananIdr, item.hargaTermasukPpn);
   const totalCoret =
-    item.hargaCoretIdr !== null
-      ? hitungHargaDenganPpn(item.hargaCoretIdr, item.hargaTermasukPpn)
+    hargaCoretTampil !== null
+      ? hitungHargaDenganPpn(hargaCoretTampil, item.hargaTermasukPpn)
       : null;
 
   return (

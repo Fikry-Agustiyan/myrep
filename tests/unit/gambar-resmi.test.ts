@@ -7,7 +7,9 @@ import {
   GAMBAR_OTT_RESMI,
   gambarChannelResmi,
   gambarOttResmi,
+  gambarPromoPublik,
   gambarPromoResmi,
+  isBannerBerandaDicabut,
   pilihGambarUrl,
 } from "@/lib/katalog/gambar-resmi";
 
@@ -36,9 +38,7 @@ describe("pemetaan gambar dari nama", () => {
     expect(pilihGambarUrl("/images/ott/vidio.webp", null)).toContain(
       "myrepublic.co.id/_next/static/media/vidio"
     );
-    expect(pilihGambarUrl("", gambarPromoResmi("gaspol-11-11", "GASPOL 11.11"))).toContain(
-      "sapi.myrepublic.net.id/uploads/"
-    );
+    expect(gambarPromoResmi("gaspol-11-11", "GASPOL 11.11")).toBeNull();
     expect(
       pilihGambarUrl(
         "https://www.myrepublic.co.id/images/image-x.png",
@@ -48,9 +48,7 @@ describe("pemetaan gambar dari nama", () => {
     expect(gambarChannelResmi(832, "THE EXPLORERS")).toBe(
       "/images/channel/the-explorers-english.webp"
     );
-    expect(
-      pilihGambarUrl("", gambarPromoResmi("promo-android-box", "Android Box 85 Ribu"))
-    ).toContain("Promo_Home_of_Speed");
+    expect(gambarPromoResmi("promo-android-box", "Android Box 85 Ribu")).toBeNull();
     expect(pilihGambarUrl("", gambarPromoResmi("promo-baru", "Gratis Vidio Lite"))).toContain(
       "myrepublic.co.id/_next/static/media/vidio"
     );
@@ -93,5 +91,51 @@ describe("nama produksi preview", () => {
     expect(gambarPromoResmi("", "Gratis Vidio Lite untuk Pelanggan Setia")).toBe(
       "/images/ott/vidio.webp"
     );
+  });
+});
+
+describe("artwork promo dicabut revisi2", () => {
+  it("promo400 dan android tidak menampilkan artwork mismatch", () => {
+    expect(
+      gambarPromoPublik(
+        "bebas-buffering-400-mbps",
+        "400 Mbps",
+        "https://sapi.myrepublic.net.id/uploads/x.jpg"
+      )
+    ).toBeNull();
+    expect(
+      gambarPromoPublik(
+        "android-entertainment-box-85-ribu",
+        "Android Box",
+        "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png"
+      )
+    ).toBeNull();
+    expect(
+      gambarPromoPublik(
+        "promo-lain",
+        "Promo Lain",
+        "https://sapi.myrepublic.net.id/uploads/Web_Banner_FIN_02_e74831f2f1.jpg"
+      )
+    ).toBeNull();
+  });
+  it("banner MGM dicabut", () => {
+    expect(
+      isBannerBerandaDicabut({
+        slug: "promo-mgm",
+        judul: "Promo MGM",
+        alt: "MGM",
+        gambarUrl: "https://x/MGM.jpg",
+        tautanTujuan: "/promo",
+      })
+    ).toBe(true);
+    expect(
+      isBannerBerandaDicabut({
+        slug: "air",
+        judul: "Air",
+        alt: "Air",
+        gambarUrl: "https://x/air.jpg",
+        tautanTujuan: "/air",
+      })
+    ).toBe(false);
   });
 });

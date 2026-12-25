@@ -33,14 +33,16 @@ export function KartuPromo({
 
   return (
     <article className={styles["kartu-promo"]}>
-      <GambarKonten
-        gambarUrl={promo.gambarUrl}
-        alt={`Gambar promo ${promo.nama}`}
-        judul={promo.nama}
-        kategori="promo"
-        labelKategori="Promo"
-        rasio="kartu"
-      />
+      {promo.gambarUrl ? (
+        <GambarKonten
+          gambarUrl={promo.gambarUrl}
+          alt={`Gambar promo ${promo.nama}`}
+          judul={promo.nama}
+          kategori="promo"
+          labelKategori="Promo"
+          rasio="kartu"
+        />
+      ) : null}
       {angkaUtama ? (
         <p className={styles["angka-utama"]} aria-hidden="true">
           {angkaUtama}

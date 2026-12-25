@@ -47,6 +47,29 @@ function reservasiCadanganMemori(kunciEmail: string, alamatIp?: string | null): 
   return true;
 }
 
+function tabelBelumAda(galat: unknown): boolean {
+  const pesan = galat instanceof Error ? galat.message : String(galat);
+  const kode =
+    (galat as { code?: string; cause?: { code?: string } })?.code ??
+    (galat as { cause?: { code?: string } })?.cause?.code;
+  return kode === "42P01" || /relation .* does not exist/i.test(pesan);
+}
+
+function kurangiCadanganMemori(
+  kunciEmail: string,
+  alamatIp?: string | null,
+  hapusEmail = false
+): void {
+  for (const kunci of daftarKunci(kunciEmail, alamatIp)) {
+    if (hapusEmail && kunci === kunciEmail) {
+      cadanganMemori.delete(kunci);
+      continue;
+    }
+    const entri = cadanganMemori.get(kunci);
+    if (entri) entri.jumlah = Math.max(entri.jumlah - 1, 0);
+  }
+}
+
 export function catatAuditAdmin(
   peristiwa: string,
   aktor: string,
@@ -137,7 +160,8 @@ export async function reservasiPercobaanLogin(
       await bersihkanKedaluwarsa();
     }
     return true;
-  } catch {
+  } catch (galat) {
+    if (!tabelBelumAda(galat)) throw galat;
     await kompensasiReservasi(tereservasi).catch(() => undefined);
     catatAuditAdmin("login_batas_cadangan_memori", kunciEmail);
     return reservasiCadanganMemori(kunciEmail, alamatIp);
@@ -148,30 +172,40 @@ export async function lepasReservasiLogin(
   kunciEmail: string,
   alamatIp?: string | null
 ): Promise<void> {
-  await getDb()
-    .update(percobaanLogin)
-    .set({ jumlah: sql`greatest(${percobaanLogin.jumlah} - 1, 0)` })
-    .where(
-      and(
-        inArray(percobaanLogin.email, daftarKunci(kunciEmail, alamatIp)),
-        gt(percobaanLogin.jendelaMulai, sql`now() - ${JENDELA}`)
-      )
-    );
+  kurangiCadanganMemori(kunciEmail, alamatIp);
+  try {
+    await getDb()
+      .update(percobaanLogin)
+      .set({ jumlah: sql`greatest(${percobaanLogin.jumlah} - 1, 0)` })
+      .where(
+        and(
+          inArray(percobaanLogin.email, daftarKunci(kunciEmail, alamatIp)),
+          gt(percobaanLogin.jendelaMulai, sql`now() - ${JENDELA}`)
+        )
+      );
+  } catch (galat) {
+    if (!tabelBelumAda(galat)) throw galat;
+  }
 }
 
 export async function bersihkanPercobaanLogin(
   kunciEmail: string,
   alamatIp?: string | null
 ): Promise<void> {
-  const db = getDb();
-  await db.delete(percobaanLogin).where(eq(percobaanLogin.email, kunciEmail));
-  await db
-    .update(percobaanLogin)
-    .set({ jumlah: sql`greatest(${percobaanLogin.jumlah} - 1, 0)` })
-    .where(
-      and(
-        inArray(percobaanLogin.email, daftarKunci(kunciEmail, alamatIp).slice(1)),
-        gt(percobaanLogin.jendelaMulai, sql`now() - ${JENDELA}`)
-      )
-    );
+  kurangiCadanganMemori(kunciEmail, alamatIp, true);
+  try {
+    const db = getDb();
+    await db.delete(percobaanLogin).where(eq(percobaanLogin.email, kunciEmail));
+    await db
+      .update(percobaanLogin)
+      .set({ jumlah: sql`greatest(${percobaanLogin.jumlah} - 1, 0)` })
+      .where(
+        and(
+          inArray(percobaanLogin.email, daftarKunci(kunciEmail, alamatIp).slice(1)),
+          gt(percobaanLogin.jendelaMulai, sql`now() - ${JENDELA}`)
+        )
+      );
+  } catch (galat) {
+    if (!tabelBelumAda(galat)) throw galat;
+  }
 }

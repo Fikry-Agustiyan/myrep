@@ -71,7 +71,9 @@ function siapkanDbPalsu(): void {
               !nilai.email.startsWith("ip:") &&
               nilai.email !== "__global__"
             ) {
-              throw new Error("insert email gagal");
+              throw Object.assign(new Error('relation "percobaan_login" does not exist'), {
+                code: "42P01",
+              });
             }
             keadaanDb.kunciInsert.push(nilai.email);
             const jumlah =
@@ -149,10 +151,18 @@ describe("reservasi percobaan login", () => {
   test("tabel batas login belum termigrasi memakai cadangan memori terbatas, bukan error server", async () => {
     keadaanDb.gagalInsertEmail = true;
     for (let i = 0; i < 5; i += 1) {
-      await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(true);
+      await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(
+        true
+      );
     }
     await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(false);
     expect(urutanDb).toContain("update");
+  });
+
+  test("sukses membersihkan cadangan memori email", async () => {
+    await bersihkanPercobaanLogin("cadangan@contoh.id", "203.0.113.9");
+    keadaanDb.gagalInsertEmail = true;
+    await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(true);
   });
 
   test("tanpa alamat IP hanya bucket global dan email yang dipakai", async () => {

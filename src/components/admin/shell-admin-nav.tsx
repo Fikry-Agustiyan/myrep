@@ -200,9 +200,14 @@ export function ShellAdminNav({
       if (!kueriDesktop.matches) {
         return;
       }
+      const fokusDiDrawer =
+        drawerRef.current?.contains(document.activeElement) ||
+        document.activeElement === tombolDrawerRef.current;
       drawerPernahTerbukaRef.current = false;
       setDrawerTerbuka(false);
-      sidebarRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+      if (fokusDiDrawer) {
+        sidebarRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+      }
     };
     tutupDiDesktop();
     kueriDesktop.addEventListener("change", tutupDiDesktop);

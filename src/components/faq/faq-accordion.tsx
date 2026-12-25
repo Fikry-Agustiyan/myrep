@@ -33,7 +33,12 @@ export function FaqAccordion({
       if (!hash.startsWith("#faq-")) {
         return;
       }
-      const id = decodeURIComponent(hash.slice("#faq-".length));
+      let id: string;
+      try {
+        id = decodeURIComponent(hash.slice("#faq-".length));
+      } catch {
+        return;
+      }
       if (!daftarFaq.some((item) => item.id === id)) {
         return;
       }

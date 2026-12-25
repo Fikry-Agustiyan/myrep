@@ -81,9 +81,14 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
       if (!kueriDesktop.matches) {
         return;
       }
+      const fokusDiDrawer =
+        drawerRef.current?.contains(document.activeElement) ||
+        document.activeElement === tombolDrawerRef.current;
       drawerPernahTerbukaRef.current = false;
       setDrawerTerbuka(false);
-      tautanLogoRef.current?.focus({ preventScroll: true });
+      if (fokusDiDrawer) {
+        tautanLogoRef.current?.focus({ preventScroll: true });
+      }
     };
     tutupDiDesktop();
     kueriDesktop.addEventListener("change", tutupDiDesktop);

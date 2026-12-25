@@ -15,7 +15,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo, ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
+import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -55,7 +55,7 @@ export async function generateMetadata({
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
   const berakhir =
-    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, ambilTanggalHariIniJakarta()) ===
+    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, await ambilTanggalHariIniTerbit()) ===
     "berakhir";
   return metadataSeo("/promo/" + slug, {
     title: berakhir

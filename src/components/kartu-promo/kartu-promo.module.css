@@ -9,6 +9,9 @@
   border-radius: var(--radius-xl);
   background: var(--base-white);
   border: 1px solid var(--border-light);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
 }
 
 .angka-utama {
@@ -80,10 +83,6 @@
   text-align: center;
 }
 
-.tombol-ambil-promo:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-ambil-promo:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
@@ -108,11 +107,32 @@
   text-align: center;
 }
 
-.tombol-detail:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-detail:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .kartu-promo:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-ambil-promo:hover {
+    background: var(--primary-hover);
+  }
+
+  .tombol-detail:hover {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .kartu-promo:hover {
+    transform: none;
+  }
 }

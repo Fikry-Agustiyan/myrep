@@ -1,6 +1,14 @@
 @import "../styles/tokens.css";
 @import "tailwindcss";
 
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 :root {
   --radius: 0.75rem;
   --background: #ffffff;
@@ -11,6 +19,9 @@
   --popover-foreground: #171717;
   --primary: #662d91;
   --primary-foreground: #ffffff;
+  --primary-hover: #522178;
+  --primary-tint: #f3ecfa;
+  --primary-tint-kuat: #e9ddf5;
   --secondary: #f3ecfa;
   --secondary-foreground: #3b0764;
   --muted: #f7f7f8;
@@ -109,60 +120,15 @@ body {
   outline-offset: 2px;
 }
 
-button:not(:disabled):hover,
-[role="button"]:hover,
-a[href]:hover {
-  background-color: var(--primary) !important;
-  border-color: var(--primary) !important;
-  color: #ffffff !important;
+@media (hover: hover) and (pointer: fine) {
+  a[href]:not([class]):hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  footer a[href]:not([class]):hover {
+    color: #ffffff;
+  }
 }
-button:not(:disabled):hover *,
-[role="button"]:hover *,
-a[href]:hover * {
-  color: #ffffff !important;
-}
-button[aria-pressed="true"]:not([aria-label*="banner" i]),
-button[aria-current="page"],
-button[aria-current="step"],
-a[aria-current="page"],
-[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) {
-  background-color: var(--primary) !important;
-  border-color: var(--primary) !important;
-  color: #ffffff !important;
-}
-button[aria-pressed="true"]:not([aria-label*="banner" i]) *,
-button[aria-current="page"] *,
-button[aria-current="step"] *,
-a[aria-current="page"] *,
-[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]) * {
-  color: #ffffff !important;
-}
-button[aria-pressed="true"]:not([aria-label*="banner" i]):hover:hover,
-button[aria-current="page"]:hover:hover,
-button[aria-current="step"]:hover:hover,
-a[aria-current="page"]:hover:hover,
-[class*="-aktif"]:not([class*="badge"]):not([class*="lencana"]):hover:hover,
-button[class*="primary"]:not(:disabled):hover:hover,
-button[class*="utama"]:not(:disabled):hover:hover,
-button[class*="bg-primary"]:not(:disabled):hover:hover,
-button[class*="bg-rds-primary-200"]:not(:disabled):hover:hover,
-a[class*="primary"]:hover:hover,
-a[class*="utama"]:hover:hover,
-a[class*="bg-primary"]:hover:hover,
-a[class*="bg-rds-primary-200"]:hover:hover,
-a[class*="tombol-cta"]:hover:hover,
-a[class*="tombol-ambil-promo"]:hover:hover,
-a[class*="cta-estimator"]:hover:hover,
-button[class*="tombol-buka-kuis"]:hover:hover,
-button[class*="bg-primary"]:hover:hover {
-  background-color: #522178 !important;
-  border-color: #522178 !important;
-  color: #ffffff !important;
-}
-a[class*="tautan-logo"]:hover,a[class*="tautan-banner"]:hover{background-color:transparent !important;border-color:transparent !important;color:inherit !important}
-button[class*="hapus"]:not(:disabled):hover,
-button[class*="destructive"]:not(:disabled):hover {
-  background-color: #912018 !important;
-  border-color: #912018 !important;
-  color: #ffffff !important;
-}
+

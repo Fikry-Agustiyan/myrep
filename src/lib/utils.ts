@@ -26,6 +26,8 @@ const GRUP_KONFLIK = [
   "gap-",
   "rounded-",
   "bg-",
+  "hover:bg-",
+  "hover:text-",
   "h-",
   "w-",
 ];

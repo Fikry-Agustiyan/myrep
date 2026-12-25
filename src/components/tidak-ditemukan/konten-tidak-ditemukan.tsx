@@ -20,13 +20,13 @@ export function KontenTidakDitemukan() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
           >
             Kembali ke Beranda
           </Link>
           <Link
             href="/paket"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-rds-primary-200 px-6 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-rds-primary-200 px-6 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
           >
             Lihat Paket
           </Link>

@@ -70,10 +70,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-menu-mobile:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-menu-mobile:active {
   transform: scale(0.97);
 }
@@ -214,10 +210,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tautan-nav:hover {
-  background: var(--surface-light-muted);
-}
-
 .tautan-nav:active {
   transform: scale(0.97);
 }
@@ -231,10 +223,6 @@
   background: var(--rds-primary-200);
   color: var(--base-white);
   font-weight: 600;
-}
-
-.tautan-nav-aktif:hover {
-  background: var(--rds-primary-300);
 }
 
 .kaki-sidebar {
@@ -267,10 +255,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tautan-publik:hover {
-  background: var(--surface-light-muted);
-}
-
 .tautan-publik:active {
   transform: scale(0.97);
 }
@@ -299,10 +283,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-keluar:hover {
-  background: var(--rds-primary-50);
 }
 
 .tombol-keluar:active {
@@ -446,10 +426,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tautan-kembali-dashboard:hover {
-  background: var(--rds-primary-300);
-}
-
 .tautan-kembali-dashboard:active {
   transform: scale(0.97);
 }
@@ -505,5 +481,31 @@
 
   .judul-halaman {
     font-size: 28px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-menu-mobile:hover {
+    background: var(--secondary);
+  }
+
+  .tautan-nav:hover {
+    background: var(--secondary);
+  }
+
+  .tautan-nav-aktif:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tautan-publik:hover {
+    background: var(--secondary);
+  }
+
+  .tombol-keluar:hover {
+    background: var(--rds-primary-50);
+  }
+
+  .tautan-kembali-dashboard:hover {
+    background: var(--rds-primary-100);
   }
 }

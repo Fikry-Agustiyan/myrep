@@ -36,10 +36,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-mode:hover:not(:disabled) {
-  background: var(--base-white);
-}
-
 .tombol-mode:active:not(:disabled) {
   transform: scale(0.97);
 }
@@ -52,10 +48,6 @@
 .tombol-mode-aktif {
   background: var(--rds-primary-200);
   color: var(--base-white);
-}
-
-.tombol-mode-aktif:hover:not(:disabled) {
-  background: var(--rds-primary-300);
 }
 
 .panel-upload {
@@ -103,11 +95,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.label-upload:hover {
-  background: var(--surface-light-muted);
-}
-
-.label-upload:active {
+.label-upload:active:not(.label-upload-nonaktif) {
   transform: scale(0.97);
 }
 
@@ -176,11 +164,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-hapus-gambar:hover {
-  background: var(--surface-light-muted);
-}
-
-.tombol-hapus-gambar:active {
+.tombol-hapus-gambar:active:not(:disabled) {
   transform: scale(0.97);
 }
 
@@ -214,4 +198,26 @@
   line-height: 1.4;
   color: var(--placeholder);
   overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-mode:hover:not(:disabled) {
+    background: var(--secondary);
+    color: var(--primary);
+  }
+
+  .tombol-mode-aktif:hover:not(:disabled) {
+    background: var(--rds-primary-100);
+  }
+
+  .label-upload:hover:not(.label-upload-nonaktif) {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tombol-hapus-gambar:hover:not(:disabled) {
+    background: #fef3f2;
+    color: var(--error-700);
+  }
 }

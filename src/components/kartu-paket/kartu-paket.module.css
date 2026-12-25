@@ -19,10 +19,10 @@
   border: 2px solid var(--rds-primary-200);
 }
 
-@media (hover: hover) and (min-width: 1024px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .kartu-paket:hover {
     transform: translateY(-4px);
-    border-color: var(--rds-primary-300);
+    border-color: var(--rds-primary-200);
   }
 }
 
@@ -197,10 +197,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-primary:active {
   transform: scale(0.97);
 }
@@ -227,10 +223,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-outline:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-outline:active {
   transform: scale(0.97);
 }
@@ -246,10 +238,6 @@
   text-decoration: none;
   border-radius: var(--radius-md);
   transition: transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tautan-detail:hover {
-  text-decoration: underline;
 }
 
 .tautan-detail:active {
@@ -308,6 +296,12 @@
   transform: rotate(180deg);
 }
 
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .kartu-paket:hover {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ikon-chevron {
     transition: none;
@@ -359,4 +353,20 @@
 .label-gratis-chip {
   color: var(--success-25);
   font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .tombol-outline:hover {
+    background: var(--secondary);
+  }
+
+  .tautan-detail:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }

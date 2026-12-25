@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
@@ -17,7 +18,18 @@ const TAUTAN_PAKET = [
   { label: "Add On", href: "/addon" },
 ];
 
+function statusNav(pathname: string, href: string): "page" | "true" | undefined {
+  if (href.includes("?")) return undefined;
+  if (pathname === href) return "page";
+  if (pathname.startsWith(`${href}/`)) return "true";
+  return undefined;
+}
+
 export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) {
+  const pathname = usePathname() ?? "";
+  const paketAktif =
+    statusNav(pathname, "/paket") !== undefined ||
+    ["/mygamer", "/air", "/addon"].includes(pathname);
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerTerbuka, setDrawerTerbuka] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -57,7 +69,8 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
             <div ref={dropdownRef} className={styles["wadah-dropdown"]}>
               <button
                 type="button"
-                className={styles["tombol-dropdown"]}
+                className={`${styles["tombol-dropdown"]} ${paketAktif ? styles["tombol-dropdown-aktif"] : ""}`}
+                aria-current={paketAktif ? "true" : undefined}
                 aria-expanded={dropdownTerbuka}
                 aria-controls={dropdownTerbuka ? "menu-dropdown-paket" : undefined}
                 onClick={() => setDropdownTerbuka((sebelum) => !sebelum)}
@@ -75,7 +88,8 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={styles["item-dropdown"]}
+                      aria-current={statusNav(pathname, item.href)}
+                      className={`${styles["item-dropdown"]} ${statusNav(pathname, item.href) ? styles["item-dropdown-aktif"] : ""}`}
                       onClick={() => setDropdownTerbuka(false)}
                     >
                       {item.label}
@@ -84,13 +98,25 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
                 </div>
               ) : null}
             </div>
-            <Link href="/promo" className={styles["tautan-nav"]}>
+            <Link
+              href="/promo"
+              aria-current={statusNav(pathname, "/promo")}
+              className={`${styles["tautan-nav"]} ${statusNav(pathname, "/promo") ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Promo
             </Link>
-            <Link href="/bisnis" className={styles["tautan-nav"]}>
+            <Link
+              href="/bisnis"
+              aria-current={statusNav(pathname, "/bisnis")}
+              className={`${styles["tautan-nav"]} ${statusNav(pathname, "/bisnis") ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Business
             </Link>
-            <Link href="/bantuan" className={styles["tautan-nav"]}>
+            <Link
+              href="/bantuan"
+              aria-current={statusNav(pathname, "/bantuan")}
+              className={`${styles["tautan-nav"]} ${statusNav(pathname, "/bantuan") ? styles["tautan-nav-aktif"] : ""}`}
+            >
               Bantuan
             </Link>
             <CtaWa
@@ -126,12 +152,17 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
           className={styles["drawer-mobile"]}
         >
           <div className={styles["grup-drawer"]}>
-            <span className={styles["judul-grup-drawer"]}>Paket</span>
+            <span
+              className={`${styles["judul-grup-drawer"]} ${paketAktif ? styles["judul-grup-drawer-aktif"] : ""}`}
+            >
+              Paket
+            </span>
             {TAUTAN_PAKET.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={styles["tautan-drawer"]}
+                aria-current={statusNav(pathname, item.href)}
+                className={`${styles["tautan-drawer"]} ${statusNav(pathname, item.href) ? styles["tautan-nav-aktif"] : ""}`}
                 onClick={() => setDrawerTerbuka(false)}
               >
                 {item.label}
@@ -140,21 +171,24 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
           </div>
           <Link
             href="/promo"
-            className={styles["tautan-drawer"]}
+            aria-current={statusNav(pathname, "/promo")}
+            className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/promo") ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Promo
           </Link>
           <Link
             href="/bisnis"
-            className={styles["tautan-drawer"]}
+            aria-current={statusNav(pathname, "/bisnis")}
+            className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bisnis") ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Business
           </Link>
           <Link
             href="/bantuan"
-            className={styles["tautan-drawer"]}
+            aria-current={statusNav(pathname, "/bantuan")}
+            className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bantuan") ? styles["tautan-nav-aktif"] : ""}`}
             onClick={() => setDrawerTerbuka(false)}
           >
             Bantuan

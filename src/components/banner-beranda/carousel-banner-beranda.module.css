@@ -66,12 +66,12 @@
   width: var(--touch-target-min);
   height: var(--touch-target-min);
   border-radius: 999px;
-  border: 1px solid var(--border-light);
-  background: rgb(255 255 255 / 0.8);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--base-white);
   color: var(--rds-primary-200);
-  opacity: 0.75;
+  opacity: 1;
 }
-.tombol-jeda:hover,
+
 .tombol-jeda:focus-visible {
   opacity: 1;
   background: var(--base-white);
@@ -102,5 +102,14 @@
     border-right: 0;
     border-left: 0;
     border-radius: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-jeda:hover {
+    opacity: 1;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--base-white);
   }
 }

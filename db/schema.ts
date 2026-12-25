@@ -417,3 +417,13 @@ export const adminUser = pgTable("admin_user", {
   peran: peranAdminEnum("peran").notNull().default("viewer"),
   ...kolomWaktu(),
 }).enableRLS();
+
+export const percobaanLogin = pgTable(
+  "percobaan_login",
+  {
+    email: text("email").primaryKey(),
+    jumlah: integer("jumlah").notNull().default(0),
+    jendelaMulai: timestamp("jendela_mulai", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (tabel) => [index("idx_percobaan_login_jendela_mulai").on(tabel.jendelaMulai)]
+).enableRLS();

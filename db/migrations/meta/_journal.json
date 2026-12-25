@@ -15,6 +15,13 @@
       "when": 1797700896876,
       "tag": "0001_sharp_puma",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798201500604,
+      "tag": "0002_keamanan-login-publik",
+      "breakpoints": true
     }
   ]
 }

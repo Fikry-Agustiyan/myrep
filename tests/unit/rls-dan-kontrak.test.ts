@@ -304,7 +304,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(isiSeed).toContain("isNull(promo.gambarUrl)");
   });
 
-  test("harus mendefinisikan tepat 17 tabel dan 9 index non-unique eksplisit ketika memeriksa skema Drizzle (F37-C2)", () => {
+  test("harus mendefinisikan tepat 18 tabel dan 10 index non-unique eksplisit ketika memeriksa skema Drizzle (F37-C2)", () => {
     const daftarTabel = ambilSemuaTabelSkema();
     const namaTabel = daftarTabel.map((tabel) => getTableConfig(tabel).name).sort();
     const daftarIndexNonUnique = daftarTabel
@@ -315,7 +315,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       )
       .sort();
 
-    expect(daftarTabel).toHaveLength(17);
+    expect(daftarTabel).toHaveLength(18);
     expect(namaTabel).toEqual([
       "addon_ott",
       "addon_perangkat",
@@ -330,13 +330,14 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       "faq",
       "kontak_sales",
       "paket",
+      "percobaan_login",
       "promo",
       "provinsi",
       "statistik_area",
       "testimoni",
     ]);
 
-    expect(daftarIndexNonUnique).toHaveLength(9);
+    expect(daftarIndexNonUnique).toHaveLength(10);
     expect(daftarIndexNonUnique).toEqual([
       "idx_area_kecamatan_kota_sudah_terbit",
       "idx_area_kota_provinsi_sudah_terbit",
@@ -346,11 +347,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       "idx_paket_harga_bulanan_idr",
       "idx_paket_kategori_sudah_terbit",
       "idx_paket_kecepatan_mbps",
+      "idx_percobaan_login_jendela_mulai",
       "idx_promo_sudah_terbit",
     ]);
   });
 
-  test("harus mengelompokkan kebijakan RLS anon menjadi 13 konten, 3 referensi, dan 1 privat ketika memeriksa konfigurasi pgPolicy skema Drizzle (F37-C3)", () => {
+  test("harus mengelompokkan kebijakan RLS anon menjadi 13 konten, 3 referensi, dan 2 privat ketika memeriksa konfigurasi pgPolicy skema Drizzle (F37-C3)", () => {
     const daftarTabel = ambilSemuaTabelSkema();
     const kontenTerbit: string[] = [];
     const referensiTerbuka: string[] = [];
@@ -401,7 +403,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       "testimoni",
     ]);
     expect(referensiTerbuka.sort()).toEqual(["kontak_sales", "provinsi", "statistik_area"]);
-    expect(privat).toEqual(["admin_user"]);
+    expect(privat.sort()).toEqual(["admin_user", "percobaan_login"]);
   });
 
   test("harus membuat banner_beranda dengan RLS dan seed slug idempotent ketika membaca migration serta seed", () => {

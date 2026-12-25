@@ -151,6 +151,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  if (path === "/admin/reset-sandi") {
+    return respons;
+  }
+
   if (path === "/admin/login") {
     const nextMentah = request.nextUrl.searchParams.get("next");
     if (nextMentah !== null) {

@@ -274,7 +274,7 @@ export async function kirimTautanResetSandiAdmin(
 
     const origin = getEnvPublik().NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
     const { error } = await buatKlienSupabaseService().auth.resetPasswordForEmail(target.email, {
-      redirectTo: `${origin}/admin/login`,
+      redirectTo: `${origin}/admin/reset-sandi`,
     });
 
     if (error) {

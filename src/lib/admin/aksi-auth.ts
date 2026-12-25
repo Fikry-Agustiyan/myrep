@@ -9,10 +9,10 @@ import { buatKlienSupabaseServer } from "@/lib/supabase/klien-server";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
 import {
-  bersihkanGagalLogin,
+  bersihkanPercobaanLogin,
   catatAuditAdmin,
-  catatGagalLogin,
-  loginTerlaluSering,
+  lepasReservasiLogin,
+  reservasiPercobaanLogin,
 } from "@/lib/admin/keamanan";
 
 export interface MasukanMasukAdmin {
@@ -56,11 +56,13 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
   }
 
   const kunciLogin = hasilEmail.data.toLowerCase();
-  if (loginTerlaluSering(kunciLogin)) {
-    catatAuditAdmin("login_dibatasi", kunciLogin);
-    return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
-  }
+  let tereservasi = false;
   try {
+    if (!(await reservasiPercobaanLogin(kunciLogin))) {
+      catatAuditAdmin("login_dibatasi", kunciLogin);
+      return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
+    }
+    tereservasi = true;
     const supabase = await buatKlienSupabaseServer();
     const { data, error } = await supabase.auth.signInWithPassword({
       email: hasilEmail.data,
@@ -68,7 +70,6 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     });
 
     if (error || !data.user) {
-      catatGagalLogin(kunciLogin);
       catatAuditAdmin("login_gagal", kunciLogin);
       return {
         sukses: false,
@@ -83,7 +84,6 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
       .limit(1);
 
     if (!barisAdmin) {
-      catatGagalLogin(kunciLogin);
       catatAuditAdmin("login_non_admin_ditolak", kunciLogin);
       await supabase.auth.signOut();
       return {
@@ -92,6 +92,9 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
       };
     }
   } catch {
+    if (tereservasi) {
+      await lepasReservasiLogin(kunciLogin).catch(() => undefined);
+    }
     console.error(
       JSON.stringify({
         waktu: new Date().toISOString(),
@@ -105,7 +108,7 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     };
   }
 
-  bersihkanGagalLogin(kunciLogin);
+  await bersihkanPercobaanLogin(kunciLogin).catch(() => undefined);
   catatAuditAdmin("login_berhasil", kunciLogin);
   redirect(validasiNextAdmin(mentah.next));
 }

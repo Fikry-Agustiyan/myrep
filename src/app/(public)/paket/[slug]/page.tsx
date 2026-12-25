@@ -20,7 +20,7 @@ import {
   formatNamaPaketLengkap,
   type PaketPublik,
 } from "@/lib/katalog/tipe-katalog";
-import { formatKecepatan } from "@/lib/validasi/harga-dan-ppn";
+import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket.module.css";
 
 function pilihPaketTerkait(
@@ -64,9 +64,23 @@ export async function generateMetadata({
 
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
+  const bagianDeskripsi = [`Detail spesifikasi dan kecepatan ${kecepatanTeks}`];
+  if (paket.addonGratis.length > 0) {
+    bagianDeskripsi.push("add-on gratis termasuk paket");
+  }
+  if (paket.hargaBulananIdr === null) {
+    bagianDeskripsi.push("hubungi Sales untuk harga");
+  } else {
+    const akhiranPeriode = paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
+    bagianDeskripsi.push(
+      `harga ${formatRupiah(paket.hargaBulananIdr)}${akhiranPeriode} ${
+        paket.hargaTermasukPpn ? "termasuk" : "belum termasuk"
+      } PPN 11%`
+    );
+  }
   return metadataSeo("/paket/" + slug, {
     title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic`,
-    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan total tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
+    description: `${bagianDeskripsi.join(", ")} untuk paket ${namaLengkap} MyRepublic Indonesia.`,
   });
 }
 

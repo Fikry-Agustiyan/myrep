@@ -8,7 +8,7 @@ import {
   verifikasiTanpaOverflowHorizontal,
 } from "./helper-publik";
 
-const DAFTAR_RUTE_UTAMA = ["/", "/paket", "/cek-lokasi", "/daftar", "/channel-ott"] as const;
+const DAFTAR_RUTE_UTAMA = ["/", "/paket", "/promo", "/daftar", "/channel-ott"] as const;
 
 const MATRIKS_VIEWPORT_KRITIS: ReadonlyArray<{ width: number; height: number }> = [
   { width: 360, height: 800 },
@@ -36,7 +36,7 @@ const TARGET_AKSESIBILITAS: ReadonlyArray<{
 }> = [
   { rute: "/", width: 1280, height: 800 },
   { rute: "/paket", width: 1280, height: 800 },
-  { rute: "/cek-lokasi", width: 1280, height: 800 },
+  { rute: "/promo", width: 1280, height: 800 },
   { rute: "/daftar", width: 1280, height: 800 },
   { rute: "/channel-ott", width: 1280, height: 800 },
   { rute: "/", width: 360, height: 800 },

@@ -6,187 +6,7 @@ import {
   verifikasiSemuaGambarTampil,
 } from "./helper-publik";
 
-interface PaketApiCekLokasi {
-  kategori: string;
-  nama: string;
-}
-
-interface ResponsApiCekLokasi {
-  status: string;
-  pesan: string;
-  daftarPaket: PaketApiCekLokasi[];
-}
-
-const KASUS_API_LOKASI: ReadonlyArray<{
-  kueri: string;
-  status: string;
-  adaFiber: boolean;
-  adaAir: boolean;
-  wajibPaket: boolean;
-}> = [
-  {
-    kueri: "Jakarta Selatan",
-    status: "terjangkau",
-    adaFiber: true,
-    adaAir: false,
-    wajibPaket: true,
-  },
-  {
-    kueri: "Medan",
-    status: "terjangkau",
-    adaFiber: true,
-    adaAir: true,
-    wajibPaket: true,
-  },
-  {
-    kueri: "Batam",
-    status: "terjangkau",
-    adaFiber: true,
-    adaAir: true,
-    wajibPaket: true,
-  },
-  {
-    kueri: "Kupang",
-    status: "belum_terjangkau_air",
-    adaFiber: false,
-    adaAir: true,
-    wajibPaket: true,
-  },
-  {
-    kueri: "Jayapura",
-    status: "belum_terjangkau",
-    adaFiber: false,
-    adaAir: false,
-    wajibPaket: false,
-  },
-];
-
-const KASUS_UI_CEK_CEPAT: ReadonlyArray<{
-  kueri: string;
-  teksWajib: readonly string[];
-  kosongKartu: boolean;
-}> = [
-  {
-    kueri: "Jakarta Selatan",
-    teksWajib: [
-      "Lokasi Anda terjangkau jaringan MyRepublic.",
-      "Mencakup layanan internet Fiber MyRepublic.",
-    ],
-    kosongKartu: false,
-  },
-  {
-    kueri: "Batam",
-    teksWajib: ["Mencakup paket Fiber maupun MyRepublic Air.", "Air100 Hemat"],
-    kosongKartu: false,
-  },
-  {
-    kueri: "Kupang",
-    teksWajib: [
-      "Tersedia MyRepublic Air",
-      "Lokasi belum terjangkau jaringan Fiber",
-      "Paket MyRepublic Air Tersedia",
-    ],
-    kosongKartu: false,
-  },
-  {
-    kueri: "Jayapura",
-    teksWajib: ["Perlu Konfirmasi Sales", "belum terjangkau jaringan Fiber maupun MyRepublic Air"],
-    kosongKartu: true,
-  },
-];
-
-test.describe("Cek Lokasi, Formulir Pendaftaran, Pengaduan, dan SEO/Header", () => {
-  test("harus membedakan cakupan 5 kota uji pada API serta dropdown berjenjang dan input manual ketika /cek-lokasi digunakan (F14-C1, F14-C2, F32-C4)", async ({
-    page,
-    request,
-  }) => {
-    for (const kasus of KASUS_API_LOKASI) {
-      const respon = await request.get(`/api/cek-lokasi?q=${encodeURIComponent(kasus.kueri)}`);
-      expect(respon.status()).toBe(200);
-      const data = (await respon.json()) as ResponsApiCekLokasi;
-      expect(data.status).toBe(kasus.status);
-      expect(data.daftarPaket.some((item) => item.kategori === "internet_only")).toBe(
-        kasus.adaFiber
-      );
-      expect(data.daftarPaket.some((item) => item.kategori === "myrepublic_air")).toBe(
-        kasus.adaAir
-      );
-      if (kasus.wajibPaket) {
-        expect(data.daftarPaket.length).toBeGreaterThan(0);
-      } else {
-        expect(data.daftarPaket).toEqual([]);
-      }
-    }
-
-    const ambilError = pantauErrorHalaman(page);
-    await page.goto("/cek-lokasi");
-
-    const kontenUtama = page.locator("#konten-utama");
-    await expect(kontenUtama).toContainText("64 kota dan 98 kabupaten, total 162");
-    await expect(kontenUtama).toContainText("34 provinsi");
-
-    const selectProvinsi = page.locator("#pilih-provinsi");
-    await expect(selectProvinsi.locator("option")).toHaveCount(35);
-
-    await selectProvinsi.selectOption({ label: "DKI JAKARTA" });
-    const selectKota = page.locator("#pilih-kota");
-    await selectKota.selectOption({ label: "Jakarta Selatan" });
-    const selectKecamatan = page.locator("#pilih-kecamatan");
-    const daftarOpsiKecamatan = await selectKecamatan.locator("option").allTextContents();
-    expect(daftarOpsiKecamatan).toContain("Cilandak");
-    expect(daftarOpsiKecamatan).toContain("Kebayoran Baru");
-    expect(daftarOpsiKecamatan).toContain("Tebet");
-    await selectKecamatan.selectOption({ label: "Tebet" });
-    await pusatkanDanKlik(page.getByRole("button", { name: "Periksa Cakupan Wilayah" }));
-
-    const sectionHasil = page.locator('section[aria-labelledby="judul-hasil-cakupan"]');
-    await expect(sectionHasil).toContainText("Lokasi Anda terjangkau jaringan MyRepublic.");
-    await expect(sectionHasil).toContainText("Tebet, Jakarta Selatan, DKI JAKARTA");
-
-    await selectProvinsi.selectOption({ label: "ACEH" });
-    const inputKotaManual = page.locator("#input-kota-manual");
-    await expect(inputKotaManual).toBeVisible();
-    await expect(inputKotaManual).toBeEnabled();
-
-    await selectProvinsi.selectOption({ label: "DKI JAKARTA" });
-    await selectKota.selectOption("__lainnya__");
-    await expect(inputKotaManual).toBeVisible();
-    await expect(inputKotaManual).toBeEnabled();
-
-    await selectKota.selectOption({ label: "Jakarta Barat" });
-    const inputAlamatManual = page.locator("#input-alamat-manual");
-    await expect(inputAlamatManual).toBeVisible();
-    await expect(inputAlamatManual).toBeEnabled();
-
-    const inputCepat = page.locator("#cari-lokasi-cepat");
-    const tombolCek = page.getByRole("button", { name: "Cek Lokasi" });
-
-    for (const kasus of KASUS_UI_CEK_CEPAT) {
-      await inputCepat.fill(kasus.kueri);
-      const responUi = page.waitForResponse(
-        (respon) =>
-          respon.url().includes(`/api/cek-lokasi?q=${encodeURIComponent(kasus.kueri)}`) &&
-          respon.status() === 200
-      );
-      await pusatkanDanKlik(tombolCek);
-      await responUi;
-
-      for (const teks of kasus.teksWajib) {
-        await expect(sectionHasil).toContainText(teks);
-      }
-      if (kasus.kosongKartu) {
-        await expect(sectionHasil.locator("article")).toHaveCount(0);
-      }
-      await expect(inputCepat).toBeEnabled();
-    }
-
-    await page.goto("/cek-lokasi?q=Jakarta%20Selatan");
-    await expect(sectionHasil).toContainText("Lokasi Anda terjangkau jaringan MyRepublic.");
-
-    await verifikasiSemuaGambarTampil(page);
-    expect(ambilError()).toEqual([]);
-  });
-
+test.describe("Formulir Pendaftaran, Pengaduan, dan SEO/Header", () => {
   test("harus memvalidasi field wajib, email/HP invalid, menjaga nilai saat kembali, prefill katalog, dan menyusun tautan WhatsApp ter-decode ketika formulir daftar diisi (F13-C1, F13-C2, F13-C3, F13-C4, F18-C1, F18-C2, F32-C4)", async ({
     page,
   }) => {
@@ -291,7 +111,7 @@ test.describe("Cek Lokasi, Formulir Pendaftaran, Pengaduan, dan SEO/Header", () 
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan profil tentang kami, speed test tanpa angka buatan, cabang Batam, dan tautan WhatsApp pengaduan ter-decode ketika halaman layanan dibuka dan dikirim (F33-C1, F33-C2)", async ({
+  test("harus menampilkan profil tentang kami dan tautan WhatsApp pengaduan ter-decode ketika halaman layanan dibuka dan dikirim (F33-C1, F33-C2)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -305,22 +125,6 @@ test.describe("Cek Lokasi, Formulir Pendaftaran, Pengaduan, dan SEO/Header", () 
     await expect(kontenTentang).toContainText("2015");
     await expect(kontenTentang).toContainText("2.000.000+ pelanggan");
     await expect(kontenTentang).toContainText("162 kota/kabupaten");
-
-    await page.goto("/speed-test");
-    const kontenSpeedTest = page.locator("#konten-utama");
-    await expect(kontenSpeedTest).toContainText("Panduan Uji Kecepatan Jaringan Fiber");
-    await expect(kontenSpeedTest).toContainText("4 Langkah Persiapan Pengukuran Akurat");
-    const linkSpeedtestNet = kontenSpeedTest.locator('a[href="https://www.speedtest.net/"]');
-    const linkFastCom = kontenSpeedTest.locator('a[href="https://fast.com/"]');
-    await expect(linkSpeedtestNet).toHaveAttribute("rel", "noopener noreferrer");
-    await expect(linkFastCom).toHaveAttribute("rel", "noopener noreferrer");
-    const teksSpeedTest = await kontenSpeedTest.innerText();
-    expect(teksSpeedTest).not.toMatch(/\b\d+\s*(mbps|gbps|ms)\b/i);
-
-    await page.goto("/cabang");
-    const kontenCabang = page.locator("#konten-utama");
-    await expect(kontenCabang).toContainText("Kantor Cabang MyRepublic Batam");
-    await expect(kontenCabang).toContainText("Batam");
 
     await page.goto("/pengaduan");
     const kontenPengaduan = page.locator("#konten-utama");
@@ -413,10 +217,6 @@ test.describe("Cek Lokasi, Formulir Pendaftaran, Pengaduan, dan SEO/Header", () 
     const responAdminLogin = await request.get("/admin/login");
     expect(responAdminLogin.status()).toBe(200);
     expect(responAdminLogin.headers()["x-robots-tag"]).toBe("noindex, nofollow");
-
-    const responApiLokasi = await request.get("/api/cek-lokasi?q=Jakarta%20Selatan");
-    expect(responApiLokasi.status()).toBe(200);
-    expect(responApiLokasi.headers()["x-robots-tag"]).toBe("noindex, nofollow");
 
     expect(ambilError()).toEqual([]);
   });

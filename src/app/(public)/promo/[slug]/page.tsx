@@ -15,7 +15,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo } from "@/lib/validasi/promo";
+import { ambilStatusPromo, ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -54,10 +54,16 @@ export async function generateMetadata({
   }
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
+  const berakhir =
+    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, ambilTanggalHariIniJakarta()) ===
+    "berakhir";
   return metadataSeo("/promo/" + slug, {
-    title: `${promo.nama} | Promo MyRepublic`,
-    description: promo.deskripsi,
+    title: berakhir
+      ? `${promo.nama} (Berakhir) | Promo MyRepublic`
+      : `${promo.nama} | Promo MyRepublic`,
+    description: berakhir ? `Promo ini sudah berakhir. ${promo.deskripsi}` : promo.deskripsi,
     images,
+    noindex: berakhir,
   });
 }
 

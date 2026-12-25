@@ -46,15 +46,7 @@ const TESTIMONI_MYGAMER: ReadonlyArray<{
   },
 ];
 
-const ARTIKEL_BERITA_RESMI = [
-  "MyRepublic Indonesia Kembali Diakui sebagai Jaringan Terbaik dan Tercepat di Indonesia dari Ookla",
-  "Cara Cek Jaringan dan Restart Modem Mandiri Hanya 1 Menit",
-  "MyRepublic vs IndiHome vs Biznet 2026: Perbandingan Harga, Kecepatan & FUP",
-  "WiFi Murah 2026: Internet 100 Mbps Mulai Rp100 Ribu",
-  "Cara Pasang WiFi MyRepublic: Internet Cepat Tanpa Ribet Mulai 100 Ribuan",
-] as const;
-
-test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", () => {
+test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
   test("harus menampilkan 4 paket MyGamer berkecepatan serta harga resmi, IP Public Static, dan 5 testimoni utuh tanpa overflow di mobile-360 ketika /mygamer dibuka (F6-C1, F6-C2, F16-C2)", async ({
     page,
   }, testInfo) => {
@@ -330,35 +322,6 @@ test.describe("Halaman Kategori, Layanan, Berita, FAQ, dan Smoke Rute Publik", (
       await verifikasiTanpaOverflowHorizontal(page);
     }
 
-    expect(ambilError()).toEqual([]);
-  });
-
-  test("harus menampilkan 5 berita resmi sesuai seed-data dengan tautan myrepublic.co.id dan rel noopener noreferrer ketika /berita dibuka (F16-C1)", async ({
-    page,
-  }) => {
-    const ambilError = pantauErrorHalaman(page);
-    await page.goto("/berita");
-
-    const artikel = page.locator("#konten-utama article");
-    await expect(artikel).toHaveCount(5);
-
-    for (let indeks = 0; indeks < ARTIKEL_BERITA_RESMI.length; indeks += 1) {
-      const judul = ARTIKEL_BERITA_RESMI[indeks];
-      const kartu = artikel.filter({
-        has: page.locator("h2", { hasText: judul }),
-      });
-      await expect(kartu).toHaveCount(1);
-
-      const tautanJudul = kartu.locator("h2 a");
-      await expect(tautanJudul).toHaveAttribute("href", /^https:\/\/www\.myrepublic\.co\.id\//);
-      await expect(tautanJudul).toHaveAttribute("rel", "noopener noreferrer");
-
-      const tautanBaca = kartu.getByRole("link", { name: "Baca Selengkapnya" });
-      await expect(tautanBaca).toHaveAttribute("href", /^https:\/\/www\.myrepublic\.co\.id\//);
-      await expect(tautanBaca).toHaveAttribute("rel", "noopener noreferrer");
-    }
-
-    await verifikasiSemuaGambarTampil(page);
     expect(ambilError()).toEqual([]);
   });
 

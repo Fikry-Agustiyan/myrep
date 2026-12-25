@@ -5,7 +5,14 @@ interface PropsCtaWa extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href
   children: ReactNode;
 }
 
-export function CtaWa({ href, children, className, ...props }: PropsCtaWa) {
+export function CtaWa({
+  href,
+  children,
+  className,
+  target = "_blank",
+  rel = "noopener noreferrer",
+  ...props
+}: PropsCtaWa) {
   if (!href) {
     return (
       <span
@@ -20,7 +27,7 @@ export function CtaWa({ href, children, className, ...props }: PropsCtaWa) {
     );
   }
   return (
-    <a href={href} className={className} {...props}>
+    <a href={href} className={className} target={target} rel={rel} {...props}>
       {children}
     </a>
   );

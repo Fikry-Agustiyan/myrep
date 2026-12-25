@@ -7,19 +7,13 @@ import { buatKlienSkrip } from "./klien-skrip";
 import {
   addonOtt,
   addonPerangkat,
-  areaKecamatan,
-  areaKota,
-  artikel,
   bannerBeranda,
-  cabang,
   channelOtt,
   channelTv,
   faq,
   kontakSales,
   paket,
   promo,
-  provinsi,
-  statistikArea,
   testimoni,
 } from "./schema";
 
@@ -142,44 +136,6 @@ const skemaSeedData = z.object({
       sumber: z.string(),
     })
   ),
-  area_jangkauan: z.object({
-    statistik: z.object({
-      kode: z.string().min(1),
-      kota: z.number().int(),
-      kabupaten: z.number().int(),
-      total_kota_kabupaten: z.number().int(),
-      sumber: z.string(),
-    }),
-    provinsi: z.array(
-      z.object({
-        slug: z.string().min(1),
-        nama: z.string().min(1),
-        urutan: z.number().int(),
-        wilayah_air: z.boolean(),
-        sumber: z.string(),
-      })
-    ),
-    kota_utama: z.array(
-      z.object({
-        slug: z.string().min(1),
-        nama: z.string().min(1),
-        jenis: z.string().min(1),
-        provinsi: z.string().min(1),
-        terjangkau: z.boolean(),
-        sudah_terbit: z.boolean(),
-        sumber_nama: z.string(),
-      })
-    ),
-  }),
-  area_kecamatan: z.array(
-    z.object({
-      slug: z.string().min(1),
-      nama: z.string().min(1),
-      kota_slug: z.string().min(1),
-      sudah_terbit: z.boolean(),
-      catatan: z.string().nullable(),
-    })
-  ),
   faq: z.array(
     z.object({
       slug: z.string().min(1),
@@ -187,25 +143,6 @@ const skemaSeedData = z.object({
       pertanyaan: z.string().min(1),
       jawaban: z.string().min(1),
       urutan: z.number().int(),
-      sudah_terbit: z.boolean(),
-      sumber: z.string(),
-    })
-  ),
-  cabang: z.array(
-    z.object({
-      slug: z.string().min(1),
-      nama: z.string().min(1),
-      alamat: z.string().min(1),
-      sudah_terbit: z.boolean(),
-      sumber: z.string(),
-    })
-  ),
-  artikel_dan_berita: z.array(
-    z.object({
-      slug: z.string().min(1),
-      judul: z.string().min(1),
-      url: z.string().min(1),
-      gambar_url: z.string().nullable(),
       sudah_terbit: z.boolean(),
       sumber: z.string(),
     })
@@ -244,77 +181,6 @@ async function jalankanSeed() {
 
   try {
     await db.transaction(async (tx) => {
-      await tx
-        .insert(provinsi)
-        .values(
-          data.area_jangkauan.provinsi.map((item) => ({
-            slug: item.slug,
-            nama: item.nama,
-            urutan: item.urutan,
-            wilayahAir: item.wilayah_air,
-            sumber: item.sumber,
-          }))
-        )
-        .onConflictDoNothing({ target: provinsi.slug });
-
-      const daftarProvinsi = await tx
-        .select({ id: provinsi.id, nama: provinsi.nama })
-        .from(provinsi);
-
-      const petaProvinsi = new Map<string, string>();
-      for (const baris of daftarProvinsi) {
-        petaProvinsi.set(baris.nama, baris.id);
-        petaProvinsi.set(baris.nama.trim().toUpperCase(), baris.id);
-      }
-
-      await tx
-        .insert(areaKota)
-        .values(
-          data.area_jangkauan.kota_utama.map((item) => {
-            const provinsiId =
-              petaProvinsi.get(item.provinsi) ??
-              petaProvinsi.get(item.provinsi.trim().toUpperCase());
-            if (!provinsiId) {
-              throw new Error(`Provinsi tidak ditemukan untuk kota ${item.nama}: ${item.provinsi}`);
-            }
-            return {
-              slug: item.slug,
-              nama: item.nama,
-              jenis: item.jenis,
-              provinsiId,
-              terjangkau: item.terjangkau,
-              sudahTerbit: item.sudah_terbit,
-              sumber: item.sumber_nama,
-            };
-          })
-        )
-        .onConflictDoNothing({ target: areaKota.slug });
-
-      const daftarKota = await tx.select({ id: areaKota.id, slug: areaKota.slug }).from(areaKota);
-
-      const petaKota = new Map(daftarKota.map((baris) => [baris.slug, baris.id]));
-
-      await tx
-        .insert(areaKecamatan)
-        .values(
-          data.area_kecamatan.map((item) => {
-            const kotaId = petaKota.get(item.kota_slug);
-            if (!kotaId) {
-              throw new Error(
-                `Kota tidak ditemukan untuk kecamatan ${item.nama}: ${item.kota_slug}`
-              );
-            }
-            return {
-              slug: item.slug,
-              nama: item.nama,
-              kotaId,
-              sudahTerbit: item.sudah_terbit,
-              catatan: item.catatan,
-            };
-          })
-        )
-        .onConflictDoNothing({ target: areaKecamatan.slug });
-
       await tx
         .insert(paket)
         .values(
@@ -450,17 +316,6 @@ async function jalankanSeed() {
         .onConflictDoNothing({ target: channelTv.nomor });
 
       await tx
-        .insert(statistikArea)
-        .values({
-          kode: data.area_jangkauan.statistik.kode,
-          kota: data.area_jangkauan.statistik.kota,
-          kabupaten: data.area_jangkauan.statistik.kabupaten,
-          totalKotaKabupaten: data.area_jangkauan.statistik.total_kota_kabupaten,
-          sumber: data.area_jangkauan.statistik.sumber,
-        })
-        .onConflictDoNothing({ target: statistikArea.kode });
-
-      await tx
         .insert(faq)
         .values(
           data.faq.map((item) => ({
@@ -474,33 +329,6 @@ async function jalankanSeed() {
           }))
         )
         .onConflictDoNothing({ target: faq.slug });
-
-      await tx
-        .insert(cabang)
-        .values(
-          data.cabang.map((item) => ({
-            slug: item.slug,
-            nama: item.nama,
-            alamat: item.alamat,
-            sudahTerbit: item.sudah_terbit,
-            sumber: item.sumber,
-          }))
-        )
-        .onConflictDoNothing({ target: cabang.slug });
-
-      await tx
-        .insert(artikel)
-        .values(
-          data.artikel_dan_berita.map((item) => ({
-            slug: item.slug,
-            judul: item.judul,
-            url: item.url,
-            gambarUrl: item.gambar_url,
-            sudahTerbit: item.sudah_terbit,
-            sumber: item.sumber,
-          }))
-        )
-        .onConflictDoNothing({ target: artikel.slug });
 
       await tx
         .insert(testimoni)
@@ -530,7 +358,7 @@ async function jalankanSeed() {
         .onConflictDoNothing({ target: kontakSales.kode });
     });
 
-    console.info("Seeding 16 tabel dari data/seed-data.json selesai dengan idempoten.");
+    console.info("Seeding 10 tabel dari data/seed-data.json selesai dengan idempoten.");
   } finally {
     await tutup();
   }

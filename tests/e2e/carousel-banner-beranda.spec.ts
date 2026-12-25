@@ -443,10 +443,7 @@ test.describe("Carousel banner beranda", () => {
       "/addon",
       "/air",
       "/bantuan",
-      "/berita",
       "/bisnis",
-      "/cabang",
-      "/cek-lokasi",
       "/channel-ott",
       "/daftar",
       "/faq",
@@ -455,7 +452,6 @@ test.describe("Carousel banner beranda", () => {
       "/paket",
       "/pengaduan",
       "/promo",
-      "/speed-test",
       "/tentang-kami",
     ];
 

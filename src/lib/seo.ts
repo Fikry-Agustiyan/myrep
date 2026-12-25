@@ -30,6 +30,7 @@ export function potongDeskripsiMetadata(teks: string): string {
 interface OpsiMetadataSeo {
   title?: string;
   description?: string;
+  noindex?: boolean;
   images?: Array<{ url: string; alt?: string; width?: number; height?: number }>;
 }
 
@@ -43,7 +44,11 @@ export function metadataSeo(path: string, opsi: OpsiMetadataSeo = {}): Metadata 
     ...(opsi.title ? { title: opsi.title } : {}),
     ...(description ? { description } : {}),
     alternates: { canonical: path },
-    robots: resmi ? { index: true, follow: true } : { index: false, follow: false },
+    robots: opsi.noindex
+      ? { index: false, follow: resmi }
+      : resmi
+        ? { index: true, follow: true }
+        : { index: false, follow: false },
     openGraph: {
       url: path,
       siteName: "MyRepublic Indonesia",

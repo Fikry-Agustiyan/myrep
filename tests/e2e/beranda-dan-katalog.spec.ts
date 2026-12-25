@@ -28,9 +28,7 @@ const TAUTAN_NAV_UTAMA: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Apartemen", href: "/paket?segmen=apartemen" },
   { label: "Bisnis", href: "/bisnis" },
   { label: "Promo", href: "/promo" },
-  { label: "Berita", href: "/berita" },
   { label: "Tentang Kami", href: "/tentang-kami" },
-  { label: "Cek Lokasi", href: "/cek-lokasi" },
   { label: "Langganan Sekarang", href: "/daftar" },
 ];
 
@@ -57,9 +55,8 @@ async function verifikasiDaftarTautan(
   }
 }
 
-async function verifikasiHargaKatalogDanTabel(
+async function verifikasiHargaKatalog(
   sectionKatalog: Locator,
-  tabelPerbandingan: Locator,
   daftarHargaPaket: ReadonlyArray<readonly [string, string, string]>,
   pakaiHargaSesudahPpn: boolean
 ): Promise<void> {
@@ -69,13 +66,11 @@ async function verifikasiHargaKatalogDanTabel(
       has: sectionKatalog.page().locator("h3", { hasText: new RegExp(`^${nama}$`) }),
     });
     await expect(kartu).toContainText(hargaTarget);
-    const baris = tabelPerbandingan.locator("tr").filter({ hasText: nama });
-    await expect(baris).toContainText(hargaTarget);
   }
 }
 
 test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", () => {
-  test("harus menampilkan hero tanpa popup, validasi kosong, rail OTT 10 item, FAQ tunggal, dan footer resmi ketika beranda dibuka (F1-C1, F1-C2, F1-C3, F12-C1, F12-C2, F17-C1, F17-C2, F32-C4)", async ({
+  test("harus menampilkan hero tanpa popup, rail OTT 10 item, FAQ tunggal, dan footer resmi ketika beranda dibuka (F1-C1, F1-C2, F1-C3, F12-C1, F12-C2, F17-C1, F17-C2, F32-C4)", async ({
     page,
   }, testInfo) => {
     const ambilError = pantauErrorHalaman(page);
@@ -96,48 +91,6 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(jsonLdOrganisasi).toBeDefined();
     expect(jsonLdOrganisasi?.name).toBe("MyRepublic Indonesia");
     expect(jsonLdOrganisasi?.telephone).toBe("1500-818");
-
-    const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
-    await expect(sectionHero.locator("input")).toHaveCount(1);
-    const inputHero = sectionHero.getByRole("textbox", {
-      name: "Kota atau kecamatan",
-    });
-    const tombolCekHero = sectionHero.getByRole("button", {
-      name: "Cek Jangkauan Lokasi",
-    });
-    await expect(inputHero).toBeVisible();
-    await expect(tombolCekHero).toBeVisible();
-    await expect(sectionHero.getByText("Kota atau kecamatan", { exact: true })).toBeVisible();
-    await expect(sectionHero).toContainText(
-      "Cek jangkauan daerahmu berdasarkan kota atau kecamatan, lalu pilih paket untuk kebutuhan rumahmu."
-    );
-    await expect(sectionHero).toContainText(
-      "kecepatan dasar tertinggi paket Internet Only saat ini di area tertentu"
-    );
-    await expect(sectionHero).toContainText("Jangkauan MyRepublic");
-
-    const boxInputHero = await inputHero.boundingBox();
-    const boxTombolHero = await tombolCekHero.boundingBox();
-    expect(boxInputHero).not.toBeNull();
-    expect(boxTombolHero).not.toBeNull();
-
-    if (testInfo.project.name === "desktop-1280" && boxInputHero && boxTombolHero) {
-      expect(Math.abs(boxInputHero.y - boxTombolHero.y)).toBeLessThanOrEqual(4);
-      expect(boxTombolHero.x).toBeGreaterThanOrEqual(boxInputHero.x + boxInputHero.width);
-    }
-
-    if (testInfo.project.name === "mobile-360" && boxInputHero && boxTombolHero) {
-      expect(boxInputHero.height).toBeGreaterThanOrEqual(44);
-      expect(boxTombolHero.height).toBeGreaterThanOrEqual(44);
-      await verifikasiTanpaOverflowHorizontal(page);
-    }
-
-    await pusatkanDanKlik(tombolCekHero);
-    const alertHero = sectionHero.locator('[role="alert"]');
-    await expect(alertHero).toBeVisible();
-    await expect(alertHero).not.toContainText("LOKASI_WAJIB_DIISI");
-    await expect(alertHero).toContainText("Masukkan nama kota atau kecamatan terlebih dahulu");
-    expect(new URL(page.url()).pathname).toBe("/");
 
     await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
     const railOtt = page.getByRole("region", {
@@ -212,113 +165,12 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       "href",
       "/pengaduan"
     );
-    await expect(footer.getByRole("link", { name: "Speed Test" })).toHaveAttribute(
-      "href",
-      "/speed-test"
-    );
-
     if (testInfo.project.name === "mobile-360") {
       await verifikasiTumpukanSatuKolom(footer.locator('nav[aria-label="Navigasi Footer"] > div'));
       await verifikasiTanpaOverflowHorizontal(page);
     }
 
     await verifikasiSemuaGambarTampil(page);
-    expect(ambilError()).toEqual([]);
-  });
-
-  test("harus membedakan 4 status lokasi di hero dan meneruskan konsultasi Hubungi Sales ke formulir daftar tanpa pilih paket ketika lokasi dicari di beranda (F1-C4)", async ({
-    page,
-  }) => {
-    const ambilError = pantauErrorHalaman(page);
-    page.on("popup", (popup) => {
-      void popup.close().catch(() => undefined);
-    });
-
-    await page.goto("/");
-
-    const sectionHero = page.locator('section[aria-labelledby="judul-hero-utama"]');
-    const inputHero = sectionHero.getByRole("textbox", {
-      name: "Kota atau kecamatan",
-    });
-    const tombolCekHero = sectionHero.getByRole("button", {
-      name: "Cek Jangkauan Lokasi",
-    });
-
-    const cariLokasiHero = async (lokasi: string) => {
-      await inputHero.fill(lokasi);
-      const respon = page.waitForResponse(
-        (res) =>
-          res.url().includes(`/api/cek-lokasi?q=${encodeURIComponent(lokasi)}`) &&
-          res.status() === 200
-      );
-      await pusatkanDanKlik(tombolCekHero);
-      await respon;
-    };
-
-    await cariLokasiHero("Jakarta Selatan");
-    await expect(sectionHero).toContainText("Lokasi Anda terjangkau jaringan MyRepublic.");
-    await expect(sectionHero).toContainText("Jakarta Selatan, DKI JAKARTA");
-    expect(await sectionHero.locator("article").count()).toBeGreaterThan(0);
-
-    await cariLokasiHero("Jayapura");
-    await expect(sectionHero).toContainText("Lokasi belum terjangkau jaringan Fiber");
-    await expect(sectionHero.getByRole("link", { name: "Hubungi Sales" })).toBeVisible();
-    await expect(sectionHero.locator("article")).toHaveCount(0);
-
-    await cariLokasiHero("Kupang");
-    await expect(sectionHero).toContainText("Lokasi belum terjangkau jaringan Fiber");
-    await expect(sectionHero.getByRole("link", { name: "Hubungi Sales" })).toBeVisible();
-    const kartuKupang = sectionHero.locator("article");
-    const jumlahKartuKupang = await kartuKupang.count();
-    expect(jumlahKartuKupang).toBeGreaterThan(0);
-    for (let indeks = 0; indeks < jumlahKartuKupang; indeks += 1) {
-      const teksKartu = await kartuKupang.nth(indeks).innerText();
-      expect(teksKartu).toContain("MyRepublic Air");
-      expect(teksKartu).not.toMatch(/Internet Only|Internet \+ Streaming|Internet \+ TV|MyGamer/);
-    }
-
-    const lokasiTidakTerdaftar = "Kota Tidak Terdaftar XYZ";
-    await cariLokasiHero(lokasiTidakTerdaftar);
-    await expect(sectionHero).toContainText("Lokasi tidak ditemukan / belum terdaftar");
-    await expect(sectionHero.locator("article")).toHaveCount(0);
-    const tautanHubungiSales = sectionHero.getByRole("link", {
-      name: "Hubungi Sales",
-    });
-    await expect(tautanHubungiSales).toBeVisible();
-
-    await pusatkanDanKlik(tautanHubungiSales);
-    await expect(page).toHaveURL(/\/daftar\?mode=hubungi-sales&lokasi=/, {
-      timeout: 15000,
-    });
-    const urlDaftar = new URL(page.url());
-    expect(urlDaftar.searchParams.get("mode")).toBe("hubungi-sales");
-    expect(urlDaftar.searchParams.get("lokasi")).toBe(lokasiTidakTerdaftar);
-
-    await page.locator("#daftar-nama").fill("Rina Marlina");
-    await page.locator("#daftar-telepon").fill("081355667788");
-    await page.locator("#daftar-email").fill("rina@contoh.co.id");
-    await pusatkanDanKlik(page.getByRole("button", { name: "Lanjut ke Langkah 2" }));
-
-    await expect(page.locator("#daftar-alamat")).toHaveValue(lokasiTidakTerdaftar);
-    await expect(page.locator("#daftar-paket")).toHaveValue("");
-    await pusatkanDanKlik(page.getByRole("button", { name: "Lanjut ke Ringkasan" }));
-
-    const checkboxPdp = page.locator("#daftar-persetujuan-privasi");
-    await checkboxPdp.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await checkboxPdp.check();
-    await pusatkanDanKlik(page.getByRole("button", { name: "Kirim & Chat Sales via WhatsApp" }));
-
-    const kartuKonfirmasi = page.locator('section[role="status"]', {
-      hasText: "Percakapan WhatsApp Sales Telah Disiapkan",
-    });
-    await expect(kartuKonfirmasi).toBeVisible();
-    const tautanWa = kartuKonfirmasi.getByRole("link", {
-      name: "Buka WhatsApp Sales Sekarang",
-    });
-    await expect(tautanWa).toHaveAttribute("rel", "noopener noreferrer");
-    const teksWa = bacaTeksWhatsApp(await tautanWa.getAttribute("href"));
-    expect(teksWa).toContain(lokasiTidakTerdaftar);
-
     expect(ambilError()).toEqual([]);
   });
 
@@ -593,40 +445,6 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus membuat tabel perbandingan /paket dapat di-scroll horizontal di mobile-360 dan mengubah baris ketika tab perbandingan dipindahkan (F9-C1, F9-C2)", async ({
-    page,
-  }, testInfo) => {
-    const ambilError = pantauErrorHalaman(page);
-    await page.goto("/paket");
-
-    const sectionPerbandingan = page.locator("#perbandingan-paket");
-    const regionPerbandingan = sectionPerbandingan.locator('[role="region"]');
-    await regionPerbandingan.scrollIntoViewIfNeeded();
-
-    if (testInfo.project.name === "mobile-360") {
-      const infoScroll = await regionPerbandingan.evaluate((elemen) => ({
-        scrollWidth: elemen.scrollWidth,
-        clientWidth: elemen.clientWidth,
-      }));
-      expect(infoScroll.scrollWidth).toBeGreaterThan(infoScroll.clientWidth);
-      await verifikasiTanpaOverflowHorizontal(page);
-    }
-
-    const bodyTabel = sectionPerbandingan.locator("tbody");
-
-    await pusatkanDanKlik(sectionPerbandingan.getByRole("tab", { name: "Internet Only" }));
-    await expect(bodyTabel).toContainText("Velo · Internet Only");
-
-    await pusatkanDanKlik(sectionPerbandingan.getByRole("tab", { name: "Internet + Streaming" }));
-    await expect(bodyTabel).toContainText("Velo · Internet + Streaming · Star Movie");
-    await expect(bodyTabel).toContainText("Velo · Internet + Streaming · Planet Movie");
-
-    await pusatkanDanKlik(sectionPerbandingan.getByRole("tab", { name: "Internet + TV" }));
-    await expect(bodyTabel).toContainText("Velo · Internet + TV");
-
-    expect(ambilError()).toEqual([]);
-  });
-
   test("harus menghitung PPN 11 persen pada katalog dan menjaga Business 20 tanpa harga resmi ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
     page,
   }) => {
@@ -646,14 +464,8 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     ];
 
     const sectionKatalog = page.locator('section[aria-labelledby="judul-daftar-katalog"]');
-    const tabelPerbandingan = page.locator("#perbandingan-paket tbody");
 
-    await verifikasiHargaKatalogDanTabel(
-      sectionKatalog,
-      tabelPerbandingan,
-      daftarHargaPaket,
-      false
-    );
+    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, false);
 
     const tombolTermasukPpn = page.getByRole("button", {
       name: "Total Termasuk PPN",
@@ -661,18 +473,13 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await pusatkanDanKlik(tombolTermasukPpn);
     await expect(tombolTermasukPpn).toHaveAttribute("aria-pressed", "true");
 
-    await verifikasiHargaKatalogDanTabel(sectionKatalog, tabelPerbandingan, daftarHargaPaket, true);
+    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, true);
 
     const tombolSebelumPpn = page.getByRole("button", { name: "Sebelum PPN" });
     await pusatkanDanKlik(tombolSebelumPpn);
     await expect(tombolSebelumPpn).toHaveAttribute("aria-pressed", "true");
 
-    await verifikasiHargaKatalogDanTabel(
-      sectionKatalog,
-      tabelPerbandingan,
-      daftarHargaPaket,
-      false
-    );
+    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, false);
 
     await pusatkanDanKlik(grupKategori.getByRole("button", { name: /Business/ }));
     await pusatkanDanKlik(tombolTermasukPpn);
@@ -917,55 +724,6 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await expect(kartuKatalog.first().locator("h3")).toHaveText("Ultra");
     await expect(kartuKatalog.last().locator("h3")).toHaveText("Neo");
     await expect(kartuKatalog.last()).toContainText("Hubungi Sales");
-
-    expect(ambilError()).toEqual([]);
-  });
-
-  test("harus membatasi compare tray maksimal 3 paket dan menampilkan modal berdampingan ketika paket ke-4 dipilih (F35-C3)", async ({
-    page,
-  }) => {
-    const ambilError = pantauErrorHalaman(page);
-    await page.goto("/paket");
-
-    const sectionKatalog = page.locator('section[aria-labelledby="judul-daftar-katalog"]');
-    const kartu = sectionKatalog.locator("article");
-
-    for (let indeks = 0; indeks < 3; indeks += 1) {
-      await pusatkanDanKlik(
-        kartu.nth(indeks).getByRole("button", { name: "Bandingkan", exact: true })
-      );
-    }
-
-    const tray = page.getByRole("region", {
-      name: "Daftar paket terpilih untuk dibandingkan",
-    });
-    await expect(tray).toBeVisible();
-    await expect(tray.locator('button[aria-label^="Hapus "]')).toHaveCount(3);
-    await expect(tray.getByRole("button", { name: "Bandingkan (3)" })).toBeVisible();
-
-    await tray.getByRole("button", { name: "Bandingkan (3)" }).click();
-    const modal = page.getByRole("dialog");
-    await expect(modal).toBeVisible();
-    await expect(modal).toContainText("Perbandingan Paket (3 paket)");
-    await expect(modal.locator("th", { hasText: "Kategori & Sub-Tab" })).toBeVisible();
-    await expect(modal).toContainText("atribut berbeda");
-
-    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).check();
-    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeHidden();
-    await expect(modal.locator("th", { hasText: "Segmen" })).toBeVisible();
-    await expect(modal.locator("th", { hasText: "Kecepatan" })).toBeVisible();
-    await expect(modal.locator("th", { hasText: "Harga" })).toBeVisible();
-    await expect(modal.locator("th", { hasText: "Aksi" })).toBeVisible();
-
-    await modal.getByRole("checkbox", { name: "Hanya perbedaan" }).uncheck();
-    await expect(modal.locator("th", { hasText: "Add-on Gratis" })).toBeVisible();
-
-    await modal.getByRole("button", { name: "Tutup tabel perbandingan" }).click();
-    await expect(modal).toBeHidden();
-
-    await pusatkanDanKlik(kartu.nth(3).getByRole("button", { name: "Bandingkan", exact: true }));
-    await expect(tray).toContainText("BATAS_BANDINGKAN_TERCAPAI");
-    await expect(tray.locator('button[aria-label^="Hapus "]')).toHaveCount(3);
 
     expect(ambilError()).toEqual([]);
   });

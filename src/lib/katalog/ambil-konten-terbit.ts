@@ -24,6 +24,7 @@ import {
 import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
+  isPromoAktif,
   isPromoLayakBanner,
   urutkanPromoPublik,
 } from "@/lib/validasi/promo";
@@ -402,9 +403,20 @@ export async function ambilEntriSitemapTerbit(): Promise<{
       .from(paket)
       .where(eq(paket.sudahTerbit, true)),
     db
-      .select({ slug: promo.slug, updatedAt: promo.updatedAt })
+      .select({
+        slug: promo.slug,
+        updatedAt: promo.updatedAt,
+        periodeMulai: promo.periodeMulai,
+        periodeSelesai: promo.periodeSelesai,
+      })
       .from(promo)
       .where(eq(promo.sudahTerbit, true)),
   ]);
-  return { paket: daftarPaket, promo: daftarPromo };
+  const hariIniJakarta = ambilTanggalHariIniJakarta();
+  return {
+    paket: daftarPaket,
+    promo: daftarPromo
+      .filter((item) => isPromoAktif(item.periodeMulai, item.periodeSelesai, hariIniJakarta))
+      .map((item) => ({ slug: item.slug, updatedAt: item.updatedAt })),
+  };
 }

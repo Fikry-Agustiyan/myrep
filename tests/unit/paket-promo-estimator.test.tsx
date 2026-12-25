@@ -121,14 +121,14 @@ describe("paket, promo, dan estimator", () => {
     }).parentElement as HTMLElement;
     expect(within(ringkasan).getAllByText("Vidio Platinum").length).toBeGreaterThanOrEqual(2);
     expect(within(ringkasan).getByText("Gratis termasuk paket")).toBeTruthy();
-    expect(ringkasan.textContent).toContain("SubtotalRp250.000");
+    expect(ringkasan.textContent).toContain("Subtotal sebelum PPNRp250.000");
     expect(ringkasan.textContent).toContain("PPN 11%Rp27.500");
     expect(ringkasan.textContent).toContain("Total/bulanRp277.500");
     expect(ringkasan.textContent).toContain("Total akhir di atas sudah termasuk PPN 11%.");
 
     fireEvent.click(screen.getByLabelText(/WeTV VIP/));
     expect(ringkasan.textContent).toContain("Rp33.300/bulan termasuk PPN");
-    expect(ringkasan.textContent).toContain("SubtotalRp280.000");
+    expect(ringkasan.textContent).toContain("Subtotal sebelum PPNRp280.000");
     expect(ringkasan.textContent).toContain("PPN 11%Rp30.800");
     expect(ringkasan.textContent).toContain("Total/bulanRp310.800");
     const tautanWa = within(ringkasan).getByRole("link", { name: "Langganan via WhatsApp" });

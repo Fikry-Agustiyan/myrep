@@ -1,4 +1,9 @@
-import { formatKecepatan, formatRupiah, hitungHargaDenganPpn } from "./harga-dan-ppn";
+import {
+  formatKecepatan,
+  formatRupiah,
+  hitungHargaDasar,
+  hitungHargaDenganPpn,
+} from "./harga-dan-ppn";
 
 export type AktivitasKuis = "wfh" | "streaming" | "gaming" | "keluarga";
 
@@ -53,18 +58,23 @@ export function rekomendasiPaketKuis<T extends PaketKuisMasukan>(
     if (paket.maksPerangkat !== null && paket.maksPerangkat < jawaban.jumlahPerangkat) {
       return false;
     }
-    const hargaDasar = paket.hargaTermasukPpn
-      ? paket.hargaBulananIdr / 1.11
-      : paket.hargaBulananIdr;
-    return hargaDasar <= jawaban.anggaranMaksIdr;
+    return (
+      hitungHargaDasar(paket.hargaBulananIdr, paket.hargaTermasukPpn) <= jawaban.anggaranMaksIdr
+    );
   });
 
   kandidat.sort((kiri, kanan) => {
     if (kanan.kecepatanMbps !== kiri.kecepatanMbps) {
       return kanan.kecepatanMbps - kiri.kecepatanMbps;
     }
-    const hargaKiri = kiri.hargaBulananIdr ?? Number.MAX_SAFE_INTEGER;
-    const hargaKanan = kanan.hargaBulananIdr ?? Number.MAX_SAFE_INTEGER;
+    const hargaKiri =
+      kiri.hargaBulananIdr === null
+        ? Number.MAX_SAFE_INTEGER
+        : hitungHargaDenganPpn(kiri.hargaBulananIdr, kiri.hargaTermasukPpn);
+    const hargaKanan =
+      kanan.hargaBulananIdr === null
+        ? Number.MAX_SAFE_INTEGER
+        : hitungHargaDenganPpn(kanan.hargaBulananIdr, kanan.hargaTermasukPpn);
     if (hargaKiri !== hargaKanan) {
       return hargaKiri - hargaKanan;
     }

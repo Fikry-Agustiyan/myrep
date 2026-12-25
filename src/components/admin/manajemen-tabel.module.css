@@ -74,7 +74,9 @@
 
 .bungkus-tabel {
   width: 100%;
-  overflow-x: auto;
+  max-height: 72vh;
+  overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .bungkus-tabel:focus-visible {
@@ -94,6 +96,9 @@
 }
 
 .tabel-admin thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   padding: 14px 16px;
   background: var(--surface-light-muted);
   border-bottom: 1px solid var(--border-light);
@@ -189,9 +194,10 @@
 
 .daftar-aksi-baris {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  max-width: 232px;
 }
 
 .tombol-aksi,
@@ -741,13 +747,17 @@
 .tabel-admin td:last-child {
   position: sticky;
   right: 0;
-  z-index: 2;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 264px;
+  min-width: 264px;
+  max-width: 264px;
   background: var(--base-white);
   border-left: 1px solid var(--border-light);
   box-shadow: -8px 0 12px -12px rgb(0 0 0 / 35%);
 }
 .tabel-admin thead th:last-child {
-  z-index: 3;
+  z-index: 5;
   background: var(--surface-light-muted);
 }
 @media (hover: hover) and (pointer: fine) {

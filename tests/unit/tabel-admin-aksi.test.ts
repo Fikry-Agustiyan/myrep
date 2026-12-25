@@ -27,7 +27,9 @@ describe("kolom aksi tabel admin", () => {
     let totalSel = 0;
     for (const nama of berkasBeraksi) {
       const isi = baca(`src/components/admin/${nama}.tsx`);
-      const header = isi.match(/<th scope="col" className=\{styles\["kolom-aksi"\]\}>\s*Aksi\s*<\/th>/g);
+      const header = isi.match(
+        /<th scope="col" className=\{styles\["kolom-aksi"\]\}>\s*Aksi\s*<\/th>/g
+      );
       const sel = isi.match(/<td className=\{styles\["kolom-aksi"\]\}>/g);
       expect(header, nama).not.toBeNull();
       expect(sel, nama).not.toBeNull();
@@ -43,6 +45,27 @@ describe("kolom aksi tabel admin", () => {
     const pengguna = baca("src/components/admin/manajemen-pengguna.tsx");
     expect(pengguna).not.toContain("kolom-aksi");
     expect(pengguna).toContain("Reset Sandi");
+  });
+
+  it("semua manajemen mengunci aksi baris/form dengan satu guard sedangSibuk", () => {
+    for (const nama of [...berkasBeraksi, "manajemen-pengguna"]) {
+      const isi = baca(`src/components/admin/${nama}.tsx`);
+      expect(isi, nama).toContain("const sedangSibuk =");
+      expect(isi, nama).toContain("aria-disabled={sedangSibuk || undefined}");
+      expect(isi, nama).not.toContain("sedangToggleId === item.id");
+      expect(isi, nama).not.toContain("aria-disabled={sedangMenyimpan || undefined}");
+    }
+    for (const nama of [
+      "manajemen-banner",
+      "manajemen-channel",
+      "manajemen-promo",
+      "manajemen-testimoni",
+    ]) {
+      const isi = baca(`src/components/admin/${nama}.tsx`);
+      expect(isi, nama).toContain("sedangUnggah={sedangUnggahGambar}");
+      expect(isi, nama).toContain("onStatusUnggahBerubah={setSedangUnggahGambar}");
+      expect(isi, nama).toContain("sedangMenghapus || sedangUnggahGambar");
+    }
   });
 
   it("wadah sempit mematikan sticky sel Aksi dan memadatkan kolom", () => {

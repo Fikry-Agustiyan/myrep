@@ -114,6 +114,61 @@ describe("pemuatan gambar layar pertama", () => {
     expect(container.textContent).not.toContain("Bebas Buffering 400 Mbps");
   });
 
+  it("fallback sapi memakai urlCadangan lokal lalu reset saat gambarUrl berubah", () => {
+    const props = {
+      alt: "AFN",
+      judul: "AFN",
+      kategori: "channel" as const,
+      labelKategori: "Channel TV",
+    };
+    const { container, rerender } = render(
+      <GambarKonten
+        {...props}
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/150_AFN_a8b588b9c5.png"
+      />
+    );
+    const gambar = container.querySelector("img");
+    expect(gambar).toBeTruthy();
+    if (gambar) fireEvent.error(gambar);
+    expect(decodeURIComponent(container.querySelector("img")?.getAttribute("src") ?? "")).toContain(
+      "/images/channel/afn.webp"
+    );
+
+    rerender(
+      <GambarKonten
+        {...props}
+        alt="AXN"
+        judul="AXN"
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/Asset_50_9597c1bc17.png"
+      />
+    );
+    const srcBaru = decodeURIComponent(container.querySelector("img")?.getAttribute("src") ?? "");
+    expect(srcBaru).toContain("Asset_50_9597c1bc17.png");
+    expect(srcBaru).not.toContain("afn.webp");
+  });
+
+  it("sapi tanpa cadangan lokal langsung poster dan pulih saat gambarUrl berubah", () => {
+    const props = {
+      alt: "Promo Sapi",
+      judul: "Promo Sapi",
+      kategori: "promo" as const,
+      labelKategori: "Promo",
+    };
+    const { container, rerender } = render(
+      <GambarKonten
+        {...props}
+        gambarUrl="https://sapi.myrepublic.net.id/uploads/tidak-ada-cadangan.jpg"
+      />
+    );
+    const gambar = container.querySelector("img");
+    if (gambar) fireEvent.error(gambar);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.textContent).toContain("Promo Sapi");
+
+    rerender(<GambarKonten {...props} gambarUrl="https://example.com/promo-baru.jpg" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("promo-baru.jpg");
+  });
+
   it("harus tanpa content-visibility pada kartu channel", () => {
     const css = readFileSync(
       resolve(process.cwd(), "src/components/channel/direktori-channel-tv.module.css"),

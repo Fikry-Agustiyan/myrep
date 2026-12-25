@@ -60,6 +60,11 @@
   transform: scale(0.97);
 }
 
+.tombol-tambah[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .tombol-tambah:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
@@ -644,6 +649,11 @@
 
 .tombol-tab:active:not(:disabled) {
   transform: scale(0.97);
+}
+
+.tombol-tab[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .tombol-tab:focus-visible {

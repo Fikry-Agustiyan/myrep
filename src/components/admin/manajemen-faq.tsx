@@ -99,6 +99,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
     pertanyaan: string;
   } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const sedangSibuk = sedangMenyimpan || sedangToggleId !== null || sedangMenghapus;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const daftarTopikUnik = useMemo(() => {
@@ -152,7 +153,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldFaq>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     const urutanMaks = daftarFaq.reduce(
@@ -167,7 +168,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   function bukaFormEdit(item: BarisFaqAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -178,7 +179,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   function tutupForm() {
-    if (sedangMenyimpan) {
+    if (sedangSibuk) {
       return;
     }
     setModeForm(null);
@@ -188,7 +189,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah || sedangMenyimpan) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     pindahFokusKeTombolSubmit(event);
@@ -250,7 +251,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   async function tanganiToggleTerbit(item: BarisFaqAdmin) {
-    if (!bolehUbah || sedangToggleId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
 
@@ -278,7 +279,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus || sedangMenghapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
 
@@ -327,7 +328,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             </h2>
             <button
               type="button"
-              aria-disabled={sedangMenyimpan || undefined}
+              aria-disabled={sedangSibuk || undefined}
               onClick={tutupForm}
               className={styles["tombol-batal"]}
             >
@@ -519,7 +520,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
           <div className={styles["aksi-form"]}>
             <button
               type="button"
-              aria-disabled={sedangMenyimpan || undefined}
+              aria-disabled={sedangSibuk || undefined}
               onClick={tutupForm}
               className={styles["tombol-batal"]}
             >
@@ -527,7 +528,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             </button>
             <button
               type="submit"
-              aria-disabled={sedangMenyimpan || undefined}
+              aria-disabled={sedangSibuk || undefined}
               className={styles["tombol-simpan"]}
             >
               <Save size={16} aria-hidden="true" />
@@ -546,7 +547,9 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
             {bolehUbah ? (
               <button
                 type="button"
+                aria-disabled={sedangSibuk || undefined}
                 onClick={(event) => {
+                  if (sedangSibuk) return;
                   catatPemicuForm(event);
                   bukaFormTambah();
                 }}
@@ -671,7 +674,7 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  aria-disabled={sedangToggleId === item.id || undefined}
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -699,7 +702,9 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
                                 <button
                                   type="button"
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={(event) => {
+                                    if (sedangSibuk) return;
                                     catatPemicuForm(event);
                                     bukaFormEdit(item);
                                   }}
@@ -712,12 +717,14 @@ export function ManajemenFaq({ daftarFaqAwal, peran }: PropsManajemenFaq) {
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTargetHapus({
-                                      id: item.id,
-                                      pertanyaan: item.pertanyaan,
-                                    })
-                                  }
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={() => {
+                                    if (!sedangSibuk)
+                                      setTargetHapus({
+                                        id: item.id,
+                                        pertanyaan: item.pertanyaan,
+                                      });
+                                  }}
                                   aria-label={`Hapus FAQ ${item.pertanyaan}`}
                                   className={styles["tombol-aksi-hapus"]}
                                 >

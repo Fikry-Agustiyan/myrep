@@ -73,6 +73,7 @@ export function ManajemenPengguna({
   const [sedangUbahPeranId, setSedangUbahPeranId] = useState<string | null>(null);
   const [sedangResetId, setSedangResetId] = useState<string | null>(null);
   const [errorTabel, setErrorTabel] = useState<ResponsError | null>(null);
+  const sedangSibuk = sedangMenambah || sedangUbahPeranId !== null || sedangResetId !== null;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const bersihkanErrorTambah = buatPembersihErrorForm<KunciFieldTambah>(
@@ -82,7 +83,7 @@ export function ManajemenPengguna({
 
   async function tanganiTambahPengguna(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sedangMenambah) {
+    if (sedangSibuk) {
       return;
     }
     pindahFokusKeTombolSubmit(event);
@@ -126,7 +127,7 @@ export function ManajemenPengguna({
   }
 
   async function tanganiUbahPeran(item: BarisPenggunaAdmin) {
-    if (sedangUbahPeranId !== null || sedangResetId !== null) {
+    if (sedangSibuk) {
       return;
     }
     const peranBaru = peranDipilih[item.id] ?? item.peran;
@@ -170,7 +171,7 @@ export function ManajemenPengguna({
   }
 
   async function tanganiResetSandi(item: BarisPenggunaAdmin) {
-    if (sedangUbahPeranId !== null || sedangResetId !== null) {
+    if (sedangSibuk) {
       return;
     }
     setErrorTabel(null);
@@ -301,7 +302,7 @@ export function ManajemenPengguna({
         <div className={styles["aksi-form"]}>
           <button
             type="submit"
-            aria-disabled={sedangMenambah || undefined}
+            aria-disabled={sedangSibuk || undefined}
             className={styles["tombol-simpan"]}
           >
             <UserPlus size={16} aria-hidden="true" />
@@ -339,8 +340,6 @@ export function ManajemenPengguna({
               ) : (
                 daftarPengguna.map((item) => {
                   const nilaiPeranBaris = peranDipilih[item.id] ?? item.peran;
-                  const sedangProsesBaris =
-                    sedangUbahPeranId === item.id || sedangResetId === item.id;
 
                   return (
                     <tr key={item.id}>
@@ -364,7 +363,7 @@ export function ManajemenPengguna({
                           <select
                             aria-label={`Ubah peran untuk ${item.email}`}
                             value={nilaiPeranBaris}
-                            disabled={sedangProsesBaris}
+                            disabled={sedangSibuk}
                             onChange={(event) => {
                               const nilaiBaru = event.target.value as PeranAdmin;
                               setPeranDipilih((sebelum) => ({
@@ -386,7 +385,7 @@ export function ManajemenPengguna({
 
                           <button
                             type="button"
-                            aria-disabled={sedangProsesBaris || undefined}
+                            aria-disabled={sedangSibuk || undefined}
                             onClick={() => tanganiUbahPeran(item)}
                             aria-label={`Simpan peran untuk ${item.email}`}
                             className={styles["tombol-aksi-terbit"]}
@@ -406,7 +405,7 @@ export function ManajemenPengguna({
                       <td>
                         <button
                           type="button"
-                          aria-disabled={sedangProsesBaris || undefined}
+                          aria-disabled={sedangSibuk || undefined}
                           onClick={() => tanganiResetSandi(item)}
                           aria-label={`Kirim tautan reset sandi untuk ${item.email}`}
                           className={styles["tombol-aksi"]}

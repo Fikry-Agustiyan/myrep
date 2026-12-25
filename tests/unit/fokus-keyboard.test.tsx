@@ -73,6 +73,7 @@ import { InputGambarMedia } from "@/components/admin/input-gambar-media";
 import { KontrolTabelAdmin } from "@/components/admin/kontrol-tabel-admin";
 import { ManajemenBanner } from "@/components/admin/manajemen-banner";
 import { ManajemenPengguna } from "@/components/admin/manajemen-pengguna";
+import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
 import { GeserRail } from "@/components/rail/geser-rail";
@@ -217,6 +218,34 @@ describe("fokus form CRUD admin", () => {
       expect(screen.queryByRole("alertdialog")).toBeNull();
     });
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Tambah Banner" }));
+  });
+
+  test("modal dibuka tanpa pemicu aktif tidak memakai pemicu basi", () => {
+    const elemen = (terbuka: boolean) => (
+      <>
+        <button type="button">Pemicu Hapus</button>
+        <button type="button" data-fokus-setelah-hapus>
+          Tambah Cadangan
+        </button>
+        <ModalKonfirmasiHapus
+          terbuka={terbuka}
+          namaEntitas="Data Uji"
+          onBatal={vi.fn()}
+          onKonfirmasi={vi.fn()}
+        />
+      </>
+    );
+    const { rerender } = render(elemen(false));
+    const pemicu = screen.getByRole("button", { name: "Pemicu Hapus" });
+    pemicu.focus();
+    rerender(elemen(true));
+    rerender(elemen(false));
+    expect(document.activeElement).toBe(pemicu);
+
+    pemicu.blur();
+    rerender(elemen(true));
+    rerender(elemen(false));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Tambah Cadangan" }));
   });
 
   test("pagination admin dan aria-live hasil filter menjaga fokus di tombol halaman", async () => {

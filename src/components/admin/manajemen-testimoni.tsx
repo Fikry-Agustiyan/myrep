@@ -104,6 +104,9 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
     nama: string;
   } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const [sedangUnggahGambar, setSedangUnggahGambar] = useState(false);
+  const sedangSibuk =
+    sedangMenyimpan || sedangToggleId !== null || sedangMenghapus || sedangUnggahGambar;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const testimoniTersaring = useMemo(() => {
@@ -138,7 +141,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
   );
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormKosongTestimoni());
@@ -149,7 +152,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
   }
 
   function bukaFormEdit(item: BarisTestimoniAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -160,7 +163,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
   }
 
   function tutupForm() {
-    if (sedangMenyimpan) {
+    if (sedangSibuk) {
       return;
     }
     setModeForm(null);
@@ -170,7 +173,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah || sedangMenyimpan) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     pindahFokusKeTombolSubmit(event);
@@ -233,7 +236,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
   }
 
   async function tanganiToggleTerbit(item: BarisTestimoniAdmin) {
-    if (!bolehUbah || sedangToggleId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
 
@@ -263,7 +266,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus || sedangMenghapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
 
@@ -313,7 +316,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
               </h2>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -486,7 +489,9 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
                   judulPreview={form.nama.trim() || "Nama Pelanggan"}
                   kategoriPreview="testimoni"
                   labelKategoriPreview={form.kategori.trim() || "Testimoni"}
-                  disabled={!bolehUbah || sedangMenyimpan}
+                  disabled={!bolehUbah || (sedangSibuk && !sedangUnggahGambar)}
+                  sedangUnggah={sedangUnggahGambar}
+                  onStatusUnggahBerubah={setSedangUnggahGambar}
                   errorEksternal={errorField.gambarUrl ?? null}
                 />
               </div>
@@ -518,7 +523,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -526,7 +531,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
               </button>
               <button
                 type="submit"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 className={styles["tombol-simpan"]}
               >
                 <Save size={16} aria-hidden="true" />
@@ -588,7 +593,9 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
             {bolehUbah ? (
               <button
                 type="button"
+                aria-disabled={sedangSibuk || undefined}
                 onClick={(event) => {
+                  if (sedangSibuk) return;
                   catatPemicuForm(event);
                   bukaFormTambah();
                 }}
@@ -695,7 +702,7 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  aria-disabled={sedangToggleId === item.id || undefined}
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -723,7 +730,9 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
 
                                 <button
                                   type="button"
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={(event) => {
+                                    if (sedangSibuk) return;
                                     catatPemicuForm(event);
                                     bukaFormEdit(item);
                                   }}
@@ -736,12 +745,14 @@ export function ManajemenTestimoni({ daftarTestimoniAwal, peran }: PropsManajeme
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTargetHapus({
-                                      id: item.id,
-                                      nama: item.nama,
-                                    })
-                                  }
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={() => {
+                                    if (!sedangSibuk)
+                                      setTargetHapus({
+                                        id: item.id,
+                                        nama: item.nama,
+                                      });
+                                  }}
                                   aria-label={`Hapus testimoni ${item.nama}`}
                                   className={styles["tombol-aksi-hapus"]}
                                 >

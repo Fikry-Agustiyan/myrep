@@ -122,6 +122,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   const [sedangAksiId, setSedangAksiId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{ id: string; judul: string } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const [sedangUnggahGambar, setSedangUnggahGambar] = useState(false);
+  const sedangSibuk =
+    sedangMenyimpan || sedangAksiId !== null || sedangMenghapus || sedangUnggahGambar;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const bannerTersaring = useMemo(() => {
@@ -160,7 +163,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldBanner>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     const urutanBerikutnya =
@@ -173,10 +176,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   function bukaFormEdit(item: BarisBannerAdmin) {
-    if (sedangAksiId !== null || sedangMenghapus) {
-      return;
-    }
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -187,7 +187,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   function tutupForm() {
-    if (sedangMenyimpan) {
+    if (sedangSibuk) {
       return;
     }
     setModeForm(null);
@@ -197,7 +197,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah || sedangMenyimpan) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     pindahFokusKeTombolSubmit(event);
@@ -254,7 +254,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiToggleTerbit(item: BarisBannerAdmin) {
-    if (!bolehUbah || sedangAksiId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setSedangAksiId(item.id);
@@ -281,7 +281,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiPindah(item: BarisBannerAdmin, arah: "naik" | "turun") {
-    if (!bolehUbah || sedangAksiId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setSedangAksiId(item.id);
@@ -302,7 +302,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus || sedangMenghapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
     setSedangMenghapus(true);
@@ -349,7 +349,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
               </h2>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -466,7 +466,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                   judulPreview={form.judul.trim() || "Banner Beranda"}
                   kategoriPreview="banner"
                   labelKategoriPreview="Banner Beranda"
-                  disabled={!bolehUbah || sedangMenyimpan}
+                  disabled={!bolehUbah || (sedangSibuk && !sedangUnggahGambar)}
+                  sedangUnggah={sedangUnggahGambar}
+                  onStatusUnggahBerubah={setSedangUnggahGambar}
                   errorEksternal={errorField.gambarUrl ?? null}
                 />
               </div>
@@ -538,7 +540,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -546,7 +548,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
               </button>
               <button
                 type="submit"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 className={styles["tombol-simpan"]}
               >
                 <Save size={16} aria-hidden="true" />
@@ -595,7 +597,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
             {bolehUbah ? (
               <button
                 type="button"
+                aria-disabled={sedangSibuk || undefined}
                 onClick={(event) => {
+                  if (sedangSibuk) return;
                   catatPemicuForm(event);
                   bukaFormTambah();
                 }}
@@ -696,9 +700,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                 <div className={styles["daftar-aksi-baris"]}>
                                   <button
                                     type="button"
-                                    aria-disabled={
-                                      sedangAksiId !== null || indeksGlobal <= 0 || undefined
-                                    }
+                                    aria-disabled={sedangSibuk || indeksGlobal <= 0 || undefined}
                                     onClick={() => tanganiPindah(item, "naik")}
                                     aria-label={`Naikkan urutan banner ${item.judul}`}
                                     className={styles["tombol-aksi"]}
@@ -709,7 +711,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   <button
                                     type="button"
                                     aria-disabled={
-                                      sedangAksiId !== null ||
+                                      sedangSibuk ||
                                       indeksGlobal >= daftarBanner.length - 1 ||
                                       undefined
                                     }
@@ -722,7 +724,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    aria-disabled={sedangAksiId !== null || undefined}
+                                    aria-disabled={sedangSibuk || undefined}
                                     onClick={() => tanganiToggleTerbit(item)}
                                     aria-label={
                                       item.sudahTerbit
@@ -749,10 +751,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    aria-disabled={
-                                      sedangAksiId !== null || sedangMenghapus || undefined
-                                    }
+                                    aria-disabled={sedangSibuk || undefined}
                                     onClick={(event) => {
+                                      if (sedangSibuk) return;
                                       catatPemicuForm(event);
                                       bukaFormEdit(item);
                                     }}
@@ -764,11 +765,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    aria-disabled={
-                                      sedangAksiId !== null || sedangMenghapus || undefined
-                                    }
+                                    aria-disabled={sedangSibuk || undefined}
                                     onClick={() => {
-                                      if (sedangAksiId === null && !sedangMenghapus) {
+                                      if (!sedangSibuk) {
                                         setTargetHapus({ id: item.id, judul: item.judul });
                                       }
                                     }}

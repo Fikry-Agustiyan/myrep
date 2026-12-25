@@ -9,7 +9,7 @@ import {
   ambilPaketTerbit,
   ambilTestimoniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./mygamer-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -40,9 +40,10 @@ export default async function MyGamerPage() {
   const testimoniMyGamer = daftarTestimoni.filter((item) => item.kategori === "mygamer");
   const daftarTestimoniTampil = testimoniMyGamer.length > 0 ? testimoniMyGamer : daftarTestimoni;
 
-  const tautanWaMyGamer = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya tertarik dengan paket MyGamer untuk kebutuhan gaming."
+  const tautanWaMyGamer = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya tertarik dengan paket MyGamer untuk kebutuhan gaming.",
+    "Saya tertarik dengan paket MyGamer untuk kebutuhan gaming."
   );
 
   return (

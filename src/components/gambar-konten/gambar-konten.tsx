@@ -50,7 +50,15 @@ export function GambarKonten({
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
+  const [gambarUrlSebelumnya, setGambarUrlSebelumnya] = useState(gambarUrl);
   const imgRef = useRef<HTMLImageElement | null>(null);
+
+  if (gambarUrl !== gambarUrlSebelumnya) {
+    setGambarUrlSebelumnya(gambarUrl);
+    setUrlGagal(null);
+    setUrlMuat(null);
+    setUrlCadangan(null);
+  }
 
   const gagalMuat = gambarUrl !== null && urlGagal === gambarUrl;
   const urlLokal = gambarLokalCadangan(gambarUrlAwal) ?? gambarLokalCadangan(gambarUrl);
@@ -63,7 +71,6 @@ export function GambarKonten({
   const pakaiGambarSapi =
     gambarUrl !== null &&
     !gagalMuat &&
-    urlCadangan !== gambarUrl &&
     gambarUrl.startsWith("https://sapi.myrepublic.net.id/uploads/");
   const pakaiGambarEksternal =
     gambarUrl !== null &&
@@ -134,7 +141,7 @@ export function GambarKonten({
       ) : null}
       {(pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
         <Image
-          src={gambarUrl}
+          src={urlCadangan ?? gambarUrl}
           alt={alt}
           fill
           sizes={sizes}
@@ -149,8 +156,6 @@ export function GambarKonten({
           onError={() => {
             if (cadanganLokal && urlCadangan !== cadanganLokal) {
               setUrlCadangan(cadanganLokal);
-            } else if (pakaiGambarSapi && gambarUrl) {
-              setUrlCadangan(gambarUrl);
             } else {
               setUrlGagal(gambarUrl);
             }

@@ -16,7 +16,7 @@ import {
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -81,9 +81,10 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
   const promoBelumDimulai = statusPromo === "belum_dimulai";
   const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
   const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);
-  const tautanWaPromoTerbaru = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku."
+  const tautanWaPromoTerbaru = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku.",
+    "Saya ingin bertanya tentang promo terbaru yang sedang berlaku."
   );
 
   return (

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PESAN_ERROR } from "@/lib/validasi/kode-error";
 import {
@@ -43,6 +45,24 @@ describe("Helper WhatsApp buat-tautan-wa", () => {
     const tautan = buatTautanWa("6288981500818", pesanPanjang);
     const teksTerkode = (tautan ?? "").split("?text=")[1] ?? "";
     expect(decodeURIComponent(teksTerkode)).toHaveLength(BATAS_KARAKTER_PESAN_WA);
+  });
+});
+
+describe("CTA umum memakai WA umum CMS", () => {
+  it("bantuan, air, mygamer, dan promo terbaru memakai buatTautanWaUmum kontakSales", () => {
+    const halaman = [
+      "src/app/(public)/bantuan/page.tsx",
+      "src/app/(public)/air/page.tsx",
+      "src/app/(public)/mygamer/page.tsx",
+      "src/app/(public)/promo/[slug]/page.tsx",
+    ];
+    for (const jalur of halaman) {
+      const isi = readFileSync(resolve(process.cwd(), jalur), "utf8");
+      expect(isi, jalur).toContain("buatTautanWaUmum(");
+      expect(isi, jalur).toContain("kontakSales,");
+      expect(isi, jalur).not.toContain("buatTautanWa(kontakSales.nomorWa");
+      expect(isi, jalur).not.toContain("buatTautanWa(\n    kontakSales.nomorWa");
+    }
   });
 });
 

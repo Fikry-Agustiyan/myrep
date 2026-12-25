@@ -32,9 +32,7 @@ export function ModalKonfirmasiHapus({
 
     if (terbuka && !terbukaSebelumnya) {
       const aktif = document.activeElement;
-      if (aktif instanceof HTMLElement && aktif !== document.body) {
-        refPemicu.current = aktif;
-      }
+      refPemicu.current = aktif instanceof HTMLElement && aktif !== document.body ? aktif : null;
       return;
     }
 

@@ -188,6 +188,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
     nama: string;
   } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const sedangSibuk = sedangMenyimpan || sedangToggleId !== null || sedangMenghapus;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const paketTersaring = useMemo(() => {
@@ -240,7 +241,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPaket>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormKosongPaket());
@@ -251,7 +252,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   function bukaFormEdit(item: BarisPaketAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -262,7 +263,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   function tutupForm() {
-    if (sedangMenyimpan) {
+    if (sedangSibuk) {
       return;
     }
     setModeForm(null);
@@ -272,7 +273,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah || sedangMenyimpan) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     pindahFokusKeTombolSubmit(event);
@@ -346,7 +347,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   async function tanganiToggleTerbit(item: BarisPaketAdmin) {
-    if (!bolehUbah || sedangToggleId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
 
@@ -376,7 +377,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus || sedangMenghapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
 
@@ -426,7 +427,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
               </h2>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -917,7 +918,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -925,7 +926,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
               </button>
               <button
                 type="submit"
-                aria-disabled={sedangMenyimpan || undefined}
+                aria-disabled={sedangSibuk || undefined}
                 className={styles["tombol-simpan"]}
               >
                 <Save size={16} aria-hidden="true" />
@@ -961,7 +962,9 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
             {bolehUbah ? (
               <button
                 type="button"
+                aria-disabled={sedangSibuk || undefined}
                 onClick={(event) => {
+                  if (sedangSibuk) return;
                   catatPemicuForm(event);
                   bukaFormTambah();
                 }}
@@ -1093,7 +1096,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  aria-disabled={sedangToggleId === item.id || undefined}
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -1121,7 +1124,9 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
                                 <button
                                   type="button"
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={(event) => {
+                                    if (sedangSibuk) return;
                                     catatPemicuForm(event);
                                     bukaFormEdit(item);
                                   }}
@@ -1134,12 +1139,14 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTargetHapus({
-                                      id: item.id,
-                                      nama: item.nama,
-                                    })
-                                  }
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={() => {
+                                    if (!sedangSibuk)
+                                      setTargetHapus({
+                                        id: item.id,
+                                        nama: item.nama,
+                                      });
+                                  }}
                                   aria-label={`Hapus paket ${item.nama}`}
                                   className={styles["tombol-aksi-hapus"]}
                                 >

@@ -24,6 +24,8 @@ export interface PropsInputGambarMedia {
   kategoriPreview: "ott" | "channel" | "promo" | "testimoni" | "banner";
   labelKategoriPreview: string;
   disabled?: boolean;
+  sedangUnggah?: boolean;
+  onStatusUnggahBerubah?: (sedangUnggah: boolean) => void;
   errorEksternal?: ResponsError | null;
 }
 
@@ -46,13 +48,20 @@ export function InputGambarMedia({
   kategoriPreview,
   labelKategoriPreview,
   disabled = false,
+  sedangUnggah: sedangUnggahDariParent,
+  onStatusUnggahBerubah,
   errorEksternal = null,
 }: PropsInputGambarMedia) {
   const [mode, setMode] = useState<ModeInputGambar>(() => {
     const nilaiAwal = nilai?.trim() ?? "";
     return nilaiAwal.length > 0 && !isUrlStorageMediaProyek(nilaiAwal) ? "link" : "upload";
   });
-  const [sedangUnggah, setSedangUnggah] = useState(false);
+  const [sedangUnggahInternal, setSedangUnggahInternal] = useState(false);
+  const sedangUnggah = sedangUnggahDariParent ?? sedangUnggahInternal;
+  function setSedangUnggah(nilai: boolean) {
+    setSedangUnggahInternal(nilai);
+    onStatusUnggahBerubah?.(nilai);
+  }
   const refTombolModeUpload = useRef<HTMLButtonElement>(null);
   const refInputLink = useRef<HTMLInputElement>(null);
   const [errorUpload, setErrorUpload] = useState<ResponsError | null>(null);

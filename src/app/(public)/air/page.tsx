@@ -5,7 +5,7 @@ import { ArrowRight, Calculator, MapPin, MessageCircle, Router, Wifi } from "luc
 import { DaftarPaketDenganPpn } from "@/components/paket/daftar-paket-dengan-ppn";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./air-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -22,9 +22,10 @@ export default async function AirPage() {
   ]);
 
   const hargaModemTeks = formatRupiah(850000);
-  const tautanWaAir = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air."
+  const tautanWaAir = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air.",
+    "Saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air."
   );
 
   return (

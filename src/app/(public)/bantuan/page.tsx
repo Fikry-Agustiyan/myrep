@@ -18,7 +18,7 @@ import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { metadataSeo } from "@/lib/seo";
-import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 
 export const metadata: Metadata = metadataSeo("/bantuan", {
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic",
@@ -35,6 +35,7 @@ const PILIHAN_BANTUAN = [
     labelTombol: "Chat Bantuan Gangguan / Tagihan",
     pesanWa:
       "Halo MyRepublic, saya pelanggan MyRepublic dan butuh bantuan terkait gangguan/tagihan layanan saya.",
+    konteksWa: "Saya pelanggan MyRepublic dan butuh bantuan terkait gangguan/tagihan layanan saya.",
     ikon: MessageSquareWarning,
   },
   {
@@ -45,6 +46,7 @@ const PILIHAN_BANTUAN = [
     labelTombol: "Chat Sales untuk Berlangganan",
     pesanWa:
       "Halo Sales MyRepublic, saya ingin bertanya dan berlangganan paket internet MyRepublic.",
+    konteksWa: "Saya ingin bertanya dan berlangganan paket internet MyRepublic.",
     ikon: Wifi,
   },
 ] as const;
@@ -99,7 +101,7 @@ export default async function BantuanPage() {
                       className="h-auto min-h-11 w-full whitespace-normal text-center"
                     >
                       <CtaWa
-                        href={buatTautanWa(kontakSales.nomorWa, pilihan.pesanWa)}
+                        href={buatTautanWaUmum(kontakSales, pilihan.pesanWa, pilihan.konteksWa)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -200,9 +202,10 @@ export default async function BantuanPage() {
             {DAFTAR_TOPIK_BANTUAN.map((topik) => (
               <li key={topik}>
                 <CtaWa
-                  href={buatTautanWa(
-                    kontakSales.nomorWa,
-                    `Halo MyRepublic, saya butuh bantuan terkait topik ${topik}.`
+                  href={buatTautanWaUmum(
+                    kontakSales,
+                    `Halo MyRepublic, saya butuh bantuan terkait topik ${topik}.`,
+                    `Saya butuh bantuan terkait topik ${topik}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

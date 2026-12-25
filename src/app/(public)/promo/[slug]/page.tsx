@@ -54,15 +54,11 @@ export async function generateMetadata({
   }
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
-  return {
-    ...metadataSeo("/promo/" + slug, {
-      title: `${promo.nama} | Promo MyRepublic Indonesia`,
-      description: promo.deskripsi,
-      images,
-    }),
-    title: `${promo.nama} | Promo MyRepublic Indonesia`,
+  return metadataSeo("/promo/" + slug, {
+    title: `${promo.nama} | Promo MyRepublic`,
     description: promo.deskripsi,
-  };
+    images,
+  });
 }
 
 async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }> }) {
@@ -139,6 +135,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 kategori="promo"
                 labelKategori="Promo"
                 rasio="kartu"
+                prioritas
                 sizes="(max-width: 640px) 100vw, 768px"
               />
             ) : null}

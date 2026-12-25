@@ -81,7 +81,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/");
 
-    await expect(page).toHaveTitle("MyRepublic Indonesia — Internet Fiber Ultra Cepat & Unlimited");
+    await expect(page).toHaveTitle("MyRepublic Indonesia — Internet Fiber Unlimited");
     await expect(page.locator('[role="dialog"], [aria-modal="true"]')).toHaveCount(0);
 
     const h1 = page.locator("h1");

@@ -17,6 +17,7 @@ import {
   ambilPromoTerbit,
   ambilTanggalHariIniTerbit,
 } from "@/lib/katalog/ambil-konten-terbit";
+import { pilihPaketUnggulanBeranda } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -120,7 +121,7 @@ export default async function BerandaPage() {
             </p>
           ) : null}
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {daftarPaket.slice(0, 3).map((paket) => (
+            {pilihPaketUnggulanBeranda(daftarPaket).map((paket) => (
               <KartuPaket key={paket.id} paket={paket} nomorWaSales={kontakSales.nomorWa} />
             ))}
           </div>

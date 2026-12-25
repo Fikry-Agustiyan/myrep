@@ -35,12 +35,12 @@ describe("pemuatan gambar layar pertama", () => {
     expect(container.textContent).not.toContain("Banner utama");
   });
 
-  it("harus eager prioritas rendah banner tetangga tanpa poster dan tanpa opacity", () => {
+  it("harus eager prioritas rendah banner aktif tanpa poster dan tanpa opacity", () => {
     const { container } = render(
       <GambarKonten
         gambarUrl="https://example.com/tetangga.jpg"
-        alt="Banner tetangga"
-        judul="Banner tetangga"
+        alt="Banner aktif"
+        judul="Banner aktif"
         kategori="banner"
         labelKategori="Promo Pilihan"
         rasio="banner"
@@ -51,7 +51,7 @@ describe("pemuatan gambar layar pertama", () => {
     expect(gambar?.getAttribute("loading")).toBe("eager");
     expect(gambar?.getAttribute("fetchpriority")).toBe("low");
     expect(gambar?.style.opacity).toBe("");
-    expect(container.textContent).not.toContain("Banner tetangga");
+    expect(container.textContent).not.toContain("Banner aktif");
   });
 
   it("harus lazy thumbnail promo ott channel dan badge di bawah layar pertama", () => {

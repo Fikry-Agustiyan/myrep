@@ -64,14 +64,10 @@ export async function generateMetadata({
 
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
-  return {
-    ...metadataSeo("/paket/" + slug, {
-      title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-      description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-    }),
-    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
+  return metadataSeo("/paket/" + slug, {
+    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic`,
     description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan total tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
-  };
+  });
 }
 
 async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }> }) {

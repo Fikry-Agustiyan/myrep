@@ -6,6 +6,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
   LABEL_KATEGORI_PAKET,
+  bandingkanPaketKatalog,
   buatPetaNamaAddon,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
@@ -598,7 +599,7 @@ export function KatalogPaketInteraktif({
     });
 
     if (sortAktif === "utama") {
-      return tersaring;
+      return [...tersaring].sort(bandingkanPaketKatalog);
     }
 
     const hasilUrut = [...tersaring];

@@ -13,16 +13,11 @@ import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./mygamer-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/mygamer", {
-    title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
-    description:
-      "Pilihan paket Silver, Gold, Diamond, dan Platinum dari MyGamer dengan testimoni gamer console, mobile, dan PC.",
-  }),
-  title: "MyGamer — Internet Gaming Ultra-Low Latency & IP Public Static | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/mygamer", {
+  title: "MyGamer — Internet Gaming Low Latency | MyRepublic",
   description:
     "Paket internet khusus gamer MyRepublic dengan Ultra-Low Latency, IP Public Static, No FUP, dan pilihan kecepatan Silver 250 Mbps hingga Platinum 1 Gbps.",
-};
+});
 
 function buatInisialNama(nama: string): string {
   const kata = nama.trim().split(/\s+/).filter(Boolean);

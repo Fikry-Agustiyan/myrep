@@ -10,16 +10,11 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./promo-page.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/promo", {
-    title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
-    description:
-      "Daftar promo aktif dan arsip penawaran resmi layanan internet fiber MyRepublic Indonesia.",
-  }),
-  title: "Promo & Penawaran Spesial Internet Fiber | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/promo", {
+  title: "Promo Internet Fiber | MyRepublic",
   description:
-    "Lihat seluruh promo resmi MyRepublic Indonesia termasuk promo speed booster, harga spesial internet fiber, Add-on Android Entertainment Box, dan MyRepublic Air.",
-};
+    "Lihat promo resmi MyRepublic Indonesia: speed booster, harga spesial internet fiber, Add-on Android Entertainment Box, dan MyRepublic Air.",
+});
 
 async function KontenPromo() {
   const [daftarPromo, kontakSales] = await Promise.all([

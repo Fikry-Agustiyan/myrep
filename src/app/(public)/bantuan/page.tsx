@@ -20,16 +20,11 @@ import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { metadataSeo } from "@/lib/seo";
 import { buatTautanWa, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/bantuan", {
-    title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
-    description:
-      "Pusat bantuan resmi MyRepublic Indonesia untuk gangguan, tagihan, dan berlangganan paket internet.",
-  }),
-  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/bantuan", {
+  title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic",
   description:
     "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
-};
+});
 
 const PILIHAN_BANTUAN = [
   {
@@ -71,7 +66,7 @@ export default async function BantuanPage() {
         <section aria-labelledby="judul-pilihan-bantuan" className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
             <h2 id="judul-pilihan-bantuan" className="text-2xl font-bold">
-              Kamu butuh yang mana?
+              Anda butuh yang mana?
             </h2>
             <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
               Dua pilihan ini terhubung ke nomor WhatsApp yang sama
@@ -133,7 +128,7 @@ export default async function BantuanPage() {
               Saluran Resmi Lainnya
             </h2>
             <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
-              Selain WhatsApp, kamu juga bisa menghubungi Call Center dan email resmi MyRepublic
+              Selain WhatsApp, Anda juga bisa menghubungi Call Center dan email resmi MyRepublic
               Indonesia.
             </p>
           </div>

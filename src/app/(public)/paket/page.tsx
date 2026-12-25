@@ -13,16 +13,11 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./paket-page.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/paket", {
-    title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
-    description:
-      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan rekomendasi cepat dan rincian PPN 11%.",
-  }),
-  title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/paket", {
+  title: "Katalog Paket Internet Fiber | MyRepublic",
   description:
-    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta rincian tagihan PPN 11%.",
-};
+    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business dengan rincian PPN 11%.",
+});
 
 type SearchParamsPaket = Promise<{
   kategori?: string;

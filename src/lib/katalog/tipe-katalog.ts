@@ -47,6 +47,51 @@ export const LABEL_KATEGORI_PAKET: Record<KategoriPaket, string> = {
   business: "Business",
 };
 
+export const URUTAN_KATEGORI_PAKET: KategoriPaket[] = [
+  "internet_only",
+  "internet_streaming",
+  "internet_tv",
+  "mygamer",
+  "myrepublic_air",
+  "business",
+];
+
+function bandingkanHargaPaket(kiri: PaketPublik, kanan: PaketPublik): number {
+  if (kiri.hargaBulananIdr === null && kanan.hargaBulananIdr === null) {
+    return kiri.kecepatanMbps - kanan.kecepatanMbps || kiri.nama.localeCompare(kanan.nama);
+  }
+  if (kiri.hargaBulananIdr === null) {
+    return 1;
+  }
+  if (kanan.hargaBulananIdr === null) {
+    return -1;
+  }
+  return (
+    kiri.hargaBulananIdr - kanan.hargaBulananIdr ||
+    kiri.kecepatanMbps - kanan.kecepatanMbps ||
+    kiri.nama.localeCompare(kanan.nama)
+  );
+}
+
+export function bandingkanPaketKatalog(kiri: PaketPublik, kanan: PaketPublik): number {
+  const selisihKategori =
+    URUTAN_KATEGORI_PAKET.indexOf(kiri.kategori) - URUTAN_KATEGORI_PAKET.indexOf(kanan.kategori);
+  if (selisihKategori !== 0) {
+    return selisihKategori;
+  }
+  return kiri.kecepatanMbps - kanan.kecepatanMbps || bandingkanHargaPaket(kiri, kanan);
+}
+
+export function pilihPaketUnggulanBeranda(daftarPaket: PaketPublik[], jumlah = 3): PaketPublik[] {
+  const berlabel = daftarPaket
+    .filter((paket) => paket.labelUnggulan?.trim())
+    .sort(bandingkanHargaPaket);
+  const tanpaLabel = daftarPaket
+    .filter((paket) => !paket.labelUnggulan?.trim())
+    .sort(bandingkanHargaPaket);
+  return [...berlabel, ...tanpaLabel].slice(0, jumlah);
+}
+
 export function formatNamaPaketLengkap(
   paket: Pick<PaketPublik, "nama" | "kategori" | "subTab">
 ): string {

@@ -88,6 +88,15 @@ export async function ambilPaketTerbit(kategori?: KategoriPaket): Promise<PaketP
     .from(paket)
     .where(kondisi)
     .orderBy(
+      sql`CASE ${paket.kategori}
+        WHEN 'internet_only' THEN 0
+        WHEN 'internet_streaming' THEN 1
+        WHEN 'internet_tv' THEN 2
+        WHEN 'mygamer' THEN 3
+        WHEN 'myrepublic_air' THEN 4
+        WHEN 'business' THEN 5
+        ELSE 6
+      END`,
       asc(paket.kecepatanMbps),
       sql`${paket.hargaBulananIdr} IS NULL ASC`,
       asc(paket.hargaBulananIdr),

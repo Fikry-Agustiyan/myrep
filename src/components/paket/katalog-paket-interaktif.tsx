@@ -800,11 +800,14 @@ export function KatalogPaketInteraktif({
   const halamanAktif = Math.min(halamanDasar, totalHalamanKatalog);
   const layarDesktopSebelumnyaRef = useRef<boolean | null>(null);
   const keadaanHalamanRef = useRef({ halamanDasar, tandaFilterKatalog, jumlah: 0 });
-  keadaanHalamanRef.current = {
-    halamanDasar,
-    tandaFilterKatalog,
-    jumlah: paketTersaring.length,
-  };
+
+  useEffect(() => {
+    keadaanHalamanRef.current = {
+      halamanDasar,
+      tandaFilterKatalog,
+      jumlah: paketTersaring.length,
+    };
+  });
 
   useEffect(() => {
     const layarSebelumnya = layarDesktopSebelumnyaRef.current;

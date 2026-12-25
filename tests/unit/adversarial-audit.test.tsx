@@ -40,7 +40,7 @@ function pasangMatchMedia() {
       addListener: (fn: () => void) => kini.pendengar.add(fn),
       removeListener: (fn: () => void) => kini.pendengar.delete(fn),
       dispatchEvent: () => false,
-    } as MediaQueryList;
+    } as unknown as MediaQueryList;
   });
   return (query: string, matches: boolean) => {
     const kini = keadaan.get(query);

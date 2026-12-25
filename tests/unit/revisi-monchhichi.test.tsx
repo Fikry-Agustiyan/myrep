@@ -79,6 +79,12 @@ describe("revisi temuan audit publik", () => {
     expect(detail).not.toContain("Ketentuan & Ringkasan Promo");
     expect(baca("src/styles/tokens.css")).toContain("--placeholder: #4d4d4d");
   });
+  it("label PPN tidak ganda dan tidak ada ternary identik", () => {
+    const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
+    expect(s).not.toContain('? "total termasuk PPN" : "total termasuk PPN"');
+    expect(s).not.toMatch(/total \$\{formatRupiah\([^)]+\)\} total termasuk PPN/);
+    expect(s).toContain("total termasuk PPN`");
+  });
   it("skeleton loading detail tersedia dan statistik memakai koma desimal", () => {
     expect(baca("src/app/(public)/paket/[slug]/loading.tsx")).toContain("aria-busy");
     expect(baca("src/app/(public)/tentang-kami/page.tsx")).toContain("1,6 juta");

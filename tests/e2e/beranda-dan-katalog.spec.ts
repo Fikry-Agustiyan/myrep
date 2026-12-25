@@ -814,7 +814,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const teksWa = bacaTeksWhatsApp(await tautanWa.getAttribute("href"));
     expect(teksWa).toContain("Nexus · Internet Only");
     expect(teksWa).toContain("Vidio Platinum");
-    expect(teksWa).toContain("Estimasi Total/Bulan (termasuk PPN 11%): Rp371.850");
+    expect(teksWa).toContain("Total/Bulan (termasuk PPN 11%): Rp371.850");
 
     expect(ambilError()).toEqual([]);
   });
@@ -852,7 +852,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       expect(hargaDasar).toBeLessThanOrEqual(400000);
 
       const teksEstimasi = await kartu.locator("p").nth(1).innerText();
-      const cocokEstimasi = teksEstimasi.match(/Estimasi termasuk PPN 11%:\s*Rp([0-9.]+)/i);
+      const cocokEstimasi = teksEstimasi.match(/Total termasuk PPN 11%:\s*Rp([0-9.]+)/i);
       expect(cocokEstimasi).not.toBeNull();
       const hargaDenganPpn = Number((cocokEstimasi?.[1] ?? "0").replace(/\./g, ""));
       expect(hargaDenganPpn).toBe(Math.round(hargaDasar * 1.11));

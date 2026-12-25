@@ -1443,9 +1443,7 @@ export function KatalogPaketInteraktif({
                             paket.sumberSekunder
                               ? paket.hargaBulananIdr
                               : hitungHargaDenganPpn(paket.hargaBulananIdr, paket.hargaTermasukPpn)
-                          )}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} ${
-                            paket.sumberSekunder ? "total termasuk PPN" : "total termasuk PPN"
-                          }`;
+                          )}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} total termasuk PPN`;
                     return (
                       <option key={paket.id} value={paket.slug}>
                         {formatNamaPaketLengkap(paket)} — {formatKecepatan(paket.kecepatanMbps)} (
@@ -1574,11 +1572,7 @@ export function KatalogPaketInteraktif({
                           harga dasar
                           {paketTerpilihEstimator.hargaTermasukPpn ||
                           paketTerpilihEstimator.sumberSekunder
-                            ? `, total ${formatRupiah(paketTerpilihEstimator.hargaBulananIdr)} ${
-                                paketTerpilihEstimator.sumberSekunder
-                                  ? "total termasuk PPN"
-                                  : "termasuk PPN"
-                              }`
+                            ? `, total ${formatRupiah(paketTerpilihEstimator.hargaBulananIdr)} termasuk PPN`
                             : ""}
                         </span>
                       </dt>

@@ -16,7 +16,7 @@ const KELAS_DASAR =
 const KELAS_VARIAN: Record<VarianTombol, string> = {
   default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-[var(--primary-tint)] hover:text-primary",
+    "bg-secondary text-secondary-foreground hover:bg-[var(--primary-tint-kuat)] hover:text-primary",
   outline: "border border-primary bg-background text-primary hover:bg-secondary",
   ghost: "text-primary hover:bg-secondary",
   link: "text-primary underline-offset-4 hover:text-[var(--primary-hover)] hover:underline",

@@ -164,7 +164,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-hapus-gambar:active {
+.tombol-hapus-gambar:active:not(:disabled) {
   transform: scale(0.97);
 }
 
@@ -216,7 +216,7 @@
     color: var(--primary);
   }
 
-  .tombol-hapus-gambar:hover {
+  .tombol-hapus-gambar:hover:not(:disabled) {
     background: #fef3f2;
     color: var(--error-700);
   }

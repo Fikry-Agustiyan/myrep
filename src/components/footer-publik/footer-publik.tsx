@@ -18,12 +18,12 @@ const KOLOM_NAVIGASI = [
     ],
   },
   {
-    judul: "Hiburan & Add On",
+    judul: "Hiburan & Add-on",
     tautan: [
       { label: "Combo TV", href: "/paket?kategori=internet_tv" },
       { label: "MyGamer", href: "/mygamer" },
       { label: "MyRepublic Air", href: "/air" },
-      { label: "Add On", href: "/addon" },
+      { label: "Add-on", href: "/addon" },
       { label: "Channel TV & OTT", href: "/channel-ott" },
     ],
   },

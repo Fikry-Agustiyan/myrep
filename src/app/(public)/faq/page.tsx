@@ -57,6 +57,11 @@ export default async function FaqPage() {
       />
 
       <div className={styles["wadah-atas"]}>
+        <p className={styles["subjudul-section"]}>
+          Perangkat: ONT/modem termasuk paket. Router Plus/Pro adalah add-on opsional berbayar bila
+          dipilih di Estimator; STB mengikuti paket TV yang dipilih. Bila ada biaya sewa perangkat
+          pada paket tertentu, Sales mengonfirmasikan nominalnya sebelum berlangganan.
+        </p>
         <section aria-labelledby="judul-topik-faq" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-topik-faq" className={styles["judul-section"]}>

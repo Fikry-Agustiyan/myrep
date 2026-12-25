@@ -164,7 +164,8 @@ describe("harga resmi Business, Galaxy Ultimate, dan Planet Movie", () => {
       screen
         .getAllByRole("heading", { level: 3 })
         .map((judul) => judul.textContent)
-        .filter((judul) => judul === "Business 20" || judul === "Business 50");
+        .filter((judul) => judul?.startsWith("Business 20 ") || judul?.startsWith("Business 50 "))
+        .map((judul) => judul?.split(" ").slice(0, 2).join(" "));
     const pilihSort = screen.getByLabelText("Urutkan");
     fireEvent.change(pilihSort, { target: { value: "termurah" } });
     expect(urutanKartu()).toEqual(["Business 50", "Business 20"]);

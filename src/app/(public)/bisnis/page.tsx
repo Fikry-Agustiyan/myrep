@@ -90,15 +90,17 @@ export default async function BisnisPage() {
           </div>
 
           <div className={styles["grid-bisnis"]}>
-            {daftarPaketBisnis.map((paket) => (
-              <KartuPaket
-                key={paket.id}
-                paket={paket}
-                nomorWaSales={kontakSales.nomorWa}
-                modePpn="termasuk"
-                tampilkanSublabelKategori
-              />
-            ))}
+            {[...daftarPaketBisnis]
+              .sort((a, b) => a.kecepatanMbps - b.kecepatanMbps)
+              .map((paket) => (
+                <KartuPaket
+                  key={paket.id}
+                  paket={paket}
+                  nomorWaSales={kontakSales.nomorWa}
+                  modePpn="termasuk"
+                  tampilkanSublabelKategori
+                />
+              ))}
           </div>
         </section>
         <section

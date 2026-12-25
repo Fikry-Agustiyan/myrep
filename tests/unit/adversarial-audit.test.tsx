@@ -161,7 +161,7 @@ describe("temuan adversarial", () => {
       target: { value: "Paket 1" },
     });
     expect(screen.getByText("Halaman 1 dari 2")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Paket 10" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Paket 10 / })).toBeTruthy();
   });
 
   it("pagination menjaga item pertama ketika resize melewati breakpoint", () => {
@@ -178,10 +178,10 @@ describe("temuan adversarial", () => {
     expect(screen.getByText("Halaman 3 dari 4")).toBeTruthy();
     ubahMedia("(min-width: 1024px)", true);
     expect(screen.getByText("Halaman 2 dari 2")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Paket 13" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Paket 13 / })).toBeTruthy();
     ubahMedia("(min-width: 1024px)", false);
     expect(screen.getByText("Halaman 3 dari 4")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Paket 13" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Paket 13 / })).toBeTruthy();
   });
 
   it("tombol halaman masuk riwayat dan Back memulihkan halaman", async () => {

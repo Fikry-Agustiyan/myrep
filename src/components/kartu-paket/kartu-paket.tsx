@@ -68,7 +68,10 @@ export function KartuPaket({
         {tampilkanSublabelKategori ? (
           <span className={styles["sublabel-kategori"]}>{labelSubTab}</span>
         ) : null}
-        <h3 className={styles["nama-paket"]}>{paket.nama}</h3>
+        <h3 className={styles["nama-paket"]}>
+          {paket.nama} {kecepatanTampil}
+          {paket.subTab ? ` · ${paket.subTab}` : ""}
+        </h3>
         {persona ? <p className={styles["persona-paket"]}>Cocok untuk {persona}</p> : null}
         <div className={styles["baris-kecepatan"]}>
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
@@ -138,7 +141,7 @@ export function KartuPaket({
         </details>
       ) : null}
 
-      {paket.catatanPublik ? (
+      {paket.catatanPublik && !/belum termasuk ppn/i.test(paket.catatanPublik) ? (
         <p className={styles["catatan-publik"]}>{paket.catatanPublik}</p>
       ) : null}
 
@@ -173,7 +176,11 @@ export function KartuPaket({
           </CtaWa>
         )}
 
-        <Link href={`/paket/${paket.slug}`} className={styles["tautan-detail"]}>
+        <Link
+          href={`/paket/${paket.slug}`}
+          className={styles["tautan-detail"]}
+          aria-label={`Lihat detail paket ${paket.nama} ${kecepatanTampil}${paket.subTab ? ` ${paket.subTab}` : ""}`}
+        >
           Lihat Detail Paket
         </Link>
       </div>

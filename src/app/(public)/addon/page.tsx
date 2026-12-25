@@ -147,7 +147,7 @@ export const metadata: Metadata = {
   }),
   title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
   description:
-    "Daftar add-on perangkat Wi-Fi Router, Wifi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
+    "Daftar add-on perangkat Wi-Fi Router, Wi-Fi Mesh, IP Public Static V4, Android Entertainment Box, dan add-on streaming OTT Vidio, Vision+, WeTV, Bilibili, Genflix.",
 };
 
 export default async function AddonPage() {
@@ -169,7 +169,7 @@ export default async function AddonPage() {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page">Add On</li>
+              <li aria-current="page">Add-on</li>
             </ol>
           </nav>
           <h1 className={styles["judul-halaman"]}>Add-on Perangkat & Streaming OTT</h1>
@@ -209,7 +209,7 @@ export default async function AddonPage() {
               Add-on Streaming OTT ({daftarOtt.length} Pilihan)
             </h2>
             <p className={styles["subjudul-section"]}>
-              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili, Genflix, dan Myplay
+              Tambahkan paket hiburan Vidio, Vision+, WeTV, Bstation / Bilibili, Genflix, dan MyPlay
               ke tagihan bulanan Anda.
             </p>
           </div>
@@ -221,9 +221,11 @@ export default async function AddonPage() {
             />
           ) : (
             <div className={styles["grid-addon"]}>
-              {daftarOtt.map((item) => (
-                <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
-              ))}
+              {[...daftarOtt]
+                .sort((a, b) => a.hargaBulananIdr - b.hargaBulananIdr)
+                .map((item) => (
+                  <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
+                ))}
             </div>
           )}
         </section>

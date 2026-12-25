@@ -95,14 +95,14 @@ describe("paket, promo, dan estimator", () => {
       "true"
     );
     expect(screen.getByText("Menampilkan 1 dari 1 paket rumah")).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: "Business 50" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /^Business 50 / })).toBeNull();
     expect(screen.getByLabelText("Pilih Paket Rumah")).toBeTruthy();
     expect((screen.getByLabelText("Pilih Paket Rumah") as HTMLSelectElement).value).toBe(
       "velo-internet-only"
     );
 
     fireEvent.click(screen.getByRole("button", { name: /Business/ }));
-    expect(screen.getByRole("heading", { name: "Business 50" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Business 50 / })).toBeTruthy();
     expect(screen.getByLabelText("Pilih Paket Business")).toBeTruthy();
   });
 

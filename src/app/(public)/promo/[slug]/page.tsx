@@ -82,6 +82,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
   const tanggalHariIni = await ambilTanggalHariIniTerbit();
   const promoBerakhir =
     ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) === "berakhir";
+  const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
   const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);
   const tautanWaPromoTerbaru = buatTautanWa(
     kontakSales.nomorWa,
@@ -132,7 +133,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
           <div className={styles["kolom-utama"]}>
             <GambarKonten
               gambarUrl={promo.gambarUrl}
-              alt={promo.nama}
+              alt={`Gambar promo ${promo.nama}`}
               judul={promo.nama}
               kategori="promo"
               labelKategori="Promo"
@@ -145,6 +146,17 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 Ketentuan & Ringkasan Promo
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
+              {promo.slug === "bebas-buffering-400-mbps" ? (
+                <p className={styles["teks-deskripsi"]}>
+                  Harga final Rp333.000/bulan termasuk PPN 11% (harga dasar Rp300.000). Gunakan
+                  nomor WhatsApp Sales resmi pada tombol di halaman ini.
+                </p>
+              ) : null}
+              {promo.slug === "android-entertainment-box-85-ribu" ? (
+                <p className={styles["teks-deskripsi"]}>
+                  Harga dasar Rp85.000/bulan; total termasuk PPN 11% adalah Rp94.350/bulan.
+                </p>
+              ) : null}
             </section>
 
             {promo.catatanPublik ? (
@@ -163,12 +175,18 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
           <aside className={styles["kolom-aksi"]}>
             <div className={styles["panel-aksi"]}>
               <h2 className={styles["judul-blok"]}>
-                {promoBerakhir ? "Promo Ini Sudah Berakhir" : "Ambil Promo Ini"}
+                {promoBerakhir
+                  ? "Promo Ini Sudah Berakhir"
+                  : periodeKosong
+                    ? "Periode Belum Tercantum"
+                    : "Ambil Promo Ini"}
               </h2>
               <p className={styles["deskripsi-aksi"]}>
                 {promoBerakhir
                   ? "Periode promo ini sudah lewat. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic."
-                  : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
+                  : periodeKosong
+                    ? "Periode promo ini belum tercantum. Konfirmasi ketersediaan dan syaratnya ke Sales sebelum berlangganan."
+                    : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
               </p>
               {promoBerakhir ? (
                 <CtaWa
@@ -190,7 +208,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                     aria-label={`Ambil promo ${promo.nama} via WhatsApp`}
                   >
                     <MessageCircle size={18} aria-hidden="true" />
-                    <span>Ambil promo</span>
+                    <span>{periodeKosong ? "Konfirmasi ke Sales" : "Ambil promo"}</span>
                   </CtaWa>
                   <CtaWa
                     href={tautanWaPromo}

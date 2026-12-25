@@ -1536,3 +1536,8 @@
     background: var(--rds-primary-100);
   }
 }
+
+.item-checkbox-addon-terpilih {
+  background: var(--primary-tint, #f3ecfa);
+  border-color: var(--rds-primary-200, #662d91);
+}

@@ -310,7 +310,11 @@ function GrupCheckboxAddon({
             <label
               key={addon.id}
               className={`${styles["item-checkbox-addon"]} ${
-                termasukGratis ? styles["item-checkbox-addon-gratis"] : ""
+                termasukGratis
+                  ? styles["item-checkbox-addon-gratis"]
+                  : tercentang
+                    ? styles["item-checkbox-addon-terpilih"]
+                    : ""
               }`}
             >
               <input
@@ -931,6 +935,7 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
+                disabled={jumlahPerangkatKuis === null}
                 onClick={() => {
                   setKuisSelesai(false);
                   setLangkahKuis(2);
@@ -944,6 +949,7 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
+                disabled={jumlahPerangkatKuis === null || aktivitasKuis === null}
                 onClick={() => {
                   setKuisSelesai(false);
                   setLangkahKuis(3);
@@ -1459,15 +1465,22 @@ export function KatalogPaketInteraktif({
                 onToggleAddon={tanganiToggleAddon}
               />
 
-              <GrupCheckboxAddon
-                judul={`Add-on OTT & Streaming (${daftarAddonOtt.length} item)`}
-                daftarAddon={daftarAddonOtt}
-                setAddonGratisPaket={setAddonGratisPaket}
-                setAddonGratisTerdeteksi={setAddonGratisTerdeteksi}
-                petaDurasiAddonGratis={petaDurasiAddonGratis}
-                setAddonDipilihManual={setAddonDipilihManual}
-                onToggleAddon={tanganiToggleAddon}
-              />
+              {paketTerpilihEstimator.kategori === "business" ? (
+                <p className={styles["catatan-ppn"]}>
+                  Add-on OTT &amp; streaming tidak ditawarkan untuk paket Business; tanyakan opsi
+                  hiburan kantor ke Sales.
+                </p>
+              ) : (
+                <GrupCheckboxAddon
+                  judul={`Add-on OTT & Streaming (${daftarAddonOtt.length} item)`}
+                  daftarAddon={daftarAddonOtt}
+                  setAddonGratisPaket={setAddonGratisPaket}
+                  setAddonGratisTerdeteksi={setAddonGratisTerdeteksi}
+                  petaDurasiAddonGratis={petaDurasiAddonGratis}
+                  setAddonDipilihManual={setAddonDipilihManual}
+                  onToggleAddon={tanganiToggleAddon}
+                />
+              )}
             </div>
 
             <aside aria-live="polite" className={styles["kartu-ringkasan-estimator"]}>

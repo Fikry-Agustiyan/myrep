@@ -40,8 +40,8 @@ export default async function TentangKamiPage() {
   const namaPerusahaan = "PT Eka Mas Republik";
   const beroperasiSejak = 2015;
   const pelanggan = "2.000.000+ pelanggan";
-  const rumahTersambung = "1.6 juta rumah tersambung";
-  const penggunaInternet = "lebih dari 2.3 juta pengguna internet";
+  const rumahTersambung = "1,6 juta rumah tersambung";
+  const penggunaInternet = "lebih dari 2,3 juta pengguna internet";
   const misi = "Internet untuk Semua Orang";
 
   return (
@@ -77,7 +77,8 @@ export default async function TentangKamiPage() {
               Pencapaian &amp; Skala Layanan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pertumbuhan layanan MyRepublic Indonesia dalam memperluas akses internet berkualitas.
+              Angka pelanggan aktif, rumah tersambung, dan pengguna internet adalah ukuran berbeda
+              sehingga tidak dijumlahkan.
             </p>
           </div>
 

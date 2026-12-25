@@ -357,7 +357,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .tombol-primary:hover {
-    background: var(--rds-primary-100);
+    background: var(--primary-hover);
   }
 
   .tombol-outline:hover {

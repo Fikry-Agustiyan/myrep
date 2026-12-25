@@ -14,11 +14,12 @@ const KELAS_DASAR =
   "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 const KELAS_VARIAN: Record<VarianTombol, string> = {
-  default: "bg-primary text-primary-foreground hover:bg-[#522178]",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-[#e9ddf5] hover:text-primary",
+  default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
+  secondary:
+    "bg-secondary text-secondary-foreground hover:bg-[var(--primary-tint)] hover:text-primary",
   outline: "border border-primary bg-background text-primary hover:bg-secondary",
   ghost: "text-primary hover:bg-secondary",
-  link: "text-primary underline-offset-4 hover:text-[#522178] hover:underline",
+  link: "text-primary underline-offset-4 hover:text-[var(--primary-hover)] hover:underline",
   destructive: "bg-destructive text-destructive-foreground hover:bg-[#912018]",
 };
 

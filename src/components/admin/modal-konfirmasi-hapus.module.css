@@ -135,7 +135,6 @@
   }
 
   .tombol-hapus:hover:not(:disabled) {
-    background: var(--error-700);
-    filter: brightness(0.9);
+    background: #912018;
   }
 }

@@ -176,7 +176,11 @@ export function DirektoriChannelTv({ daftarChannel }: PropsDirektoriChannelTv) {
                     setKelompokId(item.id);
                     setJumlahTampil(JUMLAH_PER_HALAMAN);
                   }}
-                  className="min-h-11 rounded-full tabular-nums"
+                  className={
+                    aktif
+                      ? "min-h-11 rounded-full border border-primary tabular-nums hover:bg-[var(--primary-tint-kuat)]"
+                      : "min-h-11 rounded-full tabular-nums"
+                  }
                 >
                   {item.label}
                 </Button>

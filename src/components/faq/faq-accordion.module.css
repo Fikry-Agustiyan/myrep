@@ -184,6 +184,9 @@
   color: var(--base-ink);
 }
 .tombol-reset {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: var(--touch-target-min);
   padding: 8px 16px;
   border: 0;

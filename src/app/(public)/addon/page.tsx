@@ -113,6 +113,32 @@ function KartuAddon({ item, nomorWaSales }: PropsKartuAddon) {
   );
 }
 
+function KeadaanKosongAddon({
+  namaSection,
+  nomorWaSales,
+}: {
+  namaSection: string;
+  nomorWaSales: string | null;
+}) {
+  return (
+    <div className={styles["keadaan-kosong"]}>
+      <p>Belum ada pilihan {namaSection} yang diterbitkan saat ini.</p>
+      <CtaWa
+        href={buatTautanWa(
+          nomorWaSales,
+          `Halo Sales MyRepublic, saya ingin bertanya tentang ${namaSection}.`
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles["tombol-primary"]}
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        <span>Tanya via WhatsApp Sales</span>
+      </CtaWa>
+    </div>
+  );
+}
+
 export const metadata: Metadata = {
   ...metadataSeo("/addon"),
   title: "Add-on Perangkat & Streaming OTT | MyRepublic Indonesia",
@@ -169,11 +195,15 @@ export default async function AddonPage() {
             </p>
           </div>
 
-          <div className={styles["grid-addon"]}>
-            {daftarPerangkat.map((item) => (
-              <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
-            ))}
-          </div>
+          {daftarPerangkat.length === 0 ? (
+            <KeadaanKosongAddon namaSection="add-on perangkat" nomorWaSales={kontakSales.nomorWa} />
+          ) : (
+            <div className={styles["grid-addon"]}>
+              {daftarPerangkat.map((item) => (
+                <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
+              ))}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="judul-addon-ott" className={styles["section-blok"]}>
@@ -187,11 +217,18 @@ export default async function AddonPage() {
             </p>
           </div>
 
-          <div className={styles["grid-addon"]}>
-            {daftarOtt.map((item) => (
-              <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
-            ))}
-          </div>
+          {daftarOtt.length === 0 ? (
+            <KeadaanKosongAddon
+              namaSection="add-on streaming OTT"
+              nomorWaSales={kontakSales.nomorWa}
+            />
+          ) : (
+            <div className={styles["grid-addon"]}>
+              {daftarOtt.map((item) => (
+                <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
+              ))}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="judul-cta-addon" className={styles["panel-cta"]}>

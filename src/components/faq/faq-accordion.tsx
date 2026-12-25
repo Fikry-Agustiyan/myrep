@@ -93,7 +93,12 @@ export function FaqAccordion({
           className={styles["daftar-faq"]}
         >
           {daftarTampil.map((item) => (
-            <Accordion.Item key={item.id} value={item.id} className={styles["item-faq"]}>
+            <Accordion.Item
+              key={item.id}
+              id={`faq-${item.id}`}
+              value={item.id}
+              className={styles["item-faq"]}
+            >
               <Accordion.Header className={styles["kepala-item"]}>
                 <Accordion.Trigger className={styles["tombol-pertanyaan"]}>
                   <span>

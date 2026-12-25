@@ -532,17 +532,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);
             const tautanInternal = tautanValid;
-            const tujuanInternal = banner.tautan_tujuan.startsWith("/")
-              ? banner.tautan_tujuan
-              : banner.tautan_tujuan.includes("/air")
-                ? "/air"
-                : banner.tautan_tujuan.includes("mygamer") || banner.tautan_tujuan.includes("gamer")
-                  ? "/mygamer"
-                  : banner.tautan_tujuan.includes("business") || banner.tautan_tujuan.includes("bisnis")
-                    ? "/bisnis"
-                    : banner.tautan_tujuan.includes("pers/") || banner.tautan_tujuan.includes("tentang")
-                      ? "/tentang-kami"
-                      : "/promo";
+            const tujuanInternal = banner.tautan_tujuan;
 
             return (
               <article
@@ -601,7 +591,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 w-6 items-center justify-center md:w-7 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="group inline-flex h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
                     aria-hidden="true"

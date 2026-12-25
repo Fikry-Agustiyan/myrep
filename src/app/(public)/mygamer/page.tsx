@@ -171,9 +171,7 @@ export default async function MyGamerPage() {
                   </div>
                 </div>
 
-                <blockquote className={styles["teks-testimoni"]}>
-                  &ldquo;{item.teks}&rdquo;
-                </blockquote>
+                <blockquote className={styles["teks-testimoni"]}>{item.teks}</blockquote>
               </article>
             ))}
           </div>

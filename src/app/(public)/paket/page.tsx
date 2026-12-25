@@ -36,6 +36,7 @@ type SearchParamsPaket = Promise<{
   paket?: string;
   segmen?: string;
   kecepatan?: string;
+  halaman?: string;
 }>;
 
 async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParamsPaket }) {
@@ -81,6 +82,7 @@ async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParams
         paketEstimatorAwal={params.paket}
         segmenAwal={params.segmen}
         kecepatanAwal={params.kecepatan}
+        halamanAwal={params.halaman}
       />
       <RailOtt daftarOtt={daftarOtt} />
     </>

@@ -150,7 +150,7 @@ export function isTautanTujuanBannerValid(rawUrl: string): boolean {
     return RUTE_INTERNAL_BANNER.has(pathname) || REGEX_RUTE_DINAMIS_BANNER.test(pathname);
   }
 
-  return isUrlGambarLangsungValid(nilai);
+  return false;
 }
 
 export function normalisasiSlug(teks: string): string {

@@ -478,7 +478,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                       ? "banner-tautan-tujuan-error"
                       : "banner-tautan-petunjuk"
                   }
-                  placeholder="/promo/nama-promo atau https://www.myrepublic.co.id/..."
+                  placeholder="/promo/nama-promo"
                   className={styles["input-teks"]}
                 />
                 <p id="banner-tautan-petunjuk" className={styles["petunjuk-field"]}>

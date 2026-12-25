@@ -280,12 +280,12 @@ describe("skemaBannerBerandaAdmin dan tautan tujuan banner", () => {
     alt: "Promo MGM",
     gambarUrl:
       "https://sapi.myrepublic.net.id/uploads/MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
-    tautanTujuan: "https://www.myrepublic.co.id/roketinteman",
+    tautanTujuan: "/promo",
     urutan: 1,
     sudahTerbit: true,
   };
 
-  it("harus menerima tujuan internal tersedia dan HTTPS publik ketika banner valid", () => {
+  it("harus menerima tujuan internal tersedia dan menolak HTTPS eksternal ketika banner valid", () => {
     expect(skemaBannerBerandaAdmin.safeParse(bannerDasarValid).success).toBe(true);
     expect(isTautanTujuanBannerValid("/air")).toBe(true);
     expect(isTautanTujuanBannerValid("/mygamer")).toBe(true);
@@ -295,6 +295,7 @@ describe("skemaBannerBerandaAdmin dan tautan tujuan banner", () => {
       )
     ).toBe(true);
     expect(isTautanTujuanBannerValid("/paket/velo")).toBe(true);
+    expect(isTautanTujuanBannerValid("https://www.myrepublic.co.id/roketinteman")).toBe(false);
   });
 
   it("harus menolak skrip, data, HTTP, localhost, IP, protocol-relative, admin, dan rute tidak dikenal ketika tujuan tidak aman", () => {

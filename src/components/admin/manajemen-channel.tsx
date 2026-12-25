@@ -514,12 +514,36 @@ export function ManajemenChannel({
         </div>
       ) : null}
 
-      <div role="tablist" aria-label="Pilih kategori channel" className={styles["baris-tab"]}>
+      <div
+        role="tablist"
+        aria-label="Pilih kategori channel"
+        className={styles["baris-tab"]}
+        onKeyDown={(event) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const daftarTab = Array.from(
+            event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+          );
+          const indeksAktif = daftarTab.findIndex(
+            (tab) => tab.getAttribute("aria-selected") === "true"
+          );
+          const indeksBerikut =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? daftarTab.length - 1
+                : (indeksAktif + (event.key === "ArrowRight" ? 1 : -1) + daftarTab.length) %
+                  daftarTab.length;
+          daftarTab[indeksBerikut]?.focus();
+          daftarTab[indeksBerikut]?.click();
+        }}
+      >
         <button
           type="button"
           role="tab"
           id="tab-channel-tv"
           aria-selected={tabAktif === "tv"}
+          tabIndex={tabAktif === "tv" ? 0 : -1}
           aria-controls="panel-channel-tv"
           onClick={() => gantiTab("tv")}
           className={`${styles["tombol-tab"]} ${
@@ -534,6 +558,7 @@ export function ManajemenChannel({
           role="tab"
           id="tab-channel-ott"
           aria-selected={tabAktif === "ott"}
+          tabIndex={tabAktif === "ott" ? 0 : -1}
           aria-controls="panel-channel-ott"
           onClick={() => gantiTab("ott")}
           className={`${styles["tombol-tab"]} ${

@@ -71,10 +71,7 @@ export default async function BisnisPage() {
               <MessageCircle size={16} aria-hidden="true" />
               <span>Hubungi Sales Business</span>
             </CtaWa>
-            <a
-              href="#judul-katalog-bisnis"
-              className={styles["tombol-hero-sekunder"]}
-            >
+            <a href="#judul-katalog-bisnis" className={styles["tombol-hero-sekunder"]}>
               <span>Lihat Paket Business</span>
               <ArrowDown size={16} aria-hidden="true" />
             </a>

@@ -224,6 +224,7 @@ export default async function BantuanPage() {
         </section>
 
         <section
+          id="aplikasi-myrepublic"
           aria-label="Aplikasi MyRepublic"
           className="flex flex-wrap items-center gap-5 border-t border-border pt-8"
         >
@@ -243,7 +244,7 @@ export default async function BantuanPage() {
               <GambarResmi
                 src="/images/badge/app-store.webp"
                 loading="lazy"
-                alt="Unduh aplikasi MyRepublic di App Store"
+                alt="Lencana App Store aplikasi MyRepublic"
                 width={160}
                 height={48}
                 className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
@@ -251,7 +252,7 @@ export default async function BantuanPage() {
               <GambarResmi
                 src="/images/badge/play-store.webp"
                 loading="lazy"
-                alt="Unduh aplikasi MyRepublic di Google Play Store"
+                alt="Lencana Google Play Store aplikasi MyRepublic"
                 width={160}
                 height={48}
                 className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"

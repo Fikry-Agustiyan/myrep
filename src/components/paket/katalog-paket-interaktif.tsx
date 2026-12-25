@@ -37,6 +37,7 @@ export interface PropsKatalogPaketInteraktif {
   qAwal?: string;
   paketEstimatorAwal?: string;
   segmenAwal?: string;
+  halamanAwal?: string;
   kecepatanAwal?: string;
 }
 
@@ -367,6 +368,7 @@ export function KatalogPaketInteraktif({
   paketEstimatorAwal,
   segmenAwal,
   kecepatanAwal,
+  halamanAwal,
 }: PropsKatalogPaketInteraktif) {
   const [kategoriAktif, setKategoriAktif] = useState<FilterKategori>(() =>
     normalisasiKategoriAwal(kategoriAwal, segmenAwal, daftarPaket, paketEstimatorAwal)
@@ -388,9 +390,10 @@ export function KatalogPaketInteraktif({
   const [anggaranKuis, setAnggaranKuis] = useState<number | null>(null);
   const [kuisSelesai, setKuisSelesai] = useState<boolean>(false);
   const [kuisTerbuka, setKuisTerbuka] = useState<boolean>(false);
+  const halamanAwalAngka = Number.parseInt(halamanAwal ?? "", 10);
   const [halamanKatalog, setHalamanKatalog] = useState<{ tanda: string; halaman: number }>({
     tanda: "",
-    halaman: 1,
+    halaman: Number.isFinite(halamanAwalAngka) && halamanAwalAngka > 1 ? halamanAwalAngka : 1,
   });
 
   const [paketEstimatorSlug, setPaketEstimatorSlug] = useState<string>(() =>
@@ -472,6 +475,10 @@ export function KatalogPaketInteraktif({
         return false;
       }
 
+      if (segmenFilter !== "semua" && paket.kategori === "business") {
+        return false;
+      }
+
       if (kategoriAktif !== "semua" && paket.kategori !== kategoriAktif) {
         return false;
       }
@@ -545,7 +552,15 @@ export function KatalogPaketInteraktif({
     });
 
     return hasilUrut;
-  }, [daftarPaket, kategoriAktif, subTabAktif, kecepatanFilter, pencarian, sortAktif]);
+  }, [
+    daftarPaket,
+    kategoriAktif,
+    subTabAktif,
+    kecepatanFilter,
+    pencarian,
+    segmenFilter,
+    sortAktif,
+  ]);
 
   const hasilKuis = useMemo(() => {
     if (
@@ -710,8 +725,7 @@ export function KatalogPaketInteraktif({
       return () => kueri.removeEventListener("change", beriTahu);
     },
     () =>
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(min-width: 1024px)").matches,
+      typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px)").matches,
     () => false
   );
   const PAKET_PER_HALAMAN = layarDesktop ? 12 : 6;
@@ -725,13 +739,30 @@ export function KatalogPaketInteraktif({
     kecepatanFilter,
   ].join("|");
   const halamanAktif = Math.min(
-    halamanKatalog.tanda === tandaFilterKatalog ? halamanKatalog.halaman : 1,
+    halamanKatalog.tanda === tandaFilterKatalog || halamanKatalog.tanda === ""
+      ? halamanKatalog.halaman
+      : 1,
     totalHalamanKatalog
   );
   const paketHalamanIni = paketTersaring.slice(
     (halamanAktif - 1) * PAKET_PER_HALAMAN,
     halamanAktif * PAKET_PER_HALAMAN
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (halamanAktif > 1) {
+      params.set("halaman", String(halamanAktif));
+    } else {
+      params.delete("halaman");
+    }
+    const queryBaru = params.toString();
+    const urlBaru = `${window.location.pathname}${queryBaru ? `?${queryBaru}` : ""}${window.location.hash}`;
+    const urlSekarang = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (urlBaru !== urlSekarang) {
+      window.history.replaceState(null, "", urlBaru);
+    }
+  }, [halamanAktif]);
 
   const judulSegmenAktif =
     segmenFilter === "apartemen" ? "Paket Internet Apartemen" : "Paket Internet Residensial";
@@ -744,9 +775,9 @@ export function KatalogPaketInteraktif({
             <span className={styles["badge-segmen-aktif"]}>Segmen Aktif</span>
             <h2 className={styles["judul-banner-segmen"]}>{judulSegmenAktif}</h2>
             <p className={styles["deskripsi-banner-segmen"]}>
-              Menampilkan pilihan paket fiber untuk hunian{" "}
-              {segmenFilter === "apartemen" ? "apartemen" : "residensial"} (tidak termasuk paket
-              Business).
+              {segmenFilter === "apartemen"
+                ? "Paket residensial yang sama berlaku untuk hunian apartemen; ketersediaan jaringan di gedung Anda dikonfirmasi Sales (tidak termasuk paket Business)."
+                : "Menampilkan pilihan paket fiber untuk hunian residensial (tidak termasuk paket Business)."}
             </p>
           </div>
           <button

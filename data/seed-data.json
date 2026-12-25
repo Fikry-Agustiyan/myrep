@@ -1684,7 +1684,7 @@
       "judul": "Promo MGM",
       "alt": "Banner Promo MGM MyRepublic untuk mengajak teman bergabung melalui program Roketin Teman",
       "gambar_url": "https://sapi.myrepublic.net.id/uploads/MGM_My_rep_HOME_PAGE_WEBSITE_1_c630fad967.jpg",
-      "tautan_tujuan": "https://www.myrepublic.co.id/roketinteman",
+      "tautan_tujuan": "/promo",
       "urutan": 1,
       "sudah_terbit": true
     },
@@ -1729,7 +1729,7 @@
       "judul": "Ookla September",
       "alt": "Banner pengakuan MyRepublic Indonesia sebagai jaringan terbaik dan tercepat dari Ookla",
       "gambar_url": "https://sapi.myrepublic.net.id/uploads/Web_Banner_FIN_02_e74831f2f1.jpg",
-      "tautan_tujuan": "https://www.myrepublic.co.id/pers/myrepublic-indonesia-kembali-diakui-sebagai-jaringan-terbaik-dan-tercepat-di-indonesia-dari-ookla",
+      "tautan_tujuan": "/tentang-kami",
       "urutan": 6,
       "sudah_terbit": true
     },
@@ -1756,7 +1756,7 @@
       "judul": "Promo ADIS",
       "alt": "Banner panduan ADIS MyRepublic untuk cek jaringan dan restart modem secara mandiri",
       "gambar_url": "https://sapi.myrepublic.net.id/uploads/Cara_Menggunakan_ADIS_Web_Banner_aca766be30.jpg",
-      "tautan_tujuan": "https://www.myrepublic.co.id/blog/cara-cek-jaringan-dan-restart-modem-mandiri",
+      "tautan_tujuan": "/bantuan",
       "urutan": 9,
       "sudah_terbit": true
     },

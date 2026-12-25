@@ -14,7 +14,7 @@ const daftarBanner: BannerBeranda[] = [
     judul: "Promo Kedua",
     alt: "Gambar promo kedua",
     gambar_url: "https://cdn.example.com/banner-kedua.jpg",
-    tautan_tujuan: "https://www.myrepublic.co.id/promo-kedua",
+    tautan_tujuan: "/promo/kedua",
     urutan: 2,
     sudah_terbit: true,
   },
@@ -102,7 +102,7 @@ describe("CarouselBannerBeranda", () => {
     const tautanEksternal = screen.getByRole("link", {
       name: "Gambar promo kedua",
     });
-    expect(tautanEksternal.getAttribute("href")).toBe("/promo");
+    expect(tautanEksternal.getAttribute("href")).toBe("/promo/kedua");
     expect(tautanEksternal.getAttribute("target")).toBeNull();
   });
 

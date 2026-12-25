@@ -546,12 +546,36 @@ export function ManajemenAddon({
         </div>
       ) : null}
 
-      <div role="tablist" aria-label="Pilih kategori add-on" className={styles["baris-tab"]}>
+      <div
+        role="tablist"
+        aria-label="Pilih kategori add-on"
+        className={styles["baris-tab"]}
+        onKeyDown={(event) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const daftarTab = Array.from(
+            event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+          );
+          const indeksAktif = daftarTab.findIndex(
+            (tab) => tab.getAttribute("aria-selected") === "true"
+          );
+          const indeksBerikut =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? daftarTab.length - 1
+                : (indeksAktif + (event.key === "ArrowRight" ? 1 : -1) + daftarTab.length) %
+                  daftarTab.length;
+          daftarTab[indeksBerikut]?.focus();
+          daftarTab[indeksBerikut]?.click();
+        }}
+      >
         <button
           type="button"
           role="tab"
           id="tab-addon-perangkat"
           aria-selected={tabAktif === "perangkat"}
+          tabIndex={tabAktif === "perangkat" ? 0 : -1}
           aria-controls="panel-addon-perangkat"
           onClick={() => gantiTab("perangkat")}
           className={`${styles["tombol-tab"]} ${
@@ -566,6 +590,7 @@ export function ManajemenAddon({
           role="tab"
           id="tab-addon-ott"
           aria-selected={tabAktif === "ott"}
+          tabIndex={tabAktif === "ott" ? 0 : -1}
           aria-controls="panel-addon-ott"
           onClick={() => gantiTab("ott")}
           className={`${styles["tombol-tab"]} ${

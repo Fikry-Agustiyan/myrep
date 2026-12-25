@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { metadataSeo } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Calculator, Check } from "lucide-react";
-import { ambilAddonOttTerbit, ambilAddonPerangkatTerbit } from "@/lib/katalog/ambil-konten-terbit";
+import { ArrowRight, Calculator, Check, MessageCircle } from "lucide-react";
+import {
+  ambilAddonOttTerbit,
+  ambilAddonPerangkatTerbit,
+  ambilKontakSalesAktif,
+} from "@/lib/katalog/ambil-konten-terbit";
+import { CtaWa } from "@/components/whatsapp/cta-wa";
+import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import type { AddonOttPublik } from "@/lib/katalog/tipe-katalog";
 import {
   formatRupiah,
@@ -34,9 +40,10 @@ function logoAddon(nama: string): string | null {
 
 interface PropsKartuAddon {
   item: AddonOttPublik & { benefit?: string[] };
+  nomorWaSales: string | null;
 }
 
-function KartuAddon({ item }: PropsKartuAddon) {
+function KartuAddon({ item, nomorWaSales }: PropsKartuAddon) {
   const diskonPersen = hitungDiskonPersen(item.hargaBulananIdr, item.hargaCoretIdr);
   const totalTermasukPpn = hitungHargaDenganPpn(item.hargaBulananIdr, item.hargaTermasukPpn);
   const totalCoret =
@@ -90,6 +97,18 @@ function KartuAddon({ item }: PropsKartuAddon) {
           ))}
         </ul>
       ) : null}
+      <CtaWa
+        href={buatTautanWa(
+          nomorWaSales,
+          `Halo Sales MyRepublic, saya ingin bertanya tentang add-on ${item.nama} (${formatRupiah(totalTermasukPpn)}/bulan total termasuk PPN 11%).`
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles["tombol-primary"]}
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        <span>Tanya Add-on via WhatsApp</span>
+      </CtaWa>
     </article>
   );
 }
@@ -109,9 +128,10 @@ export const metadata: Metadata = {
 };
 
 export default async function AddonPage() {
-  const [daftarPerangkat, daftarOtt] = await Promise.all([
+  const [daftarPerangkat, daftarOtt, kontakSales] = await Promise.all([
     ambilAddonPerangkatTerbit(),
     ambilAddonOttTerbit(),
+    ambilKontakSalesAktif(),
   ]);
 
   return (
@@ -151,7 +171,7 @@ export default async function AddonPage() {
 
           <div className={styles["grid-addon"]}>
             {daftarPerangkat.map((item) => (
-              <KartuAddon key={item.id} item={item} />
+              <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
             ))}
           </div>
         </section>
@@ -169,7 +189,7 @@ export default async function AddonPage() {
 
           <div className={styles["grid-addon"]}>
             {daftarOtt.map((item) => (
-              <KartuAddon key={item.id} item={item} />
+              <KartuAddon key={item.id} item={item} nomorWaSales={kontakSales.nomorWa} />
             ))}
           </div>
         </section>

@@ -87,9 +87,10 @@ export async function ambilPaketTerbit(kategori?: KategoriPaket): Promise<PaketP
     .from(paket)
     .where(kondisi)
     .orderBy(
-      sql`${paket.hargaBulananIdr} IS NULL ASC`,
       asc(paket.kecepatanMbps),
-      asc(paket.hargaBulananIdr)
+      sql`${paket.hargaBulananIdr} IS NULL ASC`,
+      asc(paket.hargaBulananIdr),
+      asc(paket.nama)
     );
 }
 
@@ -354,4 +355,30 @@ export async function ambilKontakSalesAktif(): Promise<KontakSalesPublik> {
   } catch {
     return bawaan;
   }
+}
+
+export interface EntriSitemapTerbit {
+  slug: string;
+  updatedAt: Date;
+}
+
+export async function ambilEntriSitemapTerbit(): Promise<{
+  paket: EntriSitemapTerbit[];
+  promo: EntriSitemapTerbit[];
+}> {
+  "use cache";
+  cacheTag("paket", "promo");
+  cacheLife("hours");
+  const db = getDb();
+  const [daftarPaket, daftarPromo] = await Promise.all([
+    db
+      .select({ slug: paket.slug, updatedAt: paket.updatedAt })
+      .from(paket)
+      .where(eq(paket.sudahTerbit, true)),
+    db
+      .select({ slug: promo.slug, updatedAt: promo.updatedAt })
+      .from(promo)
+      .where(eq(promo.sudahTerbit, true)),
+  ]);
+  return { paket: daftarPaket, promo: daftarPromo };
 }

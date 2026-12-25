@@ -629,7 +629,6 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       "promo-valid",
       "paket-valid",
       "statis-valid",
-      "eksternal-valid",
     ]);
     expect(cacheTag).toHaveBeenCalledWith("banner", "promo", "paket");
   });

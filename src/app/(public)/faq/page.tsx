@@ -74,17 +74,24 @@ export default async function FaqPage() {
           <ul className={styles["grid-topik"]}>
             {DAFTAR_TOPIK_BANTUAN.map((topik) => {
               const jumlah = jumlahPerTopik.get(topik) ?? 0;
+              const faqPertamaTopik = daftarFaq.find((item) => item.topik === topik);
               return (
-                <li key={topik} className={styles["kartu-topik"]}>
-                  <div className={styles["kepala-topik"]}>
-                    <BookOpen size={18} aria-hidden="true" className={styles["ikon-topik"]} />
-                    <h3 className={styles["nama-topik"]}>{topik}</h3>
-                  </div>
-                  <p className={styles["keterangan-topik"]}>
-                    {jumlah > 0
-                      ? `${jumlah} pertanyaan tersedia di daftar FAQ`
-                      : "Panduan dan informasi layanan tersedia di Pusat Bantuan"}
-                  </p>
+                <li key={topik}>
+                  <Link
+                    href={faqPertamaTopik ? `#faq-${faqPertamaTopik.id}` : "/bantuan"}
+                    className={styles["kartu-topik"]}
+                    aria-label={`Lihat topik ${topik}`}
+                  >
+                    <div className={styles["kepala-topik"]}>
+                      <BookOpen size={18} aria-hidden="true" className={styles["ikon-topik"]} />
+                      <h3 className={styles["nama-topik"]}>{topik}</h3>
+                    </div>
+                    <p className={styles["keterangan-topik"]}>
+                      {jumlah > 0
+                        ? `${jumlah} pertanyaan tersedia di daftar FAQ`
+                        : "Panduan dan informasi layanan tersedia di Pusat Bantuan"}
+                    </p>
+                  </Link>
                 </li>
               );
             })}

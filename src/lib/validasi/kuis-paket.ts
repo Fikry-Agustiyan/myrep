@@ -53,7 +53,10 @@ export function rekomendasiPaketKuis<T extends PaketKuisMasukan>(
     if (paket.maksPerangkat !== null && paket.maksPerangkat < jawaban.jumlahPerangkat) {
       return false;
     }
-    return paket.hargaBulananIdr <= jawaban.anggaranMaksIdr;
+    const hargaDasar = paket.hargaTermasukPpn
+      ? paket.hargaBulananIdr / 1.11
+      : paket.hargaBulananIdr;
+    return hargaDasar <= jawaban.anggaranMaksIdr;
   });
 
   kandidat.sort((kiri, kanan) => {
@@ -77,7 +80,7 @@ export function rekomendasiPaketKuis<T extends PaketKuisMasukan>(
     return {
       paket,
       estimasiDenganPpnIdr,
-      alasan: `Kecepatan ${kecepatanTeks} dengan harga ${hargaTeks}/bulan sebelum PPN sesuai kebutuhan aktivitas dan anggaran Anda.`,
+      alasan: `Kecepatan ${kecepatanTeks} dengan harga ${hargaTeks}/bulan ${paket.hargaTermasukPpn ? "sudah termasuk PPN" : "sebelum PPN"} sesuai kebutuhan aktivitas dan anggaran Anda.`,
     };
   });
 }

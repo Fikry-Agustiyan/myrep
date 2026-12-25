@@ -24,21 +24,19 @@ const DAFTAR_OTT_BERANDA = [
 ] as const;
 
 const TAUTAN_NAV_UTAMA: ReadonlyArray<{ label: string; href: string }> = [
-  { label: "Residensial", href: "/paket?segmen=residensial" },
-  { label: "Apartemen", href: "/paket?segmen=apartemen" },
-  { label: "Bisnis", href: "/bisnis" },
   { label: "Promo", href: "/promo" },
-  { label: "Tentang Kami", href: "/tentang-kami" },
-  { label: "Langganan Sekarang", href: "/daftar" },
+  { label: "Business", href: "/bisnis" },
+  { label: "Bantuan", href: "/bantuan" },
 ];
 
 const TAUTAN_DROPDOWN_PAKET: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Internet Fiber", href: "/paket" },
-  { label: "Combo TV", href: "/paket?kategori=internet_tv" },
   { label: "Internet + Streaming", href: "/paket?kategori=internet_streaming" },
+  { label: "Combo TV", href: "/paket?kategori=internet_tv" },
   { label: "MyGamer", href: "/mygamer" },
   { label: "MyRepublic Air", href: "/air" },
-  { label: "Add On", href: "/addon" },
+  { label: "Add-on", href: "/addon" },
+  { label: "Channel TV & OTT", href: "/channel-ott" },
 ];
 
 async function verifikasiDaftarTautan(
@@ -63,7 +61,7 @@ async function verifikasiHargaKatalog(
   for (const [nama, hargaSebelum, hargaSesudah] of daftarHargaPaket) {
     const hargaTarget = pakaiHargaSesudahPpn ? hargaSesudah : hargaSebelum;
     const kartu = sectionKatalog.locator("article").filter({
-      has: sectionKatalog.page().locator("h3", { hasText: new RegExp(`^${nama}$`) }),
+      has: sectionKatalog.page().locator("h3", { hasText: new RegExp(`^${nama}\\s`) }),
     });
     await expect(kartu).toContainText(hargaTarget);
   }
@@ -81,7 +79,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const h1 = page.locator("h1");
     await expect(h1).toHaveCount(1);
-    await expect(h1).toContainText("Satu rumah, semua terhubung.");
+    await expect(h1).toContainText("Internet Fiber MyRepublic untuk Rumah dan Hiburan");
     await expect(h1).not.toContainText("#WifiTerbaik");
 
     const skripJsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -130,40 +128,43 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       const tombolGeserKanan = page.getByRole("button", {
         name: "Geser daftar OTT ke kanan",
       });
+      const trekRail = railOtt.locator("> div");
+      const transformAwal = await trekRail.evaluate((elemen) => getComputedStyle(elemen).transform);
       await pusatkanDanKlik(tombolGeserKanan);
       await expect
-        .poll(async () => railOtt.evaluate((elemen) => elemen.scrollLeft))
-        .toBeGreaterThan(0);
+        .poll(async () => trekRail.evaluate((elemen) => getComputedStyle(elemen).transform))
+        .not.toBe(transformAwal);
     }
 
     const sectionFaq = page.locator('section[aria-labelledby="judul-faq"]');
-    const tombolFaq = sectionFaq.locator("button[aria-expanded]");
-    expect(await tombolFaq.count()).toBeGreaterThanOrEqual(2);
+    const itemFaq = sectionFaq.locator("details");
+    expect(await itemFaq.count()).toBeGreaterThanOrEqual(2);
 
-    await pusatkanDanKlik(tombolFaq.nth(0));
-    await expect(tombolFaq.nth(0)).toHaveAttribute("aria-expanded", "true");
-    await expect(sectionFaq.locator('button[aria-expanded="true"]')).toHaveCount(1);
-    const idPanel0 = await tombolFaq.nth(0).getAttribute("aria-controls");
-    await expect(page.locator(`#${idPanel0}`)).toBeVisible();
+    await pusatkanDanKlik(itemFaq.nth(0).locator("summary"));
+    await expect(itemFaq.nth(0)).toHaveAttribute("open", "");
+    await expect(sectionFaq.locator("details[open]")).toHaveCount(1);
 
-    await pusatkanDanKlik(tombolFaq.nth(1));
-    await expect(tombolFaq.nth(0)).toHaveAttribute("aria-expanded", "false");
-    await expect(tombolFaq.nth(1)).toHaveAttribute("aria-expanded", "true");
-    await expect(sectionFaq.locator('button[aria-expanded="true"]')).toHaveCount(1);
-    const idPanel1 = await tombolFaq.nth(1).getAttribute("aria-controls");
-    await expect(page.locator(`#${idPanel0}`)).toBeHidden();
-    await expect(page.locator(`#${idPanel1}`)).toBeVisible();
+    await pusatkanDanKlik(itemFaq.nth(1).locator("summary"));
+    await expect(itemFaq.nth(0)).not.toHaveAttribute("open", "");
+    await expect(itemFaq.nth(1)).toHaveAttribute("open", "");
+    await expect(sectionFaq.locator("details[open]")).toHaveCount(1);
 
     const footer = page.locator("#footer-publik");
     await expect(footer).toContainText("1500-818");
     await expect(footer).toContainText("info@myrepublic.co.id");
     await expect(footer).not.toContainText("08898");
     await expect(footer).not.toContainText("628898");
-    await expect(footer).not.toContainText("WhatsApp");
-    await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
-    await expect(footer.getByRole("link", { name: "Pengaduan 24/7" })).toHaveAttribute(
+    const tautanWaFooter = footer.locator('a[href*="wa.me"]');
+    await expect(tautanWaFooter).toHaveCount(1);
+    await expect(tautanWaFooter).toHaveAttribute("rel", "noopener noreferrer");
+    bacaTeksWhatsApp(await tautanWaFooter.getAttribute("href"));
+    await expect(footer.getByRole("link", { name: "Bantuan", exact: true })).toHaveAttribute(
       "href",
-      "/pengaduan"
+      "/bantuan"
+    );
+    await expect(footer.getByRole("link", { name: "FAQ", exact: true })).toHaveAttribute(
+      "href",
+      "/faq"
     );
     if (testInfo.project.name === "mobile-360") {
       await verifikasiTumpukanSatuKolom(footer.locator('nav[aria-label="Navigasi Footer"] > div'));
@@ -174,7 +175,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 9 item navigasi desktop 1440x900, segmen residensial/apartemen, dan drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
+  test("harus menampilkan navigasi desktop 1440x900 berisi dropdown Paket, Promo, Business, Bantuan, dan WhatsApp Sales serta drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
     page,
   }, testInfo) => {
     const ambilError = pantauErrorHalaman(page);
@@ -188,6 +189,10 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       });
       await expect(navDesktop).toBeVisible();
       await verifikasiDaftarTautan(navDesktop, TAUTAN_NAV_UTAMA);
+      const tautanWaNav = navDesktop.getByRole("link", { name: "WhatsApp Sales" });
+      await expect(tautanWaNav).toHaveAttribute("target", "_blank");
+      await expect(tautanWaNav).toHaveAttribute("rel", "noopener noreferrer");
+      bacaTeksWhatsApp(await tautanWaNav.getAttribute("href"));
 
       const tombolDropdownPaket = navDesktop.getByRole("button", { name: "Paket" });
       await expect(tombolDropdownPaket).toBeVisible();
@@ -215,7 +220,10 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       const drawer = page.locator("#drawer-navigasi-publik");
       await expect(drawer).toBeVisible();
       await expect(drawer.getByText("Paket", { exact: true })).toBeVisible();
-      await verifikasiDaftarTautan(drawer, [...TAUTAN_NAV_UTAMA, ...TAUTAN_DROPDOWN_PAKET]);
+      await verifikasiDaftarTautan(drawer, [...TAUTAN_DROPDOWN_PAKET, ...TAUTAN_NAV_UTAMA]);
+      const tautanWaDrawer = drawer.getByRole("link", { name: "WhatsApp Sales" });
+      await expect(tautanWaDrawer).toHaveAttribute("rel", "noopener noreferrer");
+      bacaTeksWhatsApp(await tautanWaDrawer.getAttribute("href"));
       await verifikasiTanpaOverflowHorizontal(page);
     }
 
@@ -256,30 +264,35 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       paketBerharga.map(([nama, , kecepatan, harga]) => [nama, kecepatan, harga])
     );
 
-    for (const [nama, slug, kecepatan, harga] of paketBerharga) {
+    const hargaTermasukPpn: Record<string, string> = {
+      Velo: "Rp277.500",
+      Nexus: "Rp333.000",
+      Prime: "Rp555.000",
+      Wonder: "Rp721.500",
+      Ultra: "Rp943.500",
+    };
+    for (const [nama, , kecepatan, harga] of paketBerharga) {
       const kartu = sectionKatalog
         .locator("article")
-        .filter({ has: page.locator("h3", { hasText: new RegExp(`^${nama}$`) }) });
-      await expect(kartu.getByRole("link", { name: "Langganan Sekarang" })).toHaveAttribute(
-        "href",
-        `/daftar?paket=${slug}`
-      );
+        .filter({ has: page.locator("h3", { hasText: new RegExp(`^${nama}\\s`) }) });
+      await expect(kartu).toContainText(`Harga dasar ${harga} + PPN 11%`);
 
-      const tautanWa = kartu.getByRole("link", { name: "Tanya via WhatsApp" });
+      const tautanWa = kartu.getByRole("link", { name: `Langganan via WhatsApp paket ${nama}` });
+      await expect(tautanWa).toHaveAttribute("target", "_blank");
       await expect(tautanWa).toHaveAttribute("rel", "noopener noreferrer");
       const teksWa = bacaTeksWhatsApp(await tautanWa.getAttribute("href"));
       expect(teksWa).toContain(nama);
       expect(teksWa).toContain("Internet Only");
       expect(teksWa).toContain(kecepatan);
-      expect(teksWa).toContain(harga);
+      expect(teksWa).toContain(`${hargaTermasukPpn[nama]}/bulan total termasuk PPN 11%`);
     }
 
     const kartuNeo = sectionKatalog
       .locator("article")
-      .filter({ has: page.locator("h3", { hasText: /^Neo$/ }) });
+      .filter({ has: page.locator("h3", { hasText: /^Neo\s/ }) });
     await expect(kartuNeo).toContainText("100 Mbps");
     await expect(kartuNeo).toContainText("Hubungi Sales untuk harga");
-    await expect(kartuNeo.getByRole("link", { name: "Langganan Sekarang" })).toHaveCount(0);
+    await expect(kartuNeo.getByRole("link", { name: /Langganan via WhatsApp/ })).toHaveCount(0);
     await expect(kartuNeo.getByText(/Rp\d+.*\/(bulan|30 hari)/i)).toHaveCount(0);
 
     const tautanWaNeo = kartuNeo.getByRole("link", {
@@ -382,7 +395,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       const indikatorBlok = panelSubTab
         .getByText(`Termasuk OTT di ${subTab.nama}:`, { exact: true })
         .locator("..");
-      const badgeOtt = indikatorBlok.locator("div > span");
+      const badgeOtt = indikatorBlok.locator("> div > span");
       await expect(badgeOtt).toHaveCount(subTab.jumlahOtt);
       const daftarTeksBadge = await badgeOtt.allTextContents();
       for (const label of subTab.labelWajib) {
@@ -427,9 +440,11 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     }
 
     const kartuVelo = kartuTv.filter({
-      has: page.locator("h3", { hasText: /^Velo$/ }),
+      has: page.locator("h3", { hasText: /^Velo\s/ }),
     });
-    const daftarBenefitKartu = await kartuVelo.locator("ul li span").allTextContents();
+    const daftarBenefitKartu = await kartuVelo
+      .locator('ul[class*="daftar-benefit"] li span')
+      .allTextContents();
 
     await pusatkanDanKlik(kartuVelo.getByRole("link", { name: "Lihat Detail Paket" }));
     await expect(page).toHaveURL(/\/paket\/velo-internet-tv$/, {
@@ -445,7 +460,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menghitung PPN 11 persen pada katalog dan menjaga Business 20 tanpa harga resmi ketika toggle PPN diubah (F34-C1, F32-C4)", async ({
+  test("harus menampilkan total termasuk PPN 11 persen beserta rincian harga dasar pada katalog dan menjaga Business 20 tanpa harga resmi (F34-C1, F32-C4)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -455,45 +470,48 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const grupKategori = page.getByRole("group", { name: "Filter kategori paket" });
     await pusatkanDanKlik(grupKategori.getByRole("button", { name: /Internet Only/ }));
 
-    const daftarHargaPaket: ReadonlyArray<[string, string, string]> = [
-      ["Velo", "Rp250.000", "Rp277.500"],
-      ["Nexus", "Rp300.000", "Rp333.000"],
-      ["Prime", "Rp500.000", "Rp555.000"],
-      ["Wonder", "Rp650.000", "Rp721.500"],
-      ["Ultra", "Rp850.000", "Rp943.500"],
+    const daftarHargaPaket: ReadonlyArray<[string, string, string, string]> = [
+      ["Velo", "Rp250.000", "Rp277.500", "Rp27.500"],
+      ["Nexus", "Rp300.000", "Rp333.000", "Rp33.000"],
+      ["Prime", "Rp500.000", "Rp555.000", "Rp55.000"],
+      ["Wonder", "Rp650.000", "Rp721.500", "Rp71.500"],
+      ["Ultra", "Rp850.000", "Rp943.500", "Rp93.500"],
     ];
 
     const sectionKatalog = page.locator('section[aria-labelledby="judul-daftar-katalog"]');
 
-    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, false);
-
-    const tombolTermasukPpn = page.getByRole("button", {
-      name: "Total Termasuk PPN",
-    });
-    await pusatkanDanKlik(tombolTermasukPpn);
-    await expect(tombolTermasukPpn).toHaveAttribute("aria-pressed", "true");
-
-    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, true);
-
-    const tombolSebelumPpn = page.getByRole("button", { name: "Sebelum PPN" });
-    await pusatkanDanKlik(tombolSebelumPpn);
-    await expect(tombolSebelumPpn).toHaveAttribute("aria-pressed", "true");
-
-    await verifikasiHargaKatalog(sectionKatalog, daftarHargaPaket, false);
+    const daftarHargaTigaKolom = daftarHargaPaket.map(
+      ([nama, hargaSebelum, hargaSesudah]) => [nama, hargaSebelum, hargaSesudah] as const
+    );
+    await verifikasiHargaKatalog(sectionKatalog, daftarHargaTigaKolom, true);
+    await verifikasiHargaKatalog(sectionKatalog, daftarHargaTigaKolom, false);
+    for (const [nama, hargaSebelum, hargaSesudah, nominalPpn] of daftarHargaPaket) {
+      const kartu = sectionKatalog
+        .locator("article")
+        .filter({ has: page.locator("h3", { hasText: new RegExp(`^${nama}\\s`) }) });
+      await expect(kartu).toContainText("Termasuk PPN 11%");
+      await expect(kartu).toContainText(
+        `Harga dasar ${hargaSebelum} + PPN 11% (${nominalPpn}) = ${hargaSesudah}/bulan`
+      );
+    }
 
     await pusatkanDanKlik(grupKategori.getByRole("button", { name: /Business/ }));
-    await pusatkanDanKlik(tombolTermasukPpn);
 
     const kartuBusiness20 = sectionKatalog
       .locator("article")
-      .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
+      .filter({ has: page.locator("h3", { hasText: /^Business 20\s/ }) });
     await expect(kartuBusiness20).toContainText("Hubungi Sales untuk harga");
     await expect(kartuBusiness20).not.toContainText("Rp0");
+    const tautanWaBusiness20 = kartuBusiness20.getByRole("link", { name: "Tanya via WhatsApp" });
+    await expect(tautanWaBusiness20).toHaveAttribute("rel", "noopener noreferrer");
+    expect(bacaTeksWhatsApp(await tautanWaBusiness20.getAttribute("href"))).toContain(
+      "Business 20"
+    );
 
     await page.goto("/bisnis");
     const kartuBisnis = page
       .locator("article")
-      .filter({ has: page.locator("h3", { hasText: /^Business 20$/ }) });
+      .filter({ has: page.locator("h3", { hasText: /^Business 20\s/ }) });
     await expect(kartuBisnis).toContainText("Hubungi Sales untuk harga");
     await expect(kartuBisnis).not.toContainText("Rp0");
     await verifikasiSemuaGambarTampil(page);
@@ -505,7 +523,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menghitung subtotal PPN estimator, aturan Air serta MyGamer, prefill ke formulir daftar, dan menyusun tautan WhatsApp ter-decode ketika paket serta add-on dipilih (F34-C2, F34-C3)", async ({
+  test("harus menghitung subtotal PPN estimator, aturan Air serta MyGamer, dan menyusun tautan WhatsApp Sales langsung ter-decode ketika paket serta add-on dipilih (F34-C2, F34-C3)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -577,51 +595,19 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await checkboxVidio.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await checkboxVidio.check();
 
-    const tautanDaftar = sectionEstimator.getByRole("link", {
-      name: "Lanjut Daftar dengan Pilihan Ini",
+    const tautanWa = sectionEstimator.getByRole("link", {
+      name: "Langganan via WhatsApp",
+      exact: true,
     });
-    await expect(tautanDaftar).toHaveAttribute(
-      "href",
-      "/daftar?paket=nexus-internet-only&addon=vidio-platinum"
-    );
-    await pusatkanDanKlik(tautanDaftar);
-    await expect(page).toHaveURL(/\/daftar\?paket=nexus-internet-only&addon=vidio-platinum/, {
-      timeout: 15000,
-    });
-
-    await page.locator("#daftar-nama").fill("Andi Wijaya");
-    await page.locator("#daftar-telepon").fill("081234567890");
-    await page.locator("#daftar-email").fill("andi@contoh.co.id");
-    await pusatkanDanKlik(page.getByRole("button", { name: "Lanjut ke Langkah 2" }));
-
-    await expect(page.locator("#daftar-paket")).toHaveValue("nexus-internet-only");
-    const checkboxVidioDaftar = page
-      .locator("label", {
-        has: page.locator("span", { hasText: /^Vidio Platinum$/ }),
-      })
-      .getByRole("checkbox");
-    await expect(checkboxVidioDaftar).toBeChecked();
-
-    await page.locator("#daftar-alamat").fill("Jl. Sudirman Kav. 10, Jakarta Selatan");
-    await pusatkanDanKlik(page.getByRole("button", { name: "Lanjut ke Ringkasan" }));
-
-    const checkboxPdp = page.locator("#daftar-persetujuan-privasi");
-    await checkboxPdp.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await checkboxPdp.check();
-    await pusatkanDanKlik(page.getByRole("button", { name: "Kirim & Chat Sales via WhatsApp" }));
-
-    const kartuKonfirmasi = page.locator('section[role="status"]', {
-      hasText: "Percakapan WhatsApp Sales Telah Disiapkan",
-    });
-    await expect(kartuKonfirmasi).toBeVisible();
-    const tautanWa = kartuKonfirmasi.getByRole("link", {
-      name: "Buka WhatsApp Sales Sekarang",
-    });
+    await expect(tautanWa).toHaveAttribute("target", "_blank");
     await expect(tautanWa).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(page.locator("#konten-utama form")).toHaveCount(0);
     const teksWa = bacaTeksWhatsApp(await tautanWa.getAttribute("href"));
     expect(teksWa).toContain("Nexus · Internet Only");
     expect(teksWa).toContain("Vidio Platinum");
-    expect(teksWa).toContain("Total/Bulan (termasuk PPN 11%): Rp371.850");
+    expect(teksWa).toContain(
+      "Total termasuk PPN 11%: Rp371.850/bulan (subtotal sebelum PPN Rp335.000 + PPN Rp36.850)"
+    );
 
     expect(ambilError()).toEqual([]);
   });
@@ -632,10 +618,13 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/paket");
 
+    await pusatkanDanKlik(
+      page.getByRole("button", { name: /Bantu Pilih Paket — Rekomendasi Cepat 3 Langkah/ })
+    );
     const panelKuis = page.locator('section[aria-labelledby="judul-kuis-paket"]');
     await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
     await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp400\.000\/bln/ }));
+    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp400\.000/ }));
 
     const kartuHasil = panelKuis.locator("article");
     const jumlahHasil = await kartuHasil.count();
@@ -679,7 +668,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await pusatkanDanKlik(panelKuis.getByRole("button", { name: "Ubah Jawaban Kuis" }));
     await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
     await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp50\.000\/bln/ }));
+    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp50\.000/ }));
 
     await expect(panelKuis.locator("article")).toHaveCount(0);
     await expect(panelKuis).toContainText(
@@ -707,8 +696,8 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
 
     const kartuKatalog = page.locator('section[aria-labelledby="judul-daftar-katalog"] article');
     await expect(kartuKatalog).toHaveCount(6);
-    await expect(kartuKatalog.first().locator("h3")).toHaveText("Velo");
-    await expect(kartuKatalog.last().locator("h3")).toHaveText("Neo");
+    await expect(kartuKatalog.first().locator("h3")).toContainText("Velo");
+    await expect(kartuKatalog.last().locator("h3")).toContainText("Neo");
     await expect(kartuKatalog.last()).toContainText("Hubungi Sales");
 
     await page.reload();
@@ -717,12 +706,12 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       "true"
     );
     await expect(selectSort).toHaveValue("termurah");
-    await expect(kartuKatalog.last().locator("h3")).toHaveText("Neo");
+    await expect(kartuKatalog.last().locator("h3")).toContainText("Neo");
 
     await selectSort.selectOption("termahal");
     await expect(page).toHaveURL(/sort=termahal/);
-    await expect(kartuKatalog.first().locator("h3")).toHaveText("Ultra");
-    await expect(kartuKatalog.last().locator("h3")).toHaveText("Neo");
+    await expect(kartuKatalog.first().locator("h3")).toContainText("Ultra");
+    await expect(kartuKatalog.last().locator("h3")).toContainText("Neo");
     await expect(kartuKatalog.last()).toContainText("Hubungi Sales");
 
     expect(ambilError()).toEqual([]);
@@ -756,10 +745,10 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await pusatkanDanKlik(
       page
         .getByRole("group", { name: "Filter Kelompok Nomor" })
-        .getByRole("button", { name: "500-599" })
+        .getByRole("button", { name: "500-599", exact: true })
     );
-    await expect(kartuChannel).toHaveCount(25);
-    await expect(sectionDirektori).toContainText("Menampilkan 25 dari 145 channel TV");
+    await expect(kartuChannel).toHaveCount(12);
+    await expect(sectionDirektori).toContainText("Menampilkan 12 dari 25 channel TV");
 
     await verifikasiSemuaGambarTampil(page);
     expect(ambilError()).toEqual([]);

@@ -1,6 +1,6 @@
 # MyRepublic Indonesia
 
-Website MyRepublic Indonesia: katalog paket internet, promo, channel TV dan OTT, cek lokasi, pendaftaran lewat WhatsApp, serta panel admin untuk mengelola konten.
+Website MyRepublic Indonesia: katalog paket internet, promo, channel TV dan OTT, bantuan dan berlangganan langsung lewat WhatsApp, serta panel admin untuk mengelola konten.
 
 ## Teknologi
 

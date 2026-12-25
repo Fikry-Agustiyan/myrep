@@ -134,17 +134,19 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.opsi-kuis:hover {
-  background: var(--rds-primary-50);
-}
-
 .opsi-kuis:active {
   transform: scale(0.97);
 }
 
 .opsi-kuis-aktif {
-  background: var(--rds-primary-200);
-  border-color: var(--rds-ocean-600);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--base-white);
+}
+
+.opsi-kuis-aktif .judul-opsi,
+.opsi-kuis-aktif .subteks-opsi {
+  color: var(--base-white);
 }
 
 .judul-opsi {
@@ -180,10 +182,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-kembali-kuis:hover {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .tombol-kembali-kuis:active {
@@ -278,10 +276,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-kuis-primary:hover {
-  background: var(--rds-primary-300);
-}
-
 .tombol-kuis-primary:active {
   transform: scale(0.97);
 }
@@ -307,12 +301,13 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-kuis-sekunder:hover {
-  background: var(--surface-light-muted);
+.tombol-kuis-sekunder:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.tombol-kuis-sekunder:active {
-  transform: scale(0.97);
+.tombol-kuis-sekunder:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .fallback-kuis {
@@ -357,10 +352,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-terang-kuis:hover {
-  background: var(--surface-light-muted);
 }
 
 .tombol-terang-kuis:active {
@@ -540,16 +531,11 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-kategori:hover {
-  background: var(--surface-light-muted);
-}
-
 .tombol-kategori:active {
   transform: scale(0.97);
 }
 
-.tombol-kategori-aktif,
-.tombol-kategori-aktif:hover {
+.tombol-kategori-aktif {
   background: var(--rds-primary-200);
   border-color: var(--rds-primary-200);
   color: var(--base-white);
@@ -612,9 +598,10 @@
 }
 
 .tombol-subtab-aktif {
-  background: var(--base-white);
-  border-color: var(--rds-teal-100);
-  color: var(--rds-primary-200);
+  background: var(--secondary);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 
 .daftar-indikator-ott {
@@ -718,10 +705,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-reset:hover {
-  background: var(--rds-primary-300);
 }
 
 .tombol-reset:active {
@@ -1062,10 +1045,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.cta-estimator:hover {
-  background: var(--rds-primary-300);
-}
-
 .cta-estimator:active {
   transform: scale(0.97);
 }
@@ -1120,10 +1099,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-hapus-chip:hover {
-  background: rgba(255, 255, 255, 0.14);
 }
 
 .tombol-hapus-chip:active {
@@ -1212,10 +1187,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     transform var(--duration-press) var(--ease-out-expo);
-}
-
-.tombol-tutup-modal:hover {
-  background: var(--surface-light-muted);
 }
 
 .tombol-tutup-modal:active {
@@ -1425,10 +1396,6 @@
   cursor: pointer;
 }
 
-.tombol-buka-kuis:hover {
-  background: var(--rds-primary-300, var(--rds-primary-200));
-}
-
 .navigasi-halaman {
   display: flex;
   align-items: center;
@@ -1485,5 +1452,87 @@
   }
   .tombol-kategori {
     flex: 0 0 auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opsi-kuis:hover {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .opsi-kuis:hover .judul-opsi {
+    color: var(--primary);
+  }
+
+  .opsi-kuis-aktif:hover .judul-opsi {
+    color: var(--base-white);
+  }
+
+  .opsi-kuis-aktif:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--base-white);
+  }
+
+  .tombol-kembali-kuis:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tombol-kuis-primary:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-kuis-sekunder:hover:not(:disabled) {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tombol-terang-kuis:hover {
+    background: var(--secondary);
+  }
+
+  .tombol-kategori:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tombol-kategori-aktif:hover {
+    background: var(--rds-primary-100);
+    border-color: var(--rds-primary-100);
+    color: var(--base-white);
+  }
+
+  .tombol-subtab:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tombol-subtab-aktif:hover {
+    background: var(--primary-tint-kuat);
+  }
+
+  .tombol-reset:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .cta-estimator:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-hapus-chip:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .tombol-tutup-modal:hover {
+    background: var(--secondary);
+  }
+
+  .tombol-buka-kuis:hover {
+    background: var(--rds-primary-100);
   }
 }

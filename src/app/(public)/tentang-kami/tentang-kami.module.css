@@ -199,19 +199,10 @@
   color: var(--base-white);
 }
 
-.tautan-utama:hover {
-  background: var(--rds-primary-300);
-}
-
 .tautan-sekunder {
   background: var(--base-white);
   border: 1px solid var(--rds-primary-200);
   color: var(--rds-primary-200);
-}
-
-.tautan-sekunder:hover {
-  border-color: var(--rds-primary-300);
-  color: var(--rds-primary-300);
 }
 
 .tautan-utama:active,
@@ -243,5 +234,16 @@
 
   .grid-info {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-utama:hover {
+    background: var(--rds-primary-100);
+  }
+
+  .tautan-sekunder:hover {
+    border-color: var(--rds-primary-200);
+    color: var(--rds-primary-200);
   }
 }

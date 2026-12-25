@@ -11,16 +11,16 @@ export type VarianTombol = "default" | "secondary" | "outline" | "ghost" | "link
 export type UkuranTombol = "default" | "sm" | "lg" | "icon";
 
 const KELAS_DASAR =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 const KELAS_VARIAN: Record<VarianTombol, string> = {
-  default: "bg-primary text-primary-foreground hover:bg-[#522178]",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground",
-  outline:
-    "border border-primary bg-background text-primary hover:bg-primary hover:text-primary-foreground",
-  ghost: "text-primary hover:bg-primary hover:text-primary-foreground",
-  link: "text-primary underline-offset-4 hover:underline",
-  destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+  default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
+  secondary:
+    "bg-secondary text-secondary-foreground hover:bg-[var(--primary-tint)] hover:text-primary",
+  outline: "border border-primary bg-background text-primary hover:bg-secondary",
+  ghost: "text-primary hover:bg-secondary",
+  link: "text-primary underline-offset-4 hover:text-[var(--primary-hover)] hover:underline",
+  destructive: "bg-destructive text-destructive-foreground hover:bg-[#912018]",
 };
 
 const KELAS_UKURAN: Record<UkuranTombol, string> = {

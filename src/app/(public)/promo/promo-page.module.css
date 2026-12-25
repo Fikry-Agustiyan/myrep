@@ -39,10 +39,6 @@
   font-weight: 600;
 }
 
-.tautan-breadcrumb:hover {
-  text-decoration: underline;
-}
-
 .tautan-breadcrumb:focus-visible {
   outline: 2px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -102,5 +98,13 @@
 @media (min-width: 1024px) {
   .grid-promo {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-breadcrumb:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }

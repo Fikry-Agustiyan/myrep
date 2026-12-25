@@ -56,10 +56,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-tambah:hover:not(:disabled) {
-  background: var(--rds-primary-300);
-}
-
 .tombol-tambah:active:not(:disabled) {
   transform: scale(0.97);
 }
@@ -117,10 +113,6 @@
 
 .tabel-admin tbody tr:last-child td {
   border-bottom: 0;
-}
-
-.tabel-admin tbody tr:hover {
-  background: var(--surface-light-muted);
 }
 
 .sel-utama {
@@ -228,29 +220,16 @@
   color: var(--base-ink);
 }
 
-.tombol-aksi:hover:not(:disabled) {
-  background: var(--surface-light-muted);
-}
-
 .tombol-aksi-terbit {
   border: 1px solid var(--rds-primary-200);
   background: var(--rds-primary-200);
   color: var(--base-white);
 }
 
-.tombol-aksi-terbit:hover:not(:disabled) {
-  border-color: var(--rds-primary-300);
-  background: var(--rds-primary-300);
-}
-
 .tombol-aksi-hapus {
   border: 1px solid var(--error-500);
   background: var(--base-white);
   color: var(--error-700);
-}
-
-.tombol-aksi-hapus:hover:not(:disabled) {
-  background: var(--surface-light-muted);
 }
 
 .tombol-aksi:active:not(:disabled),
@@ -457,18 +436,10 @@
   color: var(--base-ink);
 }
 
-.tombol-batal:hover:not(:disabled) {
-  background: var(--surface-light-muted);
-}
-
 .tombol-simpan {
   border: 0;
   background: var(--rds-primary-200);
   color: var(--base-white);
-}
-
-.tombol-simpan:hover:not(:disabled) {
-  background: var(--rds-primary-300);
 }
 
 .tombol-batal:active:not(:disabled),
@@ -657,10 +628,6 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-tab:hover:not(:disabled) {
-  background: var(--surface-light-muted);
-}
-
 .tombol-tab:active:not(:disabled) {
   transform: scale(0.97);
 }
@@ -673,10 +640,6 @@
 .tombol-tab-aktif {
   background: var(--rds-primary-200);
   color: var(--base-white);
-}
-
-.tombol-tab-aktif:hover:not(:disabled) {
-  background: var(--rds-primary-300);
 }
 
 .kartu-statistik-preview {
@@ -729,5 +692,45 @@
   .kolom-preview {
     position: sticky;
     top: 24px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tombol-tambah:hover:not(:disabled) {
+    background: var(--rds-primary-100);
+  }
+
+  .tabel-admin tbody tr:hover {
+    background: var(--secondary);
+  }
+
+  .tombol-aksi:hover:not(:disabled) {
+    background: var(--secondary);
+  }
+
+  .tombol-aksi-terbit:hover:not(:disabled) {
+    border-color: var(--rds-primary-200);
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-aksi-hapus:hover:not(:disabled) {
+    background: #fef3f2;
+    color: var(--error-700);
+  }
+
+  .tombol-batal:hover:not(:disabled) {
+    background: var(--secondary);
+  }
+
+  .tombol-simpan:hover:not(:disabled) {
+    background: var(--rds-primary-100);
+  }
+
+  .tombol-tab:hover:not(:disabled) {
+    background: var(--secondary);
+  }
+
+  .tombol-tab-aktif:hover:not(:disabled) {
+    background: var(--rds-primary-100);
   }
 }

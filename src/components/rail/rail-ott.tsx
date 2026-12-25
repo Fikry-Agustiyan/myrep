@@ -20,7 +20,7 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
           {tampilkanTautanLihatSemua ? (
             <Link
               href="/channel-ott"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-primary hover:text-base-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-4 py-2 text-sm font-semibold text-rds-primary-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
             >
               <span>Lihat Semua Channel TV & OTT</span>
               <ArrowRight size={16} aria-hidden="true" />

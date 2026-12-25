@@ -356,6 +356,17 @@ describe("proxy detail promo dan paket", () => {
     expect(respons.headers.get("location")).toBeNull();
   });
 
+  test("sesi non-admin di login tetap melewati sanitasi next", async () => {
+    mockAmbilPengguna.mockResolvedValue({ data: { user: { id: "bukan-admin" } } });
+    const respons = await proxy(
+      buatPermintaan("/admin/login?next=https%3A%2F%2Fjahat.example%2Fphishing")
+    );
+    expect(respons.status).toBe(307);
+    expect(respons.headers.get("location")).toBe(
+      "https://myrepublic.example/admin/login?next=%2Fadmin"
+    );
+  });
+
   test("harus mempertahankan matcher admin dan detail tanpa query slug untuk admin", async () => {
     expect(config.matcher).toEqual(["/admin/:path*", "/promo/:slug", "/paket/:slug"]);
 

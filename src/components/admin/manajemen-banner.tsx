@@ -592,7 +592,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
           <div className={styles["baris-kepala-aksi"]}>
             <p className={styles["ringkasan-baris"]}>
               Total {daftarBanner.length} banner terdaftar (
-              {daftarBanner.filter((item) => item.sudahTerbit).length} terbit)
+              {daftarBanner.filter((item) => item.sudahTerbit).length} terbit; yang tampil di beranda bisa lebih sedikit bila promo tujuan berakhir, tautan tidak valid, atau banner dicabut)
             </p>
             {bolehUbah ? (
               <button

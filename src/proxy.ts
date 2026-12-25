@@ -158,6 +158,13 @@ export async function proxy(request: NextRequest) {
   }
 
   if (path === "/admin/login") {
+    if (user) {
+      return buatRedirectDenganCookie(
+        validasiNextAdmin(request.nextUrl.searchParams.get("next")),
+        request.url,
+        respons
+      );
+    }
     const nextMentah = request.nextUrl.searchParams.get("next");
     if (nextMentah !== null) {
       const nextAman = validasiNextAdmin(nextMentah);

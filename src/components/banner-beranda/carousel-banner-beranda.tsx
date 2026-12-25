@@ -74,6 +74,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [sedangGeserManual, setSedangGeserManual] = useState(false);
   const trekRef = useRef<HTMLDivElement | null>(null);
   const stripDotRef = useRef<HTMLDivElement | null>(null);
+  const dotRef = useRef<Array<HTMLButtonElement | null>>([]);
   const tautanSlideRef = useRef<Array<HTMLAnchorElement | null>>([]);
   const tujuanGeserProgramatisRef = useRef<number | null>(null);
   const percobaanGeserProgramatisRef = useRef(0);
@@ -614,10 +615,33 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               {bannerTerbit.map((banner, indeks) => (
                 <button
                   key={banner.slug}
+                  ref={(elemen) => {
+                    dotRef.current[indeks] = elemen;
+                  }}
                   type="button"
+                  tabIndex={indeks === indeksAman ? 0 : -1}
                   aria-label={`Tampilkan banner ${indeks + 1}: ${banner.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === "ArrowLeft" ||
+                      event.key === "ArrowRight" ||
+                      event.key === "Home" ||
+                      event.key === "End"
+                    ) {
+                      const tujuan =
+                        event.key === "Home"
+                          ? 0
+                          : event.key === "End"
+                            ? bannerTerbit.length - 1
+                            : (indeks +
+                                (event.key === "ArrowRight" ? 1 : -1) +
+                                bannerTerbit.length) %
+                              bannerTerbit.length;
+                      requestAnimationFrame(() => dotRef.current[tujuan]?.focus());
+                    }
+                  }}
                   className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
@@ -646,7 +670,10 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 )}
               </button>
             )}
-            <p className="sr-only">
+            <p
+              className="sr-only"
+              aria-live={dijedaManual || sedangFokus || gerakDikurangiAktif ? "polite" : "off"}
+            >
               Banner {indeksAman + 1} dari {bannerTerbit.length}: {bannerTerbit[indeksAman].judul}
             </p>
           </>

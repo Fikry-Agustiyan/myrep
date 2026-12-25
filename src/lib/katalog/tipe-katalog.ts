@@ -150,7 +150,7 @@ export function ambilRincianHargaTampil(
       hargaCoretTampil: paket.hargaCoretIdr,
       diskonPersen: hitungDiskonPersen(paket.hargaBulananIdr, paket.hargaCoretIdr),
       akhiranPeriode,
-      labelPpn: "Harga termasuk PPN · Konfirmasi penawaran resmi melalui Sales Business",
+      labelPpn: "Harga termasuk PPN 11% · Konfirmasi penawaran resmi melalui Sales Business",
       hargaDasarIdr: null,
       nominalPpnIdr: null,
       totalTermasukPpnIdr: paket.hargaBulananIdr,
@@ -208,7 +208,7 @@ export function buatTautanWaPaket(
   if (paket.sumberSekunder) {
     return buatTautanWa(
       nomorWaSales,
-      `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatan}, total ${formatRupiah(hargaTampil)}/bulan).`
+      `Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket ${paket.nama} (${kecepatan}, total ${formatRupiah(hargaTampil)}/bulan termasuk PPN 11%).`
     );
   }
 

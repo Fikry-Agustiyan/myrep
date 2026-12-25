@@ -16,6 +16,14 @@ export function FaqStatis({ daftarFaq }: { daftarFaq: FaqPublik[] }) {
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
+        {daftarFaq.length === 0 ? (
+          <div className={styles["keadaan-kosong"]}>
+            <p>Belum ada pertanyaan yang diterbitkan saat ini.</p>
+            <Link href="/bantuan" className={styles["tombol-reset"]}>
+              Buka Pusat Bantuan
+            </Link>
+          </div>
+        ) : null}
         <div className={styles["daftar-faq"]}>
           {daftarFaq.map((item) => (
             <details key={item.id} name="faq-beranda" className={styles["item-faq"]}>

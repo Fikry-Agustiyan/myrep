@@ -9,10 +9,10 @@ import "./globals.css";
 
 export default function GlobalError({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   const respons = buatResponsError(KODE_ERROR.KESALAHAN_SERVER);
 
@@ -29,7 +29,7 @@ export default function GlobalError({
   return (
     <html lang="id" className={`${sora.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-base-white text-base-ink">
-        <header className="sticky top-0 z-50 border-b border-border-dark bg-rds-teal-100 text-base-white">
+        <header className="sticky top-0 z-50 border-b border-border-dark bg-base-white text-base-ink">
           <div className="mx-auto flex max-w-[var(--container-max-width)] items-center justify-between px-4 py-3 sm:px-6">
             <Link
               href="/"
@@ -39,7 +39,7 @@ export default function GlobalError({
             </Link>
             <a
               href="tel:1500818"
-              className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-rds-ocean-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-dark"
+              className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-rds-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-dark"
             >
               Call Center 1500-818
             </a>
@@ -54,7 +54,7 @@ export default function GlobalError({
             <p className="text-base leading-relaxed text-placeholder">{respons.pesan}</p>
             <button
               type="button"
-              onClick={() => reset()}
+              onClick={() => retry()}
               className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-rds-primary-200 px-6 py-2 text-sm font-semibold text-base-white hover:bg-rds-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
             >
               Muat Ulang
@@ -62,7 +62,7 @@ export default function GlobalError({
           </div>
         </main>
 
-        <footer className="border-t border-border-dark bg-rds-teal-100 text-base-white">
+        <footer className="border-t border-border-dark bg-rds-primary-25 text-base-white">
           <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-3 px-4 py-8 sm:px-6">
             <LogoMyRepublic />
             <p className="text-sm font-semibold">PT Eka Mas Republik</p>

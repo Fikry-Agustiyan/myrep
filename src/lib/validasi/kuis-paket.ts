@@ -90,7 +90,7 @@ export function rekomendasiPaketKuis<T extends PaketKuisMasukan>(
     return {
       paket,
       estimasiDenganPpnIdr,
-      alasan: `Kecepatan ${kecepatanTeks} dengan harga ${hargaTeks}/bulan ${paket.hargaTermasukPpn ? "sudah termasuk PPN" : "sebelum PPN"} sesuai kebutuhan aktivitas dan anggaran Anda.`,
+      alasan: `Kecepatan ${kecepatanTeks} dengan harga ${hargaTeks}${paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan"} ${paket.hargaTermasukPpn ? "sudah termasuk PPN 11%" : "sebelum PPN 11%"} sesuai kebutuhan aktivitas dan anggaran Anda.`,
     };
   });
 }

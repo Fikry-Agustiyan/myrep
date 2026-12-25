@@ -110,6 +110,15 @@ export default async function BerandaPage() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
+          {daftarPaket.length === 0 ? (
+            <p
+              role="status"
+              className="rounded-2xl border border-border-light bg-surface-light-muted p-6 text-sm text-placeholder"
+            >
+              Belum ada paket unggulan yang diterbitkan saat ini. Tanyakan pilihan paket ke Sales
+              MyRepublic melalui WhatsApp.
+            </p>
+          ) : null}
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {daftarPaket.slice(0, 3).map((paket) => (
               <KartuPaket key={paket.id} paket={paket} nomorWaSales={kontakSales.nomorWa} />

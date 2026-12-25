@@ -100,6 +100,11 @@
   gap: 12px;
 }
 
+.judul-pertanyaan:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
 .judul-pertanyaan {
   margin: 0;
   font-family: var(--font-sora), sans-serif;

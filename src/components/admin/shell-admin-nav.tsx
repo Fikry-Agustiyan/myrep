@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { LogoMyRepublic } from "@/components/header-publik/logo-myrepublic";
+import { useKunciDrawer } from "@/components/drawer/use-kunci-drawer";
 import { keluarAdmin } from "@/lib/admin/aksi-auth";
 import type { PeranAdmin, SesiAdmin } from "@/lib/admin/rbac";
 import styles from "./shell-admin.module.css";
@@ -190,6 +191,13 @@ export function ShellAdminNav({
       tombolDrawerRef.current?.focus();
     }
   }, [drawerTerbuka]);
+
+  useKunciDrawer(
+    drawerTerbuka,
+    drawerRef,
+    tombolDrawerRef,
+    "#konten-admin, a[href='#konten-admin'], header a[href='/admin'], aside"
+  );
 
   useEffect(() => {
     if (!drawerTerbuka || typeof window.matchMedia !== "function") {

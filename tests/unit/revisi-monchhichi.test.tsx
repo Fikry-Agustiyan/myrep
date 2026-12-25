@@ -83,7 +83,7 @@ describe("revisi temuan audit publik", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
     expect(s).not.toContain('? "total termasuk PPN" : "total termasuk PPN"');
     expect(s).not.toMatch(/total \$\{formatRupiah\([^)]+\)\} total termasuk PPN/);
-    expect(s).toContain("total termasuk PPN`");
+    expect(s).toContain("total termasuk PPN 11%`");
   });
   it("skeleton loading detail tersedia dan statistik memakai koma desimal", () => {
     expect(baca("src/app/(public)/paket/[slug]/loading.tsx")).toContain("aria-busy");

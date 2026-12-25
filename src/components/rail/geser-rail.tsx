@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -57,6 +57,24 @@ export function GeserRail({
     else emblaApi.scrollNext(kurangiGerak);
   }
 
+  function tanganiTombol(event: KeyboardEvent<HTMLDivElement>) {
+    if (!emblaApi) return;
+    const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      emblaApi.scrollPrev(kurangiGerak);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      emblaApi.scrollNext(kurangiGerak);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      emblaApi.scrollTo(0, kurangiGerak);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      emblaApi.scrollTo(emblaApi.scrollSnapList().length - 1, kurangiGerak);
+    }
+  }
+
   return (
     <div className="relative min-w-0 max-w-full overflow-x-clip">
       <button
@@ -75,6 +93,8 @@ export function GeserRail({
           role="region"
           aria-roledescription="carousel"
           aria-label={label}
+          aria-keyshortcuts="ArrowLeft ArrowRight Home End"
+          onKeyDown={tanganiTombol}
           className="max-w-full overflow-hidden py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
         >
           <div className="flex touch-pan-y gap-4">{children}</div>

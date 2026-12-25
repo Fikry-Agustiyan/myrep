@@ -156,7 +156,7 @@ export function HeaderPublik({ nomorWaSales }: { nomorWaSales: string | null }) 
                   const berikut =
                     event.key === "ArrowDown"
                       ? item[(indeks + 1) % item.length]
-                      : item[(indeks - 1 + item.length) % item.length];
+                      : item[indeks <= 0 ? item.length - 1 : indeks - 1];
                   berikut?.focus();
                 } else if (event.key === "Home" && dropdownTerbuka) {
                   event.preventDefault();

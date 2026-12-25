@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { FaqStatis } from "@/components/faq/faq-statis";
@@ -82,10 +82,16 @@ describe("adversarial lanjutan", () => {
   it("rail dapat digeser keyboard pada viewport mobile", () => {
     render(
       <GeserRail>
-        <article>Item</article>
+        <article>
+          <a href="/channel-ott">Item</a>
+        </article>
       </GeserRail>
     );
     const rail = screen.getByRole("region", { name: "Daftar platform streaming OTT" });
+    fireEvent.keyDown(screen.getByRole("link", { name: "Item" }), { key: "ArrowRight" });
+    fireEvent.keyDown(screen.getByRole("link", { name: "Item" }), { key: "End" });
+    expect(embla.scrollNext).not.toHaveBeenCalled();
+    expect(embla.scrollTo).not.toHaveBeenCalled();
     fireEvent.keyDown(rail, { key: "ArrowRight" });
     expect(embla.scrollNext).toHaveBeenCalled();
     fireEvent.keyDown(rail, { key: "ArrowLeft" });
@@ -124,6 +130,27 @@ describe("adversarial lanjutan", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(document.body.style.overflow).toBe("");
     expect((document.getElementById("konten-utama") as HTMLElement).inert).toBe(false);
+  });
+
+  it("dropdown Paket ArrowUp membuka ke item terakhir dan dari tombol tidak melompat", async () => {
+    render(<HeaderPublik nomorWaSales={null} />);
+    const tombol = screen.getByRole("button", { name: /Paket/ });
+    tombol.focus();
+    fireEvent.keyDown(tombol, { key: "ArrowUp" });
+    expect(tombol.getAttribute("aria-expanded")).toBe("true");
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole("link", { name: "Channel TV & OTT" }))
+    );
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Internet Fiber" }));
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Channel TV & OTT" }));
+    tombol.focus();
+    fireEvent.keyDown(tombol, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Channel TV & OTT" }));
+    tombol.focus();
+    fireEvent.keyDown(tombol, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Internet Fiber" }));
   });
 
   it("dropdown Paket mendukung panah, Escape kembali fokus, dan tutup saat fokus keluar", () => {
@@ -205,6 +232,7 @@ describe("adversarial lanjutan", () => {
       />
     );
     fireEvent.click(screen.getByRole("button", { name: /Bantu Pilih Paket/ }));
+    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
     fireEvent.click(screen.getByRole("button", { name: /1–5 perangkat/ }));
     expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
     fireEvent.click(screen.getByRole("button", { name: /Keluarga/ }));
@@ -212,6 +240,15 @@ describe("adversarial lanjutan", () => {
     expect(document.activeElement?.textContent).toContain("per 30 hari untuk MyRepublic Air");
     fireEvent.click(screen.getByRole("button", { name: /Maks\. Rp250\.000/ }));
     expect(document.activeElement?.textContent).toContain("Hasil Rekomendasi Paket");
+    fireEvent.click(screen.getByRole("button", { name: "1. Perangkat" }));
+    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
+    fireEvent.click(screen.getByRole("button", { name: "1. Perangkat" }));
+    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
+    fireEvent.click(screen.getByRole("button", { name: "2. Aktivitas" }));
+    expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
+    fireEvent.click(screen.getByRole("button", { name: /Tutup Bantu Pilih Paket/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Bantu Pilih Paket/ }));
+    expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
   });
 
   it("alasan kuis Air memakai /30 hari dan PPN 11%", () => {

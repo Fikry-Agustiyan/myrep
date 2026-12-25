@@ -58,7 +58,7 @@ export function GeserRail({
   }
 
   function tanganiTombol(event: KeyboardEvent<HTMLDivElement>) {
-    if (!emblaApi) return;
+    if (!emblaApi || event.target !== event.currentTarget) return;
     const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (event.key === "ArrowLeft") {
       event.preventDefault();

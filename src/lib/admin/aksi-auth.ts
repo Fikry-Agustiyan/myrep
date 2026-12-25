@@ -1,6 +1,8 @@
 "use server";
 
+import { isIP } from "node:net";
 import { eq } from "drizzle-orm";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { adminUser } from "@/db/schema";
@@ -29,6 +31,22 @@ export type HasilMasukAdmin = {
 const skemaEmailLogin = z.string().trim().min(1).max(254).pipe(z.email());
 const skemaKataSandiLogin = z.string().min(1).max(200);
 
+async function ambilAlamatIp(): Promise<string | null> {
+  try {
+    const kepala = await headers();
+    const kandidat = [kepala.get("x-real-ip"), kepala.get("x-forwarded-for")?.split(",")[0]];
+    for (const nilai of kandidat) {
+      const alamatIp = nilai?.trim();
+      if (alamatIp && isIP(alamatIp)) {
+        return alamatIp;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise<HasilMasukAdmin> {
   const mentah =
     masukan instanceof FormData
@@ -56,9 +74,10 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
   }
 
   const kunciLogin = hasilEmail.data.toLowerCase();
+  const alamatIp = await ambilAlamatIp();
   let tereservasi = false;
   try {
-    if (!(await reservasiPercobaanLogin(kunciLogin))) {
+    if (!(await reservasiPercobaanLogin(kunciLogin, alamatIp))) {
       catatAuditAdmin("login_dibatasi", kunciLogin);
       return { sukses: false, error: buatResponsError(KODE_ERROR.EMAIL_ATAU_KATA_SANDI_SALAH) };
     }
@@ -93,7 +112,7 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     }
   } catch {
     if (tereservasi) {
-      await lepasReservasiLogin(kunciLogin).catch(() => undefined);
+      await lepasReservasiLogin(kunciLogin, alamatIp).catch(() => undefined);
     }
     console.error(
       JSON.stringify({
@@ -108,7 +127,7 @@ export async function masukAdmin(masukan: FormData | MasukanMasukAdmin): Promise
     };
   }
 
-  await bersihkanPercobaanLogin(kunciLogin).catch(() => undefined);
+  await bersihkanPercobaanLogin(kunciLogin, alamatIp).catch(() => undefined);
   catatAuditAdmin("login_berhasil", kunciLogin);
   redirect(validasiNextAdmin(mentah.next));
 }

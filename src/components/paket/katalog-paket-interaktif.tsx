@@ -748,6 +748,16 @@ export function KatalogPaketInteraktif({
     setLangkahKuis(1);
   }
 
+  function pindahLangkahKuis(langkah: 1 | 2 | 3) {
+    if (!kuisSelesai && langkahKuis === langkah) {
+      judulLangkahKuisRef.current?.focus();
+      return;
+    }
+    pindahFokusKuisRef.current = true;
+    setKuisSelesai(false);
+    setLangkahKuis(langkah);
+  }
+
   const labelPerangkatTerpilih =
     OPSI_PERANGKAT_KUIS.find((item) => item.nilai === jumlahPerangkatKuis)?.label ?? "";
   const labelAktivitasTerpilih =
@@ -929,7 +939,12 @@ export function KatalogPaketInteraktif({
       <button
         type="button"
         aria-expanded={kuisTerbuka}
-        onClick={() => setKuisTerbuka((sebelum) => !sebelum)}
+        onClick={() => {
+          if (!kuisTerbuka) {
+            pindahFokusKuisRef.current = true;
+          }
+          setKuisTerbuka((sebelum) => !sebelum);
+        }}
         className={styles["tombol-buka-kuis"]}
       >
         {kuisTerbuka
@@ -954,10 +969,7 @@ export function KatalogPaketInteraktif({
               <button
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(1);
-                }}
+                onClick={() => pindahLangkahKuis(1)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 1 ? styles["tab-langkah-aktif"] : ""
                 }`}
@@ -968,10 +980,7 @@ export function KatalogPaketInteraktif({
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
                 disabled={jumlahPerangkatKuis === null}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(2);
-                }}
+                onClick={() => pindahLangkahKuis(2)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 2 ? styles["tab-langkah-aktif"] : ""
                 }`}
@@ -982,10 +991,7 @@ export function KatalogPaketInteraktif({
                 type="button"
                 aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
                 disabled={jumlahPerangkatKuis === null || aktivitasKuis === null}
-                onClick={() => {
-                  setKuisSelesai(false);
-                  setLangkahKuis(3);
-                }}
+                onClick={() => pindahLangkahKuis(3)}
                 className={`${styles["tab-langkah"]} ${
                   !kuisSelesai && langkahKuis === 3 ? styles["tab-langkah-aktif"] : ""
                 }`}

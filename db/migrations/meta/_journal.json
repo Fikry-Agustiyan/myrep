@@ -22,6 +22,13 @@
       "when": 1798201500604,
       "tag": "0002_keamanan-login-publik",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798202450220,
+      "tag": "0003_amankan-default-privileges",
+      "breakpoints": true
     }
   ]
 }

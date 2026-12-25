@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -11,7 +11,13 @@ const { mockGetDb, mockSetSession, mockUpdateUser, mockSignOut, mockReplace, uru
     mockSignOut: vi.fn(),
     mockReplace: vi.fn(),
     urutanDb: [] as string[],
-    keadaanDb: { jumlahBerikutnya: 1 },
+    keadaanDb: {
+      jumlahEmail: 1,
+      jumlahIp: 1,
+      jumlahGlobal: 1,
+      gagalBersih: false,
+      kunciInsert: [] as string[],
+    },
   }));
 
 vi.mock("@/lib/drizzle", () => ({ getDb: mockGetDb }));
@@ -48,12 +54,25 @@ function siapkanDbPalsu(): void {
         urutanDb.push("delete");
       },
     }),
+    execute: async () => {
+      urutanDb.push("execute");
+      if (keadaanDb.gagalBersih) {
+        throw new Error("bersih gagal");
+      }
+    },
     insert: () => ({
-      values: () => ({
+      values: (nilai: { email: string }) => ({
         onConflictDoUpdate: () => ({
           returning: async () => {
-            urutanDb.push("insert");
-            return [{ jumlah: keadaanDb.jumlahBerikutnya }];
+            urutanDb.push(`insert:${nilai.email}`);
+            keadaanDb.kunciInsert.push(nilai.email);
+            const jumlah =
+              nilai.email === "__global__"
+                ? keadaanDb.jumlahGlobal
+                : nilai.email.startsWith("ip:")
+                  ? keadaanDb.jumlahIp
+                  : keadaanDb.jumlahEmail;
+            return [{ jumlah }];
           },
         }),
       }),
@@ -71,44 +90,93 @@ function siapkanDbPalsu(): void {
 beforeEach(() => {
   vi.clearAllMocks();
   urutanDb.length = 0;
-  keadaanDb.jumlahBerikutnya = 1;
+  keadaanDb.jumlahEmail = 1;
+  keadaanDb.jumlahIp = 1;
+  keadaanDb.jumlahGlobal = 1;
+  keadaanDb.gagalBersih = false;
+  keadaanDb.kunciInsert = [];
   siapkanDbPalsu();
   window.history.replaceState(null, "", "/admin/reset-sandi");
 });
 
 describe("reservasi percobaan login", () => {
-  test("mengizinkan reservasi kelima dan menolak keenam dalam jendela yang sama", async () => {
-    keadaanDb.jumlahBerikutnya = 5;
+  test("mengizinkan reservasi email kelima dan menolak keenam dalam jendela yang sama", async () => {
+    keadaanDb.jumlahEmail = 5;
     await expect(reservasiPercobaanLogin("admin@contoh.id")).resolves.toBe(true);
-    keadaanDb.jumlahBerikutnya = 6;
+    keadaanDb.jumlahEmail = 6;
     await expect(reservasiPercobaanLogin("admin@contoh.id")).resolves.toBe(false);
   });
 
-  test("membersihkan baris kedaluwarsa sebelum reservasi atomik", async () => {
+  test("bucket IP membatasi alamat yang sama dan kunci IP tidak menyimpan alamat mentah", async () => {
+    keadaanDb.jumlahGlobal = 2;
+    keadaanDb.jumlahIp = 20;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(true);
+    expect(keadaanDb.kunciInsert[1]).toMatch(/^ip:[0-9a-f]{64}$/);
+    expect(keadaanDb.kunciInsert.join(" ")).not.toContain("203.0.113.7");
+    urutanDb.length = 0;
+    keadaanDb.jumlahIp = 21;
+    await expect(reservasiPercobaanLogin("lain@contoh.id", "203.0.113.7")).resolves.toBe(false);
+    expect(urutanDb).toHaveLength(2);
+    expect(urutanDb[1]).toMatch(/^insert:ip:/);
+  });
+
+  test("cap global menolak sebelum bucket IP dan email disentuh", async () => {
+    keadaanDb.jumlahGlobal = 100;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(true);
+    urutanDb.length = 0;
+    keadaanDb.jumlahGlobal = 101;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", "203.0.113.7")).resolves.toBe(false);
+    expect(urutanDb).toEqual(["insert:__global__"]);
+  });
+
+  test("tanpa alamat IP hanya bucket global dan email yang dipakai", async () => {
+    keadaanDb.jumlahGlobal = 2;
+    await expect(reservasiPercobaanLogin("admin@contoh.id", null)).resolves.toBe(true);
+    expect(urutanDb).toEqual(["insert:__global__", "insert:admin@contoh.id"]);
+  });
+
+  test("cleanup kedaluwarsa batched berkala, bukan tiap request, dan gagalnya tidak menolak login", async () => {
+    keadaanDb.jumlahGlobal = 24;
     await reservasiPercobaanLogin("admin@contoh.id");
-    expect(urutanDb).toEqual(["delete", "insert"]);
+    expect(urutanDb).not.toContain("execute");
+    urutanDb.length = 0;
+    keadaanDb.jumlahGlobal = 1;
+    await reservasiPercobaanLogin("admin@contoh.id");
+    expect(urutanDb).toContain("execute");
+    urutanDb.length = 0;
+    keadaanDb.jumlahGlobal = 25;
+    await reservasiPercobaanLogin("admin@contoh.id");
+    expect(urutanDb).toEqual(["insert:__global__", "execute", "insert:admin@contoh.id"]);
+    keadaanDb.jumlahGlobal = 50;
+    keadaanDb.gagalBersih = true;
+    await expect(reservasiPercobaanLogin("admin@contoh.id")).resolves.toBe(true);
     const keamanan = bacaBerkas("src/lib/admin/keamanan.ts");
     expect(keamanan).toContain("onConflictDoUpdate");
     expect(keamanan).toContain("interval '15 minutes'");
+    expect(keamanan).toContain("limit ${BATAS_BERSIH}");
+    expect(keamanan).toContain('order by "jendela_mulai"');
     expect(keamanan).not.toContain("new Map");
   });
 
   test("melepas dan membersihkan reservasi melalui basis data", async () => {
-    await lepasReservasiLogin("admin@contoh.id");
-    await bersihkanPercobaanLogin("admin@contoh.id");
-    expect(urutanDb).toEqual(["update", "delete"]);
+    await lepasReservasiLogin("admin@contoh.id", "203.0.113.7");
+    await bersihkanPercobaanLogin("admin@contoh.id", "203.0.113.7");
+    expect(urutanDb).toEqual(["update", "delete", "update"]);
   });
 
   test("mereservasi sebelum verifikasi kata sandi dan melepasnya saat kesalahan server", () => {
     const aksiAuth = bacaBerkas("src/lib/admin/aksi-auth.ts");
-    expect(aksiAuth.indexOf("reservasiPercobaanLogin(kunciLogin)")).toBeLessThan(
+    expect(aksiAuth.indexOf("reservasiPercobaanLogin(kunciLogin, alamatIp)")).toBeLessThan(
       aksiAuth.indexOf("signInWithPassword")
     );
-    expect(aksiAuth).toContain("lepasReservasiLogin(kunciLogin)");
-    expect(aksiAuth.indexOf("bersihkanPercobaanLogin(kunciLogin)")).toBeLessThan(
+    expect(aksiAuth).toContain("lepasReservasiLogin(kunciLogin, alamatIp)");
+    expect(aksiAuth.indexOf("bersihkanPercobaanLogin(kunciLogin, alamatIp)")).toBeLessThan(
       aksiAuth.indexOf("redirect(validasiNextAdmin")
     );
     expect(aksiAuth).toContain("hasilEmail.data.toLowerCase()");
+    expect(aksiAuth).toContain('kepala.get("x-real-ip")');
+    expect(aksiAuth).toContain('kepala.get("x-forwarded-for")');
+    expect(aksiAuth).toContain("isIP(alamatIp)");
   });
 });
 
@@ -188,5 +256,21 @@ describe("migrasi grant kolom publik", () => {
     expect(daftarGrant).not.toContain('"updated_at"');
     expect(daftarGrant).toContain('"catatan_publik"');
     expect(daftarGrant).toContain('"sudah_terbit"');
+  });
+
+  test("default privileges mencabut akses objek masa depan dari peran publik", () => {
+    const berkas = readdirSync(resolve(process.cwd(), "db/migrations")).find((nama) =>
+      nama.startsWith("0003_")
+    );
+    expect(berkas).toBeTruthy();
+    const migrasiDefault = bacaBerkas(`db/migrations/${berkas}`);
+    for (const objek of ["TABLES", "SEQUENCES", "FUNCTIONS", "TYPES"]) {
+      expect(migrasiDefault).toContain(
+        `ALTER DEFAULT PRIVILEGES IN SCHEMA "public" REVOKE ALL ON ${objek} FROM PUBLIC, "anon", "authenticated"`
+      );
+    }
+    expect(migrasiDefault).not.toContain("GRANT");
+    const jurnal = bacaBerkas("db/migrations/meta/_journal.json");
+    expect(jurnal).toContain(berkas?.replace(".sql", ""));
   });
 });

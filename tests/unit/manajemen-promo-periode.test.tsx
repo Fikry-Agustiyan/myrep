@@ -78,12 +78,13 @@ describe("Label periode ManajemenPromo", () => {
           }),
         ]}
         peran="admin"
+        hariIniJakarta="2026-12-07"
       />
     );
 
     expect(
       screen.getByText(
-        /Total 5 promo terdaftar \(4 terbit: 1 aktif, 1 cek periode, 1 belum mulai, 1 berakhir\)/
+        /Total 5 promo terdaftar \(4 terbit: 1 aktif, 1 cek periode, 1 belum mulai, 1 berakhir, 2 tayang publik\)/
       )
     ).toBeTruthy();
     expect(screen.queryByText(/promo publik hanya yang aktif/)).toBeNull();
@@ -91,7 +92,11 @@ describe("Label periode ManajemenPromo", () => {
 
   test("harus menampilkan label periode sah tanpa tanggal terstruktur di tabel dan preview ketika admin mengedit promo", async () => {
     render(
-      <ManajemenPromo daftarPromoAwal={[barisPromo("Selama persediaan masih ada")]} peran="admin" />
+      <ManajemenPromo
+        daftarPromoAwal={[barisPromo("Selama persediaan masih ada")]}
+        peran="admin"
+        hariIniJakarta="2026-12-07"
+      />
     );
 
     expect(screen.getByText("Selama persediaan masih ada")).toBeTruthy();
@@ -106,6 +111,7 @@ describe("Label periode ManajemenPromo", () => {
       <ManajemenPromo
         daftarPromoAwal={[barisPromo("Tidak tercantum di hasil pencarian")]}
         peran="admin"
+        hariIniJakarta="2026-12-07"
       />
     );
 

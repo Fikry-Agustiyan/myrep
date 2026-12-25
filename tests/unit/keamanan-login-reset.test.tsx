@@ -166,6 +166,7 @@ describe("reservasi percobaan login", () => {
     }
     await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(false);
     expect(urutanDb).toContain("update");
+    expect(urutanDb).not.toContain("insert:__global__");
   });
 
   test("galat umum mengompensasi reservasi IP sebelum melempar", async () => {
@@ -177,9 +178,13 @@ describe("reservasi percobaan login", () => {
   });
 
   test("sukses membersihkan cadangan memori email", async () => {
-    await bersihkanPercobaanLogin("cadangan@contoh.id", "203.0.113.9");
     keadaanDb.gagalInsertEmail = true;
-    await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(true);
+    for (let i = 0; i < 5; i += 1) {
+      await expect(reservasiPercobaanLogin("bersih@contoh.id", "203.0.113.11")).resolves.toBe(true);
+    }
+    await expect(reservasiPercobaanLogin("bersih@contoh.id", "203.0.113.11")).resolves.toBe(false);
+    await bersihkanPercobaanLogin("bersih@contoh.id", "203.0.113.11");
+    await expect(reservasiPercobaanLogin("bersih@contoh.id", "203.0.113.11")).resolves.toBe(true);
   });
 
   test("tanpa alamat IP hanya bucket global dan email yang dipakai", async () => {

@@ -174,12 +174,13 @@ export async function proxy(request: NextRequest) {
       } catch {
         terdaftar = false;
       }
-      if (!terdaftar) return respons;
-      return buatRedirectDenganCookie(
-        validasiNextAdmin(request.nextUrl.searchParams.get("next")),
-        request.url,
-        respons
-      );
+      if (terdaftar) {
+        return buatRedirectDenganCookie(
+          validasiNextAdmin(request.nextUrl.searchParams.get("next")),
+          request.url,
+          respons
+        );
+      }
     }
     const nextMentah = request.nextUrl.searchParams.get("next");
     if (nextMentah !== null) {

@@ -141,10 +141,10 @@ describe("Helper promo Asia/Jakarta", () => {
       { periodeMulai: "2026-11-01", periodeSelesai: "2026-11-30" },
     ];
     expect(formatRingkasanStatusPromo(daftarPromoTerbit, "2026-12-07")).toBe(
-      "7 aktif, 1 cek periode, 1 belum mulai, 1 berakhir"
+      "7 aktif, 1 cek periode, 1 belum mulai, 1 berakhir, 8 tayang publik"
     );
     expect(formatRingkasanStatusPromo([], "2026-12-07")).toBe(
-      "0 aktif, 0 cek periode, 0 belum mulai, 0 berakhir"
+      "0 aktif, 0 cek periode, 0 belum mulai, 0 berakhir, 0 tayang publik"
     );
   });
 

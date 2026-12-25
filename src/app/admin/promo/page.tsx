@@ -7,6 +7,7 @@ import { ManajemenPromo } from "@/components/admin/manajemen-promo";
 import styles from "@/components/admin/manajemen-tabel.module.css";
 import { ambilSesiAdminSaatIni } from "@/lib/admin/rbac";
 import { getDb } from "@/lib/drizzle";
+import { ambilTanggalHariIniJakarta } from "@/lib/validasi/promo";
 
 async function KontenManajemenPromo() {
   const sesi = await ambilSesiAdminSaatIni();
@@ -37,7 +38,11 @@ async function KontenManajemenPromo() {
       judulHalaman="Manajemen Promo"
       deskripsiHalaman="Kelola daftar promo resmi, masa berlaku, media gambar, catatan publik, dan status terbit."
     >
-      <ManajemenPromo daftarPromoAwal={daftarPromo} peran={sesi.peran} />
+      <ManajemenPromo
+        daftarPromoAwal={daftarPromo}
+        peran={sesi.peran}
+        hariIniJakarta={ambilTanggalHariIniJakarta()}
+      />
     </KerangkaAdmin>
   );
 }

@@ -46,12 +46,13 @@ import {
   isUrlStorageMediaProyek,
   normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
-import { ambilTanggalHariIniJakarta, formatRingkasanStatusPromo } from "@/lib/validasi/promo";
+import { formatRingkasanStatusPromo } from "@/lib/validasi/promo";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenPromo {
   daftarPromoAwal: BarisPromoAdmin[];
   peran: PeranAdmin;
+  hariIniJakarta: string;
 }
 
 interface StateFormPromo {
@@ -116,7 +117,7 @@ function buatFormDariBaris(item: BarisPromoAdmin): StateFormPromo {
   };
 }
 
-export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) {
+export function ManajemenPromo({ daftarPromoAwal, peran, hariIniJakarta }: PropsManajemenPromo) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
@@ -723,7 +724,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
               {daftarPromo.filter((item) => item.sudahTerbit).length} terbit:{" "}
               {formatRingkasanStatusPromo(
                 daftarPromo.filter((item) => item.sudahTerbit),
-                ambilTanggalHariIniJakarta()
+                hariIniJakarta
               )}
               )
             </p>

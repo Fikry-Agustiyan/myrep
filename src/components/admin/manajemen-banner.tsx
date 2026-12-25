@@ -606,7 +606,11 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                       <th scope="col">Banner</th>
                       <th scope="col">Tautan Tujuan</th>
                       <th scope="col">Status</th>
-                      {bolehUbah ? <th scope="col">Aksi</th> : null}
+                      {bolehUbah ? (
+                        <th scope="col" className={styles["kolom-aksi"]}>
+                          Aksi
+                        </th>
+                      ) : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -644,7 +648,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                               </span>
                             </td>
                             {bolehUbah ? (
-                              <td>
+                              <td className={styles["kolom-aksi"]}>
                                 <div className={styles["daftar-aksi-baris"]}>
                                   <button
                                     type="button"

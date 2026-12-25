@@ -820,7 +820,11 @@ export function ManajemenChannel({
                           <th scope="col">Media</th>
                           <th scope="col">Sumber</th>
                           <th scope="col">Status</th>
-                          {bolehUbah ? <th scope="col">Aksi</th> : null}
+                          {bolehUbah ? (
+                            <th scope="col" className={styles["kolom-aksi"]}>
+                              Aksi
+                            </th>
+                          ) : null}
                         </tr>
                       </thead>
                       <tbody>
@@ -866,7 +870,7 @@ export function ManajemenChannel({
                                 </span>
                               </td>
                               {bolehUbah ? (
-                                <td>
+                                <td className={styles["kolom-aksi"]}>
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"
@@ -1187,7 +1191,11 @@ export function ManajemenChannel({
                           <th scope="col">Media</th>
                           <th scope="col">Sumber</th>
                           <th scope="col">Status</th>
-                          {bolehUbah ? <th scope="col">Aksi</th> : null}
+                          {bolehUbah ? (
+                            <th scope="col" className={styles["kolom-aksi"]}>
+                              Aksi
+                            </th>
+                          ) : null}
                         </tr>
                       </thead>
                       <tbody>
@@ -1238,7 +1246,7 @@ export function ManajemenChannel({
                                 </span>
                               </td>
                               {bolehUbah ? (
-                                <td>
+                                <td className={styles["kolom-aksi"]}>
                                   <div className={styles["daftar-aksi-baris"]}>
                                     <button
                                       type="button"

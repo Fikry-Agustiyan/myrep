@@ -991,7 +991,11 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                       <th scope="col">Kecepatan</th>
                       <th scope="col">Harga Bulanan</th>
                       <th scope="col">Status</th>
-                      {bolehUbah ? <th scope="col">Aksi</th> : null}
+                      {bolehUbah ? (
+                        <th scope="col" className={styles["kolom-aksi"]}>
+                          Aksi
+                        </th>
+                      ) : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -1065,7 +1069,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                             </span>
                           </td>
                           {bolehUbah ? (
-                            <td>
+                            <td className={styles["kolom-aksi"]}>
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"

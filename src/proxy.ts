@@ -1,7 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { eq } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
-import { paket, promo } from "@/db/schema";
+import { adminUser, paket, promo } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
 import { amankanOpsiCookie } from "@/lib/supabase/opsi-cookie";
@@ -163,6 +163,18 @@ export async function proxy(request: NextRequest) {
 
   if (path === "/admin/login") {
     if (user) {
+      let terdaftar = false;
+      try {
+        const [baris] = await getDb()
+          .select({ id: adminUser.id })
+          .from(adminUser)
+          .where(eq(adminUser.id, user.id))
+          .limit(1);
+        terdaftar = Boolean(baris);
+      } catch {
+        terdaftar = false;
+      }
+      if (!terdaftar) return respons;
       return buatRedirectDenganCookie(
         validasiNextAdmin(request.nextUrl.searchParams.get("next")),
         request.url,

@@ -46,6 +46,7 @@ function siapkanDb(): void {
       { id: "paket-terbit", slug: "paket-terbit", sudahTerbit: true },
       { id: "paket-draf", slug: "paket-draf", sudahTerbit: false },
     ],
+    admin_user: [{ id: "admin-uji" }],
   });
   mockGetDb.mockReturnValue(palsu.db);
 }
@@ -339,6 +340,20 @@ describe("proxy detail promo dan paket", () => {
     expect(respons.headers.get("set-cookie")).toContain("sb-uji=sesi-baru");
     expect(permintaan.cookies.get("sb-uji")?.value).toBe("sesi-baru");
     expect(mockGetDb).not.toHaveBeenCalled();
+  });
+
+  test("sesi admin terdaftar di login dialihkan ke dashboard", async () => {
+    mockAmbilPengguna.mockResolvedValue({ data: { user: { id: "admin-uji" } } });
+    const respons = await proxy(buatPermintaan("/admin/login"));
+    expect(respons.status).toBe(307);
+    expect(respons.headers.get("location")).toBe("https://myrepublic.example/admin");
+  });
+
+  test("sesi non-admin di login tetap di login tanpa loop", async () => {
+    mockAmbilPengguna.mockResolvedValue({ data: { user: { id: "bukan-admin" } } });
+    const respons = await proxy(buatPermintaan("/admin/login"));
+    expect(respons.status).toBe(200);
+    expect(respons.headers.get("location")).toBeNull();
   });
 
   test("harus mempertahankan matcher admin dan detail tanpa query slug untuk admin", async () => {

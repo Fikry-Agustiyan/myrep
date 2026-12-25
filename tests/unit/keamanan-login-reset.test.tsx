@@ -17,6 +17,7 @@ const { mockGetDb, mockSetSession, mockUpdateUser, mockSignOut, mockReplace, uru
       jumlahGlobal: 1,
       gagalBersih: false,
       gagalInsertEmail: false,
+      gagalInsertEmailUmum: false,
       kunciInsert: [] as string[],
     },
   }));
@@ -67,6 +68,13 @@ function siapkanDbPalsu(): void {
           returning: async () => {
             urutanDb.push(`insert:${nilai.email}`);
             if (
+              keadaanDb.gagalInsertEmailUmum &&
+              !nilai.email.startsWith("ip:") &&
+              nilai.email !== "__global__"
+            ) {
+              throw new Error("koneksi basis data terputus");
+            }
+            if (
               keadaanDb.gagalInsertEmail &&
               !nilai.email.startsWith("ip:") &&
               nilai.email !== "__global__"
@@ -105,6 +113,7 @@ beforeEach(() => {
   keadaanDb.jumlahGlobal = 1;
   keadaanDb.gagalBersih = false;
   keadaanDb.gagalInsertEmail = false;
+  keadaanDb.gagalInsertEmailUmum = false;
   keadaanDb.kunciInsert = [];
   siapkanDbPalsu();
   window.history.replaceState(null, "", "/admin/reset-sandi");
@@ -157,6 +166,14 @@ describe("reservasi percobaan login", () => {
     }
     await expect(reservasiPercobaanLogin("cadangan@contoh.id", "203.0.113.9")).resolves.toBe(false);
     expect(urutanDb).toContain("update");
+  });
+
+  test("galat umum mengompensasi reservasi IP sebelum melempar", async () => {
+    keadaanDb.gagalInsertEmailUmum = true;
+    await expect(reservasiPercobaanLogin("umum@contoh.id", "203.0.113.10")).rejects.toThrow(
+      "koneksi basis data terputus"
+    );
+    expect(urutanDb[urutanDb.length - 1]).toBe("update");
   });
 
   test("sukses membersihkan cadangan memori email", async () => {

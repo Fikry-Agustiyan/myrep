@@ -161,8 +161,8 @@ export async function reservasiPercobaanLogin(
     }
     return true;
   } catch (galat) {
-    if (!tabelBelumAda(galat)) throw galat;
     await kompensasiReservasi(tereservasi).catch(() => undefined);
+    if (!tabelBelumAda(galat)) throw galat;
     catatAuditAdmin("login_batas_cadangan_memori", kunciEmail);
     return reservasiCadanganMemori(kunciEmail, alamatIp);
   }

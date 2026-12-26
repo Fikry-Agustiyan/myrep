@@ -149,9 +149,21 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
           expect(await lebarScroll()).toBeLessThanOrEqual(320);
           await page.addStyleTag({ content: "* { letter-spacing: 0.12em !important; }" });
           expect(await lebarScroll()).toBeLessThanOrEqual(320);
+          const labelWa = page.locator("#wa-navbar-mobile a span").first();
+          expect(
+            await labelWa.evaluate((elemen) => elemen.getClientRects().length)
+          ).toBeLessThanOrEqual(1);
           await tombolHamburger.click();
-          await expect(page.locator("#drawer-navigasi-publik")).toBeVisible();
+          const drawer = page.locator("#drawer-navigasi-publik");
+          await expect(drawer).toBeVisible();
           expect(await lebarScroll()).toBeLessThanOrEqual(320);
+          const kotakHeader = await page.locator("header").boundingBox();
+          const kotakDrawer = await drawer.boundingBox();
+          expect(kotakHeader).not.toBeNull();
+          expect(kotakDrawer).not.toBeNull();
+          if (kotakHeader && kotakDrawer) {
+            expect(kotakHeader.y + kotakHeader.height).toBeLessThanOrEqual(kotakDrawer.y + 0.5);
+          }
           await page.getByRole("button", { name: "Tutup menu navigasi" }).click();
           await page.evaluate(() => {
             document.querySelectorAll("style").forEach((item) => {

@@ -22,6 +22,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
+  min-width: 0;
   flex-shrink: 0;
   border-radius: var(--radius-md);
 }
@@ -233,6 +234,7 @@
 }
 
 .cta-bar-mobile {
+  flex-shrink: 0;
   padding: 10px 8px;
 }
 

@@ -127,6 +127,18 @@ export function HeaderPublik({
   );
 
   useEffect(() => {
+    if (!drawerTerbuka) {
+      return;
+    }
+    function tanganiPopstate() {
+      drawerPernahTerbukaRef.current = false;
+      setDrawerTerbuka(false);
+    }
+    window.addEventListener("popstate", tanganiPopstate);
+    return () => window.removeEventListener("popstate", tanganiPopstate);
+  }, [drawerTerbuka, setDrawerTerbuka]);
+
+  useEffect(() => {
     if (!drawerTerbuka || typeof window.matchMedia !== "function") {
       return;
     }

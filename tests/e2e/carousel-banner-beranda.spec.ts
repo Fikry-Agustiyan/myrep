@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixture";
 import type { Locator, Page } from "@playwright/test";
-import { pantauErrorHalaman } from "./helper-publik";
+import { RUTE_PUBLIK_NYATA, pantauErrorHalaman } from "./helper-publik";
 
 async function ambilCarousel(page: Page): Promise<Locator> {
   const carousel = page.getByRole("region", { name: "Banner pilihan MyRepublic" });
@@ -303,34 +303,39 @@ test.describe("Carousel banner beranda", () => {
     for (const lebar of [390, 1440]) {
       await page.setViewportSize({ width: lebar, height: 900 });
       await carousel.scrollIntoViewIfNeeded();
-      const gayaKontrol = await carousel.evaluate((elemen) => {
-        const tombol = elemen.querySelector('[class*="tombol-kontrol"]');
-        const indikator = elemen.querySelector(
-          'button[class*="indikator"]:not([class*="indikator-aktif"])'
-        );
-        const judul = elemen.querySelector('[class*="judul-aktif"]');
-        const penghitung = elemen.querySelector('[class*="penghitung"]');
-        if (!tombol || !indikator || !judul || !penghitung) {
-          return null;
+
+      for (const nama of ["Banner sebelumnya", "Banner berikutnya"]) {
+        const tombol = carousel.getByRole("button", { name: nama });
+        await expect(tombol).toBeVisible();
+        const kotak = await tombol.boundingBox();
+        expect(kotak).not.toBeNull();
+        if (kotak) {
+          expect(kotak.width).toBeGreaterThanOrEqual(44);
+          expect(kotak.height).toBeGreaterThanOrEqual(44);
         }
-        const gayaTombol = getComputedStyle(tombol);
-        return {
-          warnaTombol: gayaTombol.color,
-          latarTombol: gayaTombol.backgroundColor,
-          batasTombol: gayaTombol.borderTopColor,
-          indikator: getComputedStyle(indikator, "::before").backgroundColor,
-          judul: getComputedStyle(judul).color,
-          penghitung: getComputedStyle(penghitung).color,
-        };
-      });
-      expect(gayaKontrol).toEqual({
-        warnaTombol: "rgb(255, 255, 255)",
-        latarTombol: "rgba(255, 255, 255, 0.14)",
-        batasTombol: "rgba(255, 255, 255, 0.52)",
-        indikator: "rgba(255, 255, 255, 0.62)",
-        judul: "rgb(173, 246, 255)",
-        penghitung: "rgba(255, 255, 255, 0.9)",
-      });
+        const gaya = await tombol.evaluate((elemen) => {
+          const terhitung = getComputedStyle(elemen);
+          return {
+            warna: terhitung.color,
+            latar: terhitung.backgroundColor,
+            batas: terhitung.borderTopColor,
+          };
+        });
+        expect(gaya).toEqual({
+          warna: "rgb(102, 45, 145)",
+          latar: "rgb(255, 255, 255)",
+          batas: "rgb(224, 224, 224)",
+        });
+      }
+
+      const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+      await expect(indikator.first()).toHaveAttribute("aria-current", "true");
+      const kotakIndikator = await indikator.first().boundingBox();
+      expect(kotakIndikator).not.toBeNull();
+      if (kotakIndikator) {
+        expect(kotakIndikator.width).toBeGreaterThanOrEqual(44);
+        expect(kotakIndikator.height).toBeGreaterThanOrEqual(44);
+      }
 
       const hasilAxe = await new AxeBuilder({ page })
         .include('[class*="section-banner"]')
@@ -429,7 +434,7 @@ test.describe("Carousel banner beranda", () => {
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus mengembalikan HTTP 200 untuk semua rute internal tujuan banner seed dan allowlist statis", async ({
+  test("harus mengembalikan HTTP 200 untuk semua rute publik nyata dan tujuan banner seed", async ({
     request,
   }) => {
     const seed = JSON.parse(
@@ -438,28 +443,16 @@ test.describe("Carousel banner beranda", () => {
     const ruteInternalSeed = seed.banner_beranda
       .map((banner) => banner.tautan_tujuan)
       .filter((tujuan) => tujuan.startsWith("/"));
-    const ruteStatis = [
-      "/",
-      "/addon",
-      "/air",
-      "/bantuan",
-      "/berita",
-      "/bisnis",
-      "/cabang",
-      "/cek-lokasi",
-      "/channel-ott",
-      "/daftar",
-      "/faq",
-      "/kebijakan-privasi",
-      "/mygamer",
-      "/paket",
-      "/pengaduan",
-      "/promo",
-      "/speed-test",
-      "/tentang-kami",
-    ];
 
-    for (const rute of new Set([...ruteStatis, ...ruteInternalSeed])) {
+    const ruteNyata = new Set<string>(RUTE_PUBLIK_NYATA);
+    for (const rute of ruteInternalSeed) {
+      expect(
+        ruteNyata.has(rute) || /^\/(paket|promo)\/[^/]+$/.test(rute),
+        `Tujuan banner seed bukan rute nyata: ${rute}`
+      ).toBe(true);
+    }
+
+    for (const rute of new Set([...RUTE_PUBLIK_NYATA, ...ruteInternalSeed])) {
       const respons = await request.get(rute);
       expect(respons.status(), rute).toBe(200);
     }

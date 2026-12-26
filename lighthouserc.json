@@ -10,9 +10,9 @@
       "url": [
         "http://localhost:3000/",
         "http://localhost:3000/paket",
-        "http://localhost:3000/cek-lokasi",
-        "http://localhost:3000/daftar",
-        "http://localhost:3000/channel-ott"
+        "http://localhost:3000/promo",
+        "http://localhost:3000/channel-ott",
+        "http://localhost:3000/bantuan"
       ]
     },
     "assert": {

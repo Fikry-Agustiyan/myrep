@@ -13,6 +13,7 @@ import {
   type OpsiFilterTabel,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
@@ -178,12 +179,16 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   const [errorField, setErrorField] = useState<Partial<Record<KunciFieldPaket, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm ? `${modeForm}:${form.id ?? "baru"}` : null
+  );
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{
     id: string;
     nama: string;
   } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const sedangSibuk = sedangMenyimpan || sedangToggleId !== null || sedangMenghapus;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const paketTersaring = useMemo(() => {
@@ -236,7 +241,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPaket>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormKosongPaket());
@@ -247,7 +252,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   function bukaFormEdit(item: BarisPaketAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -258,6 +263,9 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   function tutupForm() {
+    if (sedangSibuk) {
+      return;
+    }
     setModeForm(null);
     setErrorField({});
     setErrorForm(null);
@@ -265,9 +273,10 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorField({});
     setErrorForm(null);
@@ -338,7 +347,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   async function tanganiToggleTerbit(item: BarisPaketAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
 
@@ -368,7 +377,7 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
 
@@ -413,12 +422,12 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
         <div className={styles["layout-form-preview"]}>
           <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
-              <h2 className={styles["judul-form"]}>
+              <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                 {modeForm === "edit" ? "Ubah Data Paket" : "Tambah Paket Baru"}
               </h2>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -909,13 +918,17 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
                 Batal
               </button>
-              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
+              <button
+                type="submit"
+                aria-disabled={sedangSibuk || undefined}
+                className={styles["tombol-simpan"]}
+              >
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Paket"}</span>
               </button>
@@ -947,7 +960,17 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
             </p>
 
             {bolehUbah ? (
-              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
+              <button
+                type="button"
+                aria-disabled={sedangSibuk || undefined}
+                onClick={(event) => {
+                  if (sedangSibuk) return;
+                  catatPemicuForm(event);
+                  bukaFormTambah();
+                }}
+                data-fokus-setelah-hapus
+                className={styles["tombol-tambah"]}
+              >
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Paket</span>
               </button>
@@ -991,7 +1014,11 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                       <th scope="col">Kecepatan</th>
                       <th scope="col">Harga Bulanan</th>
                       <th scope="col">Status</th>
-                      {bolehUbah ? <th scope="col">Aksi</th> : null}
+                      {bolehUbah ? (
+                        <th scope="col" className={styles["kolom-aksi"]}>
+                          Aksi
+                        </th>
+                      ) : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -1065,11 +1092,11 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
                             </span>
                           </td>
                           {bolehUbah ? (
-                            <td>
+                            <td className={styles["kolom-aksi"]}>
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  disabled={sedangToggleId === item.id}
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -1097,7 +1124,12 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
                                 <button
                                   type="button"
-                                  onClick={() => bukaFormEdit(item)}
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={(event) => {
+                                    if (sedangSibuk) return;
+                                    catatPemicuForm(event);
+                                    bukaFormEdit(item);
+                                  }}
                                   aria-label={`Ubah paket ${item.nama}`}
                                   className={styles["tombol-aksi"]}
                                 >
@@ -1107,12 +1139,14 @@ export function ManajemenPaket({ daftarPaketAwal, nomorWaSales, peran }: PropsMa
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTargetHapus({
-                                      id: item.id,
-                                      nama: item.nama,
-                                    })
-                                  }
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={() => {
+                                    if (!sedangSibuk)
+                                      setTargetHapus({
+                                        id: item.id,
+                                        nama: item.nama,
+                                      });
+                                  }}
                                   aria-label={`Hapus paket ${item.nama}`}
                                   className={styles["tombol-aksi-hapus"]}
                                 >

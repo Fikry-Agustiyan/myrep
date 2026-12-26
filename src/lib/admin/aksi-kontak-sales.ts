@@ -1,13 +1,11 @@
 "use server";
 
-import { eq } from "drizzle-orm";
 import type { z } from "zod";
 import { kontakSales } from "@/db/schema";
 import { verifikasiAksesAdmin } from "@/lib/admin/rbac";
 import { revalidasiEntitas } from "@/lib/admin/revalidasi";
 import { tanganiErrorDatabaseAdmin, type ResponsAksiAdmin } from "@/lib/admin/util-aksi";
 import { getDb } from "@/lib/drizzle";
-import { KODE_ERROR, buatResponsError } from "@/lib/validasi/kode-error";
 import { buatResponsErrorValidasi } from "@/lib/validasi/skema-admin";
 import { skemaKontakSales } from "@/lib/validasi/url-dan-formulir";
 
@@ -43,16 +41,17 @@ export async function simpanKontakSalesAdmin(
   const data = hasilValidasi.data;
 
   try {
+    const nilaiKontak = {
+      namaKontak: data.nama_kontak,
+      nomorWa: data.nomor_wa,
+      pesanPembukaUmum: data.pesan_pembuka_umum,
+      diubahOleh: akses.sesi.email,
+      updatedAt: new Date(),
+    };
     const [diperbarui] = await getDb()
-      .update(kontakSales)
-      .set({
-        namaKontak: data.nama_kontak,
-        nomorWa: data.nomor_wa,
-        pesanPembukaUmum: data.pesan_pembuka_umum,
-        diubahOleh: akses.sesi.email,
-        updatedAt: new Date(),
-      })
-      .where(eq(kontakSales.kode, "utama"))
+      .insert(kontakSales)
+      .values({ kode: "utama", ...nilaiKontak })
+      .onConflictDoUpdate({ target: kontakSales.kode, set: nilaiKontak })
       .returning({
         id: kontakSales.id,
         kode: kontakSales.kode,
@@ -62,13 +61,6 @@ export async function simpanKontakSalesAdmin(
         diubahOleh: kontakSales.diubahOleh,
         updatedAt: kontakSales.updatedAt,
       });
-
-    if (!diperbarui) {
-      return {
-        sukses: false,
-        error: buatResponsError(KODE_ERROR.DATA_TIDAK_DITEMUKAN),
-      };
-    }
 
     revalidasiEntitas("kontak-sales");
 

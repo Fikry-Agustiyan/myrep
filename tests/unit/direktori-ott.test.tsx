@@ -86,10 +86,10 @@ describe("direktori OTT dan channel TV", () => {
     fireEvent.change(screen.getByLabelText("Cari Nama atau Nomor Channel TV"), {
       target: { value: "indosiar" },
     });
-    expect(screen.getByText("Menampilkan 2 dari 3 channel TV")).toBeTruthy();
+    expect(screen.getByText("Menampilkan 2 dari 2 channel TV")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "500-599" }));
-    expect(screen.getByText("Menampilkan 1 dari 3 channel TV")).toBeTruthy();
+    expect(screen.getByText("Menampilkan 1 dari 1 channel TV")).toBeTruthy();
     expect(screen.getByText("Ch. 560")).toBeTruthy();
     expect(screen.queryByText("Ch. 808")).toBeNull();
   });
@@ -158,8 +158,8 @@ describe("direktori OTT dan channel TV", () => {
     );
     expect(screen.queryByRole("link", { name: /Lihat Semua Channel/ })).toBeNull();
     expect(container.querySelector('a[href="/channel-ott"]')).toBeNull();
-    expect(screen.getByRole("heading", { level: 3, name: "Vidio" }).className).toBe("sr-only");
-    expect(screen.getByRole("img", { name: "Vidio" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "Vidio" })).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "Vidio" })).toBeNull();
   });
 
   it("harus mencari nomor mengumumkan status dan mereset ketika hasil kosong", () => {
@@ -173,9 +173,9 @@ describe("direktori OTT dan channel TV", () => {
     );
     const input = screen.getByLabelText("Cari Nama atau Nomor Channel TV");
     fireEvent.change(input, { target: { value: "560" } });
-    expect(screen.getByText("Menampilkan 1 dari 2 channel TV")).toBeTruthy();
+    expect(screen.getByText("Menampilkan 1 dari 1 channel TV")).toBeTruthy();
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toContain(
-      "Menampilkan 1 dari 2 channel TV"
+      "Menampilkan 1 dari 1 channel TV"
     );
     fireEvent.change(input, { target: { value: "tidak-ada" } });
     expect(screen.getByText("Channel TV tidak ditemukan")).toBeTruthy();

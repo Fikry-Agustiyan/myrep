@@ -23,6 +23,7 @@ import {
   potongDataHalaman,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
@@ -34,6 +35,7 @@ import {
   type BarisBannerAdmin,
 } from "@/lib/admin/aksi-banner";
 import type { PeranAdmin } from "@/lib/admin/rbac";
+import { isBannerBerandaDicabut } from "@/lib/katalog/gambar-resmi";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import {
   petakanErrorSkemaAdmin,
@@ -114,9 +116,15 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   const [errorField, setErrorField] = useState<Partial<Record<KunciFieldBanner, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm ? `${modeForm}:${form.id ?? "baru"}` : null
+  );
   const [sedangAksiId, setSedangAksiId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{ id: string; judul: string } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const [sedangUnggahGambar, setSedangUnggahGambar] = useState(false);
+  const sedangSibuk =
+    sedangMenyimpan || sedangAksiId !== null || sedangMenghapus || sedangUnggahGambar;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const bannerTersaring = useMemo(() => {
@@ -155,7 +163,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldBanner>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     const urutanBerikutnya =
@@ -168,7 +176,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   function bukaFormEdit(item: BarisBannerAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -179,6 +187,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   function tutupForm() {
+    if (sedangSibuk) {
+      return;
+    }
     setModeForm(null);
     setErrorField({});
     setErrorForm(null);
@@ -186,9 +197,10 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorField({});
     setErrorForm(null);
@@ -242,7 +254,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiToggleTerbit(item: BarisBannerAdmin) {
-    if (!bolehUbah || sedangAksiId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setSedangAksiId(item.id);
@@ -269,7 +281,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiPindah(item: BarisBannerAdmin, arah: "naik" | "turun") {
-    if (!bolehUbah || sedangAksiId !== null) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setSedangAksiId(item.id);
@@ -290,7 +302,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
     setSedangMenghapus(true);
@@ -332,12 +344,12 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
         <div className={styles["layout-form-preview"]}>
           <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
-              <h2 className={styles["judul-form"]}>
+              <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                 {modeForm === "edit" ? "Ubah Banner Beranda" : "Tambah Banner Beranda"}
               </h2>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -367,7 +379,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                   }}
                   aria-invalid={Boolean(errorField.judul)}
                   aria-describedby={errorField.judul ? "banner-judul-error" : undefined}
-                  placeholder="Contoh: Promo MGM"
+                  placeholder="Contoh: Promo Internet Rumah"
                   className={styles["input-teks"]}
                 />
                 <PesanErrorField id="banner-judul-error" error={errorField.judul} />
@@ -389,7 +401,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                   }}
                   aria-invalid={Boolean(errorField.slug)}
                   aria-describedby={errorField.slug ? "banner-slug-error" : undefined}
-                  placeholder="promo-mgm"
+                  placeholder="promo-internet-rumah"
                   className={styles["input-teks"]}
                 />
                 <PesanErrorField id="banner-slug-error" error={errorField.slug} />
@@ -454,7 +466,9 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                   judulPreview={form.judul.trim() || "Banner Beranda"}
                   kategoriPreview="banner"
                   labelKategoriPreview="Banner Beranda"
-                  disabled={!bolehUbah || sedangMenyimpan}
+                  disabled={!bolehUbah || (sedangSibuk && !sedangUnggahGambar)}
+                  sedangUnggah={sedangUnggahGambar}
+                  onStatusUnggahBerubah={setSedangUnggahGambar}
                   errorEksternal={errorField.gambarUrl ?? null}
                 />
               </div>
@@ -478,7 +492,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                       ? "banner-tautan-tujuan-error"
                       : "banner-tautan-petunjuk"
                   }
-                  placeholder="/promo/nama-promo atau https://www.myrepublic.co.id/..."
+                  placeholder="/promo/nama-promo"
                   className={styles["input-teks"]}
                 />
                 <p id="banner-tautan-petunjuk" className={styles["petunjuk-field"]}>
@@ -507,18 +521,36 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
               </div>
             </div>
 
+            {isBannerBerandaDicabut({
+              slug: form.slug,
+              judul: form.judul,
+              alt: form.alt,
+              gambarUrl: form.gambarUrl ?? "",
+              tautanTujuan: form.tautanTujuan,
+            }) ? (
+              <p role="alert" className={styles["petunjuk-field"]}>
+                Peringatan: banner ini tidak akan tampil di beranda karena gambarnya terdaftar
+                sebagai artwork lama yang tidak cocok, atau judul/alt masih memuat klaim lama. Ganti
+                gambar lewat upload atau link gambar langsung yang baru, lalu simpan ulang.
+              </p>
+            ) : null}
+
             {errorForm ? <PesanErrorField id="banner-form-error" error={errorForm} /> : null}
 
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
                 Batal
               </button>
-              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
+              <button
+                type="submit"
+                aria-disabled={sedangSibuk || undefined}
+                className={styles["tombol-simpan"]}
+              >
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Banner"}</span>
               </button>
@@ -560,10 +592,20 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
           <div className={styles["baris-kepala-aksi"]}>
             <p className={styles["ringkasan-baris"]}>
               Total {daftarBanner.length} banner terdaftar (
-              {daftarBanner.filter((item) => item.sudahTerbit).length} terbit)
+              {daftarBanner.filter((item) => item.sudahTerbit).length} terbit; yang tampil di beranda bisa lebih sedikit bila promo tujuan berakhir, tautan tidak valid, atau banner dicabut)
             </p>
             {bolehUbah ? (
-              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
+              <button
+                type="button"
+                aria-disabled={sedangSibuk || undefined}
+                onClick={(event) => {
+                  if (sedangSibuk) return;
+                  catatPemicuForm(event);
+                  bukaFormTambah();
+                }}
+                data-fokus-setelah-hapus
+                className={styles["tombol-tambah"]}
+              >
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Banner</span>
               </button>
@@ -606,7 +648,11 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                       <th scope="col">Banner</th>
                       <th scope="col">Tautan Tujuan</th>
                       <th scope="col">Status</th>
-                      {bolehUbah ? <th scope="col">Aksi</th> : null}
+                      {bolehUbah ? (
+                        <th scope="col" className={styles["kolom-aksi"]}>
+                          Aksi
+                        </th>
+                      ) : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -642,13 +688,19 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                               >
                                 {item.sudahTerbit ? "Terbit" : "Draf"}
                               </span>
+                              {item.sudahTerbit && isBannerBerandaDicabut(item) ? (
+                                <span className={styles["teks-sekunder"]}>
+                                  Tidak tampil di beranda: artwork lama tidak cocok, ganti gambar
+                                  banner ini.
+                                </span>
+                              ) : null}
                             </td>
                             {bolehUbah ? (
-                              <td>
+                              <td className={styles["kolom-aksi"]}>
                                 <div className={styles["daftar-aksi-baris"]}>
                                   <button
                                     type="button"
-                                    disabled={sedangAksiId !== null || indeksGlobal <= 0}
+                                    aria-disabled={sedangSibuk || indeksGlobal <= 0 || undefined}
                                     onClick={() => tanganiPindah(item, "naik")}
                                     aria-label={`Naikkan urutan banner ${item.judul}`}
                                     className={styles["tombol-aksi"]}
@@ -658,9 +710,10 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={
-                                      sedangAksiId !== null ||
-                                      indeksGlobal >= daftarBanner.length - 1
+                                    aria-disabled={
+                                      sedangSibuk ||
+                                      indeksGlobal >= daftarBanner.length - 1 ||
+                                      undefined
                                     }
                                     onClick={() => tanganiPindah(item, "turun")}
                                     aria-label={`Turunkan urutan banner ${item.judul}`}
@@ -671,7 +724,7 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={sedangAksiId !== null}
+                                    aria-disabled={sedangSibuk || undefined}
                                     onClick={() => tanganiToggleTerbit(item)}
                                     aria-label={
                                       item.sudahTerbit
@@ -698,8 +751,12 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={sedangAksiId !== null || sedangMenghapus}
-                                    onClick={() => bukaFormEdit(item)}
+                                    aria-disabled={sedangSibuk || undefined}
+                                    onClick={(event) => {
+                                      if (sedangSibuk) return;
+                                      catatPemicuForm(event);
+                                      bukaFormEdit(item);
+                                    }}
                                     aria-label={`Ubah banner ${item.judul}`}
                                     className={styles["tombol-aksi"]}
                                   >
@@ -708,10 +765,12 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={sedangAksiId !== null || sedangMenghapus}
-                                    onClick={() =>
-                                      setTargetHapus({ id: item.id, judul: item.judul })
-                                    }
+                                    aria-disabled={sedangSibuk || undefined}
+                                    onClick={() => {
+                                      if (!sedangSibuk) {
+                                        setTargetHapus({ id: item.id, judul: item.judul });
+                                      }
+                                    }}
                                     aria-label={`Hapus banner ${item.judul}`}
                                     className={styles["tombol-aksi-hapus"]}
                                   >

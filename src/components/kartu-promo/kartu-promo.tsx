@@ -4,6 +4,7 @@ import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { buatTautanWaPromo, type PromoPublik } from "@/lib/katalog/tipe-katalog";
+import type { StatusPromo } from "@/lib/validasi/promo";
 import styles from "./kartu-promo.module.css";
 
 export function ambilAngkaUtamaPromo(nama: string): string | null {
@@ -18,6 +19,7 @@ export interface PropsKartuPromo {
   tingkatJudul?: 2 | 3;
   nomorWaSales?: string | null;
   berakhir?: boolean;
+  statusPromo?: StatusPromo;
 }
 
 export function KartuPromo({
@@ -25,21 +27,26 @@ export function KartuPromo({
   tingkatJudul = 3,
   nomorWaSales = null,
   berakhir = false,
+  statusPromo,
 }: PropsKartuPromo) {
   const angkaUtama = ambilAngkaUtamaPromo(promo.nama);
   const Judul = tingkatJudul === 2 ? "h2" : "h3";
   const tautanWaPromo = buatTautanWaPromo(promo, nomorWaSales);
+  const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
+  const belumDimulai = statusPromo === "belum_dimulai";
 
   return (
     <article className={styles["kartu-promo"]}>
-      <GambarKonten
-        gambarUrl={promo.gambarUrl}
-        alt={promo.nama}
-        judul={promo.nama}
-        kategori="promo"
-        labelKategori="Promo"
-        rasio="kartu"
-      />
+      {promo.gambarUrl ? (
+        <GambarKonten
+          gambarUrl={promo.gambarUrl}
+          alt={`Gambar promo ${promo.nama}`}
+          judul={promo.nama}
+          kategori="promo"
+          labelKategori="Promo"
+          rasio="kartu"
+        />
+      ) : null}
       {angkaUtama ? (
         <p className={styles["angka-utama"]} aria-hidden="true">
           {angkaUtama}
@@ -54,8 +61,22 @@ export function KartuPromo({
       </div>
       <p className={styles["periode-promo"]}>{promo.periode}</p>
       <p className={styles["deskripsi-promo"]}>{promo.catatanPublik ?? promo.deskripsi}</p>
+      {belumDimulai ? (
+        <p className={styles["deskripsi-promo"]}>
+          Promo ini belum dimulai. Promo baru dapat diambil mulai {promo.periode}.
+        </p>
+      ) : null}
+      {periodeKosong ? (
+        <p className={styles["deskripsi-promo"]}>
+          Periode promo belum tercantum; konfirmasi ketersediaan ke Sales sebelum berlangganan.
+        </p>
+      ) : null}
       <div className={styles["blok-aksi"]}>
-        {berakhir ? null : (
+        {belumDimulai ? (
+          <span className={styles["tombol-ambil-promo"]} aria-disabled="true">
+            <span>Belum Dimulai</span>
+          </span>
+        ) : berakhir || periodeKosong ? null : (
           <CtaWa
             href={tautanWaPromo}
             target="_blank"

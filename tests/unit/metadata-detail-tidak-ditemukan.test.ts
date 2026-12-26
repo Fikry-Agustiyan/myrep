@@ -20,6 +20,9 @@ vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
   ambilPaketTerbit: vi.fn(),
   ambilPromoBySlug: mockAmbilPromo,
   ambilPromoTerbit: vi.fn(),
+  ambilTanggalHariIniTerbit: vi.fn(async () =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()),
+  ),
 }));
 
 import { generateMetadata as metadataPaket } from "@/app/(public)/paket/[slug]/page";
@@ -69,5 +72,92 @@ describe("metadata paket ketika database gagal", () => {
       metadataPaket({ params: Promise.resolve({ slug: "velo-internet-only" }) })
     ).rejects.toThrow("database tidak tersedia");
     expect(mockTidakDitemukan).not.toHaveBeenCalled();
+  });
+});
+
+describe("metadata paket dan promo kondisional", () => {
+  test("harus tanpa klaim add-on gratis dan PPN ketika addon kosong dan harga null", async () => {
+    mockAmbilPaket.mockResolvedValue({
+      nama: "Business 20",
+      kategori: "business",
+      subTab: null,
+      kecepatanMbps: 20,
+      addonGratis: [],
+      hargaBulananIdr: null,
+      hargaTermasukPpn: false,
+    });
+
+    const metadata = await metadataPaket({
+      params: Promise.resolve({ slug: "business-20" }),
+    });
+
+    expect(metadata.description).toContain("hubungi Sales untuk harga");
+    expect(metadata.description).not.toContain("add-on gratis");
+    expect(metadata.description).not.toContain("PPN");
+    expect(metadata.description).not.toContain("Rp");
+  });
+
+  test("harus menyebut add-on gratis dan harga PPN ketika addon ada dan harga terisi", async () => {
+    mockAmbilPaket.mockResolvedValue({
+      nama: "Velo",
+      kategori: "internet_only",
+      subTab: null,
+      kecepatanMbps: 150,
+      addonGratis: ["vidio-lite"],
+      hargaBulananIdr: 250000,
+      hargaTermasukPpn: false,
+    });
+
+    const metadata = await metadataPaket({
+      params: Promise.resolve({ slug: "velo-internet-only" }),
+    });
+
+    expect(metadata.description).toContain("add-on gratis termasuk paket");
+    expect(metadata.description).toContain("Rp250.000/bulan belum termasuk PPN 11%");
+  });
+
+  test("harus memberi penanda berakhir dan noindex ketika periode promo sudah lewat", async () => {
+    vi.stubEnv("SITE_ENV", "official-prod");
+    try {
+      mockAmbilPromo.mockResolvedValue({
+        nama: "Promo Lama",
+        deskripsi: "Deskripsi promo lama.",
+        gambarUrl: null,
+        periodeMulai: "2020-01-01",
+        periodeSelesai: "2020-01-31",
+      });
+
+      const metadata = await metadataPromo({
+        params: Promise.resolve({ slug: "promo-lama" }),
+      });
+
+      expect(metadata.title).toContain("(Berakhir)");
+      expect(metadata.description).toContain("Promo ini sudah berakhir.");
+      expect(metadata.robots).toEqual({ index: false, follow: true });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  test("harus tetap index tanpa penanda ketika promo masih aktif", async () => {
+    vi.stubEnv("SITE_ENV", "official-prod");
+    try {
+      mockAmbilPromo.mockResolvedValue({
+        nama: "Promo Aktif",
+        deskripsi: "Deskripsi promo aktif.",
+        gambarUrl: null,
+        periodeMulai: "2020-01-01",
+        periodeSelesai: "2999-12-31",
+      });
+
+      const metadata = await metadataPromo({
+        params: Promise.resolve({ slug: "promo-aktif" }),
+      });
+
+      expect(metadata.title).not.toContain("Berakhir");
+      expect(metadata.robots).toEqual({ index: true, follow: true });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

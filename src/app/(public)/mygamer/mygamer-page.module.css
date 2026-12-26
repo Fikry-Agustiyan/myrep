@@ -256,6 +256,14 @@
   font-weight: 600;
 }
 
+.teks-testimoni::before {
+  content: "\201C";
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--rds-primary-200);
+}
+
 .teks-testimoni {
   margin: 0;
   font-family: var(--font-inter), sans-serif;

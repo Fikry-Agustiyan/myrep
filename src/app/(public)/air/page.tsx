@@ -5,23 +5,15 @@ import { ArrowRight, Calculator, MapPin, MessageCircle, Router, Wifi } from "luc
 import { DaftarPaketDenganPpn } from "@/components/paket/daftar-paket-dengan-ppn";
 import { ambilKontakSalesAktif, ambilPaketTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { formatRupiah } from "@/lib/validasi/harga-dan-ppn";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./air-page.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/air"),
-  title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/air", {
+  title: "MyRepublic Air 100 Mbps Tanpa Fiber | MyRepublic",
   description:
-    "Paket MyRepublic Air100 Hemat, Air100 Keluarga, dan Air100 Prima dengan kecepatan 100 Mbps per 30 hari untuk wilayah Sumatra, Kalimantan, Sulawesi, Bali, dan Nusa Tenggara.",
-  openGraph: {
-    title: "MyRepublic Air — Internet 100 Mbps Tanpa Kabel Fiber | MyRepublic Indonesia",
-    description:
-      "Layanan internet Wi-Fi 6 True 5G Fiber Quality dengan pilihan +27, +44, hingga +63 TV channel dan tarif per 30 hari.",
-    locale: "id_ID",
-    type: "website",
-  },
-};
+    "MyRepublic Air 100 Mbps Wi-Fi 6 True 5G dengan pilihan +27, +44, hingga +63 TV channel, tarif per 30 hari untuk Sumatra hingga Nusa Tenggara.",
+});
 
 export default async function AirPage() {
   const [daftarPaketAir, kontakSales] = await Promise.all([
@@ -30,9 +22,10 @@ export default async function AirPage() {
   ]);
 
   const hargaModemTeks = formatRupiah(850000);
-  const tautanWaAir = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air."
+  const tautanWaAir = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air.",
+    "Saya ingin menanyakan ketersediaan dan pemesanan paket MyRepublic Air."
   );
 
   return (
@@ -74,11 +67,11 @@ export default async function AirPage() {
               <span>Tanyakan ketersediaan via WhatsApp</span>
             </CtaWa>
             <Link
-              href="/paket?kategori=myrepublic_air#estimator"
+              href="/paket?kategori=myrepublic_air#rincian-tagihan"
               className={styles["tombol-hero-sekunder"]}
             >
               <Calculator size={16} aria-hidden="true" />
-              <span>Simulasi Estimator Air</span>
+              <span>Hitung Rincian Air</span>
             </Link>
           </div>
         </div>
@@ -165,11 +158,11 @@ export default async function AirPage() {
 
             <div className={styles["baris-aksi-kartu"]}>
               <Link
-                href="/paket?kategori=myrepublic_air#estimator"
+                href="/paket?kategori=myrepublic_air#rincian-tagihan"
                 className={styles["tombol-primary"]}
               >
                 <Calculator size={16} aria-hidden="true" />
-                <span>Hitung di Estimator</span>
+                <span>Hitung Rincian Tagihan</span>
               </Link>
               <CtaWa
                 href={tautanWaAir}

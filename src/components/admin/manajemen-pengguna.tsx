@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound, Save, UserPlus } from "lucide-react";
+import { pindahFokusKeTombolSubmit } from "@/components/admin/fokus-form-admin";
 import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
 import shellAdminStyles from "@/components/admin/shell-admin.module.css";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
@@ -72,6 +73,7 @@ export function ManajemenPengguna({
   const [sedangUbahPeranId, setSedangUbahPeranId] = useState<string | null>(null);
   const [sedangResetId, setSedangResetId] = useState<string | null>(null);
   const [errorTabel, setErrorTabel] = useState<ResponsError | null>(null);
+  const sedangSibuk = sedangMenambah || sedangUbahPeranId !== null || sedangResetId !== null;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const bersihkanErrorTambah = buatPembersihErrorForm<KunciFieldTambah>(
@@ -81,6 +83,10 @@ export function ManajemenPengguna({
 
   async function tanganiTambahPengguna(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sedangSibuk) {
+      return;
+    }
+    pindahFokusKeTombolSubmit(event);
     setErrorFieldTambah({});
     setErrorFormTambah(null);
 
@@ -121,6 +127,9 @@ export function ManajemenPengguna({
   }
 
   async function tanganiUbahPeran(item: BarisPenggunaAdmin) {
+    if (sedangSibuk) {
+      return;
+    }
     const peranBaru = peranDipilih[item.id] ?? item.peran;
     setErrorTabel(null);
     setSedangUbahPeranId(item.id);
@@ -162,6 +171,9 @@ export function ManajemenPengguna({
   }
 
   async function tanganiResetSandi(item: BarisPenggunaAdmin) {
+    if (sedangSibuk) {
+      return;
+    }
     setErrorTabel(null);
     setSedangResetId(item.id);
 
@@ -214,7 +226,7 @@ export function ManajemenPengguna({
               }}
               aria-invalid={Boolean(errorFieldTambah.email)}
               aria-describedby={errorFieldTambah.email ? "pengguna-email-error" : undefined}
-              placeholder="editor@myrepublic.co.id"
+              placeholder="Masukkan email"
               className={styles["input-teks"]}
             />
             <PesanErrorField id="pengguna-email-error" error={errorFieldTambah.email} />
@@ -239,7 +251,11 @@ export function ManajemenPengguna({
                 bersihkanErrorTambah("kataSandi");
               }}
               aria-invalid={Boolean(errorFieldTambah.kataSandi)}
-              aria-describedby="pengguna-sandi-petunjuk pengguna-sandi-error"
+              aria-describedby={
+                errorFieldTambah.kataSandi
+                  ? "pengguna-sandi-petunjuk pengguna-sandi-error"
+                  : "pengguna-sandi-petunjuk"
+              }
               placeholder="Minimal 8 karakter"
               className={styles["input-teks"]}
             />
@@ -284,7 +300,11 @@ export function ManajemenPengguna({
         ) : null}
 
         <div className={styles["aksi-form"]}>
-          <button type="submit" disabled={sedangMenambah} className={styles["tombol-simpan"]}>
+          <button
+            type="submit"
+            aria-disabled={sedangSibuk || undefined}
+            className={styles["tombol-simpan"]}
+          >
             <UserPlus size={16} aria-hidden="true" />
             <span>{sedangMenambah ? "Menambahkan..." : "Tambah Pengguna"}</span>
           </button>
@@ -320,8 +340,6 @@ export function ManajemenPengguna({
               ) : (
                 daftarPengguna.map((item) => {
                   const nilaiPeranBaris = peranDipilih[item.id] ?? item.peran;
-                  const sedangProsesBaris =
-                    sedangUbahPeranId === item.id || sedangResetId === item.id;
 
                   return (
                     <tr key={item.id}>
@@ -345,7 +363,7 @@ export function ManajemenPengguna({
                           <select
                             aria-label={`Ubah peran untuk ${item.email}`}
                             value={nilaiPeranBaris}
-                            disabled={sedangProsesBaris}
+                            disabled={sedangSibuk}
                             onChange={(event) => {
                               const nilaiBaru = event.target.value as PeranAdmin;
                               setPeranDipilih((sebelum) => ({
@@ -367,7 +385,7 @@ export function ManajemenPengguna({
 
                           <button
                             type="button"
-                            disabled={sedangProsesBaris}
+                            aria-disabled={sedangSibuk || undefined}
                             onClick={() => tanganiUbahPeran(item)}
                             aria-label={`Simpan peran untuk ${item.email}`}
                             className={styles["tombol-aksi-terbit"]}
@@ -387,7 +405,7 @@ export function ManajemenPengguna({
                       <td>
                         <button
                           type="button"
-                          disabled={sedangProsesBaris}
+                          aria-disabled={sedangSibuk || undefined}
                           onClick={() => tanganiResetSandi(item)}
                           aria-label={`Kirim tautan reset sandi untuk ${item.email}`}
                           className={styles["tombol-aksi"]}

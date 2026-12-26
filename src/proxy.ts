@@ -1,9 +1,10 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { eq } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
-import { paket, promo } from "@/db/schema";
+import { adminUser, paket, promo } from "@/db/schema";
 import { getDb } from "@/lib/drizzle";
 import { getEnvPublik } from "@/lib/env-publik";
+import { amankanOpsiCookie } from "@/lib/supabase/opsi-cookie";
 import { PANJANG_MAKSIMAL_SLUG, REGEX_SLUG } from "@/lib/validasi/slug";
 import { validasiNextAdmin } from "@/lib/validasi/url-dan-formulir";
 
@@ -129,6 +130,7 @@ export async function proxy(request: NextRequest) {
   const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY } = getEnvPublik();
 
   const supabase = createServerClient(NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    cookieOptions: amankanOpsiCookie(),
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -141,17 +143,45 @@ export async function proxy(request: NextRequest) {
           request,
         });
         cookiesToSet.forEach(({ name, value, options }) => {
-          respons.cookies.set(name, value, options);
+          respons.cookies.set(name, value, amankanOpsiCookie(options));
         });
       },
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    const hasil = await supabase.auth.getUser();
+    user = hasil.data.user;
+  } catch {
+    user = null;
+  }
+
+  if (path === "/admin/reset-sandi") {
+    return respons;
+  }
 
   if (path === "/admin/login") {
+    if (user) {
+      let terdaftar = false;
+      try {
+        const [baris] = await getDb()
+          .select({ id: adminUser.id })
+          .from(adminUser)
+          .where(eq(adminUser.id, user.id))
+          .limit(1);
+        terdaftar = Boolean(baris);
+      } catch {
+        terdaftar = false;
+      }
+      if (terdaftar) {
+        return buatRedirectDenganCookie(
+          validasiNextAdmin(request.nextUrl.searchParams.get("next")),
+          request.url,
+          respons
+        );
+      }
+    }
     const nextMentah = request.nextUrl.searchParams.get("next");
     if (nextMentah !== null) {
       const nextAman = validasiNextAdmin(nextMentah);

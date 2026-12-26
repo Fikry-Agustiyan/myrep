@@ -15,6 +15,34 @@
       "when": 1797700896876,
       "tag": "0001_sharp_puma",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798201500604,
+      "tag": "0002_keamanan-login-publik",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798202450220,
+      "tag": "0003_amankan-default-privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798203539269,
+      "tag": "0004_batasi-bucket-media",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798204585328,
+      "tag": "0005_hapus-tabel-fitur-potong",
+      "breakpoints": true
     }
   ]
 }

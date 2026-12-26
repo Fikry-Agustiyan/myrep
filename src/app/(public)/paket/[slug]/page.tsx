@@ -20,7 +20,7 @@ import {
   formatNamaPaketLengkap,
   type PaketPublik,
 } from "@/lib/katalog/tipe-katalog";
-import { formatKecepatan } from "@/lib/validasi/harga-dan-ppn";
+import { formatKecepatan, formatRupiah } from "@/lib/validasi/harga-dan-ppn";
 import styles from "./detail-paket.module.css";
 
 function pilihPaketTerkait(
@@ -64,17 +64,24 @@ export async function generateMetadata({
 
   const namaLengkap = formatNamaPaketLengkap(paket);
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
-  return {
-    ...metadataSeo("/paket/" + slug),
-    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-    description: `Detail spesifikasi, kecepatan ${kecepatanTeks}, add-on gratis, dan estimasi tagihan PPN 11% untuk paket ${namaLengkap} MyRepublic Indonesia.`,
-    openGraph: {
-      title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic Indonesia`,
-      description: `Paket ${namaLengkap} dengan kecepatan ${kecepatanTeks} dari MyRepublic Indonesia.`,
-      locale: "id_ID",
-      type: "website",
-    },
-  };
+  const bagianDeskripsi = [`Detail spesifikasi dan kecepatan ${kecepatanTeks}`];
+  if (paket.addonGratis.length > 0) {
+    bagianDeskripsi.push("add-on gratis termasuk paket");
+  }
+  if (paket.hargaBulananIdr === null) {
+    bagianDeskripsi.push("hubungi Sales untuk harga");
+  } else {
+    const akhiranPeriode = paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
+    bagianDeskripsi.push(
+      `harga ${formatRupiah(paket.hargaBulananIdr)}${akhiranPeriode} ${
+        paket.hargaTermasukPpn ? "termasuk" : "belum termasuk"
+      } PPN 11%`
+    );
+  }
+  return metadataSeo("/paket/" + slug, {
+    title: `${namaLengkap} (${kecepatanTeks}) | MyRepublic`,
+    description: `${bagianDeskripsi.join(", ")} untuk paket ${namaLengkap} MyRepublic Indonesia.`,
+  });
 }
 
 async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }> }) {
@@ -206,7 +213,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
               ) : (
                 <p className={styles["teks-muted"]}>
                   Tidak ada add-on tambahan otomatis pada paket ini. Anda dapat menambahkan
-                  perangkat atau layanan streaming OTT melalui Estimator Tagihan.
+                  perangkat atau layanan streaming OTT melalui Rincian Tagihan.
                 </p>
               )}
             </section>

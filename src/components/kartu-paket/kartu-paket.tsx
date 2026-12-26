@@ -50,6 +50,21 @@ export function KartuPaket({
     totalTermasukPpnIdr !== null
       ? `Harga dasar ${formatRupiah(hargaDasarIdr)} + PPN 11% (${formatRupiah(nominalPpnIdr)}) = ${formatRupiah(totalTermasukPpnIdr)}${akhiranPeriode}`
       : null;
+  const penjelasanTier =
+    paket.subTab === "Galaxy Ultimate" &&
+    benefitBersih.some((item) => /vision\+ premium sports/i.test(item))
+      ? "Galaxy Ultimate menambah Vision+ Premium Sports dibanding Planet Movie pada kecepatan yang sama."
+      : paket.subTab === "Planet Movie" &&
+          benefitBersih.some((item) => /premium movies/i.test(item)) &&
+          !benefitBersih.some((item) => /premium sports/i.test(item))
+        ? "Planet Movie mencakup Vision+ Premium Movies; Vision+ Premium Sports ada di Galaxy Ultimate."
+        : /businesspro/i.test(paket.nama) &&
+            benefitBersih.some((item) => /biaya instalasi/i.test(item))
+          ? "BusinessPro dikenai biaya instalasi sesuai manfaat di kartu ini; Business reguler gratis instalasi pada data paket."
+          : paket.kategori === "business" &&
+              benefitBersih.some((item) => /instalasi gratis/i.test(item))
+            ? "Business reguler gratis instalasi pada data paket; bandingkan kecepatan dan biaya instalasi dengan BusinessPro sebelum memilih."
+            : null;
   const chipAddonGratis = [
     ...new Set(paket.addonGratis.map((slug) => slug.trim()).filter(Boolean)),
   ];
@@ -68,7 +83,10 @@ export function KartuPaket({
         {tampilkanSublabelKategori ? (
           <span className={styles["sublabel-kategori"]}>{labelSubTab}</span>
         ) : null}
-        <h3 className={styles["nama-paket"]}>{paket.nama}</h3>
+        <h3 className={styles["nama-paket"]}>
+          {paket.nama} {kecepatanTampil}
+          {paket.subTab ? ` · ${paket.subTab}` : ""}
+        </h3>
         {persona ? <p className={styles["persona-paket"]}>Cocok untuk {persona}</p> : null}
         <div className={styles["baris-kecepatan"]}>
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
@@ -138,7 +156,9 @@ export function KartuPaket({
         </details>
       ) : null}
 
-      {paket.catatanPublik ? (
+      {penjelasanTier ? <p className={styles["catatan-publik"]}>{penjelasanTier}</p> : null}
+
+      {paket.catatanPublik && !/belum termasuk ppn/i.test(paket.catatanPublik) ? (
         <p className={styles["catatan-publik"]}>{paket.catatanPublik}</p>
       ) : null}
 
@@ -173,7 +193,11 @@ export function KartuPaket({
           </CtaWa>
         )}
 
-        <Link href={`/paket/${paket.slug}`} className={styles["tautan-detail"]}>
+        <Link
+          href={`/paket/${paket.slug}`}
+          className={styles["tautan-detail"]}
+          aria-label={`Lihat detail paket ${paket.nama} ${kecepatanTampil}${paket.subTab ? ` ${paket.subTab}` : ""}`}
+        >
           Lihat Detail Paket
         </Link>
       </div>

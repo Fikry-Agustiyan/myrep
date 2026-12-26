@@ -48,12 +48,37 @@ export function ambilStatusPromo(
   return "aktif";
 }
 
+export function isPromoLayakBanner(
+  periodeMulai: string | null,
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): boolean {
+  const status = ambilStatusPromo(periodeMulai, periodeSelesai, hariIniJakarta);
+  return status === "aktif" || status === "periode_belum_tercantum";
+}
+
 export function isPromoAktif(
   periodeMulai: string | null,
   periodeSelesai: string | null,
   hariIniJakarta: string
 ): boolean {
   return ambilStatusPromo(periodeMulai, periodeSelesai, hariIniJakarta) === "aktif";
+}
+
+export function formatRingkasanStatusPromo(
+  daftarPromo: ReadonlyArray<{ periodeMulai: string | null; periodeSelesai: string | null }>,
+  hariIniJakarta: string
+): string {
+  const jumlah: Record<StatusPromo, number> = {
+    aktif: 0,
+    periode_belum_tercantum: 0,
+    belum_dimulai: 0,
+    berakhir: 0,
+  };
+  for (const promo of daftarPromo) {
+    jumlah[ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIniJakarta)] += 1;
+  }
+  return `${jumlah.aktif} aktif, ${jumlah.periode_belum_tercantum} cek periode, ${jumlah.belum_dimulai} belum mulai, ${jumlah.berakhir} berakhir, ${jumlah.aktif + jumlah.periode_belum_tercantum} tayang publik`;
 }
 
 function parseTanggalIso(tanggal: string | null): [number, number, number] | null {
@@ -193,6 +218,12 @@ export function urutkanPromoPublik<
     if (selisihStatus !== 0) {
       return selisihStatus;
     }
-    return (a.periodeSelesai ?? "9999-12-31").localeCompare(b.periodeSelesai ?? "9999-12-31");
+    const selisihSelesai = (a.periodeSelesai ?? "9999-12-31").localeCompare(
+      b.periodeSelesai ?? "9999-12-31"
+    );
+    if (selisihSelesai !== 0) {
+      return selisihSelesai;
+    }
+    return (a.periodeMulai ?? "9999-12-31").localeCompare(b.periodeMulai ?? "9999-12-31");
   });
 }

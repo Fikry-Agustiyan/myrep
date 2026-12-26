@@ -16,7 +16,7 @@ import {
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
 import { ambilStatusPromo } from "@/lib/validasi/promo";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -54,18 +54,17 @@ export async function generateMetadata({
   }
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
-  return {
-    ...metadataSeo("/promo/" + slug),
-    title: `${promo.nama} | Promo MyRepublic Indonesia`,
-    description: promo.deskripsi,
-    openGraph: {
-      title: `${promo.nama} | Promo MyRepublic Indonesia`,
-      description: promo.deskripsi,
-      locale: "id_ID",
-      type: "website",
-      ...(images ? { images } : {}),
-    },
-  };
+  const berakhir =
+    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, await ambilTanggalHariIniTerbit()) ===
+    "berakhir";
+  return metadataSeo("/promo/" + slug, {
+    title: berakhir
+      ? `${promo.nama} (Berakhir) | Promo MyRepublic`
+      : `${promo.nama} | Promo MyRepublic`,
+    description: berakhir ? `Promo ini sudah berakhir. ${promo.deskripsi}` : promo.deskripsi,
+    images,
+    noindex: berakhir,
+  });
 }
 
 async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }> }) {
@@ -83,12 +82,15 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
 
   const promoLainnya = semuaPromo.filter((item) => item.slug !== promo.slug);
   const tanggalHariIni = await ambilTanggalHariIniTerbit();
-  const promoBerakhir =
-    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) === "berakhir";
+  const statusPromo = ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni);
+  const promoBerakhir = statusPromo === "berakhir";
+  const promoBelumDimulai = statusPromo === "belum_dimulai";
+  const periodeKosong = !promo.periodeMulai && !promo.periodeSelesai;
   const tautanWaPromo = buatTautanWaPromo(promo, kontakSales.nomorWa);
-  const tautanWaPromoTerbaru = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku."
+  const tautanWaPromoTerbaru = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin bertanya tentang promo terbaru yang sedang berlaku.",
+    "Saya ingin bertanya tentang promo terbaru yang sedang berlaku."
   );
 
   return (
@@ -133,24 +135,31 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
       <div className={styles["wadah-konten"]}>
         <div className={styles["grid-utama"]}>
           <div className={styles["kolom-utama"]}>
-            <GambarKonten
-              gambarUrl={promo.gambarUrl}
-              alt={promo.nama}
-              judul={promo.nama}
-              kategori="promo"
-              labelKategori="Promo"
-              rasio="kartu"
-              sizes="(max-width: 640px) 100vw, 768px"
-            />
+            {promo.gambarUrl ? (
+              <GambarKonten
+                gambarUrl={promo.gambarUrl}
+                alt={`Gambar promo ${promo.nama}`}
+                judul={promo.nama}
+                kategori="promo"
+                labelKategori="Promo"
+                rasio="kartu"
+                prioritas
+                sizes="(max-width: 640px) 100vw, 768px"
+              />
+            ) : null}
 
             <section aria-labelledby="judul-deskripsi-promo" className={styles["kartu-rincian"]}>
               <h2 id="judul-deskripsi-promo" className={styles["judul-blok"]}>
-                Ketentuan & Ringkasan Promo
+                Ringkasan Promo
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
+              <p className={styles["teks-deskripsi"]}>
+                Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum di
+                halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
+              </p>
             </section>
 
-            {promo.catatanPublik ? (
+            {promo.catatanPublik && promo.catatanPublik.trim() !== promo.deskripsi.trim() ? (
               <section
                 aria-labelledby="judul-catatan-promo"
                 className={styles["blok-catatan-publik"]}
@@ -166,23 +175,42 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
           <aside className={styles["kolom-aksi"]}>
             <div className={styles["panel-aksi"]}>
               <h2 className={styles["judul-blok"]}>
-                {promoBerakhir ? "Promo Ini Sudah Berakhir" : "Ambil Promo Ini"}
+                {promoBerakhir
+                  ? "Promo Ini Sudah Berakhir"
+                  : promoBelumDimulai
+                    ? "Promo Belum Dimulai"
+                    : periodeKosong
+                      ? "Periode Belum Tercantum"
+                      : "Ambil Promo Ini"}
               </h2>
               <p className={styles["deskripsi-aksi"]}>
                 {promoBerakhir
                   ? "Periode promo ini sudah lewat. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic."
-                  : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
+                  : promoBelumDimulai
+                    ? `Promo ini belum dimulai dan baru dapat diambil mulai ${promo.periode}. Tanyakan promo terbaru yang sedang berlaku langsung dengan tim Sales MyRepublic.`
+                    : periodeKosong
+                      ? "Periode promo ini belum tercantum. Konfirmasi ketersediaan dan syaratnya ke Sales sebelum berlangganan."
+                      : "Klaim promo ini atau konfirmasi ketersediaannya di alamat Anda langsung dengan tim Sales MyRepublic."}
               </p>
-              {promoBerakhir ? (
-                <CtaWa
-                  href={tautanWaPromoTerbaru}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles["tombol-primary"]}
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  <span>Tanya Promo Terbaru via WhatsApp</span>
-                </CtaWa>
+              {promoBerakhir || promoBelumDimulai ? (
+                <>
+                  {promoBelumDimulai ? (
+                    <span className={styles["tombol-primary"]} aria-disabled="true">
+                      <span>Belum Dimulai</span>
+                    </span>
+                  ) : null}
+                  <CtaWa
+                    href={tautanWaPromoTerbaru}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      promoBelumDimulai ? styles["tombol-outline"] : styles["tombol-primary"]
+                    }
+                  >
+                    <MessageCircle size={18} aria-hidden="true" />
+                    <span>Tanya Promo Terbaru via WhatsApp</span>
+                  </CtaWa>
+                </>
               ) : (
                 <>
                   <CtaWa
@@ -193,7 +221,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                     aria-label={`Ambil promo ${promo.nama} via WhatsApp`}
                   >
                     <MessageCircle size={18} aria-hidden="true" />
-                    <span>Ambil promo</span>
+                    <span>{periodeKosong ? "Konfirmasi ke Sales" : "Ambil promo"}</span>
                   </CtaWa>
                   <CtaWa
                     href={tautanWaPromo}

@@ -13,19 +13,11 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import styles from "./paket-page.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/paket"),
-  title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/paket", {
+  title: "Katalog Paket Internet Fiber | MyRepublic",
   description:
-    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business beserta estimator tagihan PPN 11%.",
-  openGraph: {
-    title: "Katalog Paket Internet Fiber, Streaming, TV & Bisnis | MyRepublic Indonesia",
-    description:
-      "Temukan paket internet fiber terbaik untuk rumah, gamer, maupun bisnis dengan rekomendasi cepat dan estimator PPN 11%.",
-    locale: "id_ID",
-    type: "website",
-  },
-};
+    "Lihat paket internet fiber MyRepublic 1:1 simetris, MyGamer, Internet + Streaming, Internet + TV, MyRepublic Air, dan Business dengan rincian PPN 11%.",
+});
 
 type SearchParamsPaket = Promise<{
   kategori?: string;
@@ -36,6 +28,7 @@ type SearchParamsPaket = Promise<{
   paket?: string;
   segmen?: string;
   kecepatan?: string;
+  halaman?: string;
 }>;
 
 async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParamsPaket }) {
@@ -81,6 +74,7 @@ async function KontenKatalogPaket({ searchParams }: { searchParams: SearchParams
         paketEstimatorAwal={params.paket}
         segmenAwal={params.segmen}
         kecepatanAwal={params.kecepatan}
+        halamanAwal={params.halaman}
       />
       <RailOtt daftarOtt={daftarOtt} />
     </>

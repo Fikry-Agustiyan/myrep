@@ -77,7 +77,7 @@ export async function verifikasiDaftarKartuPaket(
 ): Promise<void> {
   const kartuSemua = wadah.locator("article");
   for (const [nama, kecepatan, harga] of daftarPaket) {
-    const polaNama = new RegExp(`^${nama.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
+    const polaNama = new RegExp(`^${nama.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
     const kartu = kartuSemua.filter({
       has: wadah.page().locator("h3", { hasText: polaNama }),
     });
@@ -127,5 +127,35 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
 
     expect(hasil.complete, `Gambar belum selesai dimuat: ${hasil.src}`).toBe(true);
     expect(hasil.naturalWidth, `Gambar rusak (naturalWidth 0): ${hasil.src}`).toBeGreaterThan(0);
+  }
+}
+
+export const RUTE_PUBLIK_NYATA = [
+  "/",
+  "/addon",
+  "/air",
+  "/bantuan",
+  "/bisnis",
+  "/channel-ott",
+  "/faq",
+  "/kebijakan-privasi",
+  "/mygamer",
+  "/paket",
+  "/promo",
+  "/tentang-kami",
+] as const;
+
+export async function verifikasiSemuaTautanInternalNyata(page: Page): Promise<void> {
+  const daftarPathname = await page
+    .locator('a[href^="/"]')
+    .evaluateAll((daftar) =>
+      daftar.map((tautan) => new URL((tautan as HTMLAnchorElement).href).pathname)
+    );
+  const ruteNyata = new Set<string>(RUTE_PUBLIK_NYATA);
+  for (const pathname of daftarPathname) {
+    const detailNyata = /^\/(paket|promo)\/[^/]+$/.test(pathname);
+    expect(ruteNyata.has(pathname) || detailNyata, `Tautan internal tidak nyata: ${pathname}`).toBe(
+      true
+    );
   }
 }

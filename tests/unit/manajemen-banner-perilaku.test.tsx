@@ -103,7 +103,7 @@ describe("Perilaku komponen ManajemenBanner", () => {
       ).toBeTruthy();
     });
     expect(mockUbahTerbitBannerAdmin).toHaveBeenCalledWith(ID_DUA, true);
-    expect(screen.getByText(/Total 2 banner terdaftar \(2 terbit\)/)).toBeTruthy();
+    expect(screen.getByText(/Total 2 banner terdaftar \(2 terbit;/)).toBeTruthy();
   });
 
   test("harus menonaktifkan toggle terbit selama aksi pindah urutan berjalan", async () => {
@@ -122,7 +122,8 @@ describe("Perilaku komponen ManajemenBanner", () => {
     const tombolToggle = screen.getByRole("button", {
       name: "Terbitkan banner Judul banner-dua",
     }) as HTMLButtonElement;
-    expect(tombolToggle.disabled).toBe(true);
+    expect(tombolToggle.getAttribute("aria-disabled")).toBe("true");
+    expect(tombolToggle.disabled).toBe(false);
     fireEvent.click(tombolToggle);
     expect(mockUbahTerbitBannerAdmin).not.toHaveBeenCalled();
 
@@ -139,8 +140,8 @@ describe("Perilaku komponen ManajemenBanner", () => {
           screen.getByRole("button", {
             name: "Terbitkan banner Judul banner-dua",
           }) as HTMLButtonElement
-        ).disabled
-      ).toBe(false);
+        ).getAttribute("aria-disabled")
+      ).toBeNull();
     });
     expect(mockPindahBannerAdmin).toHaveBeenCalledWith(ID_SATU, "turun");
   });
@@ -272,6 +273,106 @@ describe("Perilaku komponen ManajemenBanner", () => {
           tautanTujuan: "/mygamer",
         })
       );
+    });
+  });
+
+  test("toggle berjalan mengunci semua baris, tambah, edit, dan hapus", async () => {
+    let selesaikan: (nilai: unknown) => void = () => undefined;
+    mockUbahTerbitBannerAdmin.mockReturnValue(
+      new Promise((selesai) => {
+        selesaikan = selesai;
+      })
+    );
+    render(<ManajemenBanner daftarBannerAwal={daftarAwal} peran="admin" />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Sembunyikan banner Judul banner-satu" })
+    );
+
+    for (const nama of [
+      "Tambah Banner",
+      "Terbitkan banner Judul banner-dua",
+      "Ubah banner Judul banner-satu",
+      "Ubah banner Judul banner-dua",
+      "Hapus banner Judul banner-satu",
+      "Hapus banner Judul banner-dua",
+      "Turunkan urutan banner Judul banner-satu",
+      "Naikkan urutan banner Judul banner-dua",
+    ]) {
+      expect(screen.getByRole("button", { name: nama }).getAttribute("aria-disabled"), nama).toBe(
+        "true"
+      );
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Terbitkan banner Judul banner-dua" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ubah banner Judul banner-dua" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hapus banner Judul banner-dua" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tambah Banner" }));
+    expect(mockUbahTerbitBannerAdmin).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("heading", { name: /Banner Beranda/ })).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+
+    selesaikan({ sukses: true, data: { ...daftarAwal[0], sudahTerbit: false } });
+    await waitFor(() => {
+      expect(
+        screen
+          .getByRole("button", { name: "Terbitkan banner Judul banner-dua" })
+          .getAttribute("aria-disabled")
+      ).toBeNull();
+    });
+  });
+
+  test("upload berjalan mengunci simpan dan batal form sampai selesai", async () => {
+    let selesaikanSigned: (nilai: unknown) => void = () => undefined;
+    mockBuatSignedUploadMedia.mockReturnValue(
+      new Promise((selesai) => {
+        selesaikanSigned = selesai;
+      })
+    );
+    mockUploadToSignedUrl.mockResolvedValue({ data: { path: "banner/uji.png" }, error: null });
+    mockVerifikasiUploadMedia.mockResolvedValue({
+      sukses: true,
+      data: {
+        urlPublik: "https://proyek.supabase.co/storage/v1/object/public/media/banner/uji.png",
+        pathFile: "banner/uji.png",
+        mime: "image/png",
+      },
+    });
+    const { container } = render(<ManajemenBanner daftarBannerAwal={[]} peran="editor" />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Tambah Banner" }));
+    await userEvent.type(screen.getByLabelText("Judul Banner"), "Banner Upload Race");
+    await userEvent.type(
+      screen.getByLabelText("Teks Alternatif Gambar"),
+      "Gambar banner upload race"
+    );
+    await userEvent.type(screen.getByLabelText("Tautan Tujuan"), "/air");
+    const inputFile = container.querySelector("#banner-gambar-url-file") as HTMLInputElement;
+    await userEvent.upload(
+      inputFile,
+      new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], "uji.png", { type: "image/png" })
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Mengunggah gambar...")).toBeTruthy();
+    });
+    for (const nama of ["Simpan Banner", "Batal", "Kembali ke Daftar"]) {
+      expect(screen.getByRole("button", { name: nama }).getAttribute("aria-disabled"), nama).toBe(
+        "true"
+      );
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Simpan Banner" }));
+    fireEvent.click(screen.getByRole("button", { name: "Batal" }));
+    expect(mockSimpanBannerAdmin).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading", { name: "Tambah Banner Beranda" })).toBeTruthy();
+
+    selesaikanSigned({
+      sukses: true,
+      data: { pathFile: "banner/uji.png", token: "token-uji", signedUrl: "https://x/uji.png" },
+    });
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Simpan Banner" }).getAttribute("aria-disabled")
+      ).toBeNull();
     });
   });
 });

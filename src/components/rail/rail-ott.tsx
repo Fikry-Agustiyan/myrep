@@ -27,31 +27,34 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
             </Link>
           ) : null}
         </div>
-        <GeserRail>
-          {daftarOtt.map((item) => (
-            <article
-              key={item.id}
-              className="flex shrink-0 basis-[58%] snap-start flex-col gap-2.5 rounded-2xl border border-border-light bg-surface-light-muted p-3 sm:basis-[calc((100%-48px)/3.4)] lg:basis-[calc((100%-112px)/4)]"
-            >
-              <div className="relative flex items-end">
-                <GambarLogo
-                  gambarUrl={item.gambarUrl}
-                  alt={item.nama}
-                  judul={item.nama}
-                  labelKategori="Platform OTT"
-                  rasio="poster"
-                />
-              </div>
-              <h3
-                className={
-                  item.gambarUrl ? "text-base font-semibold leading-snug text-base-ink" : "sr-only"
-                }
+        {daftarOtt.length === 0 ? (
+          <p
+            role="status"
+            className="rounded-2xl border border-border-light bg-surface-light-muted p-6 text-sm text-placeholder"
+          >
+            Belum ada platform streaming yang diterbitkan saat ini.
+          </p>
+        ) : (
+          <GeserRail>
+            {daftarOtt.map((item) => (
+              <article
+                key={item.id}
+                className="flex shrink-0 basis-[58%] snap-start flex-col gap-2.5 rounded-2xl border border-border-light bg-surface-light-muted p-3 sm:basis-[calc((100%-48px)/3.4)] lg:basis-[calc((100%-112px)/4)]"
               >
-                {item.nama}
-              </h3>
-            </article>
-          ))}
-        </GeserRail>
+                <div className="relative flex items-end">
+                  <GambarLogo
+                    gambarUrl={item.gambarUrl}
+                    alt={item.nama}
+                    judul={item.nama}
+                    labelKategori="Platform OTT"
+                    rasio="poster"
+                  />
+                </div>
+                <h3 className="text-base font-semibold leading-snug text-base-ink">{item.nama}</h3>
+              </article>
+            ))}
+          </GeserRail>
+        )}
       </div>
     </section>
   );

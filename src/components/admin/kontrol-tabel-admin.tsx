@@ -191,7 +191,7 @@ export function ToolbarTabelAdmin({
         ) : null}
       </div>
 
-      <p className={styles["ringkasan-jumlah"]}>
+      <p role="status" aria-live="polite" aria-atomic="true" className={styles["ringkasan-jumlah"]}>
         Menampilkan {totalTampil} dari {totalSemua} data
       </p>
     </div>
@@ -221,8 +221,10 @@ export function PaginasiTabelAdmin({
       <div className={styles["daftar-tombol-halaman"]}>
         <button
           type="button"
-          disabled={halamanAman <= 1}
-          onClick={() => onUbahHalaman(halamanAman - 1)}
+          aria-disabled={halamanAman <= 1 || undefined}
+          onClick={() => {
+            if (halamanAman > 1) onUbahHalaman(halamanAman - 1);
+          }}
           aria-label="Halaman sebelumnya"
           className={styles["tombol-nav-halaman"]}
         >
@@ -253,8 +255,10 @@ export function PaginasiTabelAdmin({
 
         <button
           type="button"
-          disabled={halamanAman >= totalHalaman}
-          onClick={() => onUbahHalaman(halamanAman + 1)}
+          aria-disabled={halamanAman >= totalHalaman || undefined}
+          onClick={() => {
+            if (halamanAman < totalHalaman) onUbahHalaman(halamanAman + 1);
+          }}
           aria-label="Halaman berikutnya"
           className={styles["tombol-nav-halaman"]}
         >

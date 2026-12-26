@@ -32,9 +32,29 @@ export function useToastAdmin() {
   return { toast, tampilkanToast, tutupToast };
 }
 
-export function ToastAdmin({ toast, onTutup, durasiMs = 4000 }: PropsToastAdmin) {
+export function ToastAdmin({ toast, onTutup, durasiMs }: PropsToastAdmin) {
+  if (!toast) {
+    return null;
+  }
+  return <IsiToastAdmin key={toast.id} toast={toast} onTutup={onTutup} durasiMs={durasiMs} />;
+}
+
+function IsiToastAdmin({
+  toast,
+  onTutup,
+  durasiMs = 4000,
+}: {
+  toast: DataToastAdmin;
+  onTutup: () => void;
+  durasiMs?: number;
+}) {
+  const [diHover, setDiHover] = useState(false);
+  const [diFokus, setDiFokus] = useState(false);
+  const ditahan = diHover || diFokus;
+  const isError = toast.varian === "error";
+
   useEffect(() => {
-    if (!toast) {
+    if (isError || ditahan) {
       return;
     }
 
@@ -45,17 +65,19 @@ export function ToastAdmin({ toast, onTutup, durasiMs = 4000 }: PropsToastAdmin)
     return () => {
       window.clearTimeout(timer);
     };
-  }, [toast, durasiMs, onTutup]);
-
-  if (!toast) {
-    return null;
-  }
-
-  const isError = toast.varian === "error";
+  }, [toast, isError, ditahan, durasiMs, onTutup]);
 
   return (
     <div className={styles["wadah-toast"]}>
-      <div role="status" aria-live="polite" className={styles["kartu-toast"]}>
+      <div
+        role={isError ? "alert" : "status"}
+        aria-live={isError ? "assertive" : "polite"}
+        className={styles["kartu-toast"]}
+        onMouseEnter={() => setDiHover(true)}
+        onMouseLeave={() => setDiHover(false)}
+        onFocus={() => setDiFokus(true)}
+        onBlur={() => setDiFokus(false)}
+      >
         {isError ? (
           <AlertCircle size={20} aria-hidden="true" className={styles["ikon-error"]} />
         ) : (

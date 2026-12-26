@@ -22,6 +22,7 @@ import {
   potongDataHalaman,
 } from "@/components/admin/kontrol-tabel-admin";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
+import { pindahFokusKeTombolSubmit, useFokusJudulForm } from "@/components/admin/fokus-form-admin";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
@@ -45,11 +46,13 @@ import {
   isUrlStorageMediaProyek,
   normalisasiSlug,
 } from "@/lib/validasi/url-dan-formulir";
+import { formatRingkasanStatusPromo } from "@/lib/validasi/promo";
 import styles from "./manajemen-tabel.module.css";
 
 export interface PropsManajemenPromo {
   daftarPromoAwal: BarisPromoAdmin[];
   peran: PeranAdmin;
+  hariIniJakarta: string;
 }
 
 interface StateFormPromo {
@@ -114,7 +117,7 @@ function buatFormDariBaris(item: BarisPromoAdmin): StateFormPromo {
   };
 }
 
-export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) {
+export function ManajemenPromo({ daftarPromoAwal, peran, hariIniJakarta }: PropsManajemenPromo) {
   const router = useRouter();
   const bolehUbah = peran === "admin" || peran === "editor";
 
@@ -129,12 +132,18 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   const [errorField, setErrorField] = useState<Partial<Record<KunciFieldPromo, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const { refJudulForm, catatPemicuForm } = useFokusJudulForm(
+    modeForm ? `${modeForm}:${form.id ?? "baru"}` : null
+  );
   const [sedangToggleId, setSedangToggleId] = useState<string | null>(null);
   const [targetHapus, setTargetHapus] = useState<{
     id: string;
     nama: string;
   } | null>(null);
   const [sedangMenghapus, setSedangMenghapus] = useState(false);
+  const [sedangUnggahGambar, setSedangUnggahGambar] = useState(false);
+  const sedangSibuk =
+    sedangMenyimpan || sedangToggleId !== null || sedangMenghapus || sedangUnggahGambar;
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const promoTersaring = useMemo(() => {
@@ -176,7 +185,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldPromo>(setErrorField, setErrorForm);
 
   function bukaFormTambah() {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormKosongPromo());
@@ -187,7 +196,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   }
 
   function bukaFormEdit(item: BarisPromoAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
     setForm(buatFormDariBaris(item));
@@ -198,6 +207,9 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   }
 
   function tutupForm() {
+    if (sedangSibuk) {
+      return;
+    }
     setModeForm(null);
     setErrorField({});
     setErrorForm(null);
@@ -205,9 +217,10 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
 
   async function tanganiSimpanForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
+    pindahFokusKeTombolSubmit(event);
 
     setErrorField({});
     setErrorForm(null);
@@ -270,7 +283,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   }
 
   async function tanganiToggleTerbit(item: BarisPromoAdmin) {
-    if (!bolehUbah) {
+    if (!bolehUbah || sedangSibuk) {
       return;
     }
 
@@ -300,7 +313,7 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
   }
 
   async function tanganiKonfirmasiHapus() {
-    if (!bolehUbah || !targetHapus) {
+    if (!bolehUbah || !targetHapus || sedangSibuk) {
       return;
     }
 
@@ -345,12 +358,12 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
         <div className={styles["layout-form-preview"]}>
           <form noValidate onSubmit={tanganiSimpanForm} className={styles["kartu-form"]}>
             <div className={styles["kepala-form"]}>
-              <h2 className={styles["judul-form"]}>
+              <h2 ref={refJudulForm} tabIndex={-1} className={styles["judul-form"]}>
                 {modeForm === "edit" ? "Ubah Data Promo" : "Tambah Promo Baru"}
               </h2>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
@@ -552,7 +565,9 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                   judulPreview={form.nama.trim() || "Nama Promo"}
                   kategoriPreview="promo"
                   labelKategoriPreview="Promo"
-                  disabled={!bolehUbah || sedangMenyimpan}
+                  disabled={!bolehUbah || (sedangSibuk && !sedangUnggahGambar)}
+                  sedangUnggah={sedangUnggahGambar}
+                  onStatusUnggahBerubah={setSedangUnggahGambar}
                   errorEksternal={errorField.gambarUrl ?? null}
                 />
               </div>
@@ -632,13 +647,17 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
             <div className={styles["aksi-form"]}>
               <button
                 type="button"
-                disabled={sedangMenyimpan}
+                aria-disabled={sedangSibuk || undefined}
                 onClick={tutupForm}
                 className={styles["tombol-batal"]}
               >
                 Batal
               </button>
-              <button type="submit" disabled={sedangMenyimpan} className={styles["tombol-simpan"]}>
+              <button
+                type="submit"
+                aria-disabled={sedangSibuk || undefined}
+                className={styles["tombol-simpan"]}
+              >
                 <Save size={16} aria-hidden="true" />
                 <span>{sedangMenyimpan ? "Menyimpan..." : "Simpan Promo"}</span>
               </button>
@@ -702,11 +721,26 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
           <div className={styles["baris-kepala-aksi"]}>
             <p className={styles["ringkasan-baris"]}>
               Total {daftarPromo.length} promo terdaftar (
-              {daftarPromo.filter((item) => item.sudahTerbit).length} terbit)
+              {daftarPromo.filter((item) => item.sudahTerbit).length} terbit:{" "}
+              {formatRingkasanStatusPromo(
+                daftarPromo.filter((item) => item.sudahTerbit),
+                hariIniJakarta
+              )}
+              )
             </p>
 
             {bolehUbah ? (
-              <button type="button" onClick={bukaFormTambah} className={styles["tombol-tambah"]}>
+              <button
+                type="button"
+                aria-disabled={sedangSibuk || undefined}
+                onClick={(event) => {
+                  if (sedangSibuk) return;
+                  catatPemicuForm(event);
+                  bukaFormTambah();
+                }}
+                data-fokus-setelah-hapus
+                className={styles["tombol-tambah"]}
+              >
                 <Plus size={18} aria-hidden="true" />
                 <span>Tambah Promo</span>
               </button>
@@ -749,7 +783,11 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                       <th scope="col">Periode</th>
                       <th scope="col">Media</th>
                       <th scope="col">Status</th>
-                      {bolehUbah ? <th scope="col">Aksi</th> : null}
+                      {bolehUbah ? (
+                        <th scope="col" className={styles["kolom-aksi"]}>
+                          Aksi
+                        </th>
+                      ) : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -808,11 +846,11 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
                             </span>
                           </td>
                           {bolehUbah ? (
-                            <td>
+                            <td className={styles["kolom-aksi"]}>
                               <div className={styles["daftar-aksi-baris"]}>
                                 <button
                                   type="button"
-                                  disabled={sedangToggleId === item.id}
+                                  aria-disabled={sedangSibuk || undefined}
                                   onClick={() => tanganiToggleTerbit(item)}
                                   aria-label={
                                     item.sudahTerbit
@@ -840,7 +878,12 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
 
                                 <button
                                   type="button"
-                                  onClick={() => bukaFormEdit(item)}
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={(event) => {
+                                    if (sedangSibuk) return;
+                                    catatPemicuForm(event);
+                                    bukaFormEdit(item);
+                                  }}
                                   aria-label={`Ubah promo ${item.nama}`}
                                   className={styles["tombol-aksi"]}
                                 >
@@ -850,12 +893,14 @@ export function ManajemenPromo({ daftarPromoAwal, peran }: PropsManajemenPromo) 
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTargetHapus({
-                                      id: item.id,
-                                      nama: item.nama,
-                                    })
-                                  }
+                                  aria-disabled={sedangSibuk || undefined}
+                                  onClick={() => {
+                                    if (!sedangSibuk)
+                                      setTargetHapus({
+                                        id: item.id,
+                                        nama: item.nama,
+                                      });
+                                  }}
                                   aria-label={`Hapus promo ${item.nama}`}
                                   className={styles["tombol-aksi-hapus"]}
                                 >

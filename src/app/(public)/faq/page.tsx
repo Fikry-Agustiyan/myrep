@@ -8,19 +8,11 @@ import { ambilFaqTerbit } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-page.module.css";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/faq"),
-  title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/faq", {
+  title: "Pertanyaan Umum (FAQ) | MyRepublic",
   description:
-    "Jawaban lengkap pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
-  openGraph: {
-    title: "Pertanyaan yang Sering Diajukan (FAQ) | MyRepublic Indonesia",
-    description:
-      "Kumpulan FAQ resmi dan topik bantuan MyRepublic Indonesia untuk pelanggan dan calon pelanggan.",
-    locale: "id_ID",
-    type: "website",
-  },
-};
+    "Jawaban pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
+});
 
 export default async function FaqPage() {
   const daftarFaq = await ambilFaqTerbit();
@@ -60,6 +52,11 @@ export default async function FaqPage() {
       />
 
       <div className={styles["wadah-atas"]}>
+        <p className={styles["subjudul-section"]}>
+          Perangkat: ONT/modem termasuk paket. Router Plus/Pro adalah add-on opsional berbayar bila
+          dipilih di Rincian Tagihan; STB mengikuti paket TV yang dipilih. Bila ada biaya sewa
+          perangkat pada paket tertentu, Sales mengonfirmasikan nominalnya sebelum berlangganan.
+        </p>
         <section aria-labelledby="judul-topik-faq" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
             <h2 id="judul-topik-faq" className={styles["judul-section"]}>
@@ -74,17 +71,24 @@ export default async function FaqPage() {
           <ul className={styles["grid-topik"]}>
             {DAFTAR_TOPIK_BANTUAN.map((topik) => {
               const jumlah = jumlahPerTopik.get(topik) ?? 0;
+              const faqPertamaTopik = daftarFaq.find((item) => item.topik === topik);
               return (
-                <li key={topik} className={styles["kartu-topik"]}>
-                  <div className={styles["kepala-topik"]}>
-                    <BookOpen size={18} aria-hidden="true" className={styles["ikon-topik"]} />
-                    <h3 className={styles["nama-topik"]}>{topik}</h3>
-                  </div>
-                  <p className={styles["keterangan-topik"]}>
-                    {jumlah > 0
-                      ? `${jumlah} pertanyaan tersedia di daftar FAQ`
-                      : "Panduan dan informasi layanan tersedia di Pusat Bantuan"}
-                  </p>
+                <li key={topik}>
+                  <Link
+                    href={faqPertamaTopik ? `#faq-${faqPertamaTopik.id}` : "/bantuan"}
+                    className={styles["kartu-topik"]}
+                    aria-label={`Lihat topik ${topik}`}
+                  >
+                    <div className={styles["kepala-topik"]}>
+                      <BookOpen size={18} aria-hidden="true" className={styles["ikon-topik"]} />
+                      <h3 className={styles["nama-topik"]}>{topik}</h3>
+                    </div>
+                    <p className={styles["keterangan-topik"]}>
+                      {jumlah > 0
+                        ? `${jumlah} pertanyaan tersedia di daftar FAQ`
+                        : "Panduan dan informasi layanan tersedia di Pusat Bantuan"}
+                    </p>
+                  </Link>
                 </li>
               );
             })}

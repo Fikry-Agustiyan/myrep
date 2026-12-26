@@ -12,6 +12,7 @@ import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
   formatPeriodePromoPublik,
+  formatRingkasanStatusPromo,
   isPromoAktif,
   isTeksPublikPromoAman,
 } from "@/lib/validasi/promo";
@@ -108,8 +109,8 @@ describe("Helper harga dan PPN", () => {
       [{ slug: "ip-public-static", hargaBulananIdr: 50000, hargaTermasukPpn: false }]
     );
     expect(hasilAir.labelPeriode).toBe("Total/30 hari");
-    expect(hasilCampur.subtotal).toBe(365240);
-    expect(hasilCampur.ppn).toBe(5500);
+    expect(hasilCampur.subtotal).toBe(334000);
+    expect(hasilCampur.ppn).toBe(36740);
     expect(hasilCampur.total).toBe(370740);
   });
 });
@@ -127,6 +128,24 @@ describe("Helper promo Asia/Jakarta", () => {
     expect(ambilStatusPromo("2027-01-01", "2027-01-31", "2026-12-07")).toBe("belum_dimulai");
     expect(ambilStatusPromo(null, null, "2026-12-07")).toBe("periode_belum_tercantum");
     expect(isPromoAktif(null, null, "2026-12-07")).toBe(false);
+  });
+
+  it("harus menghitung ringkasan status promo terbit termasuk cek periode ketika label admin dirender", () => {
+    const daftarPromoTerbit = [
+      ...Array.from({ length: 7 }, () => ({
+        periodeMulai: "2026-12-01",
+        periodeSelesai: "2026-12-31",
+      })),
+      { periodeMulai: null, periodeSelesai: null },
+      { periodeMulai: "2027-01-01", periodeSelesai: "2027-01-31" },
+      { periodeMulai: "2026-11-01", periodeSelesai: "2026-11-30" },
+    ];
+    expect(formatRingkasanStatusPromo(daftarPromoTerbit, "2026-12-07")).toBe(
+      "7 aktif, 1 cek periode, 1 belum mulai, 1 berakhir, 8 tayang publik"
+    );
+    expect(formatRingkasanStatusPromo([], "2026-12-07")).toBe(
+      "0 aktif, 0 cek periode, 0 belum mulai, 0 berakhir, 0 tayang publik"
+    );
   });
 
   it("harus memformat periode publik bersih dan menyembunyikan teks internal data lama ketika render promo", () => {

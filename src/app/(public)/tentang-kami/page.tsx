@@ -16,35 +16,28 @@ import {
 import { HeaderHalamanPublik } from "@/components/formulir/elemen-formulir";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./tentang-kami.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
-export const metadata: Metadata = {
-  ...metadataSeo("/tentang-kami"),
-  title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
+export const metadata: Metadata = metadataSeo("/tentang-kami", {
+  title: "Tentang Kami | MyRepublic Indonesia",
   description:
     "Profil resmi MyRepublic Indonesia di bawah naungan PT Eka Mas Republik sejak 2015 dengan misi Internet untuk Semua Orang di 162 kota/kabupaten.",
-  openGraph: {
-    title: "Tentang Kami — PT Eka Mas Republik | MyRepublic Indonesia",
-    description:
-      "Beroperasi sejak 2015 melayani 2.000.000+ pelanggan dengan jaringan fiber dan layanan internet di 162 kota/kabupaten Indonesia.",
-    locale: "id_ID",
-    type: "website",
-  },
-};
+});
 
 export default async function TentangKamiPage() {
   const kontakSales = await ambilKontakSalesAktif();
-  const tautanWa = buatTautanWa(
-    kontakSales.nomorWa,
-    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic."
+  const tautanWa = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",
+    "Saya ingin menanyakan ketersediaan layanan MyRepublic."
   );
   const namaPerusahaan = "PT Eka Mas Republik";
   const beroperasiSejak = 2015;
   const pelanggan = "2.000.000+ pelanggan";
-  const rumahTersambung = "1.6 juta rumah tersambung";
-  const penggunaInternet = "lebih dari 2.3 juta pengguna internet";
+  const rumahTersambung = "1,6 juta rumah tersambung";
+  const penggunaInternet = "lebih dari 2,3 juta pengguna internet";
   const misi = "Internet untuk Semua Orang";
 
   return (
@@ -80,7 +73,8 @@ export default async function TentangKamiPage() {
               Pencapaian &amp; Skala Layanan
             </h2>
             <p className={styles["subjudul-section"]}>
-              Pertumbuhan layanan MyRepublic Indonesia dalam memperluas akses internet berkualitas.
+              Angka pelanggan aktif, rumah tersambung, dan pengguna internet adalah ukuran berbeda
+              sehingga tidak dijumlahkan.
             </p>
           </div>
 

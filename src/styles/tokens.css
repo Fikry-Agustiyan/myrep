@@ -24,23 +24,23 @@
   --base-black: #000000;
   --surface-light-muted: #f7f7f8;
 
-  --error-500: #f04438;
+  --error-500: #b42318;
   --error-700: #b42318;
   --success-25: #054f31;
   --success-100: #027a48;
-  --success-500: #12b76a;
+  --success-500: #027a48;
   --success-700: #d1fadf;
   --warning-25: #7a2e0e;
   --warning-50: #93370d;
   --warning-100: #b54708;
-  --warning-500: #f79009;
+  --warning-500: #b54708;
   --warning-700: #fef0c7;
 
   --border-dark: #e0e0e0;
   --border-specular: #e0e0e0;
   --border-light: #e0e0e0;
   --border-input: #767676;
-  --placeholder: #595959;
+  --placeholder: #4d4d4d;
   --focus-ring-dark: #662d91;
   --focus-ring-light: #662d91;
 
@@ -68,7 +68,6 @@
   --duration-fast: 200ms;
   --duration-normal: 300ms;
 
-  --z-compare-tray: 35;
   --z-mobile-drawer: 45;
   --z-navbar: 50;
   --z-toast: 55;

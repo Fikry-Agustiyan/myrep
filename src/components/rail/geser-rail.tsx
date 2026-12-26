@@ -33,17 +33,25 @@ export function GeserRail({ children, label, labelKiri, labelKanan }: PropsGeser
 
   return (
     <div className="relative min-w-0 max-w-full overflow-x-clip">
+      <span
+        aria-hidden="true"
+        className="absolute top-1/2 left-0 z-10 hidden size-11 -translate-y-1/2 sm:inline-flex"
+      />
       <div className="sm:px-14">
         <div
           tabIndex={0}
           role="region"
           aria-roledescription="carousel"
           aria-label={label}
-          className="max-w-full overflow-x-auto py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+          className="max-w-full overflow-hidden py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
         >
           <div className="flex touch-pan-y gap-4">{children}</div>
         </div>
       </div>
+      <span
+        aria-hidden="true"
+        className="absolute top-1/2 right-0 z-10 hidden size-11 -translate-y-1/2 sm:inline-flex"
+      />
     </div>
   );
 }

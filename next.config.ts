@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [65, 75],
+    qualities: [50, 75],
     minimumCacheTTL: 86400,
     remotePatterns: [
       ...supabaseRemotePattern,

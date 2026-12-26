@@ -15,7 +15,7 @@ import {
   type PaketPublik,
   type PromoPublik,
 } from "@/lib/katalog/tipe-katalog";
-import { isPromoLayakBanner } from "@/lib/validasi/promo";
+import { isPromoTayangPublik } from "@/lib/validasi/promo";
 import { buatPesanWaUmum, buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 
 const promoBelum: PromoPublik = {
@@ -179,9 +179,9 @@ describe("data putaran 5", () => {
   });
 
   it("banner tautan promo berakhir dan belum dimulai tidak layak tampil", () => {
-    expect(isPromoLayakBanner("2026-12-01", "2026-12-31", "2026-12-25")).toBe(true);
-    expect(isPromoLayakBanner("2026-11-01", "2026-11-30", "2026-12-25")).toBe(false);
-    expect(isPromoLayakBanner("2027-01-01", "2027-01-31", "2026-12-25")).toBe(false);
-    expect(isPromoLayakBanner(null, null, "2026-12-25")).toBe(true);
+    expect(isPromoTayangPublik("2026-12-01", "2026-12-31", "2026-12-25")).toBe(true);
+    expect(isPromoTayangPublik("2026-11-01", "2026-11-30", "2026-12-25")).toBe(false);
+    expect(isPromoTayangPublik("2027-01-01", "2027-01-31", "2026-12-25")).toBe(false);
+    expect(isPromoTayangPublik(null, null, "2026-12-25")).toBe(true);
   });
 });

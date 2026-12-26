@@ -48,7 +48,7 @@ export function ambilStatusPromo(
   return "aktif";
 }
 
-export function isPromoLayakBanner(
+export function isPromoTayangPublik(
   periodeMulai: string | null,
   periodeSelesai: string | null,
   hariIniJakarta: string
@@ -78,7 +78,7 @@ export function formatRingkasanStatusPromo(
   for (const promo of daftarPromo) {
     jumlah[ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIniJakarta)] += 1;
   }
-  return `${jumlah.aktif} aktif, ${jumlah.periode_belum_tercantum} cek periode, ${jumlah.belum_dimulai} belum mulai, ${jumlah.berakhir} berakhir, ${jumlah.aktif + jumlah.periode_belum_tercantum} tayang publik`;
+  return `${jumlah.aktif} aktif, ${jumlah.periode_belum_tercantum} cek periode, ${jumlah.belum_dimulai} belum mulai, ${jumlah.berakhir} berakhir, ${daftarPromo.filter((promo) => isPromoTayangPublik(promo.periodeMulai, promo.periodeSelesai, hariIniJakarta)).length} tayang publik`;
 }
 
 function parseTanggalIso(tanggal: string | null): [number, number, number] | null {

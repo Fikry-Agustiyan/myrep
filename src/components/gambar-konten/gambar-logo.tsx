@@ -33,12 +33,6 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
   const lokal =
     gambarUrl !== null && /^\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)$/.test(gambarUrl);
   const supabase = gambarUrl !== null && isUrlStorageMediaProyek(gambarUrl);
-  const teroptimasi =
-    supabase ||
-    (gambarUrl !== null &&
-      (gambarUrl.startsWith("https://sapi.myrepublic.net.id/uploads/") ||
-        gambarUrl.startsWith("https://www.myrepublic.co.id/")) &&
-      !gambarUrl.endsWith(".svg"));
   const valid =
     gambarUrl !== null &&
     urlGagal !== gambarUrl &&
@@ -51,7 +45,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
   const gaya = { opacity: urlMuat === gambarUrl ? 1 : 0 };
   return (
     <div className={`${styles["wadah"]} ${kelasRasio}`}>
-      {teroptimasi ? (
+      {supabase ? (
         <Image
           src={urlCadangan ?? gambarUrl}
           alt={alt}

@@ -216,11 +216,6 @@ describe("isUrlStorageMediaProyek", () => {
         hostname: "sapi.myrepublic.net.id",
         pathname: "/uploads/**",
       },
-      {
-        protocol: "https",
-        hostname: "www.myrepublic.co.id",
-        pathname: "/**",
-      },
     ]);
     expect(konfigurasi.images?.dangerouslyAllowLocalIP).toBe(true);
   });

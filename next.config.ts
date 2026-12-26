@@ -37,7 +37,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       ...supabaseRemotePattern,
       { protocol: "https", hostname: "sapi.myrepublic.net.id", pathname: "/uploads/**" },
-      { protocol: "https", hostname: "www.myrepublic.co.id", pathname: "/**" },
     ],
     dangerouslyAllowLocalIP: ["127.0.0.1", "localhost", "::1"].includes(hostnameSupabase),
   },

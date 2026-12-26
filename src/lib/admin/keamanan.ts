@@ -48,11 +48,10 @@ function reservasiCadanganMemori(kunciEmail: string, alamatIp?: string | null): 
 }
 
 function tabelBelumAda(galat: unknown): boolean {
-  const pesan = galat instanceof Error ? galat.message : String(galat);
   const kode =
     (galat as { code?: string; cause?: { code?: string } })?.code ??
     (galat as { cause?: { code?: string } })?.cause?.code;
-  return kode === "42P01" || /relation .* does not exist/i.test(pesan);
+  return kode === "42P01";
 }
 
 function kurangiCadanganMemori(

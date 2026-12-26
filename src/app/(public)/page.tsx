@@ -19,7 +19,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { pilihPaketUnggulanBeranda } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
-import { ambilStatusPromo } from "@/lib/validasi/promo";
+import { isPromoTayangPublik } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const SHORTCUT = [
@@ -50,10 +50,9 @@ export default async function BerandaPage() {
     ambilBannerBerandaTerbit(),
     ambilTanggalHariIniTerbit(),
   ]);
-  const promoBerjalan = daftarPromo.filter((promo) => {
-    const status = ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, hariIni);
-    return status !== "berakhir" && status !== "belum_dimulai";
-  });
+  const promoBerjalan = daftarPromo.filter((promo) =>
+    isPromoTayangPublik(promo.periodeMulai, promo.periodeSelesai, hariIni)
+  );
   const tautanKetersediaan = buatTautanWaUmum(
     kontakSales,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",

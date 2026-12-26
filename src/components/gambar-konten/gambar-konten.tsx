@@ -22,6 +22,7 @@ export interface PropsGambarKonten {
   prioritas?: boolean;
   muatSegera?: boolean;
   sizes?: string;
+  kualitas?: number;
 }
 
 export function dekodeLaluTandai(elemen: HTMLImageElement, selesai: () => void) {
@@ -44,6 +45,7 @@ export function GambarKonten({
   prioritas = false,
   muatSegera = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
+  kualitas,
 }: PropsGambarKonten) {
   const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
   const instan = kategori === "banner";
@@ -145,6 +147,7 @@ export function GambarKonten({
           alt={alt}
           fill
           sizes={sizes}
+          quality={kualitas}
           className={kelasMedia}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}

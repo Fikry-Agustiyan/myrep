@@ -72,6 +72,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [sedangFokus, setSedangFokus] = useState(false);
   const [gerakDikurangiAktif, setGerakDikurangiAktif] = useState(false);
   const [sedangGeserManual, setSedangGeserManual] = useState(false);
+  const [tetanggaSiap, setTetanggaSiap] = useState(false);
   const trekRef = useRef<HTMLDivElement | null>(null);
   const stripDotRef = useRef<HTMLDivElement | null>(null);
   const dotRef = useRef<Array<HTMLButtonElement | null>>([]);
@@ -121,6 +122,11 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
     sedangGeserManual,
     gerakDikurangiAktif,
   ]);
+
+  useEffect(() => {
+    const pewaktu = window.setTimeout(() => setTetanggaSiap(true), 2500);
+    return () => window.clearTimeout(pewaktu);
+  }, []);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") {
@@ -539,20 +545,22 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
               Math.abs(indeks - indeksAman) <= 1 ||
               (indeksAman === 0 && indeks === bannerTerbit.length - 1) ||
               (indeksAman === bannerTerbit.length - 1 && indeks === 0);
-            const isi: ReactNode = tetangga ? (
-              <GambarKonten
-                gambarUrl={banner.gambar_url}
-                alt={banner.alt}
-                judul={banner.judul}
-                kategori="banner"
-                labelKategori="Promo Pilihan"
-                sublabel="Lihat penawaran"
-                rasio="banner"
-                prioritas={aktif && indeks === 0}
-                muatSegera={aktif}
-                sizes="(max-width: 768px) 100vw, 1212px"
-              />
-            ) : null;
+            const isi: ReactNode =
+              aktif || (tetangga && tetanggaSiap) ? (
+                <GambarKonten
+                  gambarUrl={banner.gambar_url}
+                  alt={banner.alt}
+                  judul={banner.judul}
+                  kategori="banner"
+                  labelKategori="Promo Pilihan"
+                  sublabel="Lihat penawaran"
+                  rasio="banner"
+                  prioritas={aktif && indeks === 0}
+                  muatSegera={aktif}
+                  sizes="(max-width: 768px) 100vw, 1212px"
+                  kualitas={65}
+                />
+              ) : null;
             const kelasSlide = styles["slide-banner"];
             const labelSlide = `${indeks + 1} dari ${bannerTerbit.length}: ${banner.judul}`;
             const tautanValid = isTautanTujuanBannerValid(banner.tautan_tujuan);

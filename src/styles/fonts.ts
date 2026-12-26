@@ -5,6 +5,7 @@ export const sora = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 export const inter = sora;

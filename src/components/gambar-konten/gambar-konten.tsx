@@ -153,7 +153,7 @@ export function GambarKonten({
           draggable={false}
           priority={prioritas}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding={prioritas ? "sync" : "async"}
+          decoding="async"
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           onError={() => {
@@ -171,7 +171,7 @@ export function GambarKonten({
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding={prioritas ? "sync" : "async"}
+          decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
@@ -193,7 +193,7 @@ export function GambarKonten({
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding={prioritas ? "sync" : "async"}
+          decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}

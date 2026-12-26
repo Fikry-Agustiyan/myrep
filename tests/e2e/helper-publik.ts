@@ -97,8 +97,9 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
     }
 
     await gambar.scrollIntoViewIfNeeded();
+    await expect.poll(async () => gambar.getAttribute("src"), { timeout: 10000 }).not.toBeNull();
     const hasil = await gambar.evaluate(async (elemen: HTMLImageElement) => {
-      if (!elemen.complete) {
+      if (!elemen.complete || elemen.naturalWidth === 0) {
         await new Promise<void>((resolve) => {
           let timer = 0;
           const selesai = () => {
@@ -110,7 +111,7 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
           timer = window.setTimeout(selesai, 10000);
           elemen.addEventListener("load", selesai, { once: true });
           elemen.addEventListener("error", selesai, { once: true });
-          if (elemen.complete) {
+          if (elemen.complete && elemen.naturalWidth > 0) {
             selesai();
           }
         });

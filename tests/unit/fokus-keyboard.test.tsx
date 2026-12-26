@@ -378,6 +378,26 @@ describe("fokus katalog, channel, dan rail", () => {
     expect(document.activeElement).toBe(cta);
   });
 
+  test("pesan CTA katalog menaruh sub-tab sebelum segmen apartemen", () => {
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[buatPaket(1)]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={[]}
+        nomorWaSales="6281234567890"
+        kategoriAwal="internet_streaming"
+        subTabAwal="Star Movie"
+        segmenAwal="apartemen"
+      />
+    );
+    const cta = screen.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
+    });
+    expect(decodeURIComponent(cta.getAttribute("href") ?? "")).toContain(
+      "saya bingung memilih paket Internet + Streaming Star Movie untuk apartemen"
+    );
+  });
+
   test("channel tampil lebih terakhir dan reset filter tidak menjatuhkan fokus ke body", async () => {
     render(
       <DirektoriChannelTv

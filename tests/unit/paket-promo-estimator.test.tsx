@@ -137,7 +137,7 @@ describe("paket, promo, dan estimator", () => {
     );
   });
 
-  it("memilih paket di estimator memindah fokus ke heading rincian tagihan", () => {
+  it("memilih paket di estimator mempertahankan fokus di select", () => {
     const paketLain: PaketPublik = {
       ...paketRumah,
       id: "velo-300",
@@ -154,12 +154,12 @@ describe("paket, promo, dan estimator", () => {
       />
     );
 
-    fireEvent.change(screen.getByLabelText("Pilih Paket Rumah"), {
+    const selectPaket = screen.getByLabelText("Pilih Paket Rumah");
+    selectPaket.focus();
+    fireEvent.change(selectPaket, {
       target: { value: "velo-300" },
     });
-    expect(document.activeElement).toBe(
-      screen.getByRole("heading", { name: "Rincian Tagihan Bulanan" })
-    );
+    expect(document.activeElement).toBe(selectPaket);
   });
 
   it("harus melipat promo berakhir dalam details dan hanya promo berjalan yang punya Ambil promo", () => {

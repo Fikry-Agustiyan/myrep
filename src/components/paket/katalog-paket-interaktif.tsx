@@ -375,7 +375,6 @@ export function KatalogPaketInteraktif({
   const [kecepatanFilter, setKecepatanFilter] = useState<FilterKecepatan>(
     kecepatanAwalTernormalisasi
   );
-  const judulEstimatorRef = useRef<HTMLHeadingElement | null>(null);
   const hasilFilterKatalogRef = useRef<HTMLParagraphElement | null>(null);
   const halamanAwalAngka = Number.parseInt(halamanAwal ?? "", 10);
   const [halamanKatalog, setHalamanKatalog] = useState<{ tanda: string; halaman: number }>({
@@ -626,11 +625,6 @@ export function KatalogPaketInteraktif({
     [paketTerpilihEstimator, daftarAddonPerangkat, daftarAddonOtt, addonDipilihSlugs]
   );
 
-  function tanganiPilihDiEstimator(slug: string) {
-    setPaketEstimatorSlug(slug);
-    judulEstimatorRef.current?.focus({ preventScroll: true });
-  }
-
   function resetSemuaFilter() {
     hasilFilterKatalogRef.current?.focus({ preventScroll: true });
     setKategoriAktif("semua");
@@ -789,23 +783,23 @@ export function KatalogPaketInteraktif({
 
   const labelKategoriAktif =
     DAFTAR_TAB_KATEGORI.find((tab) => tab.nilai === kategoriAktif)?.label ?? "Semua Rumah";
+  const konteksSubTabKatalog =
+    kategoriAktif === "internet_streaming" && subTabAktif !== "Semua Streaming"
+      ? ` ${subTabAktif}`
+      : "";
   const konteksPaketKatalog =
     kategoriAktif === "business"
       ? "paket Business"
       : segmenFilter === "apartemen"
         ? kategoriAktif === "semua"
           ? "paket internet apartemen"
-          : `paket ${labelKategoriAktif} untuk apartemen`
+          : `paket ${labelKategoriAktif}${konteksSubTabKatalog} untuk apartemen`
         : kategoriAktif === "semua"
           ? "paket internet rumah"
-          : `paket ${labelKategoriAktif}`;
-  const konteksSubTabKatalog =
-    kategoriAktif === "internet_streaming" && subTabAktif !== "Semua Streaming"
-      ? ` ${subTabAktif}`
-      : "";
+          : `paket ${labelKategoriAktif}${konteksSubTabKatalog}`;
   const tautanWaKatalog = buatTautanWa(
     nomorWaSales,
-    `Halo Sales MyRepublic, saya bingung memilih ${konteksPaketKatalog}${konteksSubTabKatalog}. Bantu pilihkan paket yang cocok untuk saya.`
+    `Halo Sales MyRepublic, saya bingung memilih ${konteksPaketKatalog}. Bantu pilihkan paket yang cocok untuk saya.`
   );
 
   const judulSegmenAktif =
@@ -1069,12 +1063,7 @@ export function KatalogPaketInteraktif({
         className={styles["section-estimator"]}
       >
         <div className={styles["kepala-estimator"]}>
-          <h2
-            ref={judulEstimatorRef}
-            id="judul-estimator"
-            tabIndex={-1}
-            className={styles["judul-estimator"]}
-          >
+          <h2 id="judul-estimator" className={styles["judul-estimator"]}>
             Rincian Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>
@@ -1093,7 +1082,7 @@ export function KatalogPaketInteraktif({
                 <select
                   id="pilih-paket-estimator"
                   value={paketTerpilihEstimator.slug}
-                  onChange={(event) => tanganiPilihDiEstimator(event.target.value)}
+                  onChange={(event) => setPaketEstimatorSlug(event.target.value)}
                   className={styles["select-kontrol"]}
                 >
                   {daftarPaketEstimator.map((paket) => {

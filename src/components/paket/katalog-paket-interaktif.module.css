@@ -28,7 +28,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-sekunder:active:not(:disabled) {
+.tombol-sekunder:active:not(:disabled):not([aria-disabled="true"]) {
   transform: scale(0.97);
 }
 
@@ -1056,7 +1056,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.cta-katalog-sales:active {
+.cta-katalog-sales:active:not([aria-disabled="true"]) {
   transform: scale(0.97);
 }
 
@@ -1126,7 +1126,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cta-katalog-sales:hover {
+  .cta-katalog-sales:hover:not([aria-disabled="true"]) {
     background: var(--primary-tint-kuat);
   }
 

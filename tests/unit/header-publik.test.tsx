@@ -107,6 +107,24 @@ describe("drawer mobile", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Buka menu navigasi" }));
   });
 
+  it("mengunci scroll html dan body saat drawer terbuka lalu memulihkannya", () => {
+    keadaan.pathname = "/promo";
+    document.documentElement.style.overflow = "auto";
+    document.body.style.overflow = "scroll";
+    try {
+      render(<HeaderPublik nomorWaSales="6281234567890" />);
+      fireEvent.click(screen.getByRole("button", { name: "Buka menu navigasi" }));
+      expect(document.documentElement.style.overflow).toBe("hidden");
+      expect(document.body.style.overflow).toBe("hidden");
+      fireEvent.click(screen.getByRole("button", { name: "Tutup menu navigasi" }));
+      expect(document.documentElement.style.overflow).toBe("auto");
+      expect(document.body.style.overflow).toBe("scroll");
+    } finally {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+  });
+
   it("klik modifier dan klik tengah tautan drawer tidak menutup drawer", () => {
     keadaan.pathname = "/paket";
     render(<HeaderPublik nomorWaSales="6281234567890" />);

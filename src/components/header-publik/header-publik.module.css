@@ -159,16 +159,17 @@
 
 .drawer-mobile {
   position: fixed;
-  top: calc(var(--tinggi-navbar) + 1px);
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: var(--z-mobile-drawer);
   background: var(--base-white);
-  border-top: 1px solid var(--border-dark);
   padding: 16px;
+  padding-top: calc(var(--tinggi-navbar) + 17px);
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 4px;

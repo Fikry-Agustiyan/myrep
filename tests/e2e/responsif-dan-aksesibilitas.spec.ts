@@ -159,11 +159,21 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
           expect(await lebarScroll()).toBeLessThanOrEqual(320);
           const kotakHeader = await page.locator("header").boundingBox();
           const kotakDrawer = await drawer.boundingBox();
+          const kotakBeranda = await drawer.getByRole("link", { name: /^Beranda$/ }).boundingBox();
           expect(kotakHeader).not.toBeNull();
           expect(kotakDrawer).not.toBeNull();
-          if (kotakHeader && kotakDrawer) {
-            expect(kotakHeader.y + kotakHeader.height).toBeLessThanOrEqual(kotakDrawer.y + 0.5);
+          expect(kotakBeranda).not.toBeNull();
+          if (kotakHeader && kotakDrawer && kotakBeranda) {
+            expect(kotakDrawer.y).toBeLessThanOrEqual(0.5);
+            expect(kotakDrawer.height).toBeGreaterThanOrEqual(vp.height - 0.5);
+            expect(kotakBeranda.y).toBeGreaterThanOrEqual(kotakHeader.y + kotakHeader.height - 0.5);
           }
+          expect(
+            await page.evaluate(() => [
+              document.documentElement.style.overflow,
+              document.body.style.overflow,
+            ])
+          ).toEqual(["hidden", "hidden"]);
           await page.getByRole("button", { name: "Tutup menu navigasi" }).click();
           await page.evaluate(() => {
             document.querySelectorAll("style").forEach((item) => {

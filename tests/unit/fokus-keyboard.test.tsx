@@ -76,7 +76,7 @@ import { ManajemenPengguna } from "@/components/admin/manajemen-pengguna";
 import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { DirektoriChannelTv } from "@/components/channel/direktori-channel-tv";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
-import { GeserRailPenuh as GeserRail } from "@/components/rail/geser-rail-penuh";
+import { GeserRail } from "@/components/rail/geser-rail";
 import type { PaketPublik } from "@/lib/katalog/tipe-katalog";
 
 const ID_BANNER = "00000000-0000-4000-8000-000000000101";

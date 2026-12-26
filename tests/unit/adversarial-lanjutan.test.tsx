@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { FaqStatis } from "@/components/faq/faq-statis";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
-import { GeserRailPenuh as GeserRail } from "@/components/rail/geser-rail-penuh";
+import { GeserRail } from "@/components/rail/geser-rail";
 import { RailOtt } from "@/components/rail/rail-ott";
 import ErrorPublik from "@/app/(public)/error";
 import LoadingPaket from "@/app/(public)/paket/loading";

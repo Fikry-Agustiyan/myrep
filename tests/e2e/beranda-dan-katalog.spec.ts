@@ -641,7 +641,8 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const href = (await cta.getAttribute("href")) ?? "";
     expect(href).toContain("https://wa.me/");
     expect(decodeURIComponent(href)).toContain("saya bingung memilih paket internet rumah");
-    await expect(page.locator('section[aria-labelledby="judul-panel-pemilihan"]')).toHaveCount(0);
+    await expect(page.getByText("Bantu Pilih Paket", { exact: false })).toHaveCount(0);
+    await expect(page.getByText("Rekomendasi Cepat", { exact: false })).toHaveCount(0);
 
     expect(ambilError()).toEqual([]);
   });

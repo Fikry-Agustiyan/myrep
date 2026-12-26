@@ -427,7 +427,7 @@ test.describe("Carousel banner beranda", () => {
       })
     );
     for (const gambar of keadaanGambar) {
-      expect(gambar.src).toContain("https://sapi.myrepublic.net.id/");
+      expect(decodeURIComponent(gambar.src)).toContain("https://sapi.myrepublic.net.id/");
       expect(gambar.selesai).toBe(true);
       expect(gambar.lebarAlami).toBeGreaterThan(0);
       expect(gambar.alt.length).toBeGreaterThan(0);

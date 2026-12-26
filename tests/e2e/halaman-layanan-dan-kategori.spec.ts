@@ -173,7 +173,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
       }
       await expect(kartu).not.toContainText("Estimasi harga");
       const tautanHubungiSales = kartu.getByRole("link", {
-        name: "Tanya via WhatsApp",
+        name: /via WhatsApp/,
       });
       await expect(tautanHubungiSales).toHaveAttribute("rel", "noopener noreferrer");
       const teksWa = bacaTeksWhatsApp(await tautanHubungiSales.getAttribute("href"));
@@ -259,7 +259,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
     await expect(kartuAir).toContainText("Cek Periode");
     await expect(kartuAir).not.toContainText(/hasil pencarian/i);
 
-    await pusatkanDanKlik(page.getByRole("link", { name: /Bebas Buffering/ }).first());
+    await pusatkanDanKlik(page.getByRole("link", { name: /Lihat Detail Promo Bebas Buffering/ }));
     await expect(page).toHaveURL(/\/promo\/bebas-buffering-400-mbps$/, {
       timeout: 15000,
     });

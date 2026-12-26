@@ -157,7 +157,7 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
           const drawer = page.locator("#drawer-navigasi-publik");
           await expect(drawer).toBeVisible();
           expect(await lebarScroll()).toBeLessThanOrEqual(320);
-          const kotakHeader = await page.locator("header").boundingBox();
+          const kotakHeader = await page.getByRole("banner").boundingBox();
           const kotakDrawer = await drawer.boundingBox();
           const kotakBeranda = await drawer.getByRole("link", { name: /^Beranda$/ }).boundingBox();
           expect(kotakHeader).not.toBeNull();

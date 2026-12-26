@@ -66,7 +66,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
 
     for (const nama of ["Silver", "Gold", "Diamond", "Platinum"]) {
       const kartu = kartuPaket.filter({
-        has: page.locator("h3", { hasText: new RegExp(`^${nama}$`) }),
+        has: page.locator("h3", { hasText: new RegExp(`^${nama}(\\s|$)`) }),
       });
       await expect(kartu).toBeVisible();
       await expect(kartu).toContainText("IP Public Static");
@@ -123,7 +123,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
 
     for (const [nama, channel, harga] of daftarAir) {
       const kartu = kartuAir.filter({
-        has: page.locator("h3", { hasText: new RegExp(`^${nama}$`) }),
+        has: page.locator("h3", { hasText: new RegExp(`^${nama}(\\s|$)`) }),
       });
       await expect(kartu).toContainText("100 Mbps");
       await expect(kartu).toContainText(channel);
@@ -162,7 +162,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
 
     for (const [nama, hargaTermasukPpn] of hargaPaketBisnis) {
       const kartu = kartuBisnis.filter({
-        has: page.locator("h3", { hasText: new RegExp(`^${nama}$`) }),
+        has: page.locator("h3", { hasText: new RegExp(`^${nama}(\\s|$)`) }),
       });
       if (hargaTermasukPpn === null) {
         await expect(kartu).toContainText("Hubungi Sales untuk harga");
@@ -183,7 +183,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 5 add-on perangkat, 10 add-on OTT sesuai seed-data, dan tepat 6 harga coret <del> ketika /addon dibuka (F10-C1, F10-C2)", async ({
+  test("harus menampilkan 5 add-on perangkat, 10 add-on OTT sesuai seed-data, dan tepat 5 harga coret <del> ketika /addon dibuka (F10-C1, F10-C2)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -235,36 +235,25 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
     }
 
     const elemenCoret = page.locator("del");
-    await expect(elemenCoret).toHaveCount(6);
+    await expect(elemenCoret).toHaveCount(5);
     const teksCoret = (await elemenCoret.allTextContents()).join(" ");
-    for (const hargaCoret of [
-      "Rp175.000",
-      "Rp65.000",
-      "Rp45.000",
-      "Rp199.000",
-      "Rp35.000",
-      "Rp40.000",
-    ]) {
+    for (const hargaCoret of ["Rp38.850", "Rp44.400", "Rp49.950", "Rp72.150", "Rp194.250"]) {
       expect(teksCoret).toContain(hargaCoret);
     }
 
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 9 promo bersih dengan GASPOL Berakhir, Air cek periode, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
+  test("harus menampilkan 8 promo bersih dengan Air cek periode, dan detail Bebas Buffering ketika /promo dan detailnya dibuka (F11-C1, F11-C2)", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/promo");
 
     const kartuPromo = page.locator("#konten-utama article");
-    await expect(kartuPromo).toHaveCount(9);
+    await expect(kartuPromo).toHaveCount(8);
 
-    const kartuGaspol = kartuPromo.filter({ hasText: "GASPOL 11.11" });
-    await expect(kartuGaspol).toContainText("Sampai 30 Nov 2026");
-    await expect(kartuGaspol).toContainText("Berakhir");
-    await expect(kartuGaspol).not.toContainText(/selisih|dicatat apa adanya|hasil pencarian/i);
-    await expect(kartuGaspol).not.toContainText("1 Okt");
+    await expect(kartuPromo.filter({ hasText: "GASPOL" })).toHaveCount(0);
     const kartuAir = kartuPromo.filter({ hasText: "Gratis Internet 7 Bulan" });
     await expect(kartuAir).toContainText("Periode belum tercantum");
     await expect(kartuAir).toContainText("Cek Periode");

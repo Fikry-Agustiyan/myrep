@@ -87,9 +87,14 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const jsonLdOrganisasi = skripJsonLd
       .map((isi) => JSON.parse(isi) as Record<string, unknown>)
       .find((obj) => obj["@type"] === "Organization");
-    expect(jsonLdOrganisasi).toBeDefined();
-    expect(jsonLdOrganisasi?.name).toBe("MyRepublic Indonesia");
-    expect(jsonLdOrganisasi?.telephone).toBe("1500-818");
+    if (process.env.SITE_ENV === "official-prod") {
+      expect(jsonLdOrganisasi).toBeDefined();
+      expect(jsonLdOrganisasi?.name).toBe("MyRepublic Indonesia");
+      expect(jsonLdOrganisasi?.telephone).toBe("1500-818");
+    } else {
+      expect(jsonLdOrganisasi).toBeUndefined();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    }
 
     await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
     const railOtt = page.getByRole("region", {

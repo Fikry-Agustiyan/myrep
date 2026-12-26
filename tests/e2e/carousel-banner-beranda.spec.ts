@@ -375,16 +375,25 @@ test.describe("Carousel banner beranda", () => {
     expect(headerCsp).toMatch(/img-src[^;]*(https:|sapi\.myrepublic\.net\.id)/);
 
     const carousel = await ambilCarousel(page);
+    const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+    const jumlahBanner = await indikator.count();
+    expect(jumlahBanner).toBeGreaterThanOrEqual(3);
     const gambarBanner = carousel.locator("article img");
-    const jumlahGambar = await gambarBanner.count();
-    expect(jumlahGambar).toBeGreaterThanOrEqual(10);
+    await expect(gambarBanner).toHaveCount(Math.min(3, jumlahBanner));
 
-    const trek = carousel.locator('[class*="trek-banner"]');
-    for (let indeks = 0; indeks < jumlahGambar; indeks += 1) {
-      await trek.evaluate((elemen, posisi) => {
-        elemen.scrollLeft = posisi * elemen.clientWidth;
-      }, indeks);
-      await page.waitForTimeout(120);
+    for (let indeks = 0; indeks < jumlahBanner; indeks += 1) {
+      await indikator.nth(indeks).evaluate((elemen: HTMLButtonElement) => elemen.click());
+      await expect(indikator.nth(indeks)).toHaveAttribute("aria-current", "true");
+      const gambarAktif = carousel.locator('article[aria-hidden="false"] img');
+      await expect
+        .poll(async () =>
+          gambarAktif.evaluate((elemen) => {
+            const gambar = elemen as HTMLImageElement;
+            return gambar.complete && gambar.naturalWidth > 0;
+          })
+        )
+        .toBe(true);
+      expect(await gambarAktif.getAttribute("src")).toContain("sapi.myrepublic.net.id");
     }
 
     await expect

@@ -335,7 +335,7 @@ describe("fokus form CRUD admin", () => {
   });
 });
 
-describe("fokus katalog, kuis, channel, dan rail", () => {
+describe("fokus katalog, channel, dan rail", () => {
   test("pagination katalog aria-disabled di halaman terakhir dan hasil filter aria-live", async () => {
     render(
       <KatalogPaketInteraktif
@@ -358,7 +358,7 @@ describe("fokus katalog, kuis, channel, dan rail", () => {
     expect(screen.getByText(/Halaman 3 dari 3/)).toBeTruthy();
   });
 
-  test("quiz memakai aria-controls, langkah terkunci aria-disabled, dan estimator menerima fokus heading", async () => {
+  test("CTA katalog mengarah ke Sales dengan konteks keadaan dan bisa difokuskan", async () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={[buatPaket(1)]}
@@ -367,31 +367,15 @@ describe("fokus katalog, kuis, channel, dan rail", () => {
         nomorWaSales="6281234567890"
       />
     );
-    const tombolKuis = screen.getByRole("button", { name: /Bantu Pilih Paket/ });
-    await userEvent.click(tombolKuis);
-    const panelId = tombolKuis.getAttribute("aria-controls");
-    expect(panelId).toBeTruthy();
-    expect(document.getElementById(panelId ?? "")).toBeTruthy();
-
-    const langkahDua = screen.getByRole("button", { name: "2. Aktivitas" });
-    expect(langkahDua.getAttribute("aria-controls")).toBe("panel-langkah-kuis");
-    expect(langkahDua.getAttribute("aria-disabled")).toBe("true");
-    fireEvent.click(langkahDua);
-    expect(screen.getByText(/Langkah 1 dari 3/)).toBeTruthy();
-
-    await userEvent.click(screen.getByRole("button", { name: /1–5 perangkat/ }));
-    await userEvent.click(screen.getByRole("button", { name: /WFH & Meeting/ }));
-    await userEvent.click(screen.getByRole("button", { name: /Maks\. Rp400\.000/ }));
-    const tombolEstimator = await screen.findByRole("button", {
-      name: "Pilih di Rincian Tagihan",
+    const cta = screen.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
     });
-    await userEvent.click(tombolEstimator);
-    const judulEstimator = screen.getByRole("heading", {
-      level: 2,
-      name: "Rincian Tagihan Bulanan",
-    });
-    expect(judulEstimator.getAttribute("tabindex")).toBe("-1");
-    expect(document.activeElement).toBe(judulEstimator);
+    expect(cta.getAttribute("href")).toContain("https://wa.me/6281234567890?text=");
+    expect(decodeURIComponent(cta.getAttribute("href") ?? "")).toContain(
+      "saya bingung memilih paket internet rumah"
+    );
+    cta.focus();
+    expect(document.activeElement).toBe(cta);
   });
 
   test("channel tampil lebih terakhir dan reset filter tidak menjatuhkan fokus ke body", async () => {

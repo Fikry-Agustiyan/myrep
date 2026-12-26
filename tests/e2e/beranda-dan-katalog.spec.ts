@@ -612,69 +612,20 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 2 sampai 3 rekomendasi kuis beserta perhitungan PPN terurut dan saran zero-match ketika kriteria dipilih (F35-C1)", async ({
+  test("harus menampilkan CTA katalog ke Sales dan tidak ada panel pemilihan bertahap", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/paket");
 
-    await pusatkanDanKlik(
-      page.getByRole("button", { name: /Bantu Pilih Paket — Rekomendasi Cepat 3 Langkah/ })
-    );
-    const panelKuis = page.locator('section[aria-labelledby="judul-kuis-paket"]');
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp400\.000/ }));
-
-    const kartuHasil = panelKuis.locator("article");
-    const jumlahHasil = await kartuHasil.count();
-    expect(jumlahHasil).toBeGreaterThanOrEqual(2);
-    expect(jumlahHasil).toBeLessThanOrEqual(3);
-
-    const hasilTerbaca: Array<{ kecepatanMbps: number; hargaDasar: number }> = [];
-    for (let indeks = 0; indeks < jumlahHasil; indeks += 1) {
-      const kartu = kartuHasil.nth(indeks);
-      const teksKecepatan = await kartu.locator("span").first().innerText();
-      const cocokKecepatan = teksKecepatan.match(/(\d+)\s*(Mbps|Gbps)/i);
-      expect(cocokKecepatan).not.toBeNull();
-      const nilaiKecepatan = Number(cocokKecepatan?.[1] ?? 0);
-      const kecepatanMbps =
-        cocokKecepatan?.[2].toLowerCase() === "gbps" ? nilaiKecepatan * 1000 : nilaiKecepatan;
-
-      const teksAlasan = await kartu.locator("p").nth(0).innerText();
-      const cocokAlasan = teksAlasan.match(/harga Rp([0-9.]+)\/bulan sebelum PPN/i);
-      expect(cocokAlasan).not.toBeNull();
-      const hargaDasar = Number((cocokAlasan?.[1] ?? "0").replace(/\./g, ""));
-      expect(hargaDasar).toBeLessThanOrEqual(400000);
-
-      const teksEstimasi = await kartu.locator("p").nth(1).innerText();
-      const cocokEstimasi = teksEstimasi.match(/Total termasuk PPN 11%:\s*Rp([0-9.]+)/i);
-      expect(cocokEstimasi).not.toBeNull();
-      const hargaDenganPpn = Number((cocokEstimasi?.[1] ?? "0").replace(/\./g, ""));
-      expect(hargaDenganPpn).toBe(Math.round(hargaDasar * 1.11));
-
-      hasilTerbaca.push({ kecepatanMbps, hargaDasar });
-    }
-
-    for (let indeks = 1; indeks < hasilTerbaca.length; indeks += 1) {
-      const sebelum = hasilTerbaca[indeks - 1];
-      const sekarang = hasilTerbaca[indeks];
-      expect(sekarang.kecepatanMbps).toBeLessThanOrEqual(sebelum.kecepatanMbps);
-      if (sekarang.kecepatanMbps === sebelum.kecepatanMbps) {
-        expect(sekarang.hargaDasar).toBeGreaterThanOrEqual(sebelum.hargaDasar);
-      }
-    }
-
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: "Ubah Jawaban Kuis" }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp50\.000/ }));
-
-    await expect(panelKuis.locator("article")).toHaveCount(0);
-    await expect(panelKuis).toContainText(
-      "Belum ada paket yang persis cocok dengan kombinasi kriteria Anda"
-    );
-    await expect(panelKuis).toContainText("menaikkan batas anggaran");
+    const cta = page.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
+    });
+    await expect(cta).toBeVisible();
+    const href = (await cta.getAttribute("href")) ?? "";
+    expect(href).toContain("https://wa.me/");
+    expect(decodeURIComponent(href)).toContain("saya bingung memilih paket internet rumah");
+    await expect(page.locator('section[aria-labelledby="judul-panel-pemilihan"]')).toHaveCount(0);
 
     expect(ambilError()).toEqual([]);
   });

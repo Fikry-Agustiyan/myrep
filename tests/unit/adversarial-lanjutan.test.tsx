@@ -5,11 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { FaqStatis } from "@/components/faq/faq-statis";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
-import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
 import { GeserRail } from "@/components/rail/geser-rail";
 import { RailOtt } from "@/components/rail/rail-ott";
-import type { PaketPublik } from "@/lib/katalog/tipe-katalog";
-import { rekomendasiPaketKuis } from "@/lib/validasi/kuis-paket";
 import ErrorPublik from "@/app/(public)/error";
 import LoadingPaket from "@/app/(public)/paket/loading";
 
@@ -35,27 +32,6 @@ vi.mock("embla-carousel-react", () => ({
     },
   ],
 }));
-
-const paketAir: PaketPublik = {
-  id: "air-1",
-  slug: "air-1",
-  nama: "Air100 Hemat",
-  kategori: "myrepublic_air",
-  subTab: null,
-  kecepatanMbps: 100,
-  kecepatanBoosterMbps: null,
-  hargaBulananIdr: 100000,
-  hargaTermasukPpn: false,
-  hargaCoretIdr: null,
-  idealPerangkat: null,
-  maksPerangkat: null,
-  addonGratis: [],
-  labelUnggulan: null,
-  benefit: ["Unlimited"],
-  catatanPublik: null,
-  sudahTerbit: true,
-  sumberSekunder: false,
-};
 
 function baca(jalur: string) {
   return readFileSync(resolve(process.cwd(), jalur), "utf8");
@@ -220,45 +196,5 @@ describe("adversarial lanjutan", () => {
     expect(screen.queryByText(/KESALAHAN/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Coba Lagi" }));
     expect(retry).toHaveBeenCalledTimes(1);
-  });
-
-  it("kuis memindah fokus ke judul langkah dan hasil", () => {
-    render(
-      <KatalogPaketInteraktif
-        daftarPaket={[paketAir]}
-        daftarAddonPerangkat={[]}
-        daftarAddonOtt={[]}
-        nomorWaSales="6281234567890"
-      />
-    );
-    fireEvent.click(screen.getByRole("button", { name: /Bantu Pilih Paket/ }));
-    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
-    fireEvent.click(screen.getByRole("button", { name: /1–5 perangkat/ }));
-    expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
-    fireEvent.click(screen.getByRole("button", { name: /Keluarga/ }));
-    expect(document.activeElement?.textContent).toContain("Langkah 3 dari 3");
-    expect(document.activeElement?.textContent).toContain("per 30 hari untuk MyRepublic Air");
-    fireEvent.click(screen.getByRole("button", { name: /Maks\. Rp250\.000/ }));
-    expect(document.activeElement?.textContent).toContain("Hasil Rekomendasi Paket");
-    fireEvent.click(screen.getByRole("button", { name: "1. Perangkat" }));
-    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
-    fireEvent.click(screen.getByRole("button", { name: "1. Perangkat" }));
-    expect(document.activeElement?.textContent).toContain("Langkah 1 dari 3");
-    fireEvent.click(screen.getByRole("button", { name: "2. Aktivitas" }));
-    expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
-    fireEvent.click(screen.getByRole("button", { name: /Tutup Bantu Pilih Paket/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Bantu Pilih Paket/ }));
-    expect(document.activeElement?.textContent).toContain("Langkah 2 dari 3");
-  });
-
-  it("alasan kuis Air memakai /30 hari dan PPN 11%", () => {
-    const hasil = rekomendasiPaketKuis([paketAir], {
-      jumlahPerangkat: 2,
-      aktivitas: "keluarga",
-      anggaranMaksIdr: 250000,
-    });
-    expect(hasil[0].alasan).toContain("/30 hari");
-    expect(hasil[0].alasan).toContain("sebelum PPN 11%");
-    expect(hasil[0].alasan).not.toContain("/bulan");
   });
 });

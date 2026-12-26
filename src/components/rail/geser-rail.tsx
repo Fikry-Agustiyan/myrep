@@ -1,12 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-
-const GeserRailPenuh = dynamic(
-  () => import("./geser-rail-penuh").then((modul) => modul.GeserRailPenuh),
-  { ssr: false }
-);
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 
 export interface PropsGeserRail {
   children: ReactNode;
@@ -16,29 +10,39 @@ export interface PropsGeserRail {
 }
 
 export function GeserRail({ children, label, labelKiri, labelKanan }: PropsGeserRail) {
-  const [penuh, setPenuh] = useState(false);
+  const [GeserRailPenuh, setGeserRailPenuh] = useState<ComponentType<PropsGeserRail> | null>(null);
   const wadahRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const pewaktu = window.setTimeout(() => setPenuh(true), 8000);
+    let aktif = true;
+    const muatPenuh = () => {
+      import("./geser-rail-penuh").then((modul) => {
+        if (aktif) setGeserRailPenuh(() => modul.GeserRailPenuh);
+      });
+    };
+    const pewaktu = window.setTimeout(muatPenuh, 8000);
     const wadah = wadahRef.current;
     if (!wadah || typeof IntersectionObserver !== "function") {
-      return () => window.clearTimeout(pewaktu);
+      return () => {
+        aktif = false;
+        window.clearTimeout(pewaktu);
+      };
     }
     const pengamat = new IntersectionObserver(
       (entri) => {
-        if (entri.some((item) => item.isIntersecting)) setPenuh(true);
+        if (entri.some((item) => item.isIntersecting)) muatPenuh();
       },
       { rootMargin: "200px" }
     );
     pengamat.observe(wadah);
     return () => {
+      aktif = false;
       window.clearTimeout(pewaktu);
       pengamat.disconnect();
     };
   }, []);
 
-  if (penuh) {
+  if (GeserRailPenuh) {
     return (
       <GeserRailPenuh label={label} labelKiri={labelKiri} labelKanan={labelKanan}>
         {children}

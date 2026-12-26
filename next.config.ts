@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     qualities: [50, 75],
     minimumCacheTTL: 86400,
     remotePatterns: [

@@ -9,7 +9,12 @@ export interface PropsGeserRail {
   labelKanan?: string;
 }
 
-export function GeserRail({ children, label, labelKiri, labelKanan }: PropsGeserRail) {
+export function GeserRail({
+  children,
+  label = "Daftar platform streaming OTT",
+  labelKiri,
+  labelKanan,
+}: PropsGeserRail) {
   const [GeserRailPenuh, setGeserRailPenuh] = useState<ComponentType<PropsGeserRail> | null>(null);
   const wadahRef = useRef<HTMLDivElement | null>(null);
 

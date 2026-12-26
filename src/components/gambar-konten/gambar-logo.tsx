@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
+import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-gambar";
 import { gambarLokalCadangan, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
 import { dekodeLaluTandai, useDekatViewport } from "./gambar-konten";
 import styles from "./gambar-konten.module.css";

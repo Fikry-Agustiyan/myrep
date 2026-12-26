@@ -15,7 +15,7 @@ import {
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { isBannerBerandaDicabut } from "@/lib/katalog/gambar-resmi";
-import { isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
+import { isTautanTujuanBannerValid } from "@/lib/validasi/url-gambar";
 import styles from "./carousel-banner-beranda.module.css";
 
 export interface BannerBeranda {

@@ -10,11 +10,12 @@
 .wadah-dalam {
   max-width: var(--container-max-width);
   margin: 0 auto;
+  min-height: var(--tinggi-navbar);
   padding: 12px var(--container-padding-mobile);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
 }
 
 .tautan-logo {
@@ -120,6 +121,7 @@
 .tombol-cta {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   justify-content: center;
   min-height: var(--touch-target-min);
   padding: 10px 16px;
@@ -156,7 +158,7 @@
 
 .drawer-mobile {
   position: fixed;
-  top: 69px;
+  top: var(--tinggi-navbar);
   left: 0;
   right: 0;
   bottom: 0;
@@ -164,6 +166,7 @@
   background: var(--base-white);
   border-top: 1px solid var(--border-dark);
   padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -222,13 +225,42 @@
   box-shadow: inset 3px 0 0 var(--primary);
 }
 
-.cta-drawer {
-  margin-top: 12px;
+.grup-bar-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.cta-bar-mobile {
+  padding: 10px 8px;
+}
+
+.label-wa-panjang {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .tautan-logo img {
+    width: clamp(104px, 34vw, 156px);
+  }
 }
 
 @media (min-width: 640px) {
   .wadah-dalam {
     padding: 12px var(--container-padding-desktop);
+  }
+
+  .cta-bar-mobile {
+    padding: 10px 16px;
+  }
+
+  .label-wa-pendek {
+    display: none;
+  }
+
+  .label-wa-panjang {
+    display: inline;
   }
 }
 
@@ -237,6 +269,7 @@
     display: flex;
   }
 
+  .grup-bar-mobile,
   .tombol-hamburger,
   .drawer-mobile {
     display: none;

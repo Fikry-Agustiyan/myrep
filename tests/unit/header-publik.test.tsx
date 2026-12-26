@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
 import { buttonVariants } from "@/components/ui/button";
@@ -31,10 +31,31 @@ describe("header publik penanda halaman aktif", () => {
     expect(screen.getByRole("link", { name: "Promo" }).getAttribute("aria-current")).toBeNull();
   });
 
-  it("tidak menandai apa pun di beranda", () => {
+  it("menandai Beranda sebagai halaman saat ini di beranda", () => {
     keadaan.pathname = "/";
-    const { container } = render(<HeaderPublik nomorWaSales={null} />);
-    expect(container.querySelector("[aria-current]")).toBeNull();
+    render(<HeaderPublik nomorWaSales="6281234567890" />);
+    const beranda = screen.getByRole("link", { name: /^Beranda$/ });
+    expect(beranda.getAttribute("href")).toBe("/");
+    expect(beranda.getAttribute("aria-current")).toBe("page");
+    expect(
+      screen.getByRole("link", { name: "WA Sales, chat WhatsApp Sales" }).getAttribute("href")
+    ).toContain("https://wa.me/6281234567890");
+  });
+
+  it("klik kategori query dari halaman paket menutup drawer dan fokus kembali ke hamburger", () => {
+    keadaan.pathname = "/paket";
+    render(<HeaderPublik nomorWaSales="6281234567890" />);
+    const hamburger = screen.getByRole("button", { name: "Buka menu navigasi" });
+    fireEvent.click(hamburger);
+    const drawer = screen.getByRole("navigation", { name: "Navigasi Mobile" });
+    expect(drawer).toBeTruthy();
+    const tautanDrawer = Array.from(drawer.querySelectorAll("a")).map((item) =>
+      item.textContent?.trim()
+    );
+    expect(tautanDrawer[0]).toBe("Beranda");
+    fireEvent.click(screen.getByRole("link", { name: /^Internet \+ Streaming$/ }));
+    expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Buka menu navigasi" }));
   });
 });
 

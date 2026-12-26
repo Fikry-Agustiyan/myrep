@@ -24,6 +24,7 @@ const DAFTAR_OTT_BERANDA = [
 ] as const;
 
 const TAUTAN_NAV_UTAMA: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "Beranda", href: "/" },
   { label: "Promo", href: "/promo" },
   { label: "Business", href: "/bisnis" },
   { label: "Bantuan", href: "/bantuan" },
@@ -175,7 +176,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan navigasi desktop 1440x900 berisi dropdown Paket, Promo, Business, Bantuan, dan WhatsApp Sales serta drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
+  test("harus menampilkan navigasi desktop 1440x900 berisi Beranda, dropdown Paket, Promo, Business, Bantuan, dan WhatsApp Sales serta drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
     page,
   }, testInfo) => {
     const ambilError = pantauErrorHalaman(page);
@@ -220,10 +221,25 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       const drawer = page.locator("#drawer-navigasi-publik");
       await expect(drawer).toBeVisible();
       await expect(drawer.getByText("Paket", { exact: true })).toBeVisible();
-      await verifikasiDaftarTautan(drawer, [...TAUTAN_DROPDOWN_PAKET, ...TAUTAN_NAV_UTAMA]);
-      const tautanWaDrawer = drawer.getByRole("link", { name: "WhatsApp Sales" });
-      await expect(tautanWaDrawer).toHaveAttribute("rel", "noopener noreferrer");
-      bacaTeksWhatsApp(await tautanWaDrawer.getAttribute("href"));
+      const daftarDrawer = [
+        { label: "Beranda", href: "/" },
+        ...TAUTAN_DROPDOWN_PAKET,
+        { label: "Promo", href: "/promo" },
+        { label: "Business", href: "/bisnis" },
+        { label: "Bantuan", href: "/bantuan" },
+      ];
+      await verifikasiDaftarTautan(drawer, daftarDrawer);
+      const labelDrawer = await drawer
+        .locator("a")
+        .evaluateAll((items) => items.map((item) => item.textContent?.trim()));
+      expect(labelDrawer).toEqual(daftarDrawer.map((item) => item.label));
+      await expect(drawer.getByRole("link", { name: /WhatsApp Sales/ })).toHaveCount(0);
+      const tautanWaBar = page
+        .locator("#wa-navbar-mobile")
+        .getByRole("link", { name: "WA Sales, chat WhatsApp Sales" });
+      await expect(tautanWaBar).toBeVisible();
+      await expect(tautanWaBar).toHaveAttribute("rel", "noopener noreferrer");
+      bacaTeksWhatsApp(await tautanWaBar.getAttribute("href"));
       await verifikasiTanpaOverflowHorizontal(page);
     }
 

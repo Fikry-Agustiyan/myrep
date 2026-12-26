@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as MouseEventReact,
+} from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import { LogoMyRepublic } from "./logo-myrepublic";
@@ -41,17 +47,34 @@ export function HeaderPublik({
     statusNav(pathname, "/paket") !== undefined ||
     ["/mygamer", "/air", "/addon", "/channel-ott"].includes(pathname);
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
-  const [drawerTerbuka, setDrawerTerbuka] = useState(false);
+  const [drawerPathname, setDrawerPathname] = useState<string | null>(null);
+  const drawerTerbuka = drawerPathname === pathname;
+  const setDrawerTerbuka = useCallback(
+    (terbuka: boolean) => {
+      setDrawerPathname(terbuka ? pathname : null);
+    },
+    [pathname]
+  );
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const tombolDropdownRef = useRef<HTMLButtonElement | null>(null);
   const tombolDrawerRef = useRef<HTMLButtonElement | null>(null);
   const tautanLogoRef = useRef<HTMLAnchorElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const drawerPernahTerbukaRef = useRef(false);
+  const pathnameSebelumRef = useRef(pathname);
   const tautanWa = buatTautanWaUmum(
     { nomorWa: nomorWaSales, namaKontak, pesanPembukaUmum },
     "Halo Sales MyRepublic, saya ingin bertanya mengenai layanan dan promo MyRepublic."
   );
+
+  function tanganiKlikTautanDrawer(event: MouseEventReact<HTMLAnchorElement>, href: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    if (new URL(href, window.location.origin).pathname === pathname) {
+      setDrawerTerbuka(false);
+    }
+  }
 
   useEffect(() => {
     function tanganiKlikLuar(event: MouseEvent) {
@@ -77,22 +100,27 @@ export function HeaderPublik({
       document.removeEventListener("mousedown", tanganiKlikLuar);
       document.removeEventListener("keydown", tanganiEscape);
     };
-  }, []);
+  }, [setDrawerTerbuka]);
 
   useEffect(() => {
     if (drawerTerbuka) {
       drawerPernahTerbukaRef.current = true;
       drawerRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
     } else if (drawerPernahTerbukaRef.current) {
-      tombolDrawerRef.current?.focus();
+      if (pathnameSebelumRef.current !== pathname) {
+        drawerPernahTerbukaRef.current = false;
+      } else {
+        tombolDrawerRef.current?.focus();
+      }
     }
-  }, [drawerTerbuka]);
+    pathnameSebelumRef.current = pathname;
+  }, [drawerTerbuka, pathname]);
 
   useKunciDrawer(
     drawerTerbuka,
     drawerRef,
     tombolDrawerRef,
-    "#konten-utama, footer, a[href='#konten-utama'], header a[href='/']"
+    "#konten-utama, footer, a[href='#konten-utama'], header a[href='/'], #wa-navbar-mobile"
   );
 
   useEffect(() => {
@@ -116,7 +144,7 @@ export function HeaderPublik({
     tutupDiDesktop();
     kueriDesktop.addEventListener("change", tutupDiDesktop);
     return () => kueriDesktop.removeEventListener("change", tutupDiDesktop);
-  }, [drawerTerbuka]);
+  }, [drawerTerbuka, setDrawerTerbuka]);
 
   return (
     <>
@@ -131,6 +159,13 @@ export function HeaderPublik({
             <LogoMyRepublic />
           </Link>
           <nav aria-label="Navigasi Utama" className={styles["nav-desktop"]}>
+            <Link
+              href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              className={`${styles["tautan-nav"]} ${pathname === "/" ? styles["tautan-nav-aktif"] : ""}`}
+            >
+              Beranda
+            </Link>
             <div
               ref={dropdownRef}
               className={styles["wadah-dropdown"]}
@@ -239,21 +274,36 @@ export function HeaderPublik({
               <span>WhatsApp Sales</span>
             </CtaWa>
           </nav>
-          <button
-            ref={tombolDrawerRef}
-            type="button"
-            className={styles["tombol-hamburger"]}
-            aria-expanded={drawerTerbuka}
-            aria-controls="drawer-navigasi-publik"
-            aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            onClick={() => setDrawerTerbuka((sebelum) => !sebelum)}
-          >
-            {drawerTerbuka ? (
-              <X size={24} aria-hidden="true" />
-            ) : (
-              <Menu size={24} aria-hidden="true" />
-            )}
-          </button>
+          <div className={styles["grup-bar-mobile"]}>
+            <div id="wa-navbar-mobile">
+              <CtaWa
+                href={tautanWa}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WA Sales, chat WhatsApp Sales"
+                className={`${styles["tombol-cta"]} ${styles["cta-bar-mobile"]}`}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span className={styles["label-wa-pendek"]}>WA Sales</span>
+                <span className={styles["label-wa-panjang"]}>WhatsApp Sales</span>
+              </CtaWa>
+            </div>
+            <button
+              ref={tombolDrawerRef}
+              type="button"
+              className={styles["tombol-hamburger"]}
+              aria-expanded={drawerTerbuka}
+              aria-controls="drawer-navigasi-publik"
+              aria-label={drawerTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              onClick={() => setDrawerTerbuka(!drawerTerbuka)}
+            >
+              {drawerTerbuka ? (
+                <X size={24} aria-hidden="true" />
+              ) : (
+                <Menu size={24} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
       {drawerTerbuka ? (
@@ -263,6 +313,14 @@ export function HeaderPublik({
           aria-label="Navigasi Mobile"
           className={styles["drawer-mobile"]}
         >
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={`${styles["tautan-drawer"]} ${pathname === "/" ? styles["tautan-nav-aktif"] : ""}`}
+            onClick={(event) => tanganiKlikTautanDrawer(event, "/")}
+          >
+            Beranda
+          </Link>
           <div className={styles["grup-drawer"]}>
             <span
               className={`${styles["judul-grup-drawer"]} ${paketAktif ? styles["judul-grup-drawer-aktif"] : ""}`}
@@ -275,7 +333,7 @@ export function HeaderPublik({
                 href={item.href}
                 aria-current={statusNav(pathname, item.href)}
                 className={`${styles["tautan-drawer"]} ${statusNav(pathname, item.href) ? styles["tautan-nav-aktif"] : ""}`}
-                onClick={() => setDrawerTerbuka(false)}
+                onClick={(event) => tanganiKlikTautanDrawer(event, item.href)}
               >
                 {item.label}
               </Link>
@@ -285,7 +343,7 @@ export function HeaderPublik({
             href="/promo"
             aria-current={statusNav(pathname, "/promo")}
             className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/promo") ? styles["tautan-nav-aktif"] : ""}`}
-            onClick={() => setDrawerTerbuka(false)}
+            onClick={(event) => tanganiKlikTautanDrawer(event, "/promo")}
           >
             Promo
           </Link>
@@ -293,7 +351,7 @@ export function HeaderPublik({
             href="/bisnis"
             aria-current={statusNav(pathname, "/bisnis")}
             className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bisnis") ? styles["tautan-nav-aktif"] : ""}`}
-            onClick={() => setDrawerTerbuka(false)}
+            onClick={(event) => tanganiKlikTautanDrawer(event, "/bisnis")}
           >
             Business
           </Link>
@@ -301,20 +359,10 @@ export function HeaderPublik({
             href="/bantuan"
             aria-current={pathname === "/faq" ? "true" : statusNav(pathname, "/bantuan")}
             className={`${styles["tautan-drawer"]} ${statusNav(pathname, "/bantuan") || pathname === "/faq" ? styles["tautan-nav-aktif"] : ""}`}
-            onClick={() => setDrawerTerbuka(false)}
+            onClick={(event) => tanganiKlikTautanDrawer(event, "/bantuan")}
           >
             Bantuan
           </Link>
-          <CtaWa
-            href={tautanWa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${styles["tombol-cta"]} ${styles["cta-drawer"]}`}
-            onClick={() => setDrawerTerbuka(false)}
-          >
-            <MessageCircle size={16} aria-hidden="true" />
-            <span>WhatsApp Sales</span>
-          </CtaWa>
         </nav>
       ) : null}
     </>

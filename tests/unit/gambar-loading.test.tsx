@@ -30,7 +30,7 @@ describe("pemuatan gambar layar pertama", () => {
     expect(gambar).toHaveLength(3);
     expect(gambar.map((item) => item.getAttribute("loading"))).toEqual(["eager", "lazy", "eager"]);
     expect(gambar[2].getAttribute("fetchpriority")).toBe("high");
-    expect(gambar[2].getAttribute("decoding")).toBe("sync");
+    expect(gambar[2].getAttribute("decoding")).toBe("async");
     expect(gambar[2].style.opacity).toBe("");
     expect(container.textContent).not.toContain("Banner utama");
   });

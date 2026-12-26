@@ -21,7 +21,7 @@ vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
   ambilPromoBySlug: mockAmbilPromo,
   ambilPromoTerbit: vi.fn(),
   ambilTanggalHariIniTerbit: vi.fn(async () =>
-    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()),
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date())
   ),
 }));
 

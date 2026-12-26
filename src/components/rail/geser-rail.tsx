@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const GeserRailPenuh = dynamic(
   () => import("./geser-rail-penuh").then((modul) => modul.GeserRailPenuh),
@@ -17,10 +17,25 @@ export interface PropsGeserRail {
 
 export function GeserRail({ children, label, labelKiri, labelKanan }: PropsGeserRail) {
   const [penuh, setPenuh] = useState(false);
+  const wadahRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const pewaktu = window.setTimeout(() => setPenuh(true), 3000);
-    return () => window.clearTimeout(pewaktu);
+    const pewaktu = window.setTimeout(() => setPenuh(true), 8000);
+    const wadah = wadahRef.current;
+    if (!wadah || typeof IntersectionObserver !== "function") {
+      return () => window.clearTimeout(pewaktu);
+    }
+    const pengamat = new IntersectionObserver(
+      (entri) => {
+        if (entri.some((item) => item.isIntersecting)) setPenuh(true);
+      },
+      { rootMargin: "200px" }
+    );
+    pengamat.observe(wadah);
+    return () => {
+      window.clearTimeout(pewaktu);
+      pengamat.disconnect();
+    };
   }, []);
 
   if (penuh) {
@@ -32,7 +47,7 @@ export function GeserRail({ children, label, labelKiri, labelKanan }: PropsGeser
   }
 
   return (
-    <div className="relative min-w-0 max-w-full overflow-x-clip">
+    <div ref={wadahRef} className="relative min-w-0 max-w-full overflow-x-clip">
       <span
         aria-hidden="true"
         className="absolute top-1/2 left-0 z-10 hidden size-11 -translate-y-1/2 sm:inline-flex"

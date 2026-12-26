@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -51,6 +51,7 @@ import type { BarisBannerAdmin } from "@/lib/admin/aksi-banner";
 
 const ID_SATU = "00000000-0000-4000-8000-000000000101";
 const ID_DUA = "00000000-0000-4000-8000-000000000102";
+const ID_TIGA = "00000000-0000-4000-8000-000000000103";
 
 function baris(id: string, slug: string, urutan: number, sudahTerbit: boolean): BarisBannerAdmin {
   return {
@@ -86,7 +87,7 @@ describe("Perilaku komponen ManajemenBanner", () => {
     expect(screen.getByText("Judul banner-satu")).toBeTruthy();
   });
 
-  test("banner terbit tautan eksternal diberi peringatan tidak tampil, draf tidak", () => {
+  test("banner terbit tautan eksternal diberi peringatan tidak tampil, draf dan tautan valid tidak", () => {
     const eksternal = {
       ...baris(ID_SATU, "banner-eksternal", 1, true),
       tautanTujuan: "https://www.myrepublic.co.id/blog/artikel",
@@ -95,12 +96,14 @@ describe("Perilaku komponen ManajemenBanner", () => {
       ...baris(ID_DUA, "banner-draf-eksternal", 2, false),
       tautanTujuan: "https://www.myrepublic.co.id/blog/artikel",
     };
-    render(<ManajemenBanner daftarBannerAwal={[eksternal, drafEksternal]} peran="viewer" />);
-    expect(
-      screen.getAllByText(
-        /Tidak tampil di beranda: tautan tujuan tidak valid, perbaiki tautan banner ini\./
-      )
-    ).toHaveLength(1);
+    const valid = baris(ID_TIGA, "banner-valid", 3, true);
+    render(<ManajemenBanner daftarBannerAwal={[eksternal, drafEksternal, valid]} peran="viewer" />);
+    const peringatan =
+      /Tidak tampil di beranda: tautan tujuan tidak valid, perbaiki tautan banner ini\./;
+    const barisTabel = (judul: string) => screen.getByText(judul).closest("tr") as HTMLElement;
+    expect(within(barisTabel("Judul banner-eksternal")).getByText(peringatan)).toBeTruthy();
+    expect(within(barisTabel("Judul banner-draf-eksternal")).queryByText(peringatan)).toBeNull();
+    expect(within(barisTabel("Judul banner-valid")).queryByText(peringatan)).toBeNull();
   });
 
   test("harus menerbitkan banner draf dan memperbarui status di tabel ketika tombol Terbitkan diklik", async () => {

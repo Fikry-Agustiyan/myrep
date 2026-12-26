@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  experimental: { optimizePackageImports: ["lucide-react"] },
+  experimental: { optimizePackageImports: ["lucide-react"], inlineCss: true },
   turbopack: {
     rules: {
       "*.css": {

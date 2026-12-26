@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { gambarLokalCadangan, sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
-import { dekodeLaluTandai } from "./gambar-konten";
+import { dekodeLaluTandai, useDekatViewport } from "./gambar-konten";
 import styles from "./gambar-konten.module.css";
 
 interface PropsGambarLogo {
@@ -21,6 +21,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
   const [urlMuat, setUrlMuat] = useState<string | null>(null);
   const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
+  const { wadahRef, dekat } = useDekatViewport(true);
   const urlLokal = gambarLokalCadangan(awal) ?? gambarLokalCadangan(gambarUrl);
   const cadanganLokal = urlLokal && urlLokal !== gambarUrl ? urlLokal : null;
   const tanganiGagal = () => {
@@ -44,8 +45,8 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
   const kelasMedia = `${styles["media-gambar"]} ${styles["media-logo"]} ${styles["media-logo-tumpuk"]}`;
   const gaya = { opacity: urlMuat === gambarUrl ? 1 : 0 };
   return (
-    <div className={`${styles["wadah"]} ${kelasRasio}`}>
-      {supabase ? (
+    <div ref={wadahRef} className={`${styles["wadah"]} ${kelasRasio}`}>
+      {dekat && supabase ? (
         <Image
           src={urlCadangan ?? gambarUrl}
           alt={alt}
@@ -61,7 +62,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
         />
       ) : (
         <img
-          src={urlCadangan ?? gambarUrl}
+          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
           alt={alt}
           loading="lazy"
           fetchPriority="low"

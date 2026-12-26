@@ -25,6 +25,28 @@ export interface PropsGambarKonten {
   kualitas?: number;
 }
 
+export function useDekatViewport(aktif: boolean) {
+  const wadahRef = useRef<HTMLDivElement | null>(null);
+  const [dekat, setDekat] = useState(!aktif);
+  useEffect(() => {
+    if (!aktif || dekat) return;
+    const wadah = wadahRef.current;
+    if (!wadah || typeof IntersectionObserver !== "function") {
+      setDekat(true);
+      return;
+    }
+    const pengamat = new IntersectionObserver(
+      (entri) => {
+        if (entri.some((item) => item.isIntersecting)) setDekat(true);
+      },
+      { rootMargin: "600px" }
+    );
+    pengamat.observe(wadah);
+    return () => pengamat.disconnect();
+  }, [aktif, dekat]);
+  return { wadahRef, dekat };
+}
+
 export function dekodeLaluTandai(elemen: HTMLImageElement, selesai: () => void) {
   if (typeof elemen.decode === "function") {
     elemen.decode().then(selesai).catch(selesai);
@@ -54,6 +76,7 @@ export function GambarKonten({
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
   const [gambarUrlSebelumnya, setGambarUrlSebelumnya] = useState(gambarUrl);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const { wadahRef, dekat } = useDekatViewport(!prioritas && !muatSegera && kategori !== "banner");
 
   if (gambarUrl !== gambarUrlSebelumnya) {
     setGambarUrlSebelumnya(gambarUrl);
@@ -83,7 +106,7 @@ export function GambarKonten({
 
   useEffect(() => {
     const elemen = imgRef.current;
-    if (!elemen || !gambarUrl) {
+    if (!dekat || !elemen || !gambarUrl) {
       return;
     }
     const tandaiGagal = () => {
@@ -103,7 +126,7 @@ export function GambarKonten({
     }
     elemen.addEventListener("error", tandaiGagal);
     return () => elemen.removeEventListener("error", tandaiGagal);
-  }, [gambarUrl, cadanganLokal, urlCadangan]);
+  }, [dekat, gambarUrl, cadanganLokal, urlCadangan]);
 
   const kelasRasio =
     rasio === "poster"
@@ -131,6 +154,7 @@ export function GambarKonten({
 
   return (
     <div
+      ref={wadahRef}
       className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
     >
       {!instan &&
@@ -141,7 +165,7 @@ export function GambarKonten({
           <span className={styles["judul-poster"]}>{judulTampil}</span>
         </div>
       ) : null}
-      {(pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
+      {dekat && (pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
         <Image
           src={urlCadangan ?? gambarUrl}
           alt={alt}
@@ -167,7 +191,7 @@ export function GambarKonten({
       ) : pakaiGambarLokal && gambarUrl ? (
         <img
           ref={imgRef}
-          src={urlCadangan ?? gambarUrl}
+          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
@@ -189,7 +213,7 @@ export function GambarKonten({
       ) : pakaiGambarEksternal && gambarUrl ? (
         <img
           ref={imgRef}
-          src={urlCadangan ?? gambarUrl}
+          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}

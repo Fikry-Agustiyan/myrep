@@ -86,6 +86,23 @@ describe("Perilaku komponen ManajemenBanner", () => {
     expect(screen.getByText("Judul banner-satu")).toBeTruthy();
   });
 
+  test("banner terbit tautan eksternal diberi peringatan tidak tampil, draf tidak", () => {
+    const eksternal = {
+      ...baris(ID_SATU, "banner-eksternal", 1, true),
+      tautanTujuan: "https://www.myrepublic.co.id/blog/artikel",
+    };
+    const drafEksternal = {
+      ...baris(ID_DUA, "banner-draf-eksternal", 2, false),
+      tautanTujuan: "https://www.myrepublic.co.id/blog/artikel",
+    };
+    render(<ManajemenBanner daftarBannerAwal={[eksternal, drafEksternal]} peran="viewer" />);
+    expect(
+      screen.getAllByText(
+        /Tidak tampil di beranda: tautan tujuan tidak valid, perbaiki tautan banner ini\./
+      )
+    ).toHaveLength(1);
+  });
+
   test("harus menerbitkan banner draf dan memperbarui status di tabel ketika tombol Terbitkan diklik", async () => {
     mockUbahTerbitBannerAdmin.mockResolvedValue({
       sukses: true,

@@ -25,7 +25,7 @@ import {
   ambilTanggalHariIniJakarta,
   bersihkanPromoPublik,
   isPromoAktif,
-  isPromoLayakBanner,
+  isPromoTayangPublik,
   urutkanPromoPublik,
 } from "@/lib/validasi/promo";
 import { ambilRuteDinamisBanner, isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
@@ -199,7 +199,7 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
   const hariIni = ambilTanggalHariIniJakarta();
   const slugPromoTerbit = new Set(
     daftarPromoTerbit
-      .filter((item) => isPromoLayakBanner(item.periodeMulai, item.periodeSelesai, hariIni))
+      .filter((item) => isPromoTayangPublik(item.periodeMulai, item.periodeSelesai, hariIni))
       .map((item) => item.slug)
   );
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));

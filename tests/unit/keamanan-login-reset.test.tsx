@@ -18,6 +18,7 @@ const { mockGetDb, mockSetSession, mockUpdateUser, mockSignOut, mockReplace, uru
       gagalBersih: false,
       gagalInsertEmail: false,
       gagalInsertEmailUmum: false,
+      gagalKolom: false,
       kunciInsert: [] as string[],
     },
   }));
@@ -68,6 +69,16 @@ function siapkanDbPalsu(): void {
           returning: async () => {
             urutanDb.push(`insert:${nilai.email}`);
             if (
+              keadaanDb.gagalKolom &&
+              !nilai.email.startsWith("ip:") &&
+              nilai.email !== "__global__"
+            ) {
+              throw Object.assign(
+                new Error('column "x" of relation "percobaan_login" does not exist'),
+                { code: "42703" }
+              );
+            }
+            if (
               keadaanDb.gagalInsertEmailUmum &&
               !nilai.email.startsWith("ip:") &&
               nilai.email !== "__global__"
@@ -114,6 +125,7 @@ beforeEach(() => {
   keadaanDb.gagalBersih = false;
   keadaanDb.gagalInsertEmail = false;
   keadaanDb.gagalInsertEmailUmum = false;
+  keadaanDb.gagalKolom = false;
   keadaanDb.kunciInsert = [];
   siapkanDbPalsu();
   window.history.replaceState(null, "", "/admin/reset-sandi");
@@ -175,6 +187,15 @@ describe("reservasi percobaan login", () => {
       "koneksi basis data terputus"
     );
     expect(urutanDb[urutanDb.length - 1]).toBe("update");
+    expect(urutanDb).not.toContain("insert:__global__");
+  });
+
+  test("galat kolom skema rusak dilempar, bukan cadangan memori", async () => {
+    keadaanDb.gagalKolom = true;
+    await expect(reservasiPercobaanLogin("kolom@contoh.id", "203.0.113.12")).rejects.toThrow(
+      'column "x" of relation "percobaan_login" does not exist'
+    );
+    expect(urutanDb).not.toContain("insert:__global__");
   });
 
   test("sukses membersihkan cadangan memori email", async () => {

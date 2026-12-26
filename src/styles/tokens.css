@@ -54,7 +54,7 @@
   --card-padding: 24px;
   --scroll-margin-header: 96px;
   --touch-target-min: 44px;
-  --tinggi-navbar: calc(var(--touch-target-min) + 25px);
+  --tinggi-navbar: calc(var(--touch-target-min) + 24px);
 
   --radius-sm: 6px;
   --radius-md: 8px;

@@ -626,6 +626,11 @@ export function KatalogPaketInteraktif({
     [paketTerpilihEstimator, daftarAddonPerangkat, daftarAddonOtt, addonDipilihSlugs]
   );
 
+  function tanganiPilihDiEstimator(slug: string) {
+    setPaketEstimatorSlug(slug);
+    judulEstimatorRef.current?.focus({ preventScroll: true });
+  }
+
   function resetSemuaFilter() {
     hasilFilterKatalogRef.current?.focus({ preventScroll: true });
     setKategoriAktif("semua");
@@ -1088,7 +1093,7 @@ export function KatalogPaketInteraktif({
                 <select
                   id="pilih-paket-estimator"
                   value={paketTerpilihEstimator.slug}
-                  onChange={(event) => setPaketEstimatorSlug(event.target.value)}
+                  onChange={(event) => tanganiPilihDiEstimator(event.target.value)}
                   className={styles["select-kontrol"]}
                 >
                   {daftarPaketEstimator.map((paket) => {

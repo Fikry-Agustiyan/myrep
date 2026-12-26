@@ -57,6 +57,32 @@ describe("header publik penanda halaman aktif", () => {
     expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Buka menu navigasi" }));
   });
+
+  it("drawer tidak terbuka sendiri saat kembali ke pathname sebelumnya", () => {
+    keadaan.pathname = "/paket";
+    const { rerender } = render(<HeaderPublik nomorWaSales="6281234567890" />);
+    fireEvent.click(screen.getByRole("button", { name: "Buka menu navigasi" }));
+    expect(screen.getByRole("navigation", { name: "Navigasi Mobile" })).toBeTruthy();
+
+    keadaan.pathname = "/promo";
+    rerender(<HeaderPublik nomorWaSales="6281234567890" />);
+    expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Buka menu navigasi" }).getAttribute("aria-expanded")
+    ).toBe("false");
+
+    keadaan.pathname = "/paket";
+    rerender(<HeaderPublik nomorWaSales="6281234567890" />);
+    expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
+    const hamburger = screen.getByRole("button", { name: "Buka menu navigasi" });
+    expect(hamburger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).not.toBe(hamburger);
+
+    fireEvent.click(hamburger);
+    expect(screen.getByRole("navigation", { name: "Navigasi Mobile" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Tutup menu navigasi" }));
+    expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
+  });
 });
 
 describe("hover tombol menurut peran", () => {

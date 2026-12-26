@@ -1130,7 +1130,7 @@
     background: var(--primary-tint-kuat);
   }
 
-  .tombol-sekunder:hover:not(:disabled) {
+  .tombol-sekunder:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--primary-tint);
     border-color: var(--primary);
     color: var(--primary);

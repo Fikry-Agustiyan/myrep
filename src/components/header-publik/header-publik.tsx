@@ -48,6 +48,9 @@ export function HeaderPublik({
     ["/mygamer", "/air", "/addon", "/channel-ott"].includes(pathname);
   const [dropdownTerbuka, setDropdownTerbuka] = useState(false);
   const [drawerPathname, setDrawerPathname] = useState<string | null>(null);
+  if (drawerPathname !== null && drawerPathname !== pathname) {
+    setDrawerPathname(null);
+  }
   const drawerTerbuka = drawerPathname === pathname;
   const setDrawerTerbuka = useCallback(
     (terbuka: boolean) => {

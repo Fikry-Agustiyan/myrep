@@ -137,6 +137,31 @@ describe("paket, promo, dan estimator", () => {
     );
   });
 
+  it("memilih paket di estimator memindah fokus ke heading rincian tagihan", () => {
+    const paketLain: PaketPublik = {
+      ...paketRumah,
+      id: "velo-300",
+      slug: "velo-300",
+      nama: "Velo 300",
+      kecepatanMbps: 300,
+    };
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketRumah, paketLain]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={addonOtt}
+        nomorWaSales="6281234567890"
+      />
+    );
+
+    fireEvent.change(screen.getByLabelText("Pilih Paket Rumah"), {
+      target: { value: "velo-300" },
+    });
+    expect(document.activeElement).toBe(
+      screen.getByRole("heading", { name: "Rincian Tagihan Bulanan" })
+    );
+  });
+
   it("harus melipat promo berakhir dalam details dan hanya promo berjalan yang punya Ambil promo", () => {
     const { container } = render(
       <DaftarPromo

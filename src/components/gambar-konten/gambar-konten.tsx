@@ -25,8 +25,8 @@ export interface PropsGambarKonten {
   kualitas?: number;
 }
 
-export function useDekatViewport(aktif: boolean) {
-  const wadahRef = useRef<HTMLDivElement | null>(null);
+export function useDekatViewport<T extends HTMLElement = HTMLDivElement>(aktif: boolean) {
+  const wadahRef = useRef<T | null>(null);
   const [dekat, setDekat] = useState(!aktif);
   useEffect(() => {
     if (!aktif || dekat) return;

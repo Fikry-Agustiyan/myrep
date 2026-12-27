@@ -93,10 +93,7 @@ export default async function BerandaPage() {
         </nav>
       </section>
 
-      <section
-        aria-labelledby="judul-paket-beranda"
-        className="bg-base-white py-12 lg:py-16"
-      >
+      <section aria-labelledby="judul-paket-beranda" className="bg-base-white py-12 lg:py-16">
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>

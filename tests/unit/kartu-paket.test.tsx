@@ -154,6 +154,48 @@ describe("kartu paket rumah yang terhubung", () => {
     }
   );
 
+  it("harus tidak memakai copy Business reguler pada kartu BusinessPro berbenefit instalasi gratis", () => {
+    render(
+      <KartuPaket
+        paket={{
+          ...paketDasar,
+          id: "businesspro-150",
+          slug: "businesspro-150",
+          nama: "BusinessPro",
+          kategori: "business",
+          kecepatanMbps: 150,
+          kecepatanBoosterMbps: null,
+          benefit: ["Instalasi gratis"],
+        }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(screen.queryByText(/Business reguler gratis instalasi/)).toBeNull();
+  });
+
+  it("harus tetap memakai copy Business reguler pada kartu Business berbenefit instalasi gratis", () => {
+    render(
+      <KartuPaket
+        paket={{
+          ...paketDasar,
+          id: "business-150",
+          slug: "business-150",
+          nama: "Business",
+          kategori: "business",
+          kecepatanMbps: 150,
+          kecepatanBoosterMbps: null,
+          benefit: ["Instalasi gratis"],
+        }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(
+      screen.getByText(
+        "Business reguler gratis instalasi pada data paket; bandingkan kecepatan dan biaya instalasi dengan BusinessPro sebelum memilih."
+      )
+    ).toBeTruthy();
+  });
+
   it("harus menampilkan chevron dekoratif pada disclosure manfaat", () => {
     const { container } = render(<KartuPaket paket={paketDasar} nomorWaSales="6281234567890" />);
     const chevron = container.querySelector("summary svg");

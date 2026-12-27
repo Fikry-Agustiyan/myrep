@@ -62,7 +62,7 @@ export function GambarLogo({ gambarUrl: awal, alt, rasio = "kartu" }: PropsGamba
         />
       ) : (
         <img
-          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
+          src={dekat ? (urlCadangan ?? cadanganLokal ?? gambarUrl) : undefined}
           alt={alt}
           loading="lazy"
           fetchPriority="low"

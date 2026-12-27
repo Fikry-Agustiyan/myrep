@@ -27,7 +27,9 @@ export function GambarResmi({
   loading = "lazy",
   onGagal,
 }: PropsGambarResmi) {
-  const [sumber, setSumber] = useState(() => sumberGambarLangsung(src) ?? src);
+  const [sumber, setSumber] = useState(() =>
+    src.startsWith("/images/") ? src : (sumberGambarLangsung(src) ?? src)
+  );
   const [rusak, setRusak] = useState(false);
   const { wadahRef, dekat } = useDekatViewport<HTMLImageElement>(loading !== "eager");
   const tanganiGagal = () => {

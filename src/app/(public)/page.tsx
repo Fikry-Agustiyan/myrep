@@ -93,7 +93,10 @@ export default async function BerandaPage() {
         </nav>
       </section>
 
-      <section aria-labelledby="judul-paket-beranda" className="bg-base-white py-12 lg:py-16">
+      <section
+        aria-labelledby="judul-paket-beranda"
+        className="tunda-render bg-base-white py-12 lg:py-16"
+      >
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -132,7 +135,7 @@ export default async function BerandaPage() {
       {promoBerjalan.length > 0 ? (
         <section
           aria-labelledby="judul-promo-beranda"
-          className="bg-surface-light-muted py-12 lg:py-16"
+          className="tunda-render bg-surface-light-muted py-12 lg:py-16"
         >
           <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -173,13 +176,22 @@ export default async function BerandaPage() {
         </section>
       ) : null}
 
-      <RailOtt daftarOtt={daftarOtt} />
+      <div className="tunda-render">
+        <RailOtt daftarOtt={daftarOtt} />
+      </div>
 
-      <RailChannel daftarChannel={daftarChannel} />
+      <div className="tunda-render">
+        <RailChannel daftarChannel={daftarChannel} />
+      </div>
 
-      <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
+      <div className="tunda-render">
+        <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
+      </div>
 
-      <section aria-labelledby="judul-ketersediaan" className="bg-rds-primary-200 py-12 lg:py-16">
+      <section
+        aria-labelledby="judul-ketersediaan"
+        className="tunda-render bg-rds-primary-200 py-12 lg:py-16"
+      >
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <div>
             <h2 id="judul-ketersediaan" className="text-xl font-bold text-base-white sm:text-2xl">

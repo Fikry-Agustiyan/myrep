@@ -136,3 +136,8 @@ body {
   pointer-events: none;
   opacity: 0.65;
 }
+
+.tunda-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

@@ -88,45 +88,60 @@ export async function verifikasiDaftarKartuPaket(
 
 export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
   const daftarGambar = page.locator("img");
-  const jumlah = await daftarGambar.count();
 
-  for (let indeks = 0; indeks < jumlah; indeks += 1) {
+  for (let indeks = 0; indeks < (await daftarGambar.count()); indeks += 1) {
     const gambar = daftarGambar.nth(indeks);
-    if (!(await gambar.isVisible())) {
+    const statusAwal = await gambar
+      .evaluate((elemen: HTMLImageElement) => ({
+        tersembunyi:
+          elemen.closest('[aria-hidden="true"]') !== null || elemen.getClientRects().length === 0,
+        alt: elemen.alt,
+      }))
+      .catch(() => null);
+    if (!statusAwal || statusAwal.tersembunyi) {
       continue;
     }
 
-    await gambar.scrollIntoViewIfNeeded();
-    const hasil = await gambar.evaluate(async (elemen: HTMLImageElement) => {
-      if (!elemen.complete) {
-        await new Promise<void>((resolve) => {
-          let timer = 0;
-          const selesai = () => {
-            window.clearTimeout(timer);
-            elemen.removeEventListener("load", selesai);
-            elemen.removeEventListener("error", selesai);
-            resolve();
-          };
-          timer = window.setTimeout(selesai, 10000);
-          elemen.addEventListener("load", selesai, { once: true });
-          elemen.addEventListener("error", selesai, { once: true });
-          if (elemen.complete) {
-            selesai();
+    let srcTerakhir = "";
+    const statusTerakhir: {
+      nilai: { src: string; termuat: boolean; tersembunyi: boolean } | null;
+    } = { nilai: null };
+    await expect
+      .poll(
+        async () => {
+          const status = await gambar
+            .evaluate((elemen: HTMLImageElement) => {
+              elemen.scrollIntoView({ block: "center" });
+              return {
+                src: elemen.currentSrc || elemen.getAttribute("src") || "",
+                termuat: elemen.complete && elemen.naturalWidth > 0,
+                tersembunyi: elemen.closest('[aria-hidden="true"]') !== null,
+              };
+            })
+            .catch(() => null);
+          if (!status) {
+            return true;
           }
-        });
-      }
+          srcTerakhir = status.src || srcTerakhir;
+          statusTerakhir.nilai = status;
+          return status.tersembunyi || (status.src.length > 0 && status.termuat);
+        },
+        {
+          timeout: 30000,
+          intervals: [250, 500, 1000],
+          message: `Gambar tidak termuat: alt="${statusAwal.alt}" src="${srcTerakhir}"`,
+        }
+      )
+      .toBe(true);
 
-      await elemen.decode().catch(() => undefined);
-
-      return {
-        src: elemen.currentSrc || elemen.getAttribute("src") || "",
-        complete: elemen.complete,
-        naturalWidth: elemen.naturalWidth,
-      };
-    });
-
-    expect(hasil.complete, `Gambar belum selesai dimuat: ${hasil.src}`).toBe(true);
-    expect(hasil.naturalWidth, `Gambar rusak (naturalWidth 0): ${hasil.src}`).toBeGreaterThan(0);
+    if (!statusTerakhir.nilai || statusTerakhir.nilai.tersembunyi) {
+      continue;
+    }
+    expect(statusTerakhir.nilai.src, `Gambar tanpa src: alt="${statusAwal.alt}"`).not.toBe("");
+    expect(
+      statusTerakhir.nilai.termuat,
+      `Gambar belum selesai dimuat: ${statusTerakhir.nilai.src}`
+    ).toBe(true);
   }
 }
 

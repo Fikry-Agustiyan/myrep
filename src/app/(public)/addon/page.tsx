@@ -21,7 +21,7 @@ import styles from "./addon-page.module.css";
 
 const LOGO_ADDON: Record<string, string> = {
   vidio: GAMBAR_OTT_RESMI.vidio,
-  visionplus: GAMBAR_OTT_RESMI.visionplus,
+  vision: GAMBAR_OTT_RESMI.visionplus,
   wetv: GAMBAR_OTT_RESMI.wetv,
   bilibili: GAMBAR_OTT_RESMI.bilibili,
   genflix: GAMBAR_OTT_RESMI.genflix,

@@ -2,14 +2,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 import type { PaketPublik } from "@/lib/katalog/tipe-katalog";
 import { hitungEstimasiTagihan } from "@/lib/validasi/harga-dan-ppn";
-import { rekomendasiPaketKuis } from "@/lib/validasi/kuis-paket";
 import AddonPage from "@/app/(public)/addon/page";
 import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { sumberGambarLangsung } from "@/lib/katalog/gambar-resmi";
@@ -281,38 +280,7 @@ describe("temuan adversarial", () => {
     expect(screen.queryByLabelText("Cari pertanyaan")).toBeNull();
   });
 
-  it("tie-break kuis dan subtotal estimator memakai dasar PPN yang sama", () => {
-    const hasilKuis = rekomendasiPaketKuis(
-      [
-        {
-          slug: "belum-ppn",
-          nama: "Belum PPN",
-          kategori: "internet_only",
-          subTab: null,
-          kecepatanMbps: 100,
-          hargaBulananIdr: 290000,
-          hargaTermasukPpn: false,
-          maksPerangkat: null,
-          sudahTerbit: true,
-          sumberSekunder: false,
-        },
-        {
-          slug: "termasuk-ppn",
-          nama: "Termasuk PPN",
-          kategori: "internet_only",
-          subTab: null,
-          kecepatanMbps: 100,
-          hargaBulananIdr: 300000,
-          hargaTermasukPpn: true,
-          maksPerangkat: null,
-          sudahTerbit: true,
-          sumberSekunder: false,
-        },
-      ],
-      { jumlahPerangkat: 2, aktivitas: "wfh", anggaranMaksIdr: 400000 }
-    );
-    expect(hasilKuis.map((item) => item.paket.slug)).toEqual(["termasuk-ppn", "belum-ppn"]);
-
+  it("subtotal estimator memakai dasar PPN yang sama", () => {
     const hasil = hitungEstimasiTagihan(
       { kategori: "business", hargaBulananIdr: 315240, hargaTermasukPpn: true, addonGratis: [] },
       [{ slug: "ip-public-static", hargaBulananIdr: 50000, hargaTermasukPpn: false }]

@@ -15,7 +15,7 @@ export function RailOtt({ daftarOtt, tampilkanTautanLihatSemua = true }: PropsRa
       <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-4 px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="judul-rail-ott" className="text-xl font-bold text-base-ink sm:text-2xl">
-            {daftarOtt.length} Platform Streaming
+            {daftarOtt.length} Layanan/Varian OTT
           </h2>
           {tampilkanTautanLihatSemua ? (
             <Link

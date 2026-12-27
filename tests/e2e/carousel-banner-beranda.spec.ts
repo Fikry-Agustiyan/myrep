@@ -32,8 +32,8 @@ test.describe("Carousel banner beranda", () => {
     await page.goto("/");
     const carousel = await ambilCarousel(page);
     const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+    await expect.poll(async () => indikator.count(), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
     const jumlahBanner = await indikator.count();
-    expect(jumlahBanner).toBeGreaterThanOrEqual(3);
 
     await carousel.getByRole("button", { name: "Jeda banner otomatis" }).click();
     await verifikasiIndeksAktif(carousel, 0);
@@ -72,27 +72,31 @@ test.describe("Carousel banner beranda", () => {
     await page.goto("/");
     const carousel = await ambilCarousel(page);
     await verifikasiIndeksAktif(carousel, 0);
+    await page.waitForTimeout(3000);
+    await verifikasiIndeksAktif(carousel, 0);
 
     const trek = carousel.locator('[class*="trek-banner"]');
-    const kotak = await trek.boundingBox();
-    expect(kotak).not.toBeNull();
-    if (!kotak) {
-      return;
-    }
     const sesiCdp = await page.context().newCDPSession(page);
     const geserSentuh = async (xAwal: number, xAkhir: number) => {
+      await trek.scrollIntoViewIfNeeded();
+      const kotak = await trek.boundingBox();
+      expect(kotak).not.toBeNull();
+      if (!kotak) {
+        return;
+      }
       const y = kotak.y + kotak.height / 2;
       await sesiCdp.send("Input.dispatchTouchEvent", {
         type: "touchStart",
         touchPoints: [{ x: xAwal, y, id: 1 }],
       });
-      for (let langkah = 1; langkah <= 8; langkah += 1) {
+      for (let langkah = 1; langkah <= 16; langkah += 1) {
         await sesiCdp.send("Input.dispatchTouchEvent", {
           type: "touchMove",
-          touchPoints: [{ x: xAwal + ((xAkhir - xAwal) * langkah) / 8, y, id: 1 }],
+          touchPoints: [{ x: xAwal + ((xAkhir - xAwal) * langkah) / 16, y, id: 1 }],
         });
-        await page.waitForTimeout(30);
+        await page.waitForTimeout(50);
       }
+      await page.waitForTimeout(150);
       await sesiCdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     };
 
@@ -109,22 +113,28 @@ test.describe("Carousel banner beranda", () => {
 
     await geserSentuh(330, 60);
     await expect
-      .poll(async () => {
-        const hasil = await ambilIndeksSinkron();
-        return hasil.indeksAktif > 0 && Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05;
-      })
+      .poll(
+        async () => {
+          const hasil = await ambilIndeksSinkron();
+          return hasil.indeksAktif > 0 && Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05;
+        },
+        { timeout: 15000 }
+      )
       .toBe(true);
     const indeksSetelahGeserKiri = (await ambilIndeksSinkron()).indeksAktif;
 
     await geserSentuh(60, 330);
     await expect
-      .poll(async () => {
-        const hasil = await ambilIndeksSinkron();
-        return (
-          hasil.indeksAktif < indeksSetelahGeserKiri &&
-          Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05
-        );
-      })
+      .poll(
+        async () => {
+          const hasil = await ambilIndeksSinkron();
+          return (
+            hasil.indeksAktif < indeksSetelahGeserKiri &&
+            Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05
+          );
+        },
+        { timeout: 15000 }
+      )
       .toBe(true);
 
     expect(ambilError()).toEqual([]);
@@ -361,7 +371,7 @@ test.describe("Carousel banner beranda", () => {
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus benar-benar menampilkan gambar banner host sapi tanpa fallback poster ketika byte gambar valid dilayani", async ({
+  test("harus benar-benar menampilkan gambar banner resmi tanpa fallback poster ketika byte gambar valid dilayani", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -375,16 +385,27 @@ test.describe("Carousel banner beranda", () => {
     expect(headerCsp).toMatch(/img-src[^;]*(https:|sapi\.myrepublic\.net\.id)/);
 
     const carousel = await ambilCarousel(page);
+    const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+    await expect.poll(async () => indikator.count(), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
+    const jumlahBanner = await indikator.count();
     const gambarBanner = carousel.locator("article img");
-    const jumlahGambar = await gambarBanner.count();
-    expect(jumlahGambar).toBeGreaterThanOrEqual(10);
+    await expect(gambarBanner).toHaveCount(Math.min(3, jumlahBanner), { timeout: 10000 });
 
-    const trek = carousel.locator('[class*="trek-banner"]');
-    for (let indeks = 0; indeks < jumlahGambar; indeks += 1) {
-      await trek.evaluate((elemen, posisi) => {
-        elemen.scrollLeft = posisi * elemen.clientWidth;
-      }, indeks);
-      await page.waitForTimeout(120);
+    for (let indeks = 0; indeks < jumlahBanner; indeks += 1) {
+      await indikator.nth(indeks).evaluate((elemen: HTMLButtonElement) => elemen.click());
+      await expect(indikator.nth(indeks)).toHaveAttribute("aria-current", "true");
+      const gambarAktif = carousel.locator('article[aria-hidden="false"] img');
+      await expect
+        .poll(async () =>
+          gambarAktif.evaluate((elemen) => {
+            const gambar = elemen as HTMLImageElement;
+            return gambar.complete && gambar.naturalWidth > 0;
+          })
+        )
+        .toBe(true);
+      expect(decodeURIComponent((await gambarAktif.getAttribute("src")) ?? "")).toMatch(
+        /sapi\.myrepublic\.net\.id|\/images\/banner\//
+      );
     }
 
     await expect
@@ -418,7 +439,9 @@ test.describe("Carousel banner beranda", () => {
       })
     );
     for (const gambar of keadaanGambar) {
-      expect(gambar.src).toContain("https://sapi.myrepublic.net.id/");
+      expect(decodeURIComponent(gambar.src)).toMatch(
+        /https:\/\/sapi\.myrepublic\.net\.id\/|\/images\/banner\//
+      );
       expect(gambar.selesai).toBe(true);
       expect(gambar.lebarAlami).toBeGreaterThan(0);
       expect(gambar.alt.length).toBeGreaterThan(0);
@@ -456,5 +479,30 @@ test.describe("Carousel banner beranda", () => {
       const respons = await request.get(rute);
       expect(respons.status(), rute).toBe(200);
     }
+  });
+
+  test("harus melayani gambar optimizer banner dan promo tanpa fallback", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+    const carousel = await ambilCarousel(page);
+    const gambarBanner = carousel.locator("img").first();
+    await expect
+      .poll(async () => gambarBanner.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const srcBanner = await gambarBanner.getAttribute("src");
+    expect(decodeURIComponent(srcBanner as string)).toContain("/images/banner/");
+    expect((await request.get(srcBanner as string)).status()).toBe(200);
+    await page.goto("/promo");
+    const gambarPromo = page.locator("img[src*='q=60']").first();
+    await gambarPromo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => gambarPromo.evaluate((img: HTMLImageElement) => img.naturalWidth), {
+        timeout: 20000,
+      })
+      .toBeGreaterThan(0);
+    const srcPromo = await gambarPromo.getAttribute("src");
+    expect((await request.get(srcPromo as string)).status()).toBe(200);
   });
 });

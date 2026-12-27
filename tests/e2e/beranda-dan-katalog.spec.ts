@@ -24,6 +24,7 @@ const DAFTAR_OTT_BERANDA = [
 ] as const;
 
 const TAUTAN_NAV_UTAMA: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "Beranda", href: "/" },
   { label: "Promo", href: "/promo" },
   { label: "Business", href: "/bisnis" },
   { label: "Bantuan", href: "/bantuan" },
@@ -86,11 +87,16 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const jsonLdOrganisasi = skripJsonLd
       .map((isi) => JSON.parse(isi) as Record<string, unknown>)
       .find((obj) => obj["@type"] === "Organization");
-    expect(jsonLdOrganisasi).toBeDefined();
-    expect(jsonLdOrganisasi?.name).toBe("MyRepublic Indonesia");
-    expect(jsonLdOrganisasi?.telephone).toBe("1500-818");
+    if (process.env.SITE_ENV === "official-prod") {
+      expect(jsonLdOrganisasi).toBeDefined();
+      expect(jsonLdOrganisasi?.name).toBe("MyRepublic Indonesia");
+      expect(jsonLdOrganisasi?.telephone).toBe("1500-818");
+    } else {
+      expect(jsonLdOrganisasi).toBeUndefined();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    }
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Layanan/Varian OTT");
     const railOtt = page.getByRole("region", {
       name: "Daftar platform streaming OTT",
     });
@@ -175,7 +181,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan navigasi desktop 1440x900 berisi dropdown Paket, Promo, Business, Bantuan, dan WhatsApp Sales serta drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
+  test("harus menampilkan navigasi desktop 1440x900 berisi Beranda, dropdown Paket, Promo, Business, Bantuan, dan WhatsApp Sales serta drawer mobile-360 tanpa overflow ketika header dan rute segmen dibuka (F2-C1, F2-C2)", async ({
     page,
   }, testInfo) => {
     const ambilError = pantauErrorHalaman(page);
@@ -220,10 +226,25 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       const drawer = page.locator("#drawer-navigasi-publik");
       await expect(drawer).toBeVisible();
       await expect(drawer.getByText("Paket", { exact: true })).toBeVisible();
-      await verifikasiDaftarTautan(drawer, [...TAUTAN_DROPDOWN_PAKET, ...TAUTAN_NAV_UTAMA]);
-      const tautanWaDrawer = drawer.getByRole("link", { name: "WhatsApp Sales" });
-      await expect(tautanWaDrawer).toHaveAttribute("rel", "noopener noreferrer");
-      bacaTeksWhatsApp(await tautanWaDrawer.getAttribute("href"));
+      const daftarDrawer = [
+        { label: "Beranda", href: "/" },
+        ...TAUTAN_DROPDOWN_PAKET,
+        { label: "Promo", href: "/promo" },
+        { label: "Business", href: "/bisnis" },
+        { label: "Bantuan", href: "/bantuan" },
+      ];
+      await verifikasiDaftarTautan(drawer, daftarDrawer);
+      const labelDrawer = await drawer
+        .locator("a")
+        .evaluateAll((items) => items.map((item) => item.textContent?.trim()));
+      expect(labelDrawer).toEqual(daftarDrawer.map((item) => item.label));
+      await expect(drawer.getByRole("link", { name: /WhatsApp Sales/ })).toHaveCount(0);
+      const tautanWaBar = page
+        .locator("#wa-navbar-mobile")
+        .getByRole("link", { name: "WA Sales, chat WhatsApp Sales" });
+      await expect(tautanWaBar).toBeVisible();
+      await expect(tautanWaBar).toHaveAttribute("rel", "noopener noreferrer");
+      bacaTeksWhatsApp(await tautanWaBar.getAttribute("href"));
       await verifikasiTanpaOverflowHorizontal(page);
     }
 
@@ -612,69 +633,21 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus menampilkan 2 sampai 3 rekomendasi kuis beserta perhitungan PPN terurut dan saran zero-match ketika kriteria dipilih (F35-C1)", async ({
+  test("harus menampilkan CTA katalog ke Sales dan tidak ada panel pemilihan bertahap", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/paket");
 
-    await pusatkanDanKlik(
-      page.getByRole("button", { name: /Bantu Pilih Paket — Rekomendasi Cepat 3 Langkah/ })
-    );
-    const panelKuis = page.locator('section[aria-labelledby="judul-kuis-paket"]');
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp400\.000/ }));
-
-    const kartuHasil = panelKuis.locator("article");
-    const jumlahHasil = await kartuHasil.count();
-    expect(jumlahHasil).toBeGreaterThanOrEqual(2);
-    expect(jumlahHasil).toBeLessThanOrEqual(3);
-
-    const hasilTerbaca: Array<{ kecepatanMbps: number; hargaDasar: number }> = [];
-    for (let indeks = 0; indeks < jumlahHasil; indeks += 1) {
-      const kartu = kartuHasil.nth(indeks);
-      const teksKecepatan = await kartu.locator("span").first().innerText();
-      const cocokKecepatan = teksKecepatan.match(/(\d+)\s*(Mbps|Gbps)/i);
-      expect(cocokKecepatan).not.toBeNull();
-      const nilaiKecepatan = Number(cocokKecepatan?.[1] ?? 0);
-      const kecepatanMbps =
-        cocokKecepatan?.[2].toLowerCase() === "gbps" ? nilaiKecepatan * 1000 : nilaiKecepatan;
-
-      const teksAlasan = await kartu.locator("p").nth(0).innerText();
-      const cocokAlasan = teksAlasan.match(/harga Rp([0-9.]+)\/bulan sebelum PPN/i);
-      expect(cocokAlasan).not.toBeNull();
-      const hargaDasar = Number((cocokAlasan?.[1] ?? "0").replace(/\./g, ""));
-      expect(hargaDasar).toBeLessThanOrEqual(400000);
-
-      const teksEstimasi = await kartu.locator("p").nth(1).innerText();
-      const cocokEstimasi = teksEstimasi.match(/Total termasuk PPN 11%:\s*Rp([0-9.]+)/i);
-      expect(cocokEstimasi).not.toBeNull();
-      const hargaDenganPpn = Number((cocokEstimasi?.[1] ?? "0").replace(/\./g, ""));
-      expect(hargaDenganPpn).toBe(Math.round(hargaDasar * 1.11));
-
-      hasilTerbaca.push({ kecepatanMbps, hargaDasar });
-    }
-
-    for (let indeks = 1; indeks < hasilTerbaca.length; indeks += 1) {
-      const sebelum = hasilTerbaca[indeks - 1];
-      const sekarang = hasilTerbaca[indeks];
-      expect(sekarang.kecepatanMbps).toBeLessThanOrEqual(sebelum.kecepatanMbps);
-      if (sekarang.kecepatanMbps === sebelum.kecepatanMbps) {
-        expect(sekarang.hargaDasar).toBeGreaterThanOrEqual(sebelum.hargaDasar);
-      }
-    }
-
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: "Ubah Jawaban Kuis" }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /1–5 perangkat/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Streaming OTT/ }));
-    await pusatkanDanKlik(panelKuis.getByRole("button", { name: /Maks\. Rp50\.000/ }));
-
-    await expect(panelKuis.locator("article")).toHaveCount(0);
-    await expect(panelKuis).toContainText(
-      "Belum ada paket yang persis cocok dengan kombinasi kriteria Anda"
-    );
-    await expect(panelKuis).toContainText("menaikkan batas anggaran");
+    const cta = page.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
+    });
+    await expect(cta).toBeVisible();
+    const href = (await cta.getAttribute("href")) ?? "";
+    expect(href).toContain("https://wa.me/");
+    expect(decodeURIComponent(href)).toContain("saya bingung memilih paket internet rumah");
+    await expect(page.getByText("Bantu Pilih Paket", { exact: false })).toHaveCount(0);
+    await expect(page.getByText("Rekomendasi Cepat", { exact: false })).toHaveCount(0);
 
     expect(ambilError()).toEqual([]);
   });
@@ -723,7 +696,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/channel-ott");
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Layanan/Varian OTT");
     const railOtt = page.getByRole("region", { name: "Daftar platform streaming OTT" });
     await expect(railOtt.locator("article")).toHaveCount(10);
 

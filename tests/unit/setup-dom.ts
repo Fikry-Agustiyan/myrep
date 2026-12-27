@@ -24,7 +24,13 @@ if (typeof globalThis.IntersectionObserver === "undefined") {
     root = null;
     rootMargin = "";
     thresholds = [];
-    observe() {}
+    constructor(private callback: IntersectionObserverCallback) {}
+    observe(target: Element) {
+      this.callback(
+        [{ isIntersecting: true, target } as IntersectionObserverEntry],
+        this as unknown as IntersectionObserver
+      );
+    }
     unobserve() {}
     disconnect() {}
     takeRecords() {

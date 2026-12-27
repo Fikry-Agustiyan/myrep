@@ -11,6 +11,7 @@ import {
 const DAFTAR_RUTE_UTAMA = ["/", "/paket", "/promo", "/bantuan", "/channel-ott"] as const;
 
 const MATRIKS_VIEWPORT_KRITIS: ReadonlyArray<{ width: number; height: number }> = [
+  { width: 320, height: 800 },
   { width: 360, height: 800 },
   { width: 390, height: 844 },
   { width: 430, height: 932 },
@@ -101,14 +102,14 @@ async function verifikasiGridKartuPaket(page: Page, jumlahKolom: 2 | 4): Promise
   }
 }
 
-test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, dan Aksesibilitas", () => {
+test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, dan Aksesibilitas", () => {
   for (const rute of DAFTAR_RUTE_UTAMA) {
-    test(`harus bebas overflow horizontal di seluruh 10 viewport kritis ketika rute ${rute} dibuka (F31-C1, F32-C3)`, async ({
+    test(`harus bebas overflow horizontal di seluruh 11 viewport kritis ketika rute ${rute} dibuka (F31-C1, F32-C3)`, async ({
       page,
     }, testInfo) => {
       test.skip(
         testInfo.project.name !== "desktop-1280",
-        "Pengujian matriks 10 viewport dijalankan tunggal pada project desktop-1280"
+        "Pengujian matriks 11 viewport dijalankan tunggal pada project desktop-1280"
       );
 
       const ambilError = pantauErrorHalaman(page);
@@ -127,9 +128,11 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
         const tombolHamburger = page.getByRole("button", { name: "Buka menu navigasi" });
         const navDesktop = page.locator('nav[aria-label="Navigasi Utama"]');
 
+        const grupWaBar = page.locator("#wa-navbar-mobile");
         if (vp.width < 1280) {
           await expect(tombolHamburger).toBeVisible();
           await expect(navDesktop).toBeHidden();
+          await expect(grupWaBar).toBeVisible();
           const kotakHamburger = await tombolHamburger.boundingBox();
           expect(kotakHamburger).not.toBeNull();
           if (kotakHamburger) {
@@ -138,6 +141,45 @@ test.describe("Responsif 10 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
         } else {
           await expect(navDesktop).toBeVisible();
           await expect(tombolHamburger).toBeHidden();
+          await expect(grupWaBar).toBeHidden();
+        }
+
+        if (vp.width === 320) {
+          const lebarScroll = () => page.evaluate(() => document.documentElement.scrollWidth);
+          expect(await lebarScroll()).toBeLessThanOrEqual(320);
+          await page.addStyleTag({ content: "* { letter-spacing: 0.12em !important; }" });
+          expect(await lebarScroll()).toBeLessThanOrEqual(320);
+          const labelWa = page.locator("#wa-navbar-mobile a span").first();
+          expect(
+            await labelWa.evaluate((elemen) => elemen.getClientRects().length)
+          ).toBeLessThanOrEqual(1);
+          await tombolHamburger.click();
+          const drawer = page.locator("#drawer-navigasi-publik");
+          await expect(drawer).toBeVisible();
+          expect(await lebarScroll()).toBeLessThanOrEqual(320);
+          const kotakHeader = await page.getByRole("banner").boundingBox();
+          const kotakDrawer = await drawer.boundingBox();
+          const kotakBeranda = await drawer.getByRole("link", { name: /^Beranda$/ }).boundingBox();
+          expect(kotakHeader).not.toBeNull();
+          expect(kotakDrawer).not.toBeNull();
+          expect(kotakBeranda).not.toBeNull();
+          if (kotakHeader && kotakDrawer && kotakBeranda) {
+            expect(kotakDrawer.y).toBeLessThanOrEqual(0.5);
+            expect(kotakDrawer.height).toBeGreaterThanOrEqual(vp.height - 0.5);
+            expect(kotakBeranda.y).toBeGreaterThanOrEqual(kotakHeader.y + kotakHeader.height - 0.5);
+          }
+          expect(
+            await page.evaluate(() => [
+              document.documentElement.style.overflow,
+              document.body.style.overflow,
+            ])
+          ).toEqual(["hidden", "hidden"]);
+          await page.getByRole("button", { name: "Tutup menu navigasi" }).click();
+          await page.evaluate(() => {
+            document.querySelectorAll("style").forEach((item) => {
+              if (item.textContent?.includes("letter-spacing: 0.12em")) item.remove();
+            });
+          });
         }
 
         await verifikasiTanpaOverflowHorizontal(page);

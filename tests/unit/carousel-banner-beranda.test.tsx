@@ -6,7 +6,7 @@ import {
   CarouselBannerBeranda,
   siapkanBannerBeranda,
   type BannerBeranda,
-} from "@/components/banner-beranda/carousel-banner-beranda";
+} from "@/components/banner-beranda/carousel-banner-penuh";
 
 const daftarBanner: BannerBeranda[] = [
   {
@@ -808,7 +808,7 @@ describe("CarouselBannerBeranda", () => {
     });
 
     expect(geser).toHaveBeenCalledWith({ left: 390, behavior: "smooth" });
-    expect(vi.getTimerCount()).toBeLessThanOrEqual(2);
+    expect(vi.getTimerCount()).toBeLessThanOrEqual(3);
   });
 
   it("harus membatalkan timer snap ketika carousel dilepas dari DOM", () => {

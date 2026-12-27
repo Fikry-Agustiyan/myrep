@@ -47,25 +47,23 @@ vi.mock("@/lib/supabase/klien-browser", () => ({
   }),
 }));
 
-vi.mock("embla-carousel-react", () => ({
-  default: () => [
-    vi.fn(),
-    {
-      canScrollPrev: () => mockKeadaanRail.bisaKiri,
-      canScrollNext: () => mockKeadaanRail.bisaKanan,
-      slidesInView: () => mockKeadaanRail.dalamViewport,
-      scrollPrev: vi.fn(),
-      scrollNext: vi.fn(),
-      scrollTo: vi.fn(),
-      scrollSnapList: () => [0, 1, 2],
-      on: (peristiwa: string, pendengar: () => void) => {
-        mockKeadaanRail.pendengar.set(peristiwa, pendengar);
-      },
-      off: (peristiwa: string) => {
-        mockKeadaanRail.pendengar.delete(peristiwa);
-      },
+vi.mock("embla-carousel", () => ({
+  default: () => ({
+    canScrollPrev: () => mockKeadaanRail.bisaKiri,
+    canScrollNext: () => mockKeadaanRail.bisaKanan,
+    slidesInView: () => mockKeadaanRail.dalamViewport,
+    scrollPrev: vi.fn(),
+    scrollNext: vi.fn(),
+    scrollTo: vi.fn(),
+    scrollSnapList: () => [0, 1, 2],
+    on: (peristiwa: string, pendengar: () => void) => {
+      mockKeadaanRail.pendengar.set(peristiwa, pendengar);
     },
-  ],
+    off: (peristiwa: string) => {
+      mockKeadaanRail.pendengar.delete(peristiwa);
+    },
+    destroy: vi.fn(),
+  }),
 }));
 
 import { FormKontakSales } from "@/components/admin/form-kontak-sales";
@@ -335,8 +333,8 @@ describe("fokus form CRUD admin", () => {
   });
 });
 
-describe("fokus katalog, kuis, channel, dan rail", () => {
-  test("pagination katalog aria-disabled di halaman terakhir dan hasil filter aria-live", async () => {
+describe("fokus katalog, channel, dan rail", () => {
+  test("pagination katalog disabled asli di batas halaman dan hasil filter aria-live", async () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={Array.from({ length: 13 }, (_, indeks) => buatPaket(indeks + 1))}
@@ -348,17 +346,20 @@ describe("fokus katalog, kuis, channel, dan rail", () => {
     const status = screen.getByText(/Menampilkan 6 dari 13 paket/);
     expect(status.getAttribute("role")).toBe("status");
     expect(status.getAttribute("aria-live")).toBe("polite");
+    const tombolSebelumnya = screen.getByRole("button", { name: "Sebelumnya" });
     const tombolBerikutnya = screen.getByRole("button", { name: "Berikutnya" });
+    expect((tombolSebelumnya as HTMLButtonElement).disabled).toBe(true);
+    expect((tombolBerikutnya as HTMLButtonElement).disabled).toBe(false);
     await userEvent.click(tombolBerikutnya);
     await userEvent.click(tombolBerikutnya);
     expect(screen.getByText(/Halaman 3 dari 3/)).toBeTruthy();
-    expect(tombolBerikutnya.getAttribute("aria-disabled")).toBe("true");
-    expect(document.activeElement).toBe(tombolBerikutnya);
+    expect((tombolBerikutnya as HTMLButtonElement).disabled).toBe(true);
+    expect(tombolBerikutnya.getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(tombolBerikutnya);
     expect(screen.getByText(/Halaman 3 dari 3/)).toBeTruthy();
   });
 
-  test("quiz memakai aria-controls, langkah terkunci aria-disabled, dan estimator menerima fokus heading", async () => {
+  test("CTA katalog mengarah ke Sales dengan konteks keadaan dan bisa difokuskan", async () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={[buatPaket(1)]}
@@ -367,31 +368,35 @@ describe("fokus katalog, kuis, channel, dan rail", () => {
         nomorWaSales="6281234567890"
       />
     );
-    const tombolKuis = screen.getByRole("button", { name: /Bantu Pilih Paket/ });
-    await userEvent.click(tombolKuis);
-    const panelId = tombolKuis.getAttribute("aria-controls");
-    expect(panelId).toBeTruthy();
-    expect(document.getElementById(panelId ?? "")).toBeTruthy();
-
-    const langkahDua = screen.getByRole("button", { name: "2. Aktivitas" });
-    expect(langkahDua.getAttribute("aria-controls")).toBe("panel-langkah-kuis");
-    expect(langkahDua.getAttribute("aria-disabled")).toBe("true");
-    fireEvent.click(langkahDua);
-    expect(screen.getByText(/Langkah 1 dari 3/)).toBeTruthy();
-
-    await userEvent.click(screen.getByRole("button", { name: /1–5 perangkat/ }));
-    await userEvent.click(screen.getByRole("button", { name: /WFH & Meeting/ }));
-    await userEvent.click(screen.getByRole("button", { name: /Maks\. Rp400\.000/ }));
-    const tombolEstimator = await screen.findByRole("button", {
-      name: "Pilih di Rincian Tagihan",
+    const cta = screen.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
     });
-    await userEvent.click(tombolEstimator);
-    const judulEstimator = screen.getByRole("heading", {
-      level: 2,
-      name: "Rincian Tagihan Bulanan",
+    expect(cta.getAttribute("href")).toContain("https://wa.me/6281234567890?text=");
+    expect(decodeURIComponent(cta.getAttribute("href") ?? "")).toContain(
+      "saya bingung memilih paket internet rumah"
+    );
+    cta.focus();
+    expect(document.activeElement).toBe(cta);
+  });
+
+  test("pesan CTA katalog menaruh sub-tab sebelum segmen apartemen", () => {
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[buatPaket(1)]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={[]}
+        nomorWaSales="6281234567890"
+        kategoriAwal="internet_streaming"
+        subTabAwal="Star Movie"
+        segmenAwal="apartemen"
+      />
+    );
+    const cta = screen.getByRole("link", {
+      name: /Bingung pilih paket\? Chat Sales, dibantu pilihkan/,
     });
-    expect(judulEstimator.getAttribute("tabindex")).toBe("-1");
-    expect(document.activeElement).toBe(judulEstimator);
+    expect(decodeURIComponent(cta.getAttribute("href") ?? "")).toContain(
+      "saya bingung memilih paket Internet + Streaming Star Movie untuk apartemen"
+    );
   });
 
   test("channel tampil lebih terakhir dan reset filter tidak menjatuhkan fokus ke body", async () => {
@@ -432,7 +437,7 @@ describe("fokus katalog, kuis, channel, dan rail", () => {
       </GeserRail>
     );
     const panahKiri = screen.getByRole("button", { name: "Geser promo ke kiri" });
-    expect(panahKiri.getAttribute("aria-disabled")).toBe("true");
+    await waitFor(() => expect(panahKiri.getAttribute("aria-disabled")).toBe("true"));
     await userEvent.click(panahKiri);
     expect(document.activeElement).toBe(panahKiri);
 

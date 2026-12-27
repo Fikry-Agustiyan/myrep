@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
+import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-gambar";
 import {
   GAMBAR_CADANGAN_RESMI,
   gambarLokalCadangan,
@@ -22,6 +22,29 @@ export interface PropsGambarKonten {
   prioritas?: boolean;
   muatSegera?: boolean;
   sizes?: string;
+  kualitas?: number;
+}
+
+export function useDekatViewport<T extends HTMLElement = HTMLDivElement>(aktif: boolean) {
+  const wadahRef = useRef<T | null>(null);
+  const [dekat, setDekat] = useState(!aktif);
+  useEffect(() => {
+    if (!aktif || dekat) return;
+    const wadah = wadahRef.current;
+    if (!wadah || typeof IntersectionObserver !== "function") {
+      setDekat(true);
+      return;
+    }
+    const pengamat = new IntersectionObserver(
+      (entri) => {
+        if (entri.some((item) => item.isIntersecting)) setDekat(true);
+      },
+      { rootMargin: "800px" }
+    );
+    pengamat.observe(wadah);
+    return () => pengamat.disconnect();
+  }, [aktif, dekat]);
+  return { wadahRef, dekat };
 }
 
 export function dekodeLaluTandai(elemen: HTMLImageElement, selesai: () => void) {
@@ -44,6 +67,7 @@ export function GambarKonten({
   prioritas = false,
   muatSegera = false,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px",
+  kualitas,
 }: PropsGambarKonten) {
   const gambarUrl = sumberGambarLangsung(gambarUrlAwal);
   const instan = kategori === "banner";
@@ -52,6 +76,7 @@ export function GambarKonten({
   const [urlCadangan, setUrlCadangan] = useState<string | null>(null);
   const [gambarUrlSebelumnya, setGambarUrlSebelumnya] = useState(gambarUrl);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const { wadahRef, dekat } = useDekatViewport(!prioritas && !muatSegera && kategori !== "banner");
 
   if (gambarUrl !== gambarUrlSebelumnya) {
     setGambarUrlSebelumnya(gambarUrl);
@@ -81,7 +106,7 @@ export function GambarKonten({
 
   useEffect(() => {
     const elemen = imgRef.current;
-    if (!elemen || !gambarUrl) {
+    if (!dekat || !elemen || !gambarUrl) {
       return;
     }
     const tandaiGagal = () => {
@@ -101,7 +126,7 @@ export function GambarKonten({
     }
     elemen.addEventListener("error", tandaiGagal);
     return () => elemen.removeEventListener("error", tandaiGagal);
-  }, [gambarUrl, cadanganLokal, urlCadangan]);
+  }, [dekat, gambarUrl, cadanganLokal, urlCadangan]);
 
   const kelasRasio =
     rasio === "poster"
@@ -129,6 +154,7 @@ export function GambarKonten({
 
   return (
     <div
+      ref={wadahRef}
       className={`${styles["wadah"]} ${kelasRasio} ${kategori === "promo" ? styles["wadah-promo"] : ""}`}
     >
       {!instan &&
@@ -139,12 +165,15 @@ export function GambarKonten({
           <span className={styles["judul-poster"]}>{judulTampil}</span>
         </div>
       ) : null}
-      {(pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
+      {dekat &&
+      (pakaiSupabaseImage || pakaiGambarSapi || (pakaiGambarLokal && kategori === "banner")) &&
+      gambarUrl ? (
         <Image
           src={urlCadangan ?? gambarUrl}
           alt={alt}
           fill
           sizes={sizes}
+          quality={kualitas}
           className={kelasMedia}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
           draggable={false}
@@ -164,11 +193,11 @@ export function GambarKonten({
       ) : pakaiGambarLokal && gambarUrl ? (
         <img
           ref={imgRef}
-          src={urlCadangan ?? gambarUrl}
+          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding={prioritas ? "sync" : "async"}
+          decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}
@@ -186,11 +215,11 @@ export function GambarKonten({
       ) : pakaiGambarEksternal && gambarUrl ? (
         <img
           ref={imgRef}
-          src={urlCadangan ?? gambarUrl}
+          src={dekat ? (urlCadangan ?? gambarUrl) : undefined}
           alt={alt}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding={prioritas ? "sync" : "async"}
+          decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
           style={instan ? undefined : { opacity: prioritas || urlMuat === gambarUrl ? 1 : 0 }}

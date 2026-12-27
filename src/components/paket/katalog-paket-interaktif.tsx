@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { MessageCircle, Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
   LABEL_KATEGORI_PAKET,
@@ -23,7 +22,6 @@ import {
   hitungHargaDasar,
   hitungHargaDenganPpn,
 } from "@/lib/validasi/harga-dan-ppn";
-import { rekomendasiPaketKuis, type AktivitasKuis } from "@/lib/validasi/kuis-paket";
 import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./katalog-paket-interaktif.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -73,52 +71,6 @@ const DAFTAR_SUB_TAB_STREAMING = [
 type SubTabStreaming = (typeof DAFTAR_SUB_TAB_STREAMING)[number];
 
 const SUB_TAB_KONKRET = ["Star Movie", "Planet Movie", "Rocket Sports", "Galaxy Ultimate"] as const;
-
-const OPSI_PERANGKAT_KUIS = [
-  { label: "1–5 perangkat", nilai: 5, keterangan: "Cocok untuk hunian kecil atau kos" },
-  { label: "6–10 perangkat", nilai: 10, keterangan: "Ideal untuk keluarga kecil" },
-  { label: "11–15 perangkat", nilai: 15, keterangan: "Banyak gawai dan smart TV aktif" },
-  { label: "16+ perangkat", nilai: 20, keterangan: "Rumah besar atau kerja tim intensif" },
-] as const;
-
-const OPSI_AKTIVITAS_KUIS: ReadonlyArray<{
-  nilai: AktivitasKuis;
-  label: string;
-  keterangan: string;
-}> = [
-  { nilai: "wfh", label: "WFH & Meeting", keterangan: "Video call stabil dan unggah cepat" },
-  { nilai: "streaming", label: "Streaming OTT", keterangan: "Film, drama, olahraga, dan TV" },
-  { nilai: "gaming", label: "Gaming", keterangan: "Latensi rendah dan IP Public Static" },
-  { nilai: "keluarga", label: "Keluarga", keterangan: "Dipakai ramai-ramai seisi rumah" },
-];
-
-const OPSI_ANGGARAN_KUIS = [
-  {
-    label: "Maks. Rp50.000",
-    nilai: 50000,
-    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
-  },
-  {
-    label: "Maks. Rp250.000",
-    nilai: 250000,
-    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
-  },
-  {
-    label: "Maks. Rp400.000",
-    nilai: 400000,
-    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
-  },
-  {
-    label: "Maks. Rp650.000",
-    nilai: 650000,
-    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
-  },
-  {
-    label: "Maks. Rp1.500.000",
-    nilai: 1500000,
-    keterangan: "Sebelum PPN 11% per bulan / 30 hari (Air)",
-  },
-] as const;
 
 const KATEGORI_VALID = new Set<string>([
   "internet_only",
@@ -423,16 +375,7 @@ export function KatalogPaketInteraktif({
   const [kecepatanFilter, setKecepatanFilter] = useState<FilterKecepatan>(
     kecepatanAwalTernormalisasi
   );
-  const [langkahKuis, setLangkahKuis] = useState<1 | 2 | 3>(1);
-  const [jumlahPerangkatKuis, setJumlahPerangkatKuis] = useState<number | null>(null);
-  const [aktivitasKuis, setAktivitasKuis] = useState<AktivitasKuis | null>(null);
-  const [anggaranKuis, setAnggaranKuis] = useState<number | null>(null);
-  const [kuisSelesai, setKuisSelesai] = useState<boolean>(false);
-  const [kuisTerbuka, setKuisTerbuka] = useState<boolean>(false);
-  const judulLangkahKuisRef = useRef<HTMLHeadingElement | null>(null);
-  const judulEstimatorRef = useRef<HTMLHeadingElement | null>(null);
   const hasilFilterKatalogRef = useRef<HTMLParagraphElement | null>(null);
-  const pindahFokusKuisRef = useRef(false);
   const halamanAwalAngka = Number.parseInt(halamanAwal ?? "", 10);
   const [halamanKatalog, setHalamanKatalog] = useState<{ tanda: string; halaman: number }>({
     tanda: buatTandaFilter(
@@ -647,23 +590,6 @@ export function KatalogPaketInteraktif({
     sortAktif,
   ]);
 
-  const hasilKuis = useMemo(() => {
-    if (
-      !kuisSelesai ||
-      jumlahPerangkatKuis === null ||
-      aktivitasKuis === null ||
-      anggaranKuis === null
-    ) {
-      return [];
-    }
-
-    return rekomendasiPaketKuis(daftarPaket, {
-      jumlahPerangkat: jumlahPerangkatKuis,
-      aktivitas: aktivitasKuis,
-      anggaranMaksIdr: anggaranKuis,
-    });
-  }, [daftarPaket, kuisSelesai, jumlahPerangkatKuis, aktivitasKuis, anggaranKuis]);
-
   const daftarPaketEstimator = useMemo(
     () =>
       kategoriAktif === "business"
@@ -709,73 +635,11 @@ export function KatalogPaketInteraktif({
     setSegmenFilter("semua");
   }
 
-  function tanganiPilihDiEstimator(slug: string) {
-    setPaketEstimatorSlug(slug);
-    const paketDipilih = daftarPaket.find((item) => item.slug === slug);
-    if (paketDipilih?.kategori === "business") {
-      setKategoriAktif("business");
-      setSegmenFilter("semua");
-    } else if (paketDipilih && kategoriAktif === "business") {
-      setKategoriAktif("semua");
-    }
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    judulEstimatorRef.current?.focus({ preventScroll: true });
-    document
-      .getElementById("rincian-tagihan")
-      ?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-  }
-
   function tanganiToggleAddon(slug: string) {
     setAddonDipilihSlugs((sebelum) =>
       sebelum.includes(slug) ? sebelum.filter((item) => item !== slug) : [...sebelum, slug]
     );
   }
-
-  useEffect(() => {
-    if (kuisTerbuka && pindahFokusKuisRef.current) {
-      pindahFokusKuisRef.current = false;
-      judulLangkahKuisRef.current?.focus();
-    }
-  }, [kuisTerbuka, langkahKuis, kuisSelesai]);
-
-  function ulangiKuis() {
-    pindahFokusKuisRef.current = true;
-    setJumlahPerangkatKuis(null);
-    setAktivitasKuis(null);
-    setAnggaranKuis(null);
-    setKuisSelesai(false);
-    setLangkahKuis(1);
-  }
-
-  function pindahLangkahKuis(langkah: 1 | 2 | 3) {
-    if (
-      (langkah === 2 && jumlahPerangkatKuis === null) ||
-      (langkah === 3 && (jumlahPerangkatKuis === null || aktivitasKuis === null))
-    ) {
-      return;
-    }
-    if (!kuisSelesai && langkahKuis === langkah) {
-      judulLangkahKuisRef.current?.focus();
-      return;
-    }
-    pindahFokusKuisRef.current = true;
-    setKuisSelesai(false);
-    setLangkahKuis(langkah);
-  }
-
-  const labelPerangkatTerpilih =
-    OPSI_PERANGKAT_KUIS.find((item) => item.nilai === jumlahPerangkatKuis)?.label ?? "";
-  const labelAktivitasTerpilih =
-    OPSI_AKTIVITAS_KUIS.find((item) => item.nilai === aktivitasKuis)?.label ?? "";
-  const labelAnggaranTerpilih =
-    OPSI_ANGGARAN_KUIS.find((item) => item.nilai === anggaranKuis)?.label ?? "";
-
-  const pesanWaKuis = buatTautanWa(
-    nomorWaSales,
-    `Halo Sales MyRepublic, saya sudah mengisi kuis pemilihan paket (${labelPerangkatTerpilih}, aktivitas ${labelAktivitasTerpilih}, anggaran ${labelAnggaranTerpilih}) dan ingin konsultasi paket terbaik.`
-  );
 
   const subTabIndikatorAktif =
     kategoriAktif === "internet_streaming"
@@ -917,6 +781,27 @@ export function KatalogPaketInteraktif({
     }
   }, [halamanAktif]);
 
+  const labelKategoriAktif =
+    DAFTAR_TAB_KATEGORI.find((tab) => tab.nilai === kategoriAktif)?.label ?? "Semua Rumah";
+  const konteksSubTabKatalog =
+    kategoriAktif === "internet_streaming" && subTabAktif !== "Semua Streaming"
+      ? ` ${subTabAktif}`
+      : "";
+  const konteksPaketKatalog =
+    kategoriAktif === "business"
+      ? "paket Business"
+      : segmenFilter === "apartemen"
+        ? kategoriAktif === "semua"
+          ? "paket internet apartemen"
+          : `paket ${labelKategoriAktif}${konteksSubTabKatalog} untuk apartemen`
+        : kategoriAktif === "semua"
+          ? "paket internet rumah"
+          : `paket ${labelKategoriAktif}${konteksSubTabKatalog}`;
+  const tautanWaKatalog = buatTautanWa(
+    nomorWaSales,
+    `Halo Sales MyRepublic, saya bingung memilih ${konteksPaketKatalog}. Bantu pilihkan paket yang cocok untuk saya.`
+  );
+
   const judulSegmenAktif =
     segmenFilter === "apartemen" ? "Paket Internet Apartemen" : "Paket Internet Residensial";
 
@@ -940,342 +825,17 @@ export function KatalogPaketInteraktif({
               setSegmenFilter("semua");
               setKategoriAktif("business");
             }}
-            className={styles["tombol-kuis-sekunder"]}
+            className={styles["tombol-sekunder"]}
           >
             Lihat Paket Business
           </button>
         </div>
       ) : null}
 
-      <button
-        type="button"
-        aria-expanded={kuisTerbuka}
-        aria-controls={kuisTerbuka ? "panel-kuis-paket" : undefined}
-        onClick={() => {
-          if (!kuisTerbuka) {
-            pindahFokusKuisRef.current = true;
-          }
-          setKuisTerbuka((sebelum) => !sebelum);
-        }}
-        className={styles["tombol-buka-kuis"]}
-      >
-        {kuisTerbuka
-          ? "Tutup Bantu Pilih Paket"
-          : "Bantu Pilih Paket — Rekomendasi Cepat 3 Langkah"}
-      </button>
-
-      {kuisTerbuka ? (
-        <section
-          id="panel-kuis-paket"
-          aria-labelledby="judul-kuis-paket"
-          className={styles["panel-kuis"]}
-        >
-          <div className={styles["kepala-kuis"]}>
-            <div className={styles["blok-judul-kuis"]}>
-              <span className={styles["label-kuis"]}>Rekomendasi Cepat 3 Langkah</span>
-              <h2 id="judul-kuis-paket" className={styles["judul-kuis"]}>
-                Bantu Pilih Paket
-              </h2>
-              <p className={styles["subjudul-kuis"]}>
-                Jawab 3 pertanyaan singkat untuk menemukan maksimal 3 paket yang paling sesuai.
-              </p>
-            </div>
-
-            <nav aria-label="Langkah kuis pemilihan paket" className={styles["nav-langkah-kuis"]}>
-              <button
-                type="button"
-                aria-current={!kuisSelesai && langkahKuis === 1 ? "step" : undefined}
-                aria-controls="panel-langkah-kuis"
-                onClick={() => pindahLangkahKuis(1)}
-                className={`${styles["tab-langkah"]} ${
-                  !kuisSelesai && langkahKuis === 1 ? styles["tab-langkah-aktif"] : ""
-                }`}
-              >
-                1. Perangkat
-              </button>
-              <button
-                type="button"
-                aria-current={!kuisSelesai && langkahKuis === 2 ? "step" : undefined}
-                aria-controls="panel-langkah-kuis"
-                aria-disabled={jumlahPerangkatKuis === null || undefined}
-                onClick={() => pindahLangkahKuis(2)}
-                className={`${styles["tab-langkah"]} ${
-                  !kuisSelesai && langkahKuis === 2 ? styles["tab-langkah-aktif"] : ""
-                }`}
-              >
-                2. Aktivitas
-              </button>
-              <button
-                type="button"
-                aria-current={!kuisSelesai && langkahKuis === 3 ? "step" : undefined}
-                aria-controls="panel-langkah-kuis"
-                aria-disabled={jumlahPerangkatKuis === null || aktivitasKuis === null || undefined}
-                onClick={() => pindahLangkahKuis(3)}
-                className={`${styles["tab-langkah"]} ${
-                  !kuisSelesai && langkahKuis === 3 ? styles["tab-langkah-aktif"] : ""
-                }`}
-              >
-                3. Anggaran
-              </button>
-            </nav>
-          </div>
-
-          {!kuisSelesai ? (
-            <div id="panel-langkah-kuis" className={styles["blok-pertanyaan-kuis"]}>
-              {langkahKuis === 1 ? (
-                <>
-                  <h3
-                    ref={judulLangkahKuisRef}
-                    tabIndex={-1}
-                    className={styles["judul-pertanyaan"]}
-                  >
-                    Langkah 1 dari 3: Berapa jumlah perangkat yang sering terhubung?
-                  </h3>
-                  <div className={styles["grid-opsi-kuis"]}>
-                    {OPSI_PERANGKAT_KUIS.map((opsi) => (
-                      <button
-                        key={opsi.nilai}
-                        type="button"
-                        aria-pressed={jumlahPerangkatKuis === opsi.nilai}
-                        onClick={() => {
-                          pindahFokusKuisRef.current = true;
-                          setJumlahPerangkatKuis(opsi.nilai);
-                          setLangkahKuis(2);
-                        }}
-                        className={`${styles["opsi-kuis"]} ${
-                          jumlahPerangkatKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                        }`}
-                      >
-                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              ) : langkahKuis === 2 ? (
-                <>
-                  <h3
-                    ref={judulLangkahKuisRef}
-                    tabIndex={-1}
-                    className={styles["judul-pertanyaan"]}
-                  >
-                    Langkah 2 dari 3: Apa aktivitas internet utama Anda?
-                  </h3>
-                  <div className={styles["grid-opsi-kuis"]}>
-                    {OPSI_AKTIVITAS_KUIS.map((opsi) => (
-                      <button
-                        key={opsi.nilai}
-                        type="button"
-                        aria-pressed={aktivitasKuis === opsi.nilai}
-                        onClick={() => {
-                          pindahFokusKuisRef.current = true;
-                          setAktivitasKuis(opsi.nilai);
-                          setLangkahKuis(3);
-                        }}
-                        className={`${styles["opsi-kuis"]} ${
-                          aktivitasKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                        }`}
-                      >
-                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className={styles["baris-aksi-kuis"]}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        pindahFokusKuisRef.current = true;
-                        setLangkahKuis(1);
-                      }}
-                      className={styles["tombol-kembali-kuis"]}
-                    >
-                      Kembali ke Langkah 1
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h3
-                    ref={judulLangkahKuisRef}
-                    tabIndex={-1}
-                    className={styles["judul-pertanyaan"]}
-                  >
-                    Langkah 3 dari 3: Berapa anggaran maksimal sebelum PPN 11% (per bulan, atau per
-                    30 hari untuk MyRepublic Air)?
-                  </h3>
-                  <div className={styles["grid-opsi-kuis"]}>
-                    {OPSI_ANGGARAN_KUIS.map((opsi) => (
-                      <button
-                        key={opsi.nilai}
-                        type="button"
-                        aria-pressed={anggaranKuis === opsi.nilai}
-                        onClick={() => {
-                          pindahFokusKuisRef.current = true;
-                          if (jumlahPerangkatKuis === null) {
-                            setJumlahPerangkatKuis(5);
-                          }
-                          if (aktivitasKuis === null) {
-                            setAktivitasKuis("streaming");
-                          }
-                          setAnggaranKuis(opsi.nilai);
-                          setKuisSelesai(true);
-                        }}
-                        className={`${styles["opsi-kuis"]} ${
-                          anggaranKuis === opsi.nilai ? styles["opsi-kuis-aktif"] : ""
-                        }`}
-                      >
-                        <span className={styles["judul-opsi"]}>{opsi.label}</span>
-                        <span className={styles["subteks-opsi"]}>{opsi.keterangan}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className={styles["baris-aksi-kuis"]}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        pindahFokusKuisRef.current = true;
-                        setLangkahKuis(2);
-                      }}
-                      className={styles["tombol-kembali-kuis"]}
-                    >
-                      Kembali ke Langkah 2
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          ) : (
-            <div id="panel-langkah-kuis" className={styles["blok-pertanyaan-kuis"]}>
-              <h3 ref={judulLangkahKuisRef} tabIndex={-1} className={styles["judul-pertanyaan"]}>
-                Hasil Rekomendasi Paket
-              </h3>
-              <div className={styles["ringkasan-jawaban-kuis"]}>
-                <span>
-                  Pilihan Anda: <strong>{labelPerangkatTerpilih}</strong> ·{" "}
-                  <strong>{labelAktivitasTerpilih}</strong> ·{" "}
-                  <strong>{labelAnggaranTerpilih}</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={ulangiKuis}
-                  className={styles["tombol-kembali-kuis"]}
-                >
-                  Ubah Jawaban Kuis
-                </button>
-              </div>
-
-              {hasilKuis.length > 0 ? (
-                <div className={styles["grid-hasil-kuis"]}>
-                  {hasilKuis.map((item) => {
-                    const akhiranPeriode =
-                      item.paket.kategori === "myrepublic_air" ? "/30 hari" : "/bulan";
-                    const hargaDasarKuis = item.paket.hargaBulananIdr;
-                    return (
-                      <article key={item.paket.id} className={styles["kartu-hasil-kuis"]}>
-                        <h3 className={styles["nama-hasil-kuis"]}>
-                          {formatNamaPaketLengkap(item.paket)}
-                        </h3>
-                        <span className={styles["kecepatan-hasil-kuis"]}>
-                          {formatKecepatan(item.paket.kecepatanMbps)}
-                        </span>
-                        <p className={styles["alasan-hasil-kuis"]}>{item.alasan}</p>
-                        <p className={styles["estimasi-hasil-kuis"]}>
-                          Total termasuk PPN 11%: {formatRupiah(item.estimasiDenganPpnIdr)}
-                          {akhiranPeriode}
-                        </p>
-                        {hargaDasarKuis !== null && !item.paket.hargaTermasukPpn ? (
-                          <p className={styles["rincian-hasil-kuis"]}>
-                            Harga dasar {formatRupiah(hargaDasarKuis)} + PPN 11% (
-                            {formatRupiah(item.estimasiDenganPpnIdr - hargaDasarKuis)}) ={" "}
-                            {formatRupiah(item.estimasiDenganPpnIdr)}
-                            {akhiranPeriode}
-                          </p>
-                        ) : null}
-                        <div className={styles["aksi-hasil-kuis"]}>
-                          <CtaWa
-                            href={buatTautanWa(
-                              nomorWaSales,
-                              `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(item.paket)} (total termasuk PPN 11%: ${formatRupiah(item.estimasiDenganPpnIdr)}${akhiranPeriode}).`
-                            )}
-                            className={styles["tombol-kuis-primary"]}
-                          >
-                            Langganan Sekarang
-                          </CtaWa>
-                          <button
-                            type="button"
-                            onClick={() => tanganiPilihDiEstimator(item.paket.slug)}
-                            className={styles["tombol-kuis-sekunder"]}
-                          >
-                            Pilih di Rincian Tagihan
-                          </button>
-                          <Link
-                            href={`/paket/${item.paket.slug}`}
-                            className={styles["tombol-kuis-sekunder"]}
-                          >
-                            Lihat Detail Paket
-                          </Link>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className={styles["fallback-kuis"]}>
-                  <h3 className={styles["judul-fallback"]}>
-                    Belum ada paket yang persis cocok dengan kombinasi kriteria Anda
-                  </h3>
-                  <p className={styles["teks-fallback"]}>
-                    Untuk kombinasi jumlah perangkat, aktivitas, dan anggaran yang dipilih, belum
-                    tersedia paket residensial yang memenuhi seluruh kriteria secara langsung. Anda
-                    dapat menaikkan batas anggaran, ubah aktivitas utama, atau kurangi jumlah
-                    perangkat, maupun berkonsultasi dengan Sales kami.
-                  </p>
-                  <div className={styles["baris-aksi-kuis"]}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        pindahFokusKuisRef.current = true;
-                        setKuisSelesai(false);
-                        setLangkahKuis(3);
-                      }}
-                      className={styles["tombol-terang-kuis"]}
-                    >
-                      Ubah Anggaran
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        pindahFokusKuisRef.current = true;
-                        setKuisSelesai(false);
-                        setLangkahKuis(2);
-                      }}
-                      className={styles["tombol-kembali-kuis"]}
-                    >
-                      Ubah Aktivitas
-                    </button>
-                    <button
-                      type="button"
-                      onClick={ulangiKuis}
-                      className={styles["tombol-kembali-kuis"]}
-                    >
-                      Reset Kuis
-                    </button>
-                    <CtaWa
-                      href={pesanWaKuis}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles["tombol-kuis-primary"]}
-                    >
-                      Konsultasi via WhatsApp Sales
-                    </CtaWa>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-      ) : null}
+      <CtaWa href={tautanWaKatalog} className={styles["cta-katalog-sales"]}>
+        <MessageCircle size={18} aria-hidden="true" />
+        <span>Bingung pilih paket? Chat Sales, dibantu pilihkan</span>
+      </CtaWa>
 
       <section aria-labelledby="judul-daftar-katalog" className={styles["section-katalog"]}>
         <h2 id="judul-daftar-katalog" className="sr-only">
@@ -1476,9 +1036,9 @@ export function KatalogPaketInteraktif({
           <nav aria-label="Halaman katalog paket" className={styles["navigasi-halaman"]}>
             <button
               type="button"
-              aria-disabled={halamanAktif <= 1 || undefined}
+              disabled={halamanAktif <= 1}
               onClick={() => pindahHalaman(halamanAktif - 1)}
-              className={styles["tombol-kuis-sekunder"]}
+              className={styles["tombol-sekunder"]}
             >
               Sebelumnya
             </button>
@@ -1487,9 +1047,9 @@ export function KatalogPaketInteraktif({
             </span>
             <button
               type="button"
-              aria-disabled={halamanAktif >= totalHalamanKatalog || undefined}
+              disabled={halamanAktif >= totalHalamanKatalog}
               onClick={() => pindahHalaman(halamanAktif + 1)}
-              className={styles["tombol-kuis-sekunder"]}
+              className={styles["tombol-sekunder"]}
             >
               Berikutnya
             </button>
@@ -1503,12 +1063,7 @@ export function KatalogPaketInteraktif({
         className={styles["section-estimator"]}
       >
         <div className={styles["kepala-estimator"]}>
-          <h2
-            ref={judulEstimatorRef}
-            id="judul-estimator"
-            tabIndex={-1}
-            className={styles["judul-estimator"]}
-          >
+          <h2 id="judul-estimator" className={styles["judul-estimator"]}>
             Rincian Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>

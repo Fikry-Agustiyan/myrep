@@ -55,8 +55,11 @@ export async function generateMetadata({
 
   const images = ambilGambarOpenGraphAman(promo.gambarUrl, promo.nama);
   const berakhir =
-    ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, await ambilTanggalHariIniTerbit()) ===
-    "berakhir";
+    ambilStatusPromo(
+      promo.periodeMulai,
+      promo.periodeSelesai,
+      await ambilTanggalHariIniTerbit()
+    ) === "berakhir";
   return metadataSeo("/promo/" + slug, {
     title: berakhir
       ? `${promo.nama} (Berakhir) | Promo MyRepublic`
@@ -145,6 +148,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 rasio="kartu"
                 prioritas
                 sizes="(max-width: 640px) 100vw, 768px"
+                kualitas={60}
               />
             ) : null}
 

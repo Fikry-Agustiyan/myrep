@@ -48,11 +48,19 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
     };
   }, []);
 
+  const indeksAman = Math.min(indeksAktif, Math.max(bannerTerbit.length - 1, 0));
+  useEffect(() => {
+    const trek = trekRef.current;
+    const aktif = document.activeElement;
+    if (trek && aktif && trek.contains(aktif)) {
+      trek.querySelectorAll("a")[indeksAman]?.focus({ preventScroll: true });
+    }
+  }, [indeksAman]);
+
   if (Penuh) {
     return <Penuh daftarBanner={daftarBanner} indeksAwal={indeksAktif} dijedaAwal={dijedaManual} />;
   }
 
-  const indeksAman = Math.min(indeksAktif, Math.max(bannerTerbit.length - 1, 0));
   const banner = bannerTerbit[indeksAman];
   if (!banner) return null;
   const pindahKe = (indeks: number) => {
@@ -60,7 +68,10 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
     setIndeksAktif(tujuan);
     const trek = trekRef.current;
     if (trek && typeof trek.scrollTo === "function")
-      trek.scrollTo({ left: tujuan * trek.clientWidth, behavior: "smooth" });
+      trek.scrollTo({
+        left: tujuan * trek.clientWidth,
+        behavior: Math.abs(tujuan - indeksAman) > 1 ? "instant" : "smooth",
+      });
   };
 
   const renderSlide = (item: BannerBeranda, indeks: number) => {
@@ -79,7 +90,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
         sublabel="Lihat penawaran"
         rasio="banner"
         prioritas={indeks === 0}
-        muatSegera={aktif}
+        muatSegera
         sizes="(max-width: 768px) 100vw, 1212px"
         kualitas={55}
       />

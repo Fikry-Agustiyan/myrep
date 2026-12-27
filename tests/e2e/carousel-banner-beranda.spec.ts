@@ -32,8 +32,8 @@ test.describe("Carousel banner beranda", () => {
     await page.goto("/");
     const carousel = await ambilCarousel(page);
     const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+    await expect.poll(async () => indikator.count(), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
     const jumlahBanner = await indikator.count();
-    expect(jumlahBanner).toBeGreaterThanOrEqual(3);
 
     await carousel.getByRole("button", { name: "Jeda banner otomatis" }).click();
     await verifikasiIndeksAktif(carousel, 0);
@@ -376,8 +376,8 @@ test.describe("Carousel banner beranda", () => {
 
     const carousel = await ambilCarousel(page);
     const indikator = carousel.getByRole("group", { name: "Pilih banner" }).getByRole("button");
+    await expect.poll(async () => indikator.count(), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
     const jumlahBanner = await indikator.count();
-    expect(jumlahBanner).toBeGreaterThanOrEqual(3);
     const gambarBanner = carousel.locator("article img");
     await expect(gambarBanner).toHaveCount(Math.min(3, jumlahBanner));
 

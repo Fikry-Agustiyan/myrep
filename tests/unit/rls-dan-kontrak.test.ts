@@ -274,7 +274,7 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
       catatan_publik: "Gratis Speed Booster selama 11 bulan untuk paket Fiber.",
     });
     expect(promoBySlug.get("gratis-internet-7-bulan-air")).toMatchObject({
-      periode: "Periode belum tercantum",
+      periode: "Tanya Sales untuk periode terbaru",
       periode_mulai: null,
       periode_selesai: null,
     });

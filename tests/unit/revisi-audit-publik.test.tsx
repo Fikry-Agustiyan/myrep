@@ -11,7 +11,7 @@ const promo: PromoPublik = {
   id: "1",
   slug: "gratis-internet-7-bulan-air",
   nama: "Gratis Internet 7 Bulan",
-  periode: "Periode belum tercantum",
+  periode: "Tanya Sales untuk periode terbaru",
   periodeMulai: null,
   periodeSelesai: null,
   catatanPublik: null,
@@ -76,7 +76,7 @@ describe("revisi temuan audit publik", () => {
       "Galaxy Ultimate menambah Vision+ Premium Sports"
     );
     expect(baca("src/components/kartu-paket/kartu-paket.tsx")).toContain(
-      "BusinessPro dikenai biaya instalasi"
+      "BusinessPro untuk kebutuhan IP public static"
     );
     const detail = baca("src/app/(public)/promo/[slug]/page.tsx");
     expect(detail).toContain("Ringkasan Promo");

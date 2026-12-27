@@ -811,9 +811,9 @@
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
-        "Dynamic Private IP",
+        "1 IP public static",
         "CS prioritas 24 jam",
-        "GRATIS 1 Wi-Fi Router",
+        "GRATIS 1 Access Point",
         "ONT dengan fungsi Wi-Fi",
         "Biaya Instalasi Rp1.000.000"
       ],
@@ -837,9 +837,9 @@
       "harga_coret_idr": null,
       "ideal_perangkat": null,
       "benefit": [
-        "Dynamic Private IP",
+        "1 IP public static",
         "CS prioritas 24 jam",
-        "GRATIS 1 Wi-Fi Router",
+        "GRATIS 1 Access Point",
         "ONT dengan fungsi Wi-Fi",
         "Biaya Instalasi Rp1.000.000"
       ],
@@ -1603,7 +1603,7 @@
     {
       "slug": "gratis-internet-7-bulan-air",
       "nama": "Gratis Internet 7 Bulan - MyRepublic Air",
-      "periode": "Periode belum tercantum",
+      "periode": "Tanya Sales untuk periode terbaru",
       "deskripsi": "Selama 7 kali pembayaran pertama, bayar cicilan modem Rp121.429 per periode (belum termasuk PPN), tanpa biaya layanan internet. Setelah 7 kali, modem menjadi milik pelanggan. Pembayaran ke-8 normal: Air100 Hemat Rp100.000, Keluarga Rp120.000, Prima Rp130.000 per bulan.",
       "sumber": "https://www.myrepublic.co.id/promo/gratis-internet-7-bulan",
       "gambar_url": null,
@@ -1790,7 +1790,7 @@
       "slug": "biaya-yang-dibayar-per-bulan",
       "topik": "Berlangganan",
       "pertanyaan": "Biaya apa sajakah yang harus saya bayarkan per bulan?",
-      "jawaban": "Biaya berlangganan paket utama (internet only, atau bundling internet dan TV), biaya sewa ONT/Fiber Router, biaya sewa Set Top Box (jika ada), biaya administrasi, dan pajak 11% yang dihitung berdasarkan total biaya tersebut.",
+      "jawaban": "Biaya berlangganan paket utama dan pajak 11%. ONT/modem dan instalasi mengikuti manfaat paket yang dipilih, termasuk bila tertulis Include ONT/Modem dan Gratis Instalasi. Biaya sewa Set Top Box, perangkat tambahan, dan administrasi hanya bila berlaku pada paket atau layanan tambahanmu, dikonfirmasi Sales sebelum berlangganan.",
       "urutan": 2,
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"

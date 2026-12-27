@@ -60,7 +60,7 @@ export function KartuPaket({
         ? "Planet Movie mencakup Vision+ Premium Movies; Vision+ Premium Sports ada di Galaxy Ultimate."
         : /businesspro/i.test(paket.nama) &&
             benefitBersih.some((item) => /biaya instalasi/i.test(item))
-          ? "BusinessPro dikenai biaya instalasi sesuai manfaat di kartu ini; Business reguler gratis instalasi pada data paket."
+          ? "BusinessPro untuk kebutuhan IP public static dan access point; Business reguler unggul di kecepatan dan instalasi gratis."
           : paket.kategori === "business" &&
               benefitBersih.some((item) => /instalasi gratis/i.test(item))
             ? "Business reguler gratis instalasi pada data paket; bandingkan kecepatan dan biaya instalasi dengan BusinessPro sebelum memilih."
@@ -92,7 +92,7 @@ export function KartuPaket({
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
           {paket.kecepatanBoosterMbps ? (
             <span className={styles["pill-booster"]}>
-              {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps
+              Boost {paket.kecepatanBoosterMbps} Mbps, syarat promo berlaku
             </span>
           ) : null}
         </div>

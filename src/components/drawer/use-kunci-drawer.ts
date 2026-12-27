@@ -22,7 +22,9 @@ export function useKunciDrawer(
     for (const elemen of elemenInert) {
       elemen.inert = true;
     }
-    const overflowSebelumnya = document.body.style.overflow;
+    const overflowHtmlSebelumnya = document.documentElement.style.overflow;
+    const overflowBodySebelumnya = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
     function tanganiTab(event: KeyboardEvent) {
@@ -60,7 +62,8 @@ export function useKunciDrawer(
       elemenInert.forEach((elemen, indeks) => {
         elemen.inert = inertSebelumnya[indeks];
       });
-      document.body.style.overflow = overflowSebelumnya;
+      document.documentElement.style.overflow = overflowHtmlSebelumnya;
+      document.body.style.overflow = overflowBodySebelumnya;
     };
   }, [terbuka, drawerRef, tombolRef, selektorInert]);
 }

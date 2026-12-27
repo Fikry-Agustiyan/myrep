@@ -10,17 +10,19 @@
 .wadah-dalam {
   max-width: var(--container-max-width);
   margin: 0 auto;
+  min-height: var(--tinggi-navbar);
   padding: 12px var(--container-padding-mobile);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
 }
 
 .tautan-logo {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
+  min-width: 0;
   flex-shrink: 0;
   border-radius: var(--radius-md);
 }
@@ -120,6 +122,7 @@
 .tombol-cta {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   justify-content: center;
   min-height: var(--touch-target-min);
   padding: 10px 16px;
@@ -136,7 +139,7 @@
     transform var(--duration-press) var(--ease-out-expo);
 }
 
-.tombol-cta:active {
+.tombol-cta:active:not([aria-disabled="true"]) {
   transform: scale(0.97);
 }
 
@@ -156,15 +159,17 @@
 
 .drawer-mobile {
   position: fixed;
-  top: 69px;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: var(--z-mobile-drawer);
   background: var(--base-white);
-  border-top: 1px solid var(--border-dark);
   padding: 16px;
+  padding-top: calc(var(--tinggi-navbar) + 17px);
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -222,13 +227,43 @@
   box-shadow: inset 3px 0 0 var(--primary);
 }
 
-.cta-drawer {
-  margin-top: 12px;
+.grup-bar-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.cta-bar-mobile {
+  flex-shrink: 0;
+  padding: 10px 8px;
+}
+
+.label-wa-panjang {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .tautan-logo img {
+    width: clamp(104px, 34vw, 156px);
+  }
 }
 
 @media (min-width: 640px) {
   .wadah-dalam {
     padding: 12px var(--container-padding-desktop);
+  }
+
+  .cta-bar-mobile {
+    padding: 10px 16px;
+  }
+
+  .label-wa-pendek {
+    display: none;
+  }
+
+  .label-wa-panjang {
+    display: inline;
   }
 }
 
@@ -237,6 +272,7 @@
     display: flex;
   }
 
+  .grup-bar-mobile,
   .tombol-hamburger,
   .drawer-mobile {
     display: none;
@@ -259,7 +295,7 @@
     color: var(--primary);
   }
 
-  .tombol-cta:hover {
+  .tombol-cta:hover:not([aria-disabled="true"]) {
     background: var(--primary-hover);
   }
 

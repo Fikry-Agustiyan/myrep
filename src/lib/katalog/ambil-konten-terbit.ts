@@ -122,6 +122,9 @@ export async function ambilPaketBySlug(slug: string): Promise<PaketPublik | null
 }
 
 export async function ambilTanggalHariIniTerbit(): Promise<string> {
+  "use cache";
+  cacheTag("promo");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   return ambilTanggalHariIniJakarta();
 }
 
@@ -146,6 +149,9 @@ async function ambilPromoTerbitTersimpan(hariIniJakarta: string): Promise<PromoP
 }
 
 export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
+  "use cache";
+  cacheTag("promo");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   return ambilPromoTerbitTersimpan(ambilTanggalHariIniJakarta());
 }
 
@@ -229,9 +235,16 @@ async function ambilBannerBerandaTerbitTersimpan(
   });
 }
 
+async function ambilBannerBerandaTerbitSegar(): Promise<BannerBerandaPublik[]> {
+  "use cache";
+  cacheTag("banner", "promo", "paket");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  return ambilBannerBerandaTerbitTersimpan(ambilTanggalHariIniJakarta());
+}
+
 export async function ambilBannerBerandaTerbit(): Promise<BannerBerandaPublik[]> {
   try {
-    return await ambilBannerBerandaTerbitTersimpan(ambilTanggalHariIniJakarta());
+    return await ambilBannerBerandaTerbitSegar();
   } catch {
     console.error(
       JSON.stringify({
@@ -432,5 +445,8 @@ export async function ambilEntriSitemapTerbit(): Promise<{
   paket: EntriSitemapTerbit[];
   promo: EntriSitemapTerbit[];
 }> {
+  "use cache";
+  cacheTag("paket", "promo");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   return ambilEntriSitemapTerbitTersimpan(ambilTanggalHariIniJakarta());
 }

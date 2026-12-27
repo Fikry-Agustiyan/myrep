@@ -128,7 +128,7 @@ describe("lipatan tanggal Jakarta promo dan banner", () => {
     ]);
   });
 
-  test("tanggal Jakarta dihitung di luar cache dan menjadi argumen fungsi tersimpan", () => {
+  test("tanggal Jakarta menjadi argumen fungsi tersimpan dan wrapper segar semenit", () => {
     const sumber = readFileSync(
       join(process.cwd(), "src/lib/katalog/ambil-konten-terbit.ts"),
       "utf8"
@@ -138,5 +138,8 @@ describe("lipatan tanggal Jakarta promo dan banner", () => {
     expect(sumber).toContain("ambilBannerBerandaTerbitTersimpan(ambilTanggalHariIniJakarta())");
     expect(sumber).toContain("ambilEntriSitemapTerbitTersimpan(ambilTanggalHariIniJakarta())");
     expect(sumber.match(/ambilTanggalHariIniJakarta\(\)/g)).toHaveLength(4);
+    expect(
+      sumber.match(/cacheLife\(\{ stale: 60, revalidate: 60, expire: 3600 \}\)/g)
+    ).toHaveLength(4);
   });
 });

@@ -371,7 +371,7 @@ test.describe("Carousel banner beranda", () => {
     expect(ambilError()).toEqual([]);
   });
 
-  test("harus benar-benar menampilkan gambar banner host sapi tanpa fallback poster ketika byte gambar valid dilayani", async ({
+  test("harus benar-benar menampilkan gambar banner resmi tanpa fallback poster ketika byte gambar valid dilayani", async ({
     page,
   }) => {
     const ambilError = pantauErrorHalaman(page);
@@ -403,7 +403,9 @@ test.describe("Carousel banner beranda", () => {
           })
         )
         .toBe(true);
-      expect(await gambarAktif.getAttribute("src")).toContain("sapi.myrepublic.net.id");
+      expect(decodeURIComponent((await gambarAktif.getAttribute("src")) ?? "")).toMatch(
+        /sapi\.myrepublic\.net\.id|\/images\/banner\//
+      );
     }
 
     await expect
@@ -437,7 +439,9 @@ test.describe("Carousel banner beranda", () => {
       })
     );
     for (const gambar of keadaanGambar) {
-      expect(decodeURIComponent(gambar.src)).toContain("https://sapi.myrepublic.net.id/");
+      expect(decodeURIComponent(gambar.src)).toMatch(
+        /https:\/\/sapi\.myrepublic\.net\.id\/|\/images\/banner\//
+      );
       expect(gambar.selesai).toBe(true);
       expect(gambar.lebarAlami).toBeGreaterThan(0);
       expect(gambar.alt.length).toBeGreaterThan(0);

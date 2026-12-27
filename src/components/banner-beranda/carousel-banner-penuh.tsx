@@ -534,7 +534,7 @@ export function CarouselBannerBeranda({
                   prioritas={aktif && indeks === 0}
                   muatSegera={aktif}
                   sizes="(max-width: 768px) 100vw, 1212px"
-                  kualitas={40}
+                  kualitas={55}
                 />
               ) : null;
             const kelasSlide = styles["slide-banner"];

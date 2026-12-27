@@ -22,6 +22,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [Penuh, setPenuh] = useState<ComponentType<PropsCarouselBannerBeranda> | null>(null);
   const [indeksAktif, setIndeksAktif] = useState(0);
   const [dijedaManual, setDijedaManual] = useState(false);
+  const [tetanggaSiap, setTetanggaSiap] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const trekRef = useRef<HTMLDivElement | null>(null);
   const pointerDiDalamRef = useRef(false);
@@ -65,6 +66,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const banner = bannerTerbit[indeksAman];
   if (!banner) return null;
   const pindahKe = (indeks: number) => {
+    setTetanggaSiap(true);
     const tujuan = (indeks + bannerTerbit.length) % bannerTerbit.length;
     setIndeksAktif(tujuan);
     tujuanScrollRef.current = tujuan;
@@ -82,21 +84,22 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       Math.abs(indeks - indeksAman) <= 1 ||
       (indeksAman === 0 && indeks === bannerTerbit.length - 1) ||
       (indeksAman === bannerTerbit.length - 1 && indeks === 0);
-    const isi = tetangga ? (
-      <GambarKonten
-        gambarUrl={item.gambar_url}
-        alt={item.alt}
-        judul={item.judul}
-        kategori="banner"
-        labelKategori="Promo Pilihan"
-        sublabel="Lihat penawaran"
-        rasio="banner"
-        prioritas={indeks === 0}
-        muatSegera
-        sizes="(max-width: 768px) 100vw, 1212px"
-        kualitas={55}
-      />
-    ) : null;
+    const isi =
+      aktif || (tetangga && tetanggaSiap) ? (
+        <GambarKonten
+          gambarUrl={item.gambar_url}
+          alt={item.alt}
+          judul={item.judul}
+          kategori="banner"
+          labelKategori="Promo Pilihan"
+          sublabel="Lihat penawaran"
+          rasio="banner"
+          prioritas={indeks === 0}
+          muatSegera={aktif}
+          sizes="(max-width: 768px) 100vw, 1212px"
+          kualitas={50}
+        />
+      ) : null;
     return (
       <article
         key={item.slug}
@@ -133,6 +136,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
         pointerDiDalamRef.current = false;
       }}
       onPointerDown={() => {
+        setTetanggaSiap(true);
         pointerDiDalamRef.current = true;
       }}
       onPointerUp={() => {

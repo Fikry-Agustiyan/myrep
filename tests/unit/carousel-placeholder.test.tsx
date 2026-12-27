@@ -40,6 +40,7 @@ describe("placeholder carousel banner", () => {
     render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
     expect(screen.getByLabelText("1 dari 2: Promo Pertama")).toBeTruthy();
     expect(screen.queryByText("Hanya 300 Ribu")).toBeNull();
+    expect(document.querySelectorAll("article img")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Banner berikutnya" }));
     expect(screen.getByLabelText("2 dari 2: Promo Kedua")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Jeda banner otomatis" }));

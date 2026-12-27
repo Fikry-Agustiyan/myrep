@@ -379,7 +379,7 @@ test.describe("Carousel banner beranda", () => {
     await expect.poll(async () => indikator.count(), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
     const jumlahBanner = await indikator.count();
     const gambarBanner = carousel.locator("article img");
-    await expect(gambarBanner).toHaveCount(Math.min(3, jumlahBanner));
+    await expect(gambarBanner).toHaveCount(Math.min(3, jumlahBanner), { timeout: 10000 });
 
     for (let indeks = 0; indeks < jumlahBanner; indeks += 1) {
       await indikator.nth(indeks).evaluate((elemen: HTMLButtonElement) => elemen.click());

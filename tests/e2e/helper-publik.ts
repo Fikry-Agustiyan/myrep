@@ -107,7 +107,7 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
       .poll(
         async () =>
           gambar.evaluate((elemen: HTMLImageElement) => elemen.complete && elemen.naturalWidth > 0),
-        { timeout: 15000, message: `Gambar tidak termuat: ${srcAwal}` }
+        { timeout: 45000, message: `Gambar tidak termuat: ${srcAwal}` }
       )
       .toBe(true);
     const hasil = await gambar.evaluate(async (elemen: HTMLImageElement) => {

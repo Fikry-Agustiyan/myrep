@@ -1,0 +1,188 @@
+.section-faq {
+  background: var(--base-white);
+  color: var(--base-ink);
+  padding: var(--section-gap-mobile) 0;
+}
+
+.wadah-section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 var(--container-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-title-gap);
+}
+
+.kepala-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.judul-section {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--base-ink);
+}
+
+.tautan-semua {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-dark);
+  color: var(--rds-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.daftar-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-faq {
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tombol-pertanyaan {
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--base-ink);
+  font-family: var(--font-sora), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.tombol-pertanyaan:focus-visible,
+.tautan-semua:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.ikon-plus {
+  flex-shrink: 0;
+  color: var(--rds-primary-200);
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.panel-jawaban {
+  padding: 24px;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--base-ink);
+}
+
+@media (min-width: 640px) {
+  .wadah-section {
+    padding: 0 var(--container-padding-desktop);
+  }
+
+  .judul-section {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-faq {
+    padding: var(--section-gap-desktop) 0;
+  }
+}
+
+.label-topik {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rds-primary-200);
+}
+.keadaan-kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--surface-light-muted);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-inter), sans-serif;
+  color: var(--base-ink);
+}
+.tombol-reset {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: var(--touch-target-min);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tombol-reset:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+summary.tombol-pertanyaan {
+  list-style: none;
+  cursor: pointer;
+}
+summary.tombol-pertanyaan::-webkit-details-marker {
+  display: none;
+}
+details[open] .ikon-plus {
+  transform: rotate(45deg);
+}
+.tombol-pertanyaan[data-state="open"] .ikon-plus {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ikon-plus,
+  .tombol-pertanyaan {
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tautan-semua:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tombol-pertanyaan:hover {
+    background: var(--secondary);
+  }
+}

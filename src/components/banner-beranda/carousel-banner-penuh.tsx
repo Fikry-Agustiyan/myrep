@@ -14,7 +14,11 @@ import {
 } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import { siapkanBannerBeranda, type PropsCarouselBannerBeranda } from "./persiapan-banner";
+import {
+  siapkanBannerBeranda,
+  UKURAN_GAMBAR_BANNER,
+  type PropsCarouselBannerBeranda,
+} from "./persiapan-banner";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-gambar";
 import styles from "./carousel-banner-beranda.module.css";
 
@@ -533,8 +537,8 @@ export function CarouselBannerBeranda({
                   rasio="banner"
                   prioritas={aktif && indeks === 0}
                   muatSegera={aktif}
-                  sizes="(max-width: 768px) 100vw, 1212px"
-                  kualitas={55}
+                  sizes={UKURAN_GAMBAR_BANNER}
+                  kualitas={50}
                 />
               ) : null;
             const kelasSlide = styles["slide-banner"];

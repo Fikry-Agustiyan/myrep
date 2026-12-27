@@ -7,6 +7,7 @@ import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-gambar";
 import {
   siapkanBannerBeranda,
+  UKURAN_GAMBAR_BANNER,
   type BannerBeranda,
   type PropsCarouselBannerBeranda,
 } from "./persiapan-banner";
@@ -96,8 +97,8 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
           rasio="banner"
           prioritas={indeks === 0}
           muatSegera={aktif}
-          sizes="(max-width: 768px) 100vw, 1212px"
-          kualitas={55}
+          sizes={UKURAN_GAMBAR_BANNER}
+          kualitas={50}
         />
       ) : null;
     return (

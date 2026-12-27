@@ -16,6 +16,9 @@ export interface PropsCarouselBannerBeranda {
   dijedaAwal?: boolean;
 }
 
+export const UKURAN_GAMBAR_BANNER =
+  "(max-width: 767px) 100vw, (max-width: 1211px) calc(100vw - 112px), (max-width: 1599px) 1100px, 1328px";
+
 const gambarBannerLokal: Record<string, string> = {
   "promo-12-12-bonus-1-bulan": "/images/banner/promo-12-12-bonus-1-bulan.webp",
   "promo-12-12-rp121226": "/images/banner/promo-12-12-rp121226.webp",

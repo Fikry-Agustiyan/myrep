@@ -25,6 +25,8 @@ export interface BarisBannerAdmin {
   gambarUrl: string;
   tautanTujuan: string;
   urutan: number;
+  tampilMulai: string | null;
+  tampilSelesai: string | null;
   sudahTerbit: boolean;
 }
 
@@ -36,6 +38,8 @@ const KOLOM_BANNER_ADMIN = {
   gambarUrl: bannerBeranda.gambarUrl,
   tautanTujuan: bannerBeranda.tautanTujuan,
   urutan: bannerBeranda.urutan,
+  tampilMulai: bannerBeranda.tampilMulai,
+  tampilSelesai: bannerBeranda.tampilSelesai,
   sudahTerbit: bannerBeranda.sudahTerbit,
 };
 
@@ -103,6 +107,8 @@ export async function simpanBannerAdmin(
           gambarUrl: data.gambarUrl,
           tautanTujuan: data.tautanTujuan,
           urutan: data.urutan,
+          tampilMulai: data.tampilMulai,
+          tampilSelesai: data.tampilSelesai,
           sudahTerbit: data.sudahTerbit,
           updatedAt: new Date(),
         })
@@ -127,6 +133,8 @@ export async function simpanBannerAdmin(
           gambarUrl: data.gambarUrl,
           tautanTujuan: data.tautanTujuan,
           urutan: data.urutan,
+          tampilMulai: data.tampilMulai,
+          tampilSelesai: data.tampilSelesai,
           sudahTerbit: data.sudahTerbit,
         })
         .returning(KOLOM_BANNER_ADMIN);

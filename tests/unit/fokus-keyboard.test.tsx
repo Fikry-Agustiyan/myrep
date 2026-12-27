@@ -86,6 +86,8 @@ const barisBanner = {
   gambarUrl: "https://sapi.myrepublic.net.id/uploads/banner-satu.jpg",
   tautanTujuan: "/air",
   urutan: 1,
+  tampilMulai: null,
+  tampilSelesai: null,
   sudahTerbit: true,
 };
 

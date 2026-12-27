@@ -79,9 +79,6 @@ export function bandingkanPaketKatalog(kiri: PaketPublik, kanan: PaketPublik): n
   if (selisihKategori !== 0) {
     return selisihKategori;
   }
-  const hargaKosong =
-    Number(kiri.hargaBulananIdr === null) - Number(kanan.hargaBulananIdr === null);
-  if (hargaKosong !== 0) return hargaKosong;
   return kiri.kecepatanMbps - kanan.kecepatanMbps || bandingkanHargaPaket(kiri, kanan);
 }
 
@@ -297,6 +294,22 @@ export interface BannerBerandaPublik {
   gambarUrl: string;
   tautanTujuan: string;
   urutan: number;
+  tampilMulai: string | null;
+  tampilSelesai: string | null;
+}
+
+export function isBannerBerandaTayang(
+  tampilMulai: string | null,
+  tampilSelesai: string | null,
+  hariIniJakarta: string
+): boolean {
+  if (tampilMulai && tampilMulai > hariIniJakarta) {
+    return false;
+  }
+  if (tampilSelesai && tampilSelesai < hariIniJakarta) {
+    return false;
+  }
+  return true;
 }
 
 export interface ChannelOttPublik {

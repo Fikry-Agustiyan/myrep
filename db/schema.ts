@@ -161,6 +161,8 @@ export const bannerBeranda = pgTable(
     gambarUrl: text("gambar_url").notNull(),
     tautanTujuan: text("tautan_tujuan").notNull(),
     urutan: integer("urutan").notNull(),
+    tampilMulai: date("tampil_mulai"),
+    tampilSelesai: date("tampil_selesai"),
     sudahTerbit: boolean("sudah_terbit").notNull().default(false),
     ...kolomWaktu(),
   },
@@ -169,7 +171,7 @@ export const bannerBeranda = pgTable(
     pgPolicy("banner_beranda_baca_anon_terbit", {
       for: "select",
       to: anonRole,
-      using: sql`sudah_terbit = true`,
+      using: sql`sudah_terbit = true and (tampil_mulai is null or tampil_mulai <= (now() at time zone 'Asia/Jakarta')::date) and (tampil_selesai is null or tampil_selesai >= (now() at time zone 'Asia/Jakarta')::date)`,
     }),
   ]
 ).enableRLS();

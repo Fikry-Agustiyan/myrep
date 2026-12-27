@@ -23,6 +23,8 @@ async function KontenManajemenBanner() {
       gambarUrl: bannerBeranda.gambarUrl,
       tautanTujuan: bannerBeranda.tautanTujuan,
       urutan: bannerBeranda.urutan,
+      tampilMulai: bannerBeranda.tampilMulai,
+      tampilSelesai: bannerBeranda.tampilSelesai,
       sudahTerbit: bannerBeranda.sudahTerbit,
     })
     .from(bannerBeranda)
@@ -31,7 +33,7 @@ async function KontenManajemenBanner() {
   return (
     <KerangkaAdmin
       judulHalaman="Manajemen Banner Beranda"
-      deskripsiHalaman="Kelola urutan carousel beranda, gambar unggahan atau tautan langsung, tautan tujuan, dan status terbit."
+      deskripsiHalaman="Kelola urutan carousel beranda, gambar unggahan atau tautan langsung, tautan tujuan, periode tampil, dan status terbit."
     >
       <ManajemenBanner daftarBannerAwal={daftarBanner} peran={sesi.peran} />
     </KerangkaAdmin>

@@ -255,7 +255,7 @@ test.describe("Halaman Kategori, Layanan, FAQ, dan Smoke Rute Publik", () => {
 
     await expect(kartuPromo.filter({ hasText: "GASPOL" })).toHaveCount(0);
     const kartuAir = kartuPromo.filter({ hasText: "Gratis Internet 7 Bulan" });
-    await expect(kartuAir).toContainText("Periode belum tercantum");
+    await expect(kartuAir).toContainText("Tanya Sales untuk periode terbaru");
     await expect(kartuAir).toContainText("Cek Periode");
     await expect(kartuAir).not.toContainText(/hasil pencarian/i);
 

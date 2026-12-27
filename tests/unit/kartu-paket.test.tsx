@@ -31,6 +31,9 @@ describe("kartu paket rumah yang terhubung", () => {
     const { container } = render(<KartuPaket paket={paketDasar} nomorWaSales="6281234567890" />);
 
     expect(screen.getByText("Cocok untuk 1-8 device")).toBeTruthy();
+    expect(
+      screen.getByText("Boost 350 Mbps, hanya selama promo aktif pelanggan baru")
+    ).toBeTruthy();
     expect(screen.getByText("Lihat 1 manfaat lainnya")).toBeTruthy();
     expect(container.querySelector("details")).toBeTruthy();
     expect(screen.getAllByText("Unlimited")).toHaveLength(1);

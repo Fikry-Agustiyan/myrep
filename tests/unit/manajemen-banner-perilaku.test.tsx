@@ -62,6 +62,8 @@ function baris(id: string, slug: string, urutan: number, sudahTerbit: boolean): 
     gambarUrl: `https://sapi.myrepublic.net.id/uploads/${slug}.jpg`,
     tautanTujuan: "/air",
     urutan,
+    tampilMulai: null,
+    tampilSelesai: null,
     sudahTerbit,
   };
 }

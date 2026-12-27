@@ -153,7 +153,8 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
             <span className={styles["nilai-kecepatan"]}>{kecepatanTeks}</span>
             {paket.kecepatanBoosterMbps ? (
               <span className={styles["pill-booster"]}>
-                Booster {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps
+                Booster {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps, hanya selama
+                promo aktif pelanggan baru
               </span>
             ) : null}
           </div>
@@ -173,7 +174,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
                   <span className={styles["nilai-spesifikasi"]}>
                     {kecepatanTeks}
                     {paket.kecepatanBoosterMbps
-                      ? ` (Booster ke ${paket.kecepatanBoosterMbps} Mbps)`
+                      ? ` (Booster ke ${paket.kecepatanBoosterMbps} Mbps hanya selama promo aktif pelanggan baru)`
                       : ""}
                   </span>
                 </div>

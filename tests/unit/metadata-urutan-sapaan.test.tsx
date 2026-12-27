@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 import {
   bandingkanPaketKatalog,
+  isBannerBerandaTayang,
   pilihPaketUnggulanBeranda,
   type PaketPublik,
 } from "@/lib/katalog/tipe-katalog";
@@ -121,6 +122,40 @@ describe("perbaikan metadata, urutan, dan sapaan", () => {
       "gamer",
       "bisnis-cepat",
     ]);
+  });
+
+  it("harus menempatkan paket tanpa harga pada posisi kecepatannya", () => {
+    const daftar = [
+      buatPaket({ slug: "velo", kecepatanMbps: 150, hargaBulananIdr: 250000 }),
+      buatPaket({ slug: "neo", kecepatanMbps: 100, hargaBulananIdr: null }),
+      buatPaket({ slug: "nexus", kecepatanMbps: 300, hargaBulananIdr: 300000 }),
+      buatPaket({
+        slug: "business-50",
+        kategori: "business",
+        kecepatanMbps: 50,
+        hargaBulananIdr: 634000,
+      }),
+      buatPaket({
+        slug: "business-20",
+        kategori: "business",
+        kecepatanMbps: 20,
+        hargaBulananIdr: null,
+      }),
+    ];
+    expect([...daftar].sort(bandingkanPaketKatalog).map((paket) => paket.slug)).toEqual([
+      "neo",
+      "velo",
+      "nexus",
+      "business-20",
+      "business-50",
+    ]);
+  });
+
+  it("harus menyembunyikan banner di luar periode tampilnya", () => {
+    expect(isBannerBerandaTayang("2026-12-07", "2026-12-31", "2026-12-28")).toBe(true);
+    expect(isBannerBerandaTayang("2026-12-07", "2026-12-31", "2027-01-01")).toBe(false);
+    expect(isBannerBerandaTayang("2027-01-01", null, "2026-12-28")).toBe(false);
+    expect(isBannerBerandaTayang(null, null, "2026-12-28")).toBe(true);
   });
 
   it("harus satu sumber title dan deskripsi untuk meta, open graph, dan twitter", () => {

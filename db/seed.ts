@@ -112,6 +112,8 @@ const skemaSeedData = z.object({
       gambar_url: z.string().min(1),
       tautan_tujuan: z.string().min(1),
       urutan: z.number().int().positive(),
+      tampil_mulai: z.string().nullable().optional().default(null),
+      tampil_selesai: z.string().nullable().optional().default(null),
       sudah_terbit: z.boolean(),
     })
   ),
@@ -282,6 +284,8 @@ async function jalankanSeed() {
               gambarUrl: item.gambar_url,
               tautanTujuan: item.tautan_tujuan,
               urutan: item.urutan,
+              tampilMulai: item.tampil_mulai,
+              tampilSelesai: item.tampil_selesai,
               sudahTerbit: item.sudah_terbit,
             }))
           )

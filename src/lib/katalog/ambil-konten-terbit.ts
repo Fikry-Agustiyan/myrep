@@ -35,6 +35,7 @@ import {
   type BannerBerandaPublik,
   type ChannelOttPublik,
   type ChannelTvPublik,
+  isBannerBerandaTayang,
   type FaqPublik,
   type KategoriPaket,
   type KontakSalesPublik,
@@ -182,6 +183,8 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
         gambarUrl: bannerBeranda.gambarUrl,
         tautanTujuan: bannerBeranda.tautanTujuan,
         urutan: bannerBeranda.urutan,
+        tampilMulai: bannerBeranda.tampilMulai,
+        tampilSelesai: bannerBeranda.tampilSelesai,
       })
       .from(bannerBeranda)
       .where(eq(bannerBeranda.sudahTerbit, true))
@@ -205,6 +208,9 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
 
   return daftarBanner.filter((banner) => {
+    if (!isBannerBerandaTayang(banner.tampilMulai, banner.tampilSelesai, hariIni)) {
+      return false;
+    }
     if (isBannerBerandaDicabut(banner)) {
       return false;
     }

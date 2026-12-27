@@ -63,10 +63,20 @@ interface StateFormBanner {
   gambarUrl: string | null;
   tautanTujuan: string;
   urutan: string;
+  tampilMulai: string;
+  tampilSelesai: string;
   sudahTerbit: boolean;
 }
 
-type KunciFieldBanner = "judul" | "slug" | "alt" | "gambarUrl" | "tautanTujuan" | "urutan";
+type KunciFieldBanner =
+  | "judul"
+  | "slug"
+  | "alt"
+  | "gambarUrl"
+  | "tautanTujuan"
+  | "urutan"
+  | "tampilMulai"
+  | "tampilSelesai";
 
 function pesanToastError(error: ResponsError): string {
   return error.detail ?? error.pesan;
@@ -84,6 +94,8 @@ function buatFormKosongBanner(urutanBerikutnya: number): StateFormBanner {
     gambarUrl: null,
     tautanTujuan: "",
     urutan: String(urutanBerikutnya),
+    tampilMulai: "",
+    tampilSelesai: "",
     sudahTerbit: false,
   };
 }
@@ -97,6 +109,8 @@ function buatFormDariBaris(item: BarisBannerAdmin): StateFormBanner {
     gambarUrl: item.gambarUrl,
     tautanTujuan: item.tautanTujuan,
     urutan: String(item.urutan),
+    tampilMulai: item.tampilMulai ?? "",
+    tampilSelesai: item.tampilSelesai ?? "",
     sudahTerbit: item.sudahTerbit,
   };
 }
@@ -213,6 +227,8 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
       gambarUrl: form.gambarUrl ?? "",
       tautanTujuan: form.tautanTujuan,
       urutan: Number(form.urutan),
+      tampilMulai: form.tampilMulai || null,
+      tampilSelesai: form.tampilSelesai || null,
       sudahTerbit: form.sudahTerbit,
     };
 
@@ -502,6 +518,58 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                 <PesanErrorField id="banner-tautan-tujuan-error" error={errorField.tautanTujuan} />
               </div>
 
+              <div className={styles["grup-field"]}>
+                <label htmlFor="banner-tampil-mulai" className={styles["label-field"]}>
+                  Mulai Tampil (opsional)
+                </label>
+                <input
+                  id="banner-tampil-mulai"
+                  type="date"
+                  value={form.tampilMulai}
+                  disabled={sedangMenyimpan}
+                  onChange={(event) => {
+                    setForm((sebelum) => ({ ...sebelum, tampilMulai: event.target.value }));
+                    bersihkanErrorField("tampilMulai");
+                  }}
+                  aria-invalid={Boolean(errorField.tampilMulai)}
+                  aria-describedby={
+                    errorField.tampilMulai ? "banner-tampil-mulai-error" : undefined
+                  }
+                  className={styles["input-teks"]}
+                />
+                <PesanErrorField id="banner-tampil-mulai-error" error={errorField.tampilMulai} />
+              </div>
+
+              <div className={styles["grup-field"]}>
+                <label htmlFor="banner-tampil-selesai" className={styles["label-field"]}>
+                  Selesai Tampil (opsional)
+                </label>
+                <input
+                  id="banner-tampil-selesai"
+                  type="date"
+                  value={form.tampilSelesai}
+                  disabled={sedangMenyimpan}
+                  onChange={(event) => {
+                    setForm((sebelum) => ({ ...sebelum, tampilSelesai: event.target.value }));
+                    bersihkanErrorField("tampilSelesai");
+                  }}
+                  aria-invalid={Boolean(errorField.tampilSelesai)}
+                  aria-describedby={
+                    errorField.tampilSelesai
+                      ? "banner-tampil-selesai-error"
+                      : "banner-tampil-petunjuk"
+                  }
+                  className={styles["input-teks"]}
+                />
+                <p id="banner-tampil-petunjuk" className={styles["petunjuk-field"]}>
+                  Banner otomatis berhenti tampil di beranda setelah tanggal selesai tampil.
+                </p>
+                <PesanErrorField
+                  id="banner-tampil-selesai-error"
+                  error={errorField.tampilSelesai}
+                />
+              </div>
+
               <div className={`${styles["grup-field"]} ${styles["kolom-penuh"]}`}>
                 <span className={styles["label-field"]}>Status Penerbitan</span>
                 <div className={styles["baris-checkbox"]}>
@@ -593,8 +661,8 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
             <p className={styles["ringkasan-baris"]}>
               Total {daftarBanner.length} banner terdaftar (
               {daftarBanner.filter((item) => item.sudahTerbit).length} terbit; yang tampil di
-              beranda bisa lebih sedikit bila promo tujuan berakhir, tautan tidak valid, atau banner
-              dicabut)
+              beranda bisa lebih sedikit bila periode tampil atau promo tujuan berakhir, tautan
+              tidak valid, atau banner dicabut)
             </p>
             {bolehUbah ? (
               <button
@@ -677,6 +745,12 @@ export function ManajemenBanner({ daftarBannerAwal, peran }: PropsManajemenBanne
                                 <span className={styles["teks-primer"]}>{item.judul}</span>
                                 <span className={styles["teks-sekunder"]}>{item.slug}</span>
                                 <span className={styles["teks-sekunder"]}>Alt: {item.alt}</span>
+                                {item.tampilMulai || item.tampilSelesai ? (
+                                  <span className={styles["teks-sekunder"]}>
+                                    Tampil {item.tampilMulai ?? "sekarang"} s.d.{" "}
+                                    {item.tampilSelesai ?? "tanpa batas"}
+                                  </span>
+                                ) : null}
                               </div>
                             </td>
                             <td>

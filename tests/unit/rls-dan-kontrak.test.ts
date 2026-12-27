@@ -100,8 +100,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
   test("harus memuat jumlah data tepat pada ke-10 koleksi ketika membaca data/seed-data.json (F30-C1)", () => {
     const jalurSeed = resolve(process.cwd(), "data/seed-data.json");
     const isiMentah = JSON.parse(readFileSync(jalurSeed, "utf8")) as {
-      paket: unknown[];
       promo: unknown[];
+      paket: Array<{
+        slug: string;
+        kecepatan_booster_mbps: number | null;
+        catatan_publik: string | null;
+      }>;
       banner_beranda: Array<{
         slug: string;
         judul: string;
@@ -109,6 +113,8 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
         gambar_url: string;
         tautan_tujuan: string;
         urutan: number;
+        tampil_mulai: string | null;
+        tampil_selesai: string | null;
         sudah_terbit: boolean;
       }>;
       addon_perangkat: unknown[];
@@ -159,6 +165,17 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(
       isiMentah.banner_beranda.every((banner) => banner.gambar_url.startsWith("https://"))
     ).toBe(true);
+    expect(isiMentah.paket.every((paket) => paket.kecepatan_booster_mbps === null)).toBe(true);
+    const paketBySlug = new Map(isiMentah.paket.map((paket) => [paket.slug, paket]));
+    expect(paketBySlug.get("velo-internet-streaming-galaxy-ultimate")?.catatan_publik).toContain(
+      "lebih tinggi dari Nexus Galaxy Ultimate"
+    );
+    expect(paketBySlug.get("mygamer-diamond")?.catatan_publik).toContain("up to 500 Mbps");
+    const bannerDesember = isiMentah.banner_beranda.filter(
+      (banner) => banner.slug.includes("12-12") || banner.slug.includes("desember")
+    );
+    expect(bannerDesember).toHaveLength(4);
+    expect(bannerDesember.every((banner) => banner.tampil_selesai === "2026-12-31")).toBe(true);
   });
 
   test("harus memuat promo Desember banner dan gambar Android Box ketika membaca seed promo", () => {
@@ -346,7 +363,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
 
       expect(kebijakanAnon).toHaveLength(1);
       const ekspresiUsing = ambilTeksSql(kebijakanAnon[0]?.using);
-      if (ekspresiUsing === "sudah_terbit = true") {
+      if (
+        ekspresiUsing === "sudah_terbit = true" ||
+        (konfigurasi.name === "banner_beranda" &&
+          ekspresiUsing ===
+            "sudah_terbit = true and (tampil_mulai is null or tampil_mulai <= (now() at time zone 'Asia/Jakarta')::date) and (tampil_selesai is null or tampil_selesai >= (now() at time zone 'Asia/Jakarta')::date)")
+      ) {
         kontenTerbit.push(konfigurasi.name);
       } else if (ekspresiUsing === "true") {
         referensiTerbuka.push(konfigurasi.name);
@@ -387,6 +409,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     expect(migrasi).toContain(
       'CREATE POLICY "banner_beranda_baca_anon_terbit" ON "banner_beranda" AS PERMISSIVE FOR SELECT TO "anon" USING (sudah_terbit = true)'
     );
+    const migrasiPeriode = readFileSync(
+      resolve(process.cwd(), "db/migrations/0006_periode-tampil-banner.sql"),
+      "utf8"
+    );
+    expect(migrasiPeriode).toContain('ADD COLUMN "tampil_selesai" date');
+    expect(migrasiPeriode).toContain("promo-desember-bayar-3-dapat-4");
     expect(seed).toContain(".onConflictDoNothing({ target: bannerBeranda.slug })");
     expect(seed).toContain("if (!bannerAwal)");
     const aksiBanner = readFileSync(resolve(process.cwd(), "src/lib/admin/aksi-banner.ts"), "utf8");

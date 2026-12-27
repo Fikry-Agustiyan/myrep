@@ -43,6 +43,13 @@
       "when": 1798204585328,
       "tag": "0005_hapus-tabel-fitur-potong",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798393082281,
+      "tag": "0006_periode-tampil-banner",
+      "breakpoints": true
     }
   ]
 }

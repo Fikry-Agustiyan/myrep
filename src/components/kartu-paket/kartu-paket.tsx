@@ -92,7 +92,7 @@ export function KartuPaket({
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
           {paket.kecepatanBoosterMbps ? (
             <span className={styles["pill-booster"]}>
-              Boost {paket.kecepatanBoosterMbps} Mbps, syarat promo berlaku
+              Boost {paket.kecepatanBoosterMbps} Mbps, hanya selama promo aktif pelanggan baru
             </span>
           ) : null}
         </div>

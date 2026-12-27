@@ -102,6 +102,13 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
       continue;
     }
     await expect.poll(async () => gambar.getAttribute("src"), { timeout: 10000 }).not.toBeNull();
+    await expect
+      .poll(
+        async () =>
+          gambar.evaluate((elemen: HTMLImageElement) => elemen.complete && elemen.naturalWidth > 0),
+        { timeout: 15000 }
+      )
+      .toBe(true);
     const hasil = await gambar.evaluate(async (elemen: HTMLImageElement) => {
       if (!elemen.complete || elemen.naturalWidth === 0) {
         await new Promise<void>((resolve) => {

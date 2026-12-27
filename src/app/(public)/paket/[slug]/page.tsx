@@ -15,6 +15,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import {
   LABEL_KATEGORI_PAKET,
+  ambilKecepatanBoosterTampil,
   buatPetaNamaAddon,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
@@ -105,6 +106,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const isBusiness = paket.kategori === "business";
   const kecepatanTeks = formatKecepatan(paket.kecepatanMbps);
+  const kecepatanBoosterTampil = ambilKecepatanBoosterTampil(paket);
   const teksIdealPerangkat =
     paket.idealPerangkat ??
     (paket.maksPerangkat !== null ? `Hingga ${paket.maksPerangkat} perangkat` : "Sesuai kebutuhan");
@@ -151,9 +153,9 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
 
           <div className={styles["baris-kecepatan"]}>
             <span className={styles["nilai-kecepatan"]}>{kecepatanTeks}</span>
-            {paket.kecepatanBoosterMbps ? (
+            {kecepatanBoosterTampil ? (
               <span className={styles["pill-booster"]}>
-                Booster {paket.kecepatanMbps} {"->"} {paket.kecepatanBoosterMbps} Mbps, hanya selama
+                Booster {paket.kecepatanMbps} {"->"} {kecepatanBoosterTampil} Mbps, hanya selama
                 promo aktif pelanggan baru
               </span>
             ) : null}
@@ -173,8 +175,8 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
                   <span className={styles["label-spesifikasi"]}>Kecepatan</span>
                   <span className={styles["nilai-spesifikasi"]}>
                     {kecepatanTeks}
-                    {paket.kecepatanBoosterMbps
-                      ? ` (Booster ke ${paket.kecepatanBoosterMbps} Mbps hanya selama promo aktif pelanggan baru)`
+                    {kecepatanBoosterTampil
+                      ? ` (Booster ke ${kecepatanBoosterTampil} Mbps hanya selama promo aktif pelanggan baru)`
                       : ""}
                   </span>
                 </div>

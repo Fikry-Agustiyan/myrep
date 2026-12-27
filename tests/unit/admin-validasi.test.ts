@@ -373,6 +373,28 @@ describe("skemaPaketAdmin", () => {
     }
   });
 
+  it.each([150, 100])(
+    "harus menolak booster %i Mbps ketika tidak lebih besar dari kecepatan dasar 150 Mbps",
+    (kecepatanBoosterMbps) => {
+      const hasil = skemaPaketAdmin.safeParse({ ...paketDasarValid, kecepatanBoosterMbps });
+      expect(hasil.success).toBe(false);
+      if (!hasil.success) {
+        expect(hasil.error.issues).toContainEqual(
+          expect.objectContaining({
+            path: ["kecepatanBoosterMbps"],
+            message: "Kecepatan booster harus lebih besar dari kecepatan dasar",
+          })
+        );
+      }
+    }
+  );
+
+  it("harus menerima booster null ketika paket tidak punya booster", () => {
+    expect(
+      skemaPaketAdmin.safeParse({ ...paketDasarValid, kecepatanBoosterMbps: null }).success
+    ).toBe(true);
+  });
+
   it("harus menolak data paket ketika kategori, slug, kecepatan, harga, atau panjang teks tidak valid", () => {
     expect(
       skemaPaketAdmin.safeParse({ ...paketDasarValid, kategori: "kategori_asing" }).success

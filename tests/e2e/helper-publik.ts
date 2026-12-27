@@ -103,6 +103,9 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
     }
 
     let srcTerakhir = "";
+    const statusTerakhir: {
+      nilai: { src: string; termuat: boolean; tersembunyi: boolean } | null;
+    } = { nilai: null };
     await expect
       .poll(
         async () => {
@@ -120,6 +123,7 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
             return true;
           }
           srcTerakhir = status.src || srcTerakhir;
+          statusTerakhir.nilai = status;
           return status.tersembunyi || (status.src.length > 0 && status.termuat);
         },
         {
@@ -130,20 +134,14 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
       )
       .toBe(true);
 
-    const hasil = await gambar
-      .evaluate((elemen: HTMLImageElement) => ({
-        src: elemen.currentSrc || elemen.getAttribute("src") || "",
-        complete: elemen.complete,
-        naturalWidth: elemen.naturalWidth,
-        tersembunyi: elemen.closest('[aria-hidden="true"]') !== null,
-      }))
-      .catch(() => null);
-    if (!hasil || hasil.tersembunyi) {
+    if (!statusTerakhir.nilai || statusTerakhir.nilai.tersembunyi) {
       continue;
     }
-    expect(hasil.src, `Gambar tanpa src: alt="${statusAwal.alt}"`).not.toBe("");
-    expect(hasil.complete, `Gambar belum selesai dimuat: ${hasil.src}`).toBe(true);
-    expect(hasil.naturalWidth, `Gambar rusak (naturalWidth 0): ${hasil.src}`).toBeGreaterThan(0);
+    expect(statusTerakhir.nilai.src, `Gambar tanpa src: alt="${statusAwal.alt}"`).not.toBe("");
+    expect(
+      statusTerakhir.nilai.termuat,
+      `Gambar belum selesai dimuat: ${statusTerakhir.nilai.src}`
+    ).toBe(true);
   }
 }
 

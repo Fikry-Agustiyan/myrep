@@ -72,6 +72,8 @@ test.describe("Carousel banner beranda", () => {
     await page.goto("/");
     const carousel = await ambilCarousel(page);
     await verifikasiIndeksAktif(carousel, 0);
+    await page.waitForTimeout(3000);
+    await verifikasiIndeksAktif(carousel, 0);
 
     const trek = carousel.locator('[class*="trek-banner"]');
     const sesiCdp = await page.context().newCDPSession(page);

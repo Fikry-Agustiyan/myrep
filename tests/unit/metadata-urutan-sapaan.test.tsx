@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 import {
   bandingkanPaketKatalog,
   pilihPaketUnggulanBeranda,
@@ -67,9 +67,13 @@ describe("perbaikan metadata, urutan, dan sapaan", () => {
       urutan: nomor,
       sudah_terbit: true,
     }));
+    vi.useFakeTimers();
     const { container } = render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    act(() => vi.advanceTimersByTime(2500));
     const gambar = [...container.querySelectorAll("img")];
     expect(gambar).toHaveLength(3);
+    vi.useRealTimers();
     expect(gambar.map((item) => item.getAttribute("loading"))).toEqual(["eager", "lazy", "lazy"]);
     expect(gambar[0].getAttribute("fetchpriority")).toBe("high");
   });

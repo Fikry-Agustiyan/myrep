@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 
 vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
   ambilTanggalHariIniTerbit: async () => "2026-12-24",
@@ -120,7 +120,7 @@ describe("beranda slide", () => {
     expect(screen.getAllByRole("heading", { level: 2 }).map((judul) => judul.textContent)).toEqual([
       "Paket Rumah Unggulan",
       "Promo",
-      "2 Platform Streaming",
+      "2 Layanan/Varian OTT",
       "20 Channel TV",
       "Pertanyaan yang Sering Diajukan",
       "Ketersediaan Layanan",

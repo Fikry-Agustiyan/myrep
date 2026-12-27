@@ -40,9 +40,8 @@ describe("revisi temuan audit publik", () => {
     );
     expect(screen.getByText(/Rp333\.000\/bulan termasuk PPN 11%/)).toBeTruthy();
   });
-  it("recommender mengunci langkah dan estimator menyembunyikan OTT untuk Business", () => {
+  it("estimator menyembunyikan OTT untuk Business", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
-    expect(s).toContain("aria-disabled={jumlahPerangkatKuis === null || undefined}");
     expect(s).toContain('paketTerpilihEstimator.kategori === "business"');
     expect(s).toContain("item-checkbox-addon-terpilih");
   });

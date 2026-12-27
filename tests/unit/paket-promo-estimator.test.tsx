@@ -137,6 +137,59 @@ describe("paket, promo, dan estimator", () => {
     );
   });
 
+  it("add-on OTT pilihan rumah tidak terbawa ke estimator Business", () => {
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketRumah, paketBusiness]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={addonOtt}
+        nomorWaSales="6281234567890"
+      />
+    );
+
+    fireEvent.click(screen.getByLabelText(/WeTV VIP/));
+    fireEvent.click(screen.getByRole("button", { name: /Business/ }));
+
+    const ringkasan = screen.getByRole("heading", {
+      name: "Rincian Tagihan",
+    }).parentElement as HTMLElement;
+    expect(screen.getByLabelText("Pilih Paket Business")).toBeTruthy();
+    expect(within(ringkasan).queryByText("WeTV VIP")).toBeNull();
+    expect(ringkasan.textContent).toContain("Subtotal sebelum PPNRp634.000");
+    expect(ringkasan.textContent).toContain("PPN 11%Rp69.740");
+    expect(ringkasan.textContent).toContain("Total/bulanRp703.740");
+    const tautanWa = within(ringkasan).getByRole("link", { name: "Langganan via WhatsApp" });
+    const pesanWa = decodeURIComponent(tautanWa.getAttribute("href") ?? "");
+    expect(pesanWa).not.toContain("WeTV VIP");
+    expect(pesanWa).toContain("tanpa add-on berbayar");
+    expect(pesanWa).toContain("Total termasuk PPN 11%: Rp703.740/bulan");
+  });
+
+  it("memilih paket di estimator mempertahankan fokus di select", () => {
+    const paketLain: PaketPublik = {
+      ...paketRumah,
+      id: "velo-300",
+      slug: "velo-300",
+      nama: "Velo 300",
+      kecepatanMbps: 300,
+    };
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketRumah, paketLain]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={addonOtt}
+        nomorWaSales="6281234567890"
+      />
+    );
+
+    const selectPaket = screen.getByLabelText("Pilih Paket Rumah");
+    selectPaket.focus();
+    fireEvent.change(selectPaket, {
+      target: { value: "velo-300" },
+    });
+    expect(document.activeElement).toBe(selectPaket);
+  });
+
   it("harus melipat promo berakhir dalam details dan hanya promo berjalan yang punya Ambil promo", () => {
     const { container } = render(
       <DaftarPromo

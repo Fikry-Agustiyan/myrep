@@ -6,7 +6,6 @@ import { ToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { buatResponsError, KODE_ERROR } from "@/lib/validasi/kode-error";
-import { rekomendasiPaketKuis } from "@/lib/validasi/kuis-paket";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-dan-formulir";
 
 describe("Perbaikan audit menyeluruh", () => {
@@ -35,29 +34,6 @@ describe("Perbaikan audit menyeluruh", () => {
     expect(elemen.getAttribute("aria-disabled")).toBe("true");
     expect(elemen.getAttribute("data-cta-wa-nonaktif")).toBe("true");
     expect(elemen.tagName).toBe("SPAN");
-  });
-
-  it("harus memberi label PPN kuis sesuai status harga paket", () => {
-    const hasil = rekomendasiPaketKuis(
-      [
-        {
-          slug: "paket-ppn",
-          nama: "Paket PPN",
-          kategori: "internet_only",
-          subTab: null,
-          kecepatanMbps: 100,
-          hargaBulananIdr: 277500,
-          hargaTermasukPpn: true,
-          maksPerangkat: null,
-          sudahTerbit: true,
-          sumberSekunder: false,
-        },
-      ],
-      { jumlahPerangkat: 2, aktivitas: "wfh", anggaranMaksIdr: 250000 }
-    );
-    expect(hasil).toHaveLength(1);
-    expect(hasil[0].alasan).toContain("sudah termasuk PPN");
-    expect(hasil[0].alasan).not.toContain("sebelum PPN");
   });
 });
 

@@ -126,6 +126,12 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       aria-roledescription="carousel"
       aria-label="Banner pilihan MyRepublic"
       className={styles["section-banner"]}
+      onMouseEnter={() => {
+        pointerDiDalamRef.current = true;
+      }}
+      onMouseLeave={() => {
+        pointerDiDalamRef.current = false;
+      }}
       onPointerDown={() => {
         pointerDiDalamRef.current = true;
       }}

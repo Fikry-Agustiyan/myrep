@@ -23,6 +23,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const [indeksAktif, setIndeksAktif] = useState(0);
   const [dijedaManual, setDijedaManual] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const trekRef = useRef<HTMLDivElement | null>(null);
   const pointerDiDalamRef = useRef(false);
 
   useEffect(() => {
@@ -54,24 +55,57 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const indeksAman = Math.min(indeksAktif, Math.max(bannerTerbit.length - 1, 0));
   const banner = bannerTerbit[indeksAman];
   if (!banner) return null;
-  const pindahKe = (indeks: number) =>
-    setIndeksAktif((indeks + bannerTerbit.length) % bannerTerbit.length);
+  const pindahKe = (indeks: number) => {
+    const tujuan = (indeks + bannerTerbit.length) % bannerTerbit.length;
+    setIndeksAktif(tujuan);
+    const trek = trekRef.current;
+    if (trek && typeof trek.scrollTo === "function")
+      trek.scrollTo({ left: tujuan * trek.clientWidth, behavior: "smooth" });
+  };
 
-  const isi = (
-    <GambarKonten
-      gambarUrl={banner.gambar_url}
-      alt={banner.alt}
-      judul={banner.judul}
-      kategori="banner"
-      labelKategori="Promo Pilihan"
-      sublabel="Lihat penawaran"
-      rasio="banner"
-      prioritas={indeksAman === 0}
-      muatSegera
-      sizes="(max-width: 768px) 100vw, 1212px"
-      kualitas={55}
-    />
-  );
+  const renderSlide = (item: BannerBeranda, indeks: number) => {
+    const aktif = indeks === indeksAman;
+    const tetangga =
+      Math.abs(indeks - indeksAman) <= 1 ||
+      (indeksAman === 0 && indeks === bannerTerbit.length - 1) ||
+      (indeksAman === bannerTerbit.length - 1 && indeks === 0);
+    const isi = tetangga ? (
+      <GambarKonten
+        gambarUrl={item.gambar_url}
+        alt={item.alt}
+        judul={item.judul}
+        kategori="banner"
+        labelKategori="Promo Pilihan"
+        sublabel="Lihat penawaran"
+        rasio="banner"
+        prioritas={indeks === 0}
+        muatSegera={aktif}
+        sizes="(max-width: 768px) 100vw, 1212px"
+        kualitas={55}
+      />
+    ) : null;
+    return (
+      <article
+        key={item.slug}
+        aria-roledescription="slide"
+        aria-label={`${indeks + 1} dari ${bannerTerbit.length}: ${item.judul}`}
+        aria-hidden={!aktif}
+        className={styles["slide-banner"]}
+      >
+        {isTautanTujuanBannerValid(item.tautan_tujuan) ? (
+          <Link
+            href={item.tautan_tujuan}
+            tabIndex={aktif ? 0 : -1}
+            className={styles["tautan-banner"]}
+          >
+            {isi}
+          </Link>
+        ) : (
+          <span className={styles["tautan-banner"]}>{isi}</span>
+        )}
+      </article>
+    );
+  };
 
   return (
     <section
@@ -94,20 +128,21 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       }}
     >
       <div className={styles["wadah-banner"]}>
-        <div className={styles["trek-banner"]}>
-          <article
-            aria-roledescription="slide"
-            aria-label={`${indeksAman + 1} dari ${bannerTerbit.length}: ${banner.judul}`}
-            className={styles["slide-banner"]}
-          >
-            {isTautanTujuanBannerValid(banner.tautan_tujuan) ? (
-              <Link href={banner.tautan_tujuan} className={styles["tautan-banner"]}>
-                {isi}
-              </Link>
-            ) : (
-              <span className={styles["tautan-banner"]}>{isi}</span>
-            )}
-          </article>
+        <div
+          ref={trekRef}
+          className={styles["trek-banner"]}
+          onScroll={(event) => {
+            const trek = event.currentTarget;
+            if (trek.clientWidth > 0) {
+              const indeks = Math.min(
+                Math.max(Math.round(trek.scrollLeft / trek.clientWidth), 0),
+                bannerTerbit.length - 1
+              );
+              if (indeks !== indeksAman) setIndeksAktif(indeks);
+            }
+          }}
+        >
+          {bannerTerbit.map(renderSlide)}
         </div>
         {bannerTerbit.length > 1 ? (
           <>

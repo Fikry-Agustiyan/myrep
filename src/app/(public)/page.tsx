@@ -95,7 +95,7 @@ export default async function BerandaPage() {
 
       <section
         aria-labelledby="judul-paket-beranda"
-        className="tunda-render bg-base-white py-12 lg:py-16"
+        className="bg-base-white py-12 lg:py-16"
       >
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -135,7 +135,7 @@ export default async function BerandaPage() {
       {promoBerjalan.length > 0 ? (
         <section
           aria-labelledby="judul-promo-beranda"
-          className="tunda-render bg-surface-light-muted py-12 lg:py-16"
+          className="bg-surface-light-muted py-12 lg:py-16"
         >
           <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col gap-6 px-4 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-4">

@@ -63,7 +63,7 @@ export default async function ChannelOttPage() {
               <span>Pencarian, filter kategori, kelompok nomor</span>
             </li>
             <li>
-              <strong>{daftarChannelOtt.length} Platform Streaming</strong>
+              <strong>{daftarChannelOtt.length} Layanan/Varian OTT</strong>
               <span>Direktori Channel TV & OTT</span>
             </li>
             <li>

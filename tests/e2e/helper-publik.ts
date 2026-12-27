@@ -102,11 +102,12 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
       continue;
     }
     await expect.poll(async () => gambar.getAttribute("src"), { timeout: 10000 }).not.toBeNull();
+    const srcAwal = await gambar.getAttribute("src");
     await expect
       .poll(
         async () =>
           gambar.evaluate((elemen: HTMLImageElement) => elemen.complete && elemen.naturalWidth > 0),
-        { timeout: 15000 }
+        { timeout: 15000, message: `Gambar tidak termuat: ${srcAwal}` }
       )
       .toBe(true);
     const hasil = await gambar.evaluate(async (elemen: HTMLImageElement) => {

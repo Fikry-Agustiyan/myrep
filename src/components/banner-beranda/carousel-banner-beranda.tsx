@@ -25,6 +25,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const sectionRef = useRef<HTMLElement | null>(null);
   const trekRef = useRef<HTMLDivElement | null>(null);
   const pointerDiDalamRef = useRef(false);
+  const tujuanScrollRef = useRef<number | null>(null);
 
   useEffect(() => {
     let aktif = true;
@@ -66,6 +67,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const pindahKe = (indeks: number) => {
     const tujuan = (indeks + bannerTerbit.length) % bannerTerbit.length;
     setIndeksAktif(tujuan);
+    tujuanScrollRef.current = tujuan;
     const trek = trekRef.current;
     if (trek && typeof trek.scrollTo === "function")
       trek.scrollTo({
@@ -136,6 +138,8 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") pindahKe(indeksAman - 1);
         if (event.key === "ArrowRight") pindahKe(indeksAman + 1);
+        if (event.key === "Home") pindahKe(0);
+        if (event.key === "End") pindahKe(bannerTerbit.length - 1);
       }}
     >
       <div className={styles["wadah-banner"]}>
@@ -149,7 +153,11 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 Math.max(Math.round(trek.scrollLeft / trek.clientWidth), 0),
                 bannerTerbit.length - 1
               );
-              if (indeks !== indeksAman) setIndeksAktif(indeks);
+              if (tujuanScrollRef.current !== null) {
+                if (indeks === tujuanScrollRef.current) tujuanScrollRef.current = null;
+              } else if (indeks !== indeksAman) {
+                setIndeksAktif(indeks);
+              }
             }
           }}
         >

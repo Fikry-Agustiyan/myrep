@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 
 vi.mock("@/lib/katalog/ambil-konten-terbit", () => ({
   ambilTanggalHariIniTerbit: async () => "2026-12-24",

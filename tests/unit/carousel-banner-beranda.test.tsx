@@ -6,7 +6,7 @@ import {
   CarouselBannerBeranda,
   siapkanBannerBeranda,
   type BannerBeranda,
-} from "@/components/banner-beranda/carousel-banner-beranda";
+} from "@/components/banner-beranda/carousel-banner-penuh";
 
 const daftarBanner: BannerBeranda[] = [
   {

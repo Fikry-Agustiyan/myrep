@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
+import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-penuh";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { HeaderPublik } from "@/components/header-publik/header-publik";
 import { KatalogPaketInteraktif } from "@/components/paket/katalog-paket-interaktif";

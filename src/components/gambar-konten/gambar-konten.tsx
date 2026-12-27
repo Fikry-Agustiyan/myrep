@@ -165,7 +165,9 @@ export function GambarKonten({
           <span className={styles["judul-poster"]}>{judulTampil}</span>
         </div>
       ) : null}
-      {dekat && (pakaiSupabaseImage || pakaiGambarSapi) && gambarUrl ? (
+      {dekat &&
+      (pakaiSupabaseImage || pakaiGambarSapi || (pakaiGambarLokal && kategori === "banner")) &&
+      gambarUrl ? (
         <Image
           src={urlCadangan ?? gambarUrl}
           alt={alt}
@@ -177,7 +179,7 @@ export function GambarKonten({
           draggable={false}
           priority={prioritas}
           fetchPriority={prioritas ? "high" : "low"}
-          decoding="async"
+          decoding={prioritas ? "sync" : "async"}
           loading={prioritas || muatSegera ? "eager" : "lazy"}
           onLoad={(event) => dekodeLaluTandai(event.currentTarget, () => setUrlMuat(gambarUrl))}
           onError={() => {

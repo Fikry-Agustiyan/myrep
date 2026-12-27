@@ -61,7 +61,8 @@
 }
 
 .tombol-batal,
-.tombol-hapus {
+.tombol-hapus,
+.tombol-konfirmasi {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -89,21 +90,31 @@
   color: var(--base-white);
 }
 
+.tombol-konfirmasi {
+  border: 0;
+  background: var(--primary);
+  color: var(--base-white);
+}
+
 .tombol-batal:active:not(:disabled),
-.tombol-hapus:active:not(:disabled) {
+.tombol-hapus:active:not(:disabled),
+.tombol-konfirmasi:active:not(:disabled) {
   transform: scale(0.97);
 }
 
 .tombol-batal:disabled,
 .tombol-hapus:disabled,
+.tombol-konfirmasi:disabled,
 .tombol-batal[aria-disabled="true"],
-.tombol-hapus[aria-disabled="true"] {
+.tombol-hapus[aria-disabled="true"],
+.tombol-konfirmasi[aria-disabled="true"] {
   opacity: 0.65;
   cursor: not-allowed;
 }
 
 .tombol-batal:focus-visible,
-.tombol-hapus:focus-visible {
+.tombol-hapus:focus-visible,
+.tombol-konfirmasi:focus-visible {
   outline: 2px solid var(--focus-ring-light);
   outline-offset: 2px;
 }
@@ -138,5 +149,9 @@
 
   .tombol-hapus:hover:not(:disabled) {
     background: #912018;
+  }
+
+  .tombol-konfirmasi:hover:not(:disabled) {
+    background: var(--primary-hover);
   }
 }

@@ -5,7 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus, Search } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
-import styles from "./faq-accordion.module.css";
+import stylesAccordion from "./faq-accordion.module.css";
+import stylesBersama from "./faq-bersama.module.css";
+
+const styles = { ...stylesBersama, ...stylesAccordion };
 
 export interface PropsFaqAccordion {
   daftarFaq: FaqPublik[];

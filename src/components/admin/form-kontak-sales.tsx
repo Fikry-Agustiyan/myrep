@@ -5,13 +5,18 @@ import { useRouter } from "next/navigation";
 import { ExternalLink, MessageCircle, Save, ShieldAlert } from "lucide-react";
 import { pindahFokusKeTombolSubmit } from "@/components/admin/fokus-form-admin";
 import { buatPembersihErrorForm, formatTanggalWib } from "@/components/admin/kontrol-tabel-admin";
+import { ModalKonfirmasiHapus } from "@/components/admin/modal-konfirmasi-hapus";
 import { ToastAdmin, useToastAdmin } from "@/components/admin/toast-admin";
 import { PesanErrorField } from "@/components/formulir/elemen-formulir";
 import elemenFormulirStyles from "@/components/formulir/elemen-formulir.module.css";
 import { simpanKontakSalesAdmin, type BarisKontakSalesAdmin } from "@/lib/admin/aksi-kontak-sales";
 import { KODE_ERROR, buatResponsError, type ResponsError } from "@/lib/validasi/kode-error";
 import { petakanErrorZod, skemaKontakSales } from "@/lib/validasi/url-dan-formulir";
-import { buatTautanWa } from "@/lib/whatsapp/buat-tautan-wa";
+import {
+  buatTautanWa,
+  formatNomorWaLokal,
+  normalisasiNomorWa,
+} from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./manajemen-tabel.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
@@ -33,6 +38,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
   const [errorField, setErrorField] = useState<Partial<Record<KunciFieldKontak, ResponsError>>>({});
   const [errorForm, setErrorForm] = useState<ResponsError | null>(null);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const [nomorBaruMenunggu, setNomorBaruMenunggu] = useState<string | null>(null);
   const { toast, tampilkanToast, tutupToast } = useToastAdmin();
 
   const bersihkanErrorField = buatPembersihErrorForm<KunciFieldKontak>(setErrorField, setErrorForm);
@@ -62,6 +68,16 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
       return;
     }
 
+    const nomorLama = normalisasiNomorWa(kontakTersimpan.nomorWa) ?? kontakTersimpan.nomorWa;
+    if (validasiKlien.data.nomor_wa !== nomorLama) {
+      setNomorBaruMenunggu(validasiKlien.data.nomor_wa);
+      return;
+    }
+
+    await simpan();
+  }
+
+  async function simpan(): Promise<boolean> {
     setSedangMenyimpan(true);
 
     try {
@@ -72,7 +88,7 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
           hasil.error.detail ? `${hasil.error.pesan}: ${hasil.error.detail}` : hasil.error.pesan,
           "error"
         );
-        return;
+        return false;
       }
 
       setKontakTersimpan(hasil.data);
@@ -83,10 +99,12 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
       });
       tampilkanToast("Kontak WhatsApp sales berhasil diperbarui.");
       router.refresh();
+      return true;
     } catch {
       const errorServer = buatResponsError(KODE_ERROR.KESALAHAN_SERVER);
       setErrorForm(errorServer);
       tampilkanToast(errorServer.pesan, "error");
+      return false;
     } finally {
       setSedangMenyimpan(false);
     }
@@ -281,6 +299,31 @@ export function FormKontakSales({ kontakAwal, bisaUbah }: PropsFormKontakSales) 
           </div>
         </aside>
       </div>
+
+      <ModalKonfirmasiHapus
+        terbuka={nomorBaruMenunggu !== null}
+        judul="Konfirmasi Perubahan Nomor Sales"
+        deskripsi={
+          <span>
+            Nomor WhatsApp sales berubah dari{" "}
+            <strong>{formatNomorWaLokal(kontakTersimpan.nomorWa)}</strong> menjadi{" "}
+            <strong>{nomorBaruMenunggu ? formatNomorWaLokal(nomorBaruMenunggu) : ""}</strong>.
+            Seluruh tombol WhatsApp di situs publik akan memakai nomor baru setelah disimpan.
+          </span>
+        }
+        sedangMenghapus={sedangMenyimpan}
+        labelTombolKonfirmasi="Simpan Nomor Baru"
+        labelTombolSedangKonfirmasi="Menyimpan..."
+        konfirmasiUtama
+        onBatal={() => setNomorBaruMenunggu(null)}
+        onKonfirmasi={() => {
+          void (async () => {
+            if (await simpan()) {
+              setNomorBaruMenunggu(null);
+            }
+          })();
+        }}
+      />
 
       <ToastAdmin toast={toast} onTutup={tutupToast} />
     </div>

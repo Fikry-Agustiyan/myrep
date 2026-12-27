@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import styles from "./modal-konfirmasi-hapus.module.css";
 
 export interface PropsModalKonfirmasiHapus {
   terbuka: boolean;
   judul?: string;
-  namaEntitas: string;
-  deskripsi?: string;
+  namaEntitas?: string;
+  deskripsi?: ReactNode;
   sedangMenghapus?: boolean;
+  labelTombolKonfirmasi?: string;
+  labelTombolSedangKonfirmasi?: string;
+  konfirmasiUtama?: boolean;
   onBatal: () => void;
   onKonfirmasi: () => void;
 }
@@ -20,6 +23,9 @@ export function ModalKonfirmasiHapus({
   namaEntitas,
   deskripsi,
   sedangMenghapus = false,
+  labelTombolKonfirmasi = "Hapus Data",
+  labelTombolSedangKonfirmasi = "Menghapus...",
+  konfirmasiUtama = false,
   onBatal,
   onKonfirmasi,
 }: PropsModalKonfirmasiHapus) {
@@ -85,9 +91,13 @@ export function ModalKonfirmasiHapus({
           <AlertDialog.Title className={styles["judul"]}>{judul}</AlertDialog.Title>
           <AlertDialog.Description className={styles["deskripsi"]}>
             {deskripsi ? (
-              <>
-                {deskripsi} <strong>{namaEntitas}</strong>
-              </>
+              namaEntitas ? (
+                <>
+                  {deskripsi} <strong>{namaEntitas}</strong>
+                </>
+              ) : (
+                deskripsi
+              )
             ) : (
               <>
                 Apakah Anda yakin ingin menghapus <strong>{namaEntitas}</strong>? Tindakan ini tidak
@@ -116,9 +126,9 @@ export function ModalKonfirmasiHapus({
                   event.preventDefault();
                   if (!sedangMenghapus) onKonfirmasi();
                 }}
-                className={styles["tombol-hapus"]}
+                className={styles[konfirmasiUtama ? "tombol-konfirmasi" : "tombol-hapus"]}
               >
-                {sedangMenghapus ? "Menghapus..." : "Hapus Data"}
+                {sedangMenghapus ? labelTombolSedangKonfirmasi : labelTombolKonfirmasi}
               </button>
             </AlertDialog.Action>
           </div>

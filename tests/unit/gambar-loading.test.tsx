@@ -193,4 +193,26 @@ describe("pemuatan gambar layar pertama", () => {
     expect(css).not.toContain("opacity: 0.72");
     expect(css).not.toContain("transition: opacity");
   });
+
+  it("kualitas gambar banner termasuk daftar yang diizinkan konfigurasi gambar", () => {
+    const konfigurasi = readFileSync(resolve(process.cwd(), "next.config.ts"), "utf8");
+    const daftarKualitas = konfigurasi
+      .match(/qualities:\s*\[([^\]]+)\]/)?.[1]
+      .split(",")
+      .map((nilai) => Number(nilai.trim()));
+    expect(daftarKualitas?.length).toBeGreaterThan(0);
+
+    for (const berkas of [
+      "src/components/banner-beranda/carousel-banner-beranda.tsx",
+      "src/components/banner-beranda/carousel-banner-penuh.tsx",
+    ]) {
+      const tsx = readFileSync(resolve(process.cwd(), berkas), "utf8");
+      const kualitas = [...tsx.matchAll(/kualitas=\{(\d+)\}/g)].map((cocok) => Number(cocok[1]));
+      expect(kualitas.length).toBeGreaterThan(0);
+      for (const nilai of kualitas) {
+        expect(daftarKualitas).toContain(nilai);
+      }
+      expect(tsx).toContain("sizes={UKURAN_GAMBAR_BANNER}");
+    }
+  });
 });

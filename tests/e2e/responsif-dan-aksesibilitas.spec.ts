@@ -174,7 +174,9 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
               document.body.style.overflow,
             ])
           ).toEqual(["hidden", "hidden"]);
-          await page.getByRole("button", { name: "Tutup menu navigasi" }).click();
+          await expect(drawer.getByRole("button", { name: "Tutup menu" })).toBeVisible();
+          await drawer.getByRole("button", { name: "Tutup menu" }).click();
+          await expect(drawer).toBeHidden();
           await page.evaluate(() => {
             document.querySelectorAll("style").forEach((item) => {
               if (item.textContent?.includes("letter-spacing: 0.12em")) item.remove();
@@ -188,6 +190,45 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
       expect(ambilError()).toEqual([]);
     });
   }
+
+  test("tombol tutup drawer menutup drawer dan fokus kembali ke hamburger pada lebar 320 dan 390", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop-1280",
+      "Pengujian drawer lintas viewport dijalankan tunggal pada project desktop-1280"
+    );
+
+    const ambilError = pantauErrorHalaman(page);
+    await bukaDanTungguSiap(page, "/");
+
+    for (const vp of [
+      { width: 320, height: 800 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(vp);
+      const tombolHamburger = page.getByRole("button", { name: "Buka menu navigasi" });
+      await tombolHamburger.click();
+
+      const drawer = page.locator("#drawer-navigasi-publik");
+      await expect(drawer).toBeVisible();
+      const tombolTutup = drawer.getByRole("button", { name: "Tutup menu" });
+      await expect(tombolTutup).toBeVisible();
+      const kotakTutup = await tombolTutup.boundingBox();
+      expect(kotakTutup).not.toBeNull();
+      if (kotakTutup) {
+        expect(kotakTutup.height).toBeGreaterThanOrEqual(44);
+        expect(kotakTutup.x + kotakTutup.width).toBeLessThanOrEqual(vp.width);
+      }
+
+      await tombolTutup.click();
+      await expect(drawer).toBeHidden();
+      await expect(tombolHamburger).toBeFocused();
+      await verifikasiTanpaOverflowHorizontal(page);
+    }
+
+    expect(ambilError()).toEqual([]);
+  });
 
   test("tidak menampilkan sticky CTA mobile ketika beranda dibuka (F31-C1)", async ({
     page,

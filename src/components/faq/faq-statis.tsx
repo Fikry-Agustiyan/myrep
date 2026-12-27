@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
-import styles from "./faq-accordion.module.css";
+import styles from "./faq-bersama.module.css";
 
 export function FaqStatis({ daftarFaq }: { daftarFaq: FaqPublik[] }) {
   return (
-    <section aria-labelledby="judul-faq" className={styles["section-faq"]}>
+    <section aria-labelledby="judul-faq" className={`${styles["section-faq"]} tunda-render`}>
       <div className={styles["wadah-section"]}>
         <div className={styles["kepala-section"]}>
           <h2 id="judul-faq" className={styles["judul-section"]}>

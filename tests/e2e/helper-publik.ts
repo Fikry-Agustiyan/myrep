@@ -95,6 +95,12 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
     if (!(await gambar.isVisible())) {
       continue;
     }
+    const slideTersembunyi = await gambar.evaluate(
+      (elemen: HTMLImageElement) => elemen.closest('[aria-hidden="true"]') !== null
+    );
+    if (slideTersembunyi) {
+      continue;
+    }
 
     try {
       await gambar.scrollIntoViewIfNeeded();

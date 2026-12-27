@@ -39,7 +39,7 @@ export function useDekatViewport<T extends HTMLElement = HTMLDivElement>(aktif: 
       (entri) => {
         if (entri.some((item) => item.isIntersecting)) setDekat(true);
       },
-      { rootMargin: "600px" }
+      { rootMargin: "1200px" }
     );
     pengamat.observe(wadah);
     return () => pengamat.disconnect();

@@ -14,23 +14,12 @@ import {
 } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
-import { isBannerBerandaDicabut } from "@/lib/katalog/gambar-resmi";
+import { siapkanBannerBeranda, type PropsCarouselBannerBeranda } from "./persiapan-banner";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-gambar";
 import styles from "./carousel-banner-beranda.module.css";
 
-export interface BannerBeranda {
-  slug: string;
-  judul: string;
-  alt: string;
-  gambar_url: string;
-  tautan_tujuan: string;
-  urutan: number;
-  sudah_terbit: boolean;
-}
-
-export interface PropsCarouselBannerBeranda {
-  daftarBanner: BannerBeranda[];
-}
+export type { BannerBeranda, PropsCarouselBannerBeranda } from "./persiapan-banner";
+export { siapkanBannerBeranda };
 
 const JEDA_PUTAR_OTOMATIS_MS = 6000;
 const BATAS_GESER_PROGRAMATIS_MS = 1500;
@@ -38,23 +27,6 @@ const BATAS_MAKS_GESER_PROGRAMATIS_MS = 3000;
 const JEDA_AKHIR_GESER_MANUAL_MS = 250;
 const MAKS_PERCOBAAN_GESER_PROGRAMATIS = 3;
 const AMBANG_RODA_HORIZONTAL = 8;
-
-export function siapkanBannerBeranda(daftarBanner: BannerBeranda[]): BannerBeranda[] {
-  return daftarBanner
-    .filter(
-      (banner) =>
-        banner.sudah_terbit &&
-        !isBannerBerandaDicabut({
-          slug: banner.slug,
-          judul: banner.judul,
-          alt: banner.alt,
-          gambarUrl: banner.gambar_url,
-          tautanTujuan: banner.tautan_tujuan,
-        })
-    )
-    .slice()
-    .sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
-}
 
 function gerakDikurangi(): boolean {
   return (
@@ -64,10 +36,14 @@ function gerakDikurangi(): boolean {
   );
 }
 
-export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeranda) {
+export function CarouselBannerBeranda({
+  daftarBanner,
+  indeksAwal = 0,
+  dijedaAwal = false,
+}: PropsCarouselBannerBeranda) {
   const bannerTerbit = useMemo(() => siapkanBannerBeranda(daftarBanner), [daftarBanner]);
-  const [indeksAktif, setIndeksAktif] = useState(0);
-  const [dijedaManual, setDijedaManual] = useState(false);
+  const [indeksAktif, setIndeksAktif] = useState(indeksAwal);
+  const [dijedaManual, setDijedaManual] = useState(dijedaAwal);
   const [sedangHover, setSedangHover] = useState(false);
   const [sedangFokus, setSedangFokus] = useState(false);
   const [gerakDikurangiAktif, setGerakDikurangiAktif] = useState(false);
@@ -557,8 +533,8 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   rasio="banner"
                   prioritas={aktif && indeks === 0}
                   muatSegera={aktif}
-                  sizes="(max-width: 768px) 88vw, 1212px"
-                  kualitas={40}
+                  sizes="(max-width: 768px) 100vw, 1212px"
+                  kualitas={55}
                 />
               ) : null;
             const kelasSlide = styles["slide-banner"];

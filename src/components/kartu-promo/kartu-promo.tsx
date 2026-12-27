@@ -46,7 +46,7 @@ export function KartuPromo({
           labelKategori="Promo"
           rasio="kartu"
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 400px"
-          kualitas={40}
+          kualitas={60}
         />
       ) : null}
       {angkaUtama ? (

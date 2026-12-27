@@ -64,7 +64,7 @@ export function GeserRail({
         (entri) => {
           if (entri.some((item) => item.isIntersecting)) muat();
         },
-        { rootMargin: "600px" }
+        { rootMargin: "1200px" }
       );
       pengamat.observe(wadah);
     }

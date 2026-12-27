@@ -148,6 +148,7 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
                 rasio="kartu"
                 prioritas
                 sizes="(max-width: 640px) 100vw, 768px"
+                kualitas={60}
               />
             ) : null}
 

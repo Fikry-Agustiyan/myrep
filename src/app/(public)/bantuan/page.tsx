@@ -18,7 +18,7 @@ import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { ambilFaqTerbit, ambilKontakSalesAktif } from "@/lib/katalog/ambil-konten-terbit";
 import { DAFTAR_TOPIK_BANTUAN } from "@/lib/katalog/tipe-katalog";
 import { metadataSeo } from "@/lib/seo";
-import { buatTautanWaUmum, formatNomorWaLokal } from "@/lib/whatsapp/buat-tautan-wa";
+import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 
 export const metadata: Metadata = metadataSeo("/bantuan", {
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic",
@@ -53,7 +53,6 @@ const PILIHAN_BANTUAN = [
 
 export default async function BantuanPage() {
   const [daftarFaq, kontakSales] = await Promise.all([ambilFaqTerbit(), ambilKontakSalesAktif()]);
-  const nomorWaLokal = formatNomorWaLokal(kontakSales.nomorWa);
 
   return (
     <div className="bg-background text-foreground">
@@ -71,8 +70,7 @@ export default async function BantuanPage() {
               Anda butuh yang mana?
             </h2>
             <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
-              Dua pilihan ini terhubung ke nomor WhatsApp yang sama
-              {kontakSales.nomorWa ? ` (${nomorWaLokal})` : ""}. Pesan pembukanya berbeda supaya
+              Dua pilihan ini terhubung ke WhatsApp yang sama. Pesan pembukanya berbeda supaya
               pesanmu langsung jelas sejak awal.
             </p>
           </div>

@@ -184,7 +184,7 @@ describe("pemuatan gambar layar pertama", () => {
     );
     expect(css).toContain("padding: 0 0 48px");
     const tsx = readFileSync(
-      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-beranda.tsx"),
+      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-penuh.tsx"),
       "utf8"
     );
     expect(tsx).toContain("bottom-0.5 left-0");

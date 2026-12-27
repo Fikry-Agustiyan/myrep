@@ -120,7 +120,7 @@ describe("beranda slide", () => {
     expect(screen.getAllByRole("heading", { level: 2 }).map((judul) => judul.textContent)).toEqual([
       "Paket Rumah Unggulan",
       "Promo",
-      "2 Platform Streaming",
+      "2 Layanan/Varian OTT",
       "20 Channel TV",
       "Pertanyaan yang Sering Diajukan",
       "Ketersediaan Layanan",

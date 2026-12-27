@@ -68,7 +68,7 @@ describe("direktori OTT dan channel TV", () => {
       />
     );
 
-    expect(screen.getByRole("heading", { level: 2, name: "2 Platform Streaming" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "2 Layanan/Varian OTT" })).toBeTruthy();
     expect(screen.queryByText(/145 channel/)).toBeNull();
   });
 
@@ -110,13 +110,13 @@ describe("direktori OTT dan channel TV", () => {
 
   it("harus memakai jumlah nol dan satu pada judul rail ketika data kosong atau tunggal", () => {
     const { rerender } = render(<RailOtt daftarOtt={[]} />);
-    expect(screen.getByRole("heading", { level: 2, name: "0 Platform Streaming" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "0 Layanan/Varian OTT" })).toBeTruthy();
     rerender(
       <RailOtt
         daftarOtt={[{ id: "1", slug: "vidio", nama: "Vidio", tipe: "ott", gambarUrl: null }]}
       />
     );
-    expect(screen.getByRole("heading", { level: 2, name: "1 Platform Streaming" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "1 Layanan/Varian OTT" })).toBeTruthy();
   });
 
   it("harus mengisi fallback dan membuang teks duplikat ketika judul label sublabel sama atau kosong", () => {

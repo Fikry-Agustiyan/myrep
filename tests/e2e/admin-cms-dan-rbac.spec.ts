@@ -182,7 +182,7 @@ test("harus menampilkan KPI dashboard dan mengelola pengguna beserta proteksi ad
     hasText: "Channel TV & OTT",
   });
   await expect(kartuChannel).toContainText("155");
-  await expect(kartuChannel).toContainText("145 Channel TV + 10 Platform OTT");
+  await expect(kartuChannel).toContainText("145 Channel TV + 10 Layanan/Varian OTT");
 
   const kartuKota = bagianKpi.locator("article", { hasText: "Kota Terjangkau" });
   await expect(kartuKota).toContainText("23");

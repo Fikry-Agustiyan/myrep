@@ -1562,7 +1562,7 @@
       "slug": "bebas-buffering-400-mbps",
       "nama": "Bebas Buffering Seisi Rumah: 400 Mbps Hanya 300 Ribu",
       "periode": "6 Agt-31 Des 2026",
-      "deskripsi": "Internet hingga 400 Mbps hanya Rp300.000 per bulan.",
+      "deskripsi": "Internet hingga 400 Mbps hanya Rp300.000 per bulan, belum termasuk PPN 11%.",
       "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
       "gambar_url": null,
       "gambar_url_catatan": "Verifikasi VISUAL 7 Des 2026 18.48-18.50 WIB (gambar dibuka ukuran penuh): SEBAGIAN COCOK. Angka 400 Mbps, Rp300 ribu/bulan (dicoret dari Rp365 ribu), dan 'Gratis Vidio Basic' cocok dengan judul kartu; alt gambar sama dengan judul kartu, jadi pemasangan ini memang dari MyRepublic sendiri, bukan salah indeks DOM. Namun frasa 'Bebas Buffering Seisi Rumah' tidak ada di dalam gambar dan visual dominannya adalah D8 Academy. gambar_url bernilai null; gambar dikelola via Admin CMS (upload file atau link langsung).",
@@ -1570,13 +1570,13 @@
       "periode_mulai": "2026-08-06",
       "periode_selesai": "2026-12-31",
       "catatan": "Periode 6 Agt-31 Des 2026 dari halaman /promo.",
-      "catatan_publik": "400 Mbps hanya Rp300.000. Periode 6 Agt-31 Des 2026."
+      "catatan_publik": "400 Mbps hanya Rp300.000, belum termasuk PPN 11%. Periode 6 Agt-31 Des 2026."
     },
     {
       "slug": "android-entertainment-box-85-ribu",
       "nama": "Android Entertainment Box cuma 85 Ribu/Bulan",
       "periode": "1 Jan-31 Des 2026",
-      "deskripsi": "Khusus yang sudah berlangganan.",
+      "deskripsi": "Khusus yang sudah berlangganan. Harga Rp85.000 per bulan, belum termasuk PPN 11%.",
       "sumber": "https://www.myrepublic.co.id/promo (browser, 7 Des 2026)",
       "gambar_url": "https://sapi.myrepublic.net.id/uploads/Promo_Home_of_Speed_Web_Banner_8e5dc26229.png",
       "gambar_url_catatan": "Link gambar awal dari pemetaan banner 19 Des 2026; admin dapat menggantinya lewat Upload File atau Link Gambar Langsung.",
@@ -1799,7 +1799,7 @@
       "slug": "cara-berlangganan-myrepublic",
       "topik": "Berlangganan",
       "pertanyaan": "Bagaimana saya bisa berlangganan MyRepublic?",
-      "jawaban": "Anda dapat langsung berlangganan secara online disini. Anda juga dapat menghubungi Customer Service kami di 1500 818, WhatsApp ke 08898 1500 818, atau datang ke kantor cabang MyRepublic yang terdekat dengan tempat tinggal Anda.",
+      "jawaban": "Anda dapat berlangganan dengan menghubungi WhatsApp Sales MyRepublic melalui tombol WhatsApp di website ini. Tim sales akan membantu memilih paket dan proses pemasangan.",
       "urutan": 3,
       "sudah_terbit": true,
       "sumber": "https://www.myrepublic.co.id/help, browser, render penuh, 7 Des 2026 17.47 WIB"

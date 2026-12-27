@@ -84,7 +84,7 @@ async function KontenDashboardAdmin() {
           <h2 className={styles["label-kpi"]}>Channel TV &amp; OTT</h2>
           <p className={styles["angka-kpi"]}>{jumlahChannelGabungan}</p>
           <p className={styles["keterangan-kpi"]}>
-            {jumlahChannelTv} Channel TV + {jumlahChannelOtt} Platform OTT
+            {jumlahChannelTv} Channel TV + {jumlahChannelOtt} Layanan/Varian OTT
           </p>
         </article>
       </section>

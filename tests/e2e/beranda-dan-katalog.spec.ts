@@ -96,7 +96,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     }
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Layanan/Varian OTT");
     const railOtt = page.getByRole("region", {
       name: "Daftar platform streaming OTT",
     });
@@ -696,7 +696,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const ambilError = pantauErrorHalaman(page);
     await page.goto("/channel-ott");
 
-    await expect(page.locator("#judul-rail-ott")).toContainText("10 Platform Streaming");
+    await expect(page.locator("#judul-rail-ott")).toContainText("10 Layanan/Varian OTT");
     const railOtt = page.getByRole("region", { name: "Daftar platform streaming OTT" });
     await expect(railOtt.locator("article")).toHaveCount(10);
 

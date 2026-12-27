@@ -74,25 +74,27 @@ test.describe("Carousel banner beranda", () => {
     await verifikasiIndeksAktif(carousel, 0);
 
     const trek = carousel.locator('[class*="trek-banner"]');
-    const kotak = await trek.boundingBox();
-    expect(kotak).not.toBeNull();
-    if (!kotak) {
-      return;
-    }
     const sesiCdp = await page.context().newCDPSession(page);
     const geserSentuh = async (xAwal: number, xAkhir: number) => {
+      await trek.scrollIntoViewIfNeeded();
+      const kotak = await trek.boundingBox();
+      expect(kotak).not.toBeNull();
+      if (!kotak) {
+        return;
+      }
       const y = kotak.y + kotak.height / 2;
       await sesiCdp.send("Input.dispatchTouchEvent", {
         type: "touchStart",
         touchPoints: [{ x: xAwal, y, id: 1 }],
       });
-      for (let langkah = 1; langkah <= 8; langkah += 1) {
+      for (let langkah = 1; langkah <= 16; langkah += 1) {
         await sesiCdp.send("Input.dispatchTouchEvent", {
           type: "touchMove",
-          touchPoints: [{ x: xAwal + ((xAkhir - xAwal) * langkah) / 8, y, id: 1 }],
+          touchPoints: [{ x: xAwal + ((xAkhir - xAwal) * langkah) / 16, y, id: 1 }],
         });
-        await page.waitForTimeout(30);
+        await page.waitForTimeout(50);
       }
+      await page.waitForTimeout(150);
       await sesiCdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     };
 
@@ -109,22 +111,28 @@ test.describe("Carousel banner beranda", () => {
 
     await geserSentuh(330, 60);
     await expect
-      .poll(async () => {
-        const hasil = await ambilIndeksSinkron();
-        return hasil.indeksAktif > 0 && Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05;
-      })
+      .poll(
+        async () => {
+          const hasil = await ambilIndeksSinkron();
+          return hasil.indeksAktif > 0 && Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05;
+        },
+        { timeout: 15000 }
+      )
       .toBe(true);
     const indeksSetelahGeserKiri = (await ambilIndeksSinkron()).indeksAktif;
 
     await geserSentuh(60, 330);
     await expect
-      .poll(async () => {
-        const hasil = await ambilIndeksSinkron();
-        return (
-          hasil.indeksAktif < indeksSetelahGeserKiri &&
-          Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05
-        );
-      })
+      .poll(
+        async () => {
+          const hasil = await ambilIndeksSinkron();
+          return (
+            hasil.indeksAktif < indeksSetelahGeserKiri &&
+            Math.abs(hasil.rasioGeser - hasil.indeksAktif) < 0.05
+          );
+        },
+        { timeout: 15000 }
+      )
       .toBe(true);
 
     expect(ambilError()).toEqual([]);

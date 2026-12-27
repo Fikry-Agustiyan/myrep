@@ -179,7 +179,10 @@ export default async function BerandaPage() {
 
       <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
 
-      <section aria-labelledby="judul-ketersediaan" className="bg-rds-primary-200 py-12 lg:py-16">
+      <section
+        aria-labelledby="judul-ketersediaan"
+        className="tunda-render bg-rds-primary-200 py-12 lg:py-16"
+      >
         <div className="mx-auto flex max-w-[var(--container-max-width)] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <div>
             <h2 id="judul-ketersediaan" className="text-xl font-bold text-base-white sm:text-2xl">

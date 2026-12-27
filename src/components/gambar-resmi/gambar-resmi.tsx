@@ -6,6 +6,7 @@ import {
   gambarLokalCadangan,
   sumberGambarLangsung,
 } from "@/lib/katalog/gambar-resmi";
+import { useDekatViewport } from "@/components/gambar-konten/gambar-konten";
 
 interface PropsGambarResmi {
   src: string;
@@ -26,8 +27,11 @@ export function GambarResmi({
   loading = "lazy",
   onGagal,
 }: PropsGambarResmi) {
-  const [sumber, setSumber] = useState(() => sumberGambarLangsung(src) ?? src);
+  const [sumber, setSumber] = useState(() =>
+    src.startsWith("/images/") ? src : (sumberGambarLangsung(src) ?? src)
+  );
   const [rusak, setRusak] = useState(false);
+  const { wadahRef, dekat } = useDekatViewport<HTMLImageElement>(loading !== "eager");
   const tanganiGagal = () => {
     const lokal = gambarLokalCadangan(src);
     const cadangan = GAMBAR_CADANGAN_RESMI[src];
@@ -43,7 +47,8 @@ export function GambarResmi({
   if (rusak) return null;
   return (
     <img
-      src={sumber}
+      ref={wadahRef}
+      src={dekat ? sumber : undefined}
       alt={alt}
       width={width}
       height={height}
@@ -51,11 +56,6 @@ export function GambarResmi({
       decoding="async"
       referrerPolicy="no-referrer"
       className={className}
-      ref={(elemen) => {
-        if (elemen?.complete && elemen.naturalWidth === 0) {
-          tanganiGagal();
-        }
-      }}
       onError={tanganiGagal}
     />
   );

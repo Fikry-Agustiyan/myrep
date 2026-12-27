@@ -476,4 +476,29 @@ test.describe("Carousel banner beranda", () => {
       expect(respons.status(), rute).toBe(200);
     }
   });
+
+  test("harus melayani gambar optimizer banner dan promo tanpa fallback", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+    const carousel = await ambilCarousel(page);
+    const gambarBanner = carousel.locator("img").first();
+    await expect
+      .poll(async () => gambarBanner.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const srcBanner = await gambarBanner.getAttribute("src");
+    expect(srcBanner).toContain("q=50");
+    expect((await request.get(srcBanner as string)).status()).toBe(200);
+    await page.goto("/promo");
+    const gambarPromo = page.locator("img[src*='q=60']").first();
+    await gambarPromo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => gambarPromo.evaluate((img: HTMLImageElement) => img.naturalWidth), {
+        timeout: 20000,
+      })
+      .toBeGreaterThan(0);
+    const srcPromo = await gambarPromo.getAttribute("src");
+    expect((await request.get(srcPromo as string)).status()).toBe(200);
+  });
 });

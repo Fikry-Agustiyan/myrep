@@ -79,8 +79,9 @@ export default async function BisnisPage() {
             </h2>
             <p className={styles["subjudul-section"]}>
               Tarif berikut ditampilkan termasuk PPN 11% dari harga resmi, dengan rincian harga
-              dasar + PPN di tiap kartu, kecuali paket tanpa harga diterbitkan. Klik Hubungi Sales
-              pada masing-masing paket untuk pemesanan.
+              dasar + PPN di tiap kartu, kecuali paket tanpa harga diterbitkan. Klik Langganan via
+              WhatsApp pada masing-masing paket untuk pemesanan, atau Tanya via WhatsApp untuk paket
+              tanpa harga diterbitkan.
             </p>
           </div>
 
@@ -115,7 +116,8 @@ export default async function BisnisPage() {
             Business 300, BusinessPro 150, dan BusinessPro 500 adalah harga dasar belum termasuk PPN
             11%; harga besar pada kartu di atas adalah total setelah ditambah PPN 11%, dengan
             rincian harga dasar + PPN di tiap kartu. Business 20 tidak diterbitkan harganya,
-            sehingga ditampilkan Hubungi Sales tanpa harga tampil.
+            sehingga ditampilkan &ldquo;Hubungi Sales untuk harga&rdquo; tanpa harga tampil, dengan
+            tombol Tanya via WhatsApp.
           </p>
           <p className={styles["teks-transparansi"]}>
             Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta

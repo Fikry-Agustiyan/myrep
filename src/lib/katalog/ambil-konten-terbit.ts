@@ -124,11 +124,11 @@ export async function ambilPaketBySlug(slug: string): Promise<PaketPublik | null
 export async function ambilTanggalHariIniTerbit(): Promise<string> {
   "use cache";
   cacheTag("promo");
-  cacheLife("hours");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   return ambilTanggalHariIniJakarta();
 }
 
-export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
+async function ambilPromoTerbitTersimpan(hariIniJakarta: string): Promise<PromoPublik[]> {
   "use cache";
   cacheTag("promo");
   cacheLife("hours");
@@ -144,8 +144,15 @@ export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
         gambarUrl: gambarPromoPublik(promo.slug, promo.nama, promo.gambarUrl),
       })
     ),
-    ambilTanggalHariIniJakarta()
+    hariIniJakarta
   );
+}
+
+export async function ambilPromoTerbit(): Promise<PromoPublik[]> {
+  "use cache";
+  cacheTag("promo");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  return ambilPromoTerbitTersimpan(ambilTanggalHariIniJakarta());
 }
 
 export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null> {
@@ -167,7 +174,9 @@ export async function ambilPromoBySlug(slug: string): Promise<PromoPublik | null
     : null;
 }
 
-async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[]> {
+async function ambilBannerBerandaTerbitTersimpan(
+  hariIniJakarta: string
+): Promise<BannerBerandaPublik[]> {
   "use cache";
   cacheTag("banner", "promo", "paket");
   cacheLife("hours");
@@ -199,16 +208,15 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
       .where(eq(promo.sudahTerbit, true)),
     db.select({ slug: paket.slug }).from(paket).where(eq(paket.sudahTerbit, true)),
   ]);
-  const hariIni = ambilTanggalHariIniJakarta();
   const slugPromoTerbit = new Set(
     daftarPromoTerbit
-      .filter((item) => isPromoTayangPublik(item.periodeMulai, item.periodeSelesai, hariIni))
+      .filter((item) => isPromoTayangPublik(item.periodeMulai, item.periodeSelesai, hariIniJakarta))
       .map((item) => item.slug)
   );
   const slugPaketTerbit = new Set(daftarPaketTerbit.map((item) => item.slug));
 
   return daftarBanner.filter((banner) => {
-    if (!isBannerBerandaTayang(banner.tampilMulai, banner.tampilSelesai, hariIni)) {
+    if (!isBannerBerandaTayang(banner.tampilMulai, banner.tampilSelesai, hariIniJakarta)) {
       return false;
     }
     if (isBannerBerandaDicabut(banner)) {
@@ -227,9 +235,16 @@ async function ambilBannerBerandaTerbitTersimpan(): Promise<BannerBerandaPublik[
   });
 }
 
+async function ambilBannerBerandaTerbitSegar(): Promise<BannerBerandaPublik[]> {
+  "use cache";
+  cacheTag("banner", "promo", "paket");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  return ambilBannerBerandaTerbitTersimpan(ambilTanggalHariIniJakarta());
+}
+
 export async function ambilBannerBerandaTerbit(): Promise<BannerBerandaPublik[]> {
   try {
-    return await ambilBannerBerandaTerbitTersimpan();
+    return await ambilBannerBerandaTerbitSegar();
   } catch {
     console.error(
       JSON.stringify({
@@ -395,7 +410,7 @@ export interface EntriSitemapTerbit {
   updatedAt: Date;
 }
 
-export async function ambilEntriSitemapTerbit(): Promise<{
+async function ambilEntriSitemapTerbitTersimpan(hariIniJakarta: string): Promise<{
   paket: EntriSitemapTerbit[];
   promo: EntriSitemapTerbit[];
 }> {
@@ -418,11 +433,20 @@ export async function ambilEntriSitemapTerbit(): Promise<{
       .from(promo)
       .where(eq(promo.sudahTerbit, true)),
   ]);
-  const hariIniJakarta = ambilTanggalHariIniJakarta();
   return {
     paket: daftarPaket,
     promo: daftarPromo
       .filter((item) => isPromoAktif(item.periodeMulai, item.periodeSelesai, hariIniJakarta))
       .map((item) => ({ slug: item.slug, updatedAt: item.updatedAt })),
   };
+}
+
+export async function ambilEntriSitemapTerbit(): Promise<{
+  paket: EntriSitemapTerbit[];
+  promo: EntriSitemapTerbit[];
+}> {
+  "use cache";
+  cacheTag("paket", "promo");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  return ambilEntriSitemapTerbitTersimpan(ambilTanggalHariIniJakarta());
 }

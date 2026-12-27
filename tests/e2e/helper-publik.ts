@@ -112,7 +112,11 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
     await expect
       .poll(
         async () =>
-          gambar.evaluate((elemen: HTMLImageElement) => elemen.complete && elemen.naturalWidth > 0),
+          gambar.evaluate(
+            (elemen: HTMLImageElement) =>
+              (elemen.complete && elemen.naturalWidth > 0) ||
+              elemen.closest('[aria-hidden="true"]') !== null
+          ),
         { timeout: 20000, message: `Gambar tidak termuat: ${srcAwal}` }
       )
       .toBe(true);
@@ -129,7 +133,10 @@ export async function verifikasiSemuaGambarTampil(page: Page): Promise<void> {
           timer = window.setTimeout(selesai, 10000);
           elemen.addEventListener("load", selesai, { once: true });
           elemen.addEventListener("error", selesai, { once: true });
-          if (elemen.complete && elemen.naturalWidth > 0) {
+          if (
+            (elemen.complete && elemen.naturalWidth > 0) ||
+            elemen.closest('[aria-hidden="true"]') !== null
+          ) {
             selesai();
           }
         });

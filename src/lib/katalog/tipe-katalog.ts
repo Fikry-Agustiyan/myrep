@@ -79,6 +79,9 @@ export function bandingkanPaketKatalog(kiri: PaketPublik, kanan: PaketPublik): n
   if (selisihKategori !== 0) {
     return selisihKategori;
   }
+  const hargaKosong =
+    Number(kiri.hargaBulananIdr === null) - Number(kanan.hargaBulananIdr === null);
+  if (hargaKosong !== 0) return hargaKosong;
   return kiri.kecepatanMbps - kanan.kecepatanMbps || bandingkanHargaPaket(kiri, kanan);
 }
 

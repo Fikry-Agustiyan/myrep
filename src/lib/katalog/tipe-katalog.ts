@@ -452,11 +452,20 @@ export function hitungRingkasanAddonDanTagihan(
   daftarAddonOtt: ReadonlyArray<KomponenTagihanAddon>,
   addonManualSlugs: ReadonlyArray<string>
 ): RingkasanAddonDanTagihan {
-  const setAddonGratisPaket = new Set(paketTerpilih?.addonGratis ?? []);
-  const setAddonDipilihManual = new Set(addonManualSlugs);
+  const paketBusiness = paketTerpilih?.kategori === "business";
+  const daftarAddonOttEfektif = paketBusiness ? [] : daftarAddonOtt;
+  const setSlugAddonOtt = new Set(daftarAddonOtt.map((addon) => addon.slug));
+  const addonManualEfektif = paketBusiness
+    ? addonManualSlugs.filter((slug) => !setSlugAddonOtt.has(slug))
+    : addonManualSlugs;
+  const addonGratisPaketEfektif = paketBusiness
+    ? (paketTerpilih?.addonGratis ?? []).filter((slug) => !setSlugAddonOtt.has(slug))
+    : (paketTerpilih?.addonGratis ?? []);
+  const setAddonGratisPaket = new Set(addonGratisPaketEfektif);
+  const setAddonDipilihManual = new Set(addonManualEfektif);
   const semuaAddonKomponen: KomponenTagihanAddon[] = [
     ...daftarAddonPerangkat,
-    ...daftarAddonOtt,
+    ...daftarAddonOttEfektif,
   ].map((item) => ({
     slug: item.slug,
     hargaBulananIdr: item.hargaBulananIdr,
@@ -495,9 +504,9 @@ export function hitungRingkasanAddonDanTagihan(
   const setAddonGratisTerdeteksi = new Set(hasilEstimasi?.slugAddonGratisTerdeteksi ?? []);
   const setAddonGratis = new Set([...setAddonGratisPaket, ...setAddonGratisTerdeteksi]);
   const addonDipilihEfektif = Array.from(
-    new Set([...(paketTerpilih?.addonGratis ?? []), ...addonManualSlugs])
+    new Set([...addonGratisPaketEfektif, ...addonManualEfektif])
   );
-  const addonBerbayarSlugs = addonManualSlugs.filter((slug) => !setAddonGratis.has(slug));
+  const addonBerbayarSlugs = addonManualEfektif.filter((slug) => !setAddonGratis.has(slug));
 
   return {
     hasilEstimasi,

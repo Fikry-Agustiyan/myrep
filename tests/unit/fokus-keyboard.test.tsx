@@ -47,25 +47,23 @@ vi.mock("@/lib/supabase/klien-browser", () => ({
   }),
 }));
 
-vi.mock("embla-carousel-react", () => ({
-  default: () => [
-    vi.fn(),
-    {
-      canScrollPrev: () => mockKeadaanRail.bisaKiri,
-      canScrollNext: () => mockKeadaanRail.bisaKanan,
-      slidesInView: () => mockKeadaanRail.dalamViewport,
-      scrollPrev: vi.fn(),
-      scrollNext: vi.fn(),
-      scrollTo: vi.fn(),
-      scrollSnapList: () => [0, 1, 2],
-      on: (peristiwa: string, pendengar: () => void) => {
-        mockKeadaanRail.pendengar.set(peristiwa, pendengar);
-      },
-      off: (peristiwa: string) => {
-        mockKeadaanRail.pendengar.delete(peristiwa);
-      },
+vi.mock("embla-carousel", () => ({
+  default: () => ({
+    canScrollPrev: () => mockKeadaanRail.bisaKiri,
+    canScrollNext: () => mockKeadaanRail.bisaKanan,
+    slidesInView: () => mockKeadaanRail.dalamViewport,
+    scrollPrev: vi.fn(),
+    scrollNext: vi.fn(),
+    scrollTo: vi.fn(),
+    scrollSnapList: () => [0, 1, 2],
+    on: (peristiwa: string, pendengar: () => void) => {
+      mockKeadaanRail.pendengar.set(peristiwa, pendengar);
     },
-  ],
+    off: (peristiwa: string) => {
+      mockKeadaanRail.pendengar.delete(peristiwa);
+    },
+    destroy: vi.fn(),
+  }),
 }));
 
 import { FormKontakSales } from "@/components/admin/form-kontak-sales";
@@ -436,7 +434,7 @@ describe("fokus katalog, channel, dan rail", () => {
       </GeserRail>
     );
     const panahKiri = screen.getByRole("button", { name: "Geser promo ke kiri" });
-    expect(panahKiri.getAttribute("aria-disabled")).toBe("true");
+    await waitFor(() => expect(panahKiri.getAttribute("aria-disabled")).toBe("true"));
     await userEvent.click(panahKiri);
     expect(document.activeElement).toBe(panahKiri);
 

@@ -17,20 +17,18 @@ const embla = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
-vi.mock("embla-carousel-react", () => ({
-  default: () => [
-    () => undefined,
-    {
-      canScrollPrev: () => true,
-      canScrollNext: () => true,
-      scrollPrev: embla.scrollPrev,
-      scrollNext: embla.scrollNext,
-      scrollTo: embla.scrollTo,
-      scrollSnapList: () => [0, 1, 2],
-      on: vi.fn(),
-      off: vi.fn(),
-    },
-  ],
+vi.mock("embla-carousel", () => ({
+  default: () => ({
+    canScrollPrev: () => true,
+    canScrollNext: () => true,
+    scrollPrev: embla.scrollPrev,
+    scrollNext: embla.scrollNext,
+    scrollTo: embla.scrollTo,
+    scrollSnapList: () => [0, 1, 2],
+    on: vi.fn(),
+    off: vi.fn(),
+    destroy: vi.fn(),
+  }),
 }));
 
 function baca(jalur: string) {
@@ -55,7 +53,7 @@ describe("adversarial lanjutan", () => {
     expect(globalError).toContain("bg-rds-primary-25 text-base-white");
   });
 
-  it("rail dapat digeser keyboard pada viewport mobile", () => {
+  it("rail dapat digeser keyboard pada viewport mobile", async () => {
     render(
       <GeserRail>
         <article>
@@ -68,8 +66,10 @@ describe("adversarial lanjutan", () => {
     fireEvent.keyDown(screen.getByRole("link", { name: "Item" }), { key: "End" });
     expect(embla.scrollNext).not.toHaveBeenCalled();
     expect(embla.scrollTo).not.toHaveBeenCalled();
-    fireEvent.keyDown(rail, { key: "ArrowRight" });
-    expect(embla.scrollNext).toHaveBeenCalled();
+    await waitFor(() => {
+      fireEvent.keyDown(rail, { key: "ArrowRight" });
+      expect(embla.scrollNext).toHaveBeenCalled();
+    });
     fireEvent.keyDown(rail, { key: "ArrowLeft" });
     expect(embla.scrollPrev).toHaveBeenCalled();
     fireEvent.keyDown(rail, { key: "End" });

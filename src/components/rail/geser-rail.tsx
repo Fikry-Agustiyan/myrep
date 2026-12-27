@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import type { EmblaCarouselType } from "embla-carousel";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface PropsGeserRail {
@@ -30,25 +30,51 @@ export function GeserRail({
   labelKiri = "Geser daftar OTT ke kiri",
   labelKanan = "Geser daftar OTT ke kanan",
 }: PropsGeserRail) {
-  const [viewportRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
-    dragFree: false,
-    duration: 22,
-    skipSnaps: true,
-  });
+  const [emblaApi, setEmblaApi] = useState<EmblaCarouselType | null>(null);
   const [bisaKiri, setBisaKiri] = useState(false);
   const [bisaKanan, setBisaKanan] = useState(true);
   const refViewport = useRef<HTMLDivElement | null>(null);
   const refWadahSlide = useRef<HTMLDivElement | null>(null);
 
-  const pasangRefViewport = useCallback(
-    (elemen: HTMLDivElement | null) => {
-      refViewport.current = elemen;
-      viewportRef(elemen);
-    },
-    [viewportRef]
-  );
+  const pasangRefViewport = useCallback((elemen: HTMLDivElement | null) => {
+    refViewport.current = elemen;
+  }, []);
+
+  useEffect(() => {
+    let aktif = true;
+    let api: EmblaCarouselType | null = null;
+    const muat = () => {
+      import("embla-carousel").then((modul) => {
+        if (!aktif || !refViewport.current || api) return;
+        api = modul.default(refViewport.current, {
+          align: "start",
+          containScroll: "trimSnaps",
+          dragFree: false,
+          duration: 22,
+          skipSnaps: true,
+        });
+        setEmblaApi(api);
+      });
+    };
+    const pewaktu = window.setTimeout(muat, 4000);
+    const wadah = refViewport.current;
+    let pengamat: IntersectionObserver | null = null;
+    if (wadah && typeof IntersectionObserver === "function") {
+      pengamat = new IntersectionObserver(
+        (entri) => {
+          if (entri.some((item) => item.isIntersecting)) muat();
+        },
+        { rootMargin: "600px" }
+      );
+      pengamat.observe(wadah);
+    }
+    return () => {
+      aktif = false;
+      window.clearTimeout(pewaktu);
+      pengamat?.disconnect();
+      api?.destroy();
+    };
+  }, []);
 
   const sinkronkanSlideTerlihat = useCallback(() => {
     if (!emblaApi || !refWadahSlide.current || typeof emblaApi.slidesInView !== "function") return;

@@ -174,7 +174,9 @@ test.describe("Responsif 11 Viewport, Sticky CTA, Grid Paket, Reduced Motion, da
               document.body.style.overflow,
             ])
           ).toEqual(["hidden", "hidden"]);
-          await page.getByRole("button", { name: "Tutup menu navigasi" }).click();
+          await expect(drawer.getByRole("button", { name: "Tutup menu" })).toBeVisible();
+          await drawer.getByRole("button", { name: "Tutup menu" }).click();
+          await expect(drawer).toBeHidden();
           await page.evaluate(() => {
             document.querySelectorAll("style").forEach((item) => {
               if (item.textContent?.includes("letter-spacing: 0.12em")) item.remove();

@@ -328,6 +328,15 @@ export function HeaderPublik({
           aria-label="Navigasi Mobile"
           className={styles["drawer-mobile"]}
         >
+          <button
+            type="button"
+            className={styles["tombol-tutup-drawer"]}
+            aria-label="Tutup menu"
+            onClick={() => setDrawerTerbuka(false)}
+          >
+            <X size={24} aria-hidden="true" />
+            <span>Tutup</span>
+          </button>
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}

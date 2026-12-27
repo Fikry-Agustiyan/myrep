@@ -94,6 +94,15 @@ describe("drawer mobile", () => {
     expect(screen.getByRole("link", { name: /^Beranda$/ }).getAttribute("aria-current")).toBeNull();
   });
 
+  it("tombol tutup di dalam drawer menutup dan fokus kembali ke hamburger", () => {
+    keadaan.pathname = "/promo";
+    render(<HeaderPublik nomorWaSales="6281234567890" />);
+    fireEvent.click(screen.getByRole("button", { name: "Buka menu navigasi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tutup menu" }));
+    expect(screen.queryByRole("navigation", { name: "Navigasi Mobile" })).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Buka menu navigasi" }));
+  });
+
   it("membuat WA bar mobile inert saat drawer terbuka dan Escape menutup dengan fokus hamburger", () => {
     keadaan.pathname = "/promo";
     render(<HeaderPublik nomorWaSales="6281234567890" />);

@@ -176,17 +176,11 @@ export default async function BerandaPage() {
         </section>
       ) : null}
 
-      <div className="tunda-render">
-        <RailOtt daftarOtt={daftarOtt} />
-      </div>
+      <RailOtt daftarOtt={daftarOtt} />
 
-      <div className="tunda-render">
-        <RailChannel daftarChannel={daftarChannel} />
-      </div>
+      <RailChannel daftarChannel={daftarChannel} />
 
-      <div className="tunda-render">
-        <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
-      </div>
+      <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
 
       <section
         aria-labelledby="judul-ketersediaan"

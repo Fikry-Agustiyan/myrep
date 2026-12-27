@@ -488,7 +488,7 @@ test.describe("Carousel banner beranda", () => {
       .poll(async () => gambarBanner.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     const srcBanner = await gambarBanner.getAttribute("src");
-    expect(srcBanner).toContain("q=50");
+    expect(srcBanner).toContain("q=40");
     expect((await request.get(srcBanner as string)).status()).toBe(200);
     await page.goto("/promo");
     const gambarPromo = page.locator("img[src*='q=60']").first();

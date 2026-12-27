@@ -97,7 +97,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
           prioritas={indeks === 0}
           muatSegera={aktif}
           sizes="(max-width: 768px) 100vw, 1212px"
-          kualitas={50}
+          kualitas={40}
         />
       ) : null;
     return (

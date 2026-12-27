@@ -1036,7 +1036,7 @@ export function KatalogPaketInteraktif({
           <nav aria-label="Halaman katalog paket" className={styles["navigasi-halaman"]}>
             <button
               type="button"
-              aria-disabled={halamanAktif <= 1 || undefined}
+              disabled={halamanAktif <= 1}
               onClick={() => pindahHalaman(halamanAktif - 1)}
               className={styles["tombol-sekunder"]}
             >
@@ -1047,7 +1047,7 @@ export function KatalogPaketInteraktif({
             </span>
             <button
               type="button"
-              aria-disabled={halamanAktif >= totalHalamanKatalog || undefined}
+              disabled={halamanAktif >= totalHalamanKatalog}
               onClick={() => pindahHalaman(halamanAktif + 1)}
               className={styles["tombol-sekunder"]}
             >

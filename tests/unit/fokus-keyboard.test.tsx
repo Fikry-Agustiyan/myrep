@@ -334,7 +334,7 @@ describe("fokus form CRUD admin", () => {
 });
 
 describe("fokus katalog, channel, dan rail", () => {
-  test("pagination katalog aria-disabled di halaman terakhir dan hasil filter aria-live", async () => {
+  test("pagination katalog disabled asli di batas halaman dan hasil filter aria-live", async () => {
     render(
       <KatalogPaketInteraktif
         daftarPaket={Array.from({ length: 13 }, (_, indeks) => buatPaket(indeks + 1))}
@@ -346,12 +346,15 @@ describe("fokus katalog, channel, dan rail", () => {
     const status = screen.getByText(/Menampilkan 6 dari 13 paket/);
     expect(status.getAttribute("role")).toBe("status");
     expect(status.getAttribute("aria-live")).toBe("polite");
+    const tombolSebelumnya = screen.getByRole("button", { name: "Sebelumnya" });
     const tombolBerikutnya = screen.getByRole("button", { name: "Berikutnya" });
+    expect((tombolSebelumnya as HTMLButtonElement).disabled).toBe(true);
+    expect((tombolBerikutnya as HTMLButtonElement).disabled).toBe(false);
     await userEvent.click(tombolBerikutnya);
     await userEvent.click(tombolBerikutnya);
     expect(screen.getByText(/Halaman 3 dari 3/)).toBeTruthy();
-    expect(tombolBerikutnya.getAttribute("aria-disabled")).toBe("true");
-    expect(document.activeElement).toBe(tombolBerikutnya);
+    expect((tombolBerikutnya as HTMLButtonElement).disabled).toBe(true);
+    expect(tombolBerikutnya.getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(tombolBerikutnya);
     expect(screen.getByText(/Halaman 3 dari 3/)).toBeTruthy();
   });

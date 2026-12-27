@@ -38,6 +38,14 @@ export interface PaketPublik {
   sumberSekunder: boolean;
 }
 
+export function ambilKecepatanBoosterTampil(
+  paket: Pick<PaketPublik, "kecepatanMbps" | "kecepatanBoosterMbps">
+): number | null {
+  return paket.kecepatanBoosterMbps !== null && paket.kecepatanBoosterMbps > paket.kecepatanMbps
+    ? paket.kecepatanBoosterMbps
+    : null;
+}
+
 export const LABEL_KATEGORI_PAKET: Record<KategoriPaket, string> = {
   internet_only: "Internet Only",
   internet_streaming: "Internet + Streaming",

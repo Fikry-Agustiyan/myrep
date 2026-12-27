@@ -117,6 +117,43 @@ describe("kartu paket rumah yang terhubung", () => {
     expect(screen.queryByText(/manfaat lainnya/)).toBeNull();
   });
 
+  it.each([150, 100])(
+    "harus menyembunyikan booster %i Mbps ketika tidak lebih besar dari kecepatan dasar 150 Mbps",
+    (kecepatanBoosterMbps) => {
+      render(
+        <KartuPaket paket={{ ...paketDasar, kecepatanBoosterMbps }} nomorWaSales="6281234567890" />
+      );
+      expect(screen.queryByText(/Boost \d+ Mbps/)).toBeNull();
+    }
+  );
+
+  it.each([150, 500])(
+    "harus memakai copy netral tanpa klaim reguler unggul kecepatan pada kartu BusinessPro %i",
+    (kecepatanMbps) => {
+      render(
+        <KartuPaket
+          paket={{
+            ...paketDasar,
+            id: `businesspro-${kecepatanMbps}`,
+            slug: `businesspro-${kecepatanMbps}`,
+            nama: "BusinessPro",
+            kategori: "business",
+            kecepatanMbps,
+            kecepatanBoosterMbps: null,
+            benefit: ["1 IP public static", "GRATIS 1 Access Point", "Biaya Instalasi Rp1.000.000"],
+          }}
+          nomorWaSales="6281234567890"
+        />
+      );
+      expect(
+        screen.getByText(
+          "BusinessPro untuk kebutuhan IP public static dan access point; bandingkan kecepatan dan biaya instalasi dengan Business reguler sebelum memilih."
+        )
+      ).toBeTruthy();
+      expect(screen.queryByText(/unggul di kecepatan/)).toBeNull();
+    }
+  );
+
   it("harus menampilkan chevron dekoratif pada disclosure manfaat", () => {
     const { container } = render(<KartuPaket paket={paketDasar} nomorWaSales="6281234567890" />);
     const chevron = container.querySelector("summary svg");

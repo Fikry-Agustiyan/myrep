@@ -97,7 +97,7 @@ export const skemaToggleTerbitAdmin = z.object({
   sudahTerbit: z.boolean(),
 });
 
-export const skemaPaketAdmin = z.object({
+const skemaPaketAdminDasar = z.object({
   id: skemaIdUuidAdmin.optional(),
   slug: buatSkemaSlug("Slug paket wajib diisi"),
   nama: buatSkemaTeksWajib(120, "Nama paket wajib diisi"),
@@ -149,6 +149,14 @@ export const skemaPaketAdmin = z.object({
   sudahTerbit: z.boolean().default(false),
   sumberSekunder: z.boolean().default(false),
 });
+
+export const skemaPaketAdmin = skemaPaketAdminDasar.refine(
+  (data) => data.kecepatanBoosterMbps === null || data.kecepatanBoosterMbps > data.kecepatanMbps,
+  {
+    path: ["kecepatanBoosterMbps"],
+    message: "Kecepatan booster harus lebih besar dari kecepatan dasar",
+  }
+);
 
 export const skemaPromoAdmin = z
   .object({

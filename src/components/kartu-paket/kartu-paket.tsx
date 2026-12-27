@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, ChevronDown, Gift } from "lucide-react";
 import {
   LABEL_KATEGORI_PAKET,
+  ambilKecepatanBoosterTampil,
   ambilRincianHargaTampil,
   buatTautanWaPaket,
   formatNamaAddonDariSlug,
@@ -30,6 +31,7 @@ export function KartuPaket({
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
+  const kecepatanBoosterTampil = ambilKecepatanBoosterTampil(paket);
   const {
     hargaTampil,
     akhiranPeriode,
@@ -59,8 +61,10 @@ export function KartuPaket({
           !benefitBersih.some((item) => /premium sports/i.test(item))
         ? "Planet Movie mencakup Vision+ Premium Movies; Vision+ Premium Sports ada di Galaxy Ultimate."
         : /businesspro/i.test(paket.nama) &&
+            benefitBersih.some((item) => /ip public static/i.test(item)) &&
+            benefitBersih.some((item) => /access point/i.test(item)) &&
             benefitBersih.some((item) => /biaya instalasi/i.test(item))
-          ? "BusinessPro untuk kebutuhan IP public static dan access point; Business reguler unggul di kecepatan dan instalasi gratis."
+          ? "BusinessPro untuk kebutuhan IP public static dan access point; bandingkan kecepatan dan biaya instalasi dengan Business reguler sebelum memilih."
           : paket.kategori === "business" &&
               benefitBersih.some((item) => /instalasi gratis/i.test(item))
             ? "Business reguler gratis instalasi pada data paket; bandingkan kecepatan dan biaya instalasi dengan BusinessPro sebelum memilih."
@@ -90,9 +94,9 @@ export function KartuPaket({
         {persona ? <p className={styles["persona-paket"]}>Cocok untuk {persona}</p> : null}
         <div className={styles["baris-kecepatan"]}>
           <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
-          {paket.kecepatanBoosterMbps ? (
+          {kecepatanBoosterTampil ? (
             <span className={styles["pill-booster"]}>
-              Boost {paket.kecepatanBoosterMbps} Mbps, hanya selama promo aktif pelanggan baru
+              Boost {kecepatanBoosterTampil} Mbps, hanya selama promo aktif pelanggan baru
             </span>
           ) : null}
         </div>

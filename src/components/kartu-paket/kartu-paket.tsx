@@ -66,6 +66,7 @@ export function KartuPaket({
             benefitBersih.some((item) => /biaya instalasi/i.test(item))
           ? "BusinessPro untuk kebutuhan IP public static dan access point; bandingkan kecepatan dan biaya instalasi dengan Business reguler sebelum memilih."
           : paket.kategori === "business" &&
+              !/businesspro/i.test(paket.nama) &&
               benefitBersih.some((item) => /instalasi gratis/i.test(item))
             ? "Business reguler gratis instalasi pada data paket; bandingkan kecepatan dan biaya instalasi dengan BusinessPro sebelum memilih."
             : null;

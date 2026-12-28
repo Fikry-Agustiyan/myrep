@@ -205,14 +205,14 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${item.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+                  className="group inline-flex h-11 min-w-6 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light sm:min-w-11"
                 >
                   <span
                     aria-hidden="true"
                     className={
                       indeks === indeksAman
                         ? "h-2 w-6 rounded-full bg-rds-primary-200 ring-1 ring-black/40 shadow-sm"
-                        : "h-2 w-2 rounded-full bg-rds-primary-200/30 ring-1 ring-black/40 shadow-sm group-hover:bg-rds-primary-200/60"
+                        : "h-2 w-2 rounded-full bg-rds-primary-200/55 ring-1 ring-black/50 shadow-sm group-hover:bg-rds-primary-200/80"
                     }
                   />
                 </button>

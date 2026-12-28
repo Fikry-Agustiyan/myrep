@@ -5,6 +5,7 @@ import { MessageCircle, Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
   LABEL_KATEGORI_PAKET,
+  ambilLabelBiayaInstalasi,
   bandingkanPaketKatalog,
   buatPetaNamaAddon,
   formatNamaAddonDariSlug,
@@ -686,10 +687,28 @@ export function KatalogPaketInteraktif({
     const pembuka = paketTerpilihEstimator.sumberSekunder
       ? "Halo Sales Business MyRepublic, saya ingin konfirmasi penawaran paket"
       : "Halo Sales MyRepublic, saya ingin berlangganan paket";
-    return buatTautanWa(
-      nomorWaSales,
-      `${pembuka} ${namaPaket}${daftarAddonBerbayar ? ` dengan add-on ${daftarAddonBerbayar}` : " tanpa add-on berbayar"}. Total termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}${periodeTotal} (subtotal sebelum PPN ${formatRupiah(hasilEstimasi.subtotal)} + PPN ${formatRupiah(hasilEstimasi.ppn)}).`
+    const barisAddon = hasilEstimasi.addonBerbayar.map(
+      (addon) =>
+        `- Add-on ${formatNamaAddonDariSlug(addon.slug, petaNamaAddon)}: ${formatRupiah(hitungHargaDenganPpn(addon.hargaBulananIdr, addon.hargaTermasukPpn))}${periodeTotal} termasuk PPN 11%`
     );
+    const barisGratis = hasilEstimasi.slugAddonGratisTerdeteksi.map(
+      (slug) =>
+        `- Add-on ${formatNamaAddonDariSlug(slug, petaNamaAddon)}: Rp0 (sudah termasuk paket)`
+    );
+    const labelInstalasi = ambilLabelBiayaInstalasi(paketTerpilihEstimator);
+    const rincian = [
+      `${pembuka} ${namaPaket}.`,
+      "Rincian dari estimator:",
+      `- Paket: ${formatRupiah(hitungHargaDenganPpn(paketTerpilihEstimator.hargaBulananIdr, paketTerpilihEstimator.hargaTermasukPpn))}${periodeTotal} termasuk PPN 11%`,
+      ...barisAddon,
+      ...barisGratis,
+      `- Subtotal sebelum PPN: ${formatRupiah(hasilEstimasi.subtotal)}`,
+      `- PPN 11%: ${formatRupiah(hasilEstimasi.ppn)}`,
+      `- Total${periodeTotal} termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}`,
+      ...(labelInstalasi ? [`- Biaya instalasi (sekali bayar): ${labelInstalasi}`] : []),
+      "- Biaya administrasi: mohon konfirmasi bila berlaku.",
+    ].join("\n");
+    return buatTautanWa(nomorWaSales, rincian);
   })();
 
   const layarDesktop = useSyncExternalStore(
@@ -804,6 +823,52 @@ export function KatalogPaketInteraktif({
 
   const judulSegmenAktif =
     segmenFilter === "apartemen" ? "Paket Internet Apartemen" : "Paket Internet Residensial";
+
+  const jumlahPerKategori = useMemo(() => {
+    const hasil = new Map<FilterKategori, number>();
+    hasil.set("semua", daftarPaket.filter((item) => item.kategori !== "business").length);
+    for (const tab of DAFTAR_TAB_KATEGORI) {
+      if (tab.nilai !== "semua") {
+        hasil.set(tab.nilai, daftarPaket.filter((item) => item.kategori === tab.nilai).length);
+      }
+    }
+    return hasil;
+  }, [daftarPaket]);
+
+  function pilihPaketUntukEstimator(slug: string) {
+    setPaketEstimatorSlug(slug);
+    document
+      .getElementById("rincian-tagihan")
+      ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
+
+  const nexusPanduan = daftarPaket.find(
+    (item) => item.kategori === "internet_only" && item.nama === "Nexus"
+  );
+  const primePanduan = daftarPaket.find(
+    (item) => item.kategori === "internet_only" && item.nama === "Prime"
+  );
+  const panduanAktivitas: ReadonlyArray<{
+    label: string;
+    keterangan: string;
+    kecepatan: FilterKecepatan;
+  }> = [
+    {
+      label: "Pemakaian ringan",
+      keterangan: "Chat, browsing, dan streaming sesekali. Mulai dari Neo atau Velo.",
+      kecepatan: "semua",
+    },
+    {
+      label: "Keluarga & streaming",
+      keterangan: `Beberapa perangkat aktif bersamaan${nexusPanduan?.idealPerangkat ? `. Nexus ${formatKecepatan(nexusPanduan.kecepatanMbps)} cocok untuk ${nexusPanduan.idealPerangkat}` : ""}.`,
+      kecepatan: "250",
+    },
+    {
+      label: "Banyak perangkat",
+      keterangan: `Rumah ramai atau kerja dari rumah${primePanduan?.idealPerangkat ? `. Prime ${formatKecepatan(primePanduan.kecepatanMbps)} cocok untuk ${primePanduan.idealPerangkat}` : ""}.`,
+      kecepatan: "500",
+    },
+  ];
 
   return (
     <div className={styles["wadah-utama"]}>
@@ -928,7 +993,7 @@ export function KatalogPaketInteraktif({
                     aktif ? styles["tombol-kategori-aktif"] : ""
                   }`}
                 >
-                  <span>{tab.label}</span>
+                  <span>{`${tab.label} (${jumlahPerKategori.get(tab.nilai) ?? 0})`}</span>
                   {tab.segmen ? (
                     <span
                       className={
@@ -993,6 +1058,33 @@ export function KatalogPaketInteraktif({
           ) : null}
         </div>
 
+        {kategoriAktif !== "business" ? (
+          <div
+            className={styles["panduan-aktivitas"]}
+            role="group"
+            aria-label="Panduan memilih paket berdasarkan aktivitas"
+          >
+            {panduanAktivitas.map((panduan) => (
+              <button
+                key={panduan.label}
+                type="button"
+                aria-pressed={
+                  kecepatanFilter === panduan.kecepatan && kategoriAktif === "internet_only"
+                }
+                onClick={() => {
+                  setKategoriAktif("internet_only");
+                  setSegmenFilter("semua");
+                  setKecepatanFilter(panduan.kecepatan);
+                }}
+                className={styles["kartu-panduan"]}
+              >
+                <span className={styles["judul-panduan"]}>{panduan.label}</span>
+                <span className={styles["keterangan-panduan"]}>{panduan.keterangan}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <div className={styles["baris-info-hasil"]}>
           <p
             ref={hasilFilterKatalogRef}
@@ -1027,6 +1119,15 @@ export function KatalogPaketInteraktif({
                   kategoriAktif === "semua" || kategoriAktif === "internet_streaming"
                 }
                 petaNamaAddon={petaNamaAddon}
+                lencanaTambahan={
+                  paket.kategori === "internet_only" &&
+                  paket.nama === "Nexus" &&
+                  paket.kecepatanMbps === 300
+                    ? "Paling seimbang"
+                    : null
+                }
+                terpilihEstimator={paketTerpilihEstimator?.slug === paket.slug}
+                onPilihEstimator={pilihPaketUntukEstimator}
               />
             ))}
           </div>
@@ -1200,6 +1301,13 @@ export function KatalogPaketInteraktif({
                       </div>
                     ))}
                   </dl>
+                  {ambilLabelBiayaInstalasi(paketTerpilihEstimator) ? (
+                    <p className={styles["catatan-estimator"]}>
+                      Biaya instalasi (sekali bayar):{" "}
+                      {ambilLabelBiayaInstalasi(paketTerpilihEstimator)}. Biaya administrasi
+                      dikonfirmasi Sales bila berlaku.
+                    </p>
+                  ) : null}
                   <p className={styles["catatan-estimator"]}>
                     Total belum dapat dihitung karena harga paket tersedia melalui konfirmasi Sales
                     MyRepublic. Hubungi tim Sales kami untuk penawaran resmi beserta rincian tagihan
@@ -1283,7 +1391,25 @@ export function KatalogPaketInteraktif({
                       <dt>{hasilEstimasi.labelPeriode}</dt>
                       <dd>{formatRupiah(hasilEstimasi.total)}</dd>
                     </div>
+                    {ambilLabelBiayaInstalasi(paketTerpilihEstimator) ? (
+                      <div className={styles["baris-rincian"]}>
+                        <dt>Biaya instalasi (sekali bayar, di luar total bulanan)</dt>
+                        <dd className={styles["nilai-rincian"]}>
+                          {ambilLabelBiayaInstalasi(paketTerpilihEstimator)}
+                        </dd>
+                      </div>
+                    ) : null}
+                    <div className={styles["baris-rincian"]}>
+                      <dt>Biaya administrasi</dt>
+                      <dd className={styles["nilai-rincian"]}>Dikonfirmasi Sales bila berlaku</dd>
+                    </div>
                   </dl>
+                  {hasilEstimasi.slugAddonGratisTerdeteksi.length > 0 ? (
+                    <p className={styles["catatan-estimator"]}>
+                      Add-on bertanda Gratis sudah termasuk bundel paket ini, jadi tidak ditagih
+                      lagi sebagai add-on berbayar.
+                    </p>
+                  ) : null}
                   <p className={styles["catatan-total-estimator"]}>
                     Total akhir di atas sudah termasuk PPN 11%.
                     {paketTerpilihEstimator.hargaTermasukPpn ||
@@ -1297,7 +1423,7 @@ export function KatalogPaketInteraktif({
                     rel="noopener noreferrer"
                     className={styles["cta-estimator"]}
                   >
-                    Langganan via WhatsApp
+                    Kirim Rincian via WhatsApp
                   </CtaWa>
                 </>
               ) : null}

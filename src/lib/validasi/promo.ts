@@ -227,3 +227,98 @@ export function urutkanPromoPublik<
     return (a.periodeMulai ?? "9999-12-31").localeCompare(b.periodeMulai ?? "9999-12-31");
   });
 }
+
+export interface PromoUntukKelayakan {
+  nama: string;
+  deskripsi: string;
+  catatanPublik: string | null;
+}
+
+export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" | "umum" {
+  const teks = `${promo.nama} ${promo.deskripsi} ${promo.catatanPublik ?? ""}`.toLowerCase();
+  if (
+    /sudah berlangganan|pelanggan lama|pelanggan eksisting|khusus pelanggan yang sudah/.test(teks)
+  ) {
+    return "lama";
+  }
+  if (/calon pelanggan|pelanggan baru/.test(teks)) {
+    return "calon";
+  }
+  return "umum";
+}
+
+export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
+  const teks = `${promo.deskripsi} ${promo.catatanPublik ?? ""}`;
+  const bagian: string[] = [];
+  const segmen = ambilSegmenPromo(promo);
+  if (segmen === "calon") {
+    bagian.push("Untuk calon pelanggan");
+  } else if (segmen === "lama") {
+    bagian.push("Untuk pelanggan yang sudah berlangganan");
+  }
+  const mulaiPaket = teks.match(/mulai paket\s+([A-Za-z]+(?:\s?\d+\s*Mbps)?)/i);
+  if (mulaiPaket) {
+    bagian.push(`mulai paket ${mulaiPaket[1].trim()}`);
+  } else if (/paket air|myrepublic air/i.test(`${promo.nama} ${teks}`)) {
+    bagian.push("untuk paket MyRepublic Air");
+  }
+  const boostLangsung = teks.match(
+    /\b(Neo|Velo|Nexus|Prime|Wonder|Ultra|MyGamer)\s+(\d+)\s*(?:Mbps\s+)?(?:dengan upgrade hingga|ke|menjadi|hingga)\s+(\d+)\s*Mbps/i
+  );
+  const boostHingga = teks.match(/kecepatan hingga\s+(\d+)\s*Mbps/i);
+  if (boostLangsung) {
+    bagian.push(
+      `boost ${boostLangsung[3]} Mbps dari paket dasar ${boostLangsung[1]} ${boostLangsung[2]} Mbps`
+    );
+  } else if (boostHingga && mulaiPaket) {
+    bagian.push(`boost hingga ${boostHingga[1]} Mbps dari paket dasar ${mulaiPaket[1].trim()}`);
+  }
+  if (/tidak dapat digabungkan/i.test(teks)) {
+    bagian.push("tidak dapat digabungkan dengan promo lain");
+  } else if (/tidak berlaku promo gratis speed upgrade/i.test(teks)) {
+    bagian.push("tidak berlaku bersama promo gratis speed upgrade bulanan");
+  }
+  if (bagian.length === 0) {
+    return "Kelayakan promo dikonfirmasi Sales sebelum berlangganan.";
+  }
+  const kalimat = bagian.join(", ");
+  return `${kalimat.charAt(0).toUpperCase()}${kalimat.slice(1)}.`;
+}
+
+export function hitungSisaHariPromo(
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): number | null {
+  const selesai = parseTanggalIso(periodeSelesai);
+  const hariIni = parseTanggalIso(hariIniJakarta);
+  if (!selesai || !hariIni) {
+    return null;
+  }
+  const selisih =
+    (Date.UTC(selesai[0], selesai[1] - 1, selesai[2]) -
+      Date.UTC(hariIni[0], hariIni[1] - 1, hariIni[2])) /
+    86400000;
+  return selisih >= 0 ? selisih : null;
+}
+
+export function formatSisaHariPromo(
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): string | null {
+  const sisa = hitungSisaHariPromo(periodeSelesai, hariIniJakarta);
+  if (sisa === null) {
+    return null;
+  }
+  if (sisa === 0) {
+    return "Berakhir hari ini";
+  }
+  return `Sisa ${sisa} hari`;
+}
+
+const URUTAN_SEGMEN_PROMO = { calon: 0, umum: 1, lama: 2 } as const;
+
+export function urutkanPromoCalonDulu<T extends PromoUntukKelayakan>(daftarPromo: T[]): T[] {
+  return [...daftarPromo].sort(
+    (a, b) => URUTAN_SEGMEN_PROMO[ambilSegmenPromo(a)] - URUTAN_SEGMEN_PROMO[ambilSegmenPromo(b)]
+  );
+}

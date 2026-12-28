@@ -5,6 +5,7 @@ import {
   ambilKecepatanBoosterTampil,
   ambilRincianHargaTampil,
   buatTautanWaPaket,
+  formatBenefitPublik,
   formatNamaAddonDariSlug,
   type ModePpn,
   type PaketPublik,
@@ -19,6 +20,9 @@ export interface PropsKartuPaket {
   modePpn?: ModePpn;
   tampilkanSublabelKategori?: boolean;
   petaNamaAddon?: Record<string, string>;
+  lencanaTambahan?: string | null;
+  terpilihEstimator?: boolean;
+  onPilihEstimator?: (slug: string) => void;
 }
 
 export function KartuPaket({
@@ -27,6 +31,9 @@ export function KartuPaket({
   modePpn = "termasuk",
   tampilkanSublabelKategori = false,
   petaNamaAddon,
+  lencanaTambahan = null,
+  terpilihEstimator = false,
+  onPilihEstimator,
 }: PropsKartuPaket) {
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
@@ -41,10 +48,14 @@ export function KartuPaket({
     totalTermasukPpnIdr,
   } = ambilRincianHargaTampil(paket, modePpn);
   const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
-  const benefitBersih = [...new Set(paket.benefit.map((item) => item.trim()).filter(Boolean))];
+  const benefitBersih = [...new Set(paket.benefit.map(formatBenefitPublik).filter(Boolean))];
   const benefitUtama = benefitBersih.slice(0, 3);
   const benefitLainnya = benefitBersih.slice(3);
-  const persona = paket.idealPerangkat?.trim() ? paket.idealPerangkat.trim() : null;
+  const persona = paket.idealPerangkat?.trim()
+    ? paket.idealPerangkat.trim()
+    : /^neo$/i.test(paket.nama.trim())
+      ? "pemakaian ringan"
+      : null;
   const teksFormula =
     hargaDasarIdr !== null &&
     hargaDasarIdr > 0 &&
@@ -80,8 +91,8 @@ export function KartuPaket({
         paket.labelUnggulan !== null ? styles["kartu-unggulan"] : ""
       }`}
     >
-      {paket.labelUnggulan ? (
-        <span className={styles["lencana-unggulan"]}>{paket.labelUnggulan}</span>
+      {paket.labelUnggulan || lencanaTambahan ? (
+        <span className={styles["lencana-unggulan"]}>{paket.labelUnggulan ?? lencanaTambahan}</span>
       ) : null}
 
       <div className={styles["kepala-kartu"]}>
@@ -198,6 +209,16 @@ export function KartuPaket({
           </CtaWa>
         )}
 
+        {onPilihEstimator ? (
+          <button
+            type="button"
+            onClick={() => onPilihEstimator(paket.slug)}
+            aria-pressed={terpilihEstimator}
+            className={styles["tombol-estimator"]}
+          >
+            {terpilihEstimator ? "Terpilih di Estimator" : "Hitung di Estimator"}
+          </button>
+        ) : null}
         <Link
           href={`/paket/${paket.slug}`}
           className={styles["tautan-detail"]}

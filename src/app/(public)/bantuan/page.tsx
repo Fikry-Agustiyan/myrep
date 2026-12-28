@@ -59,7 +59,7 @@ export default async function BantuanPage() {
       <HeaderHalamanPublik
         labelBreadcrumb="Pusat Bantuan"
         judul="Pusat Bantuan MyRepublic Indonesia"
-        deskripsi="Pilih kebutuhanmu di bawah ini. Bantuan gangguan/tagihan dan berlangganan sama-sama lewat WhatsApp resmi, dengan pesan pembuka yang berbeda."
+        deskripsi="Pilih kebutuhanmu di bawah ini, lalu lanjut lewat saluran resmi MyRepublic."
         varian="gelap"
       />
 
@@ -216,6 +216,34 @@ export default async function BantuanPage() {
           </ul>
         </section>
 
+        <section aria-labelledby="judul-faq-gangguan-tagihan" className="flex flex-col gap-4">
+          <h2 id="judul-faq-gangguan-tagihan" className="text-2xl font-bold">
+            FAQ Gangguan &amp; Tagihan
+          </h2>
+          {[
+            [
+              "Internet mati atau sangat lambat, apa langkah pertama?",
+              "Siapkan ID pelanggan dan alamat pemasangan, lalu chat bantuan gangguan/tagihan di atas atau telepon Call Center 1500-818 agar koneksi Anda diperiksa dari sisi jaringan. Sampaikan sejak kapan gangguan terjadi dan apakah semua perangkat terdampak.",
+            ],
+            [
+              "Tagihan saya berbeda dari harga paket, kenapa?",
+              "Harga besar pada kartu paket sudah termasuk PPN 11%. Selisih dapat berasal dari add-on berbayar, sewa Set Top Box, atau biaya administrasi bila berlaku pada layanan Anda. Minta rincian tagihan lewat chat bantuan agar tiap komponen dijelaskan.",
+            ],
+            [
+              "Bagaimana cara membayar dan mengecek tagihan?",
+              "Tagihan dapat dicek dan dibayar melalui aplikasi MyRep, atau tanyakan kanal pembayaran resmi lewat chat bantuan dan Call Center 1500-818. Bayar hanya melalui kanal resmi MyRepublic.",
+            ],
+          ].map(([pertanyaan, jawaban]) => (
+            <details
+              key={pertanyaan}
+              className="rounded-xl border border-border bg-background px-5 py-4"
+            >
+              <summary className="min-h-11 cursor-pointer font-semibold">{pertanyaan}</summary>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{jawaban}</p>
+            </details>
+          ))}
+        </section>
+
         <section
           id="aplikasi-myrepublic"
           aria-label="Aplikasi MyRepublic"
@@ -234,22 +262,38 @@ export default async function BantuanPage() {
               Kelola layanan dan dapatkan bantuan melalui aplikasi resmi MyRepublic.
             </p>
             <div className="mt-3.5 flex flex-wrap gap-3">
-              <GambarResmi
-                src="/images/badge/app-store.webp"
-                loading="lazy"
-                alt="Lencana App Store aplikasi MyRepublic"
-                width={160}
-                height={48}
-                className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
-              />
-              <GambarResmi
-                src="/images/badge/play-store.webp"
-                loading="lazy"
-                alt="Lencana Google Play Store aplikasi MyRepublic"
-                width={160}
-                height={48}
-                className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
-              />
+              <a
+                href="https://apps.apple.com/id/app/myrep/id6472151365"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Unduh aplikasi MyRep di App Store"
+                className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+              >
+                <GambarResmi
+                  src="/images/badge/app-store.webp"
+                  loading="lazy"
+                  alt="Lencana App Store aplikasi MyRepublic"
+                  width={160}
+                  height={48}
+                  className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
+                />
+              </a>
+              <a
+                href="https://play.google.com/store/apps/details?id=id.net.myrepublic"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Unduh aplikasi MyRep di Google Play"
+                className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+              >
+                <GambarResmi
+                  src="/images/badge/play-store.webp"
+                  loading="lazy"
+                  alt="Lencana Google Play Store aplikasi MyRepublic"
+                  width={160}
+                  height={48}
+                  className="h-[50px] w-[168px] rounded-lg bg-black object-contain p-[3px]"
+                />
+              </a>
             </div>
           </div>
         </section>
@@ -272,11 +316,19 @@ export default async function BantuanPage() {
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="outline">
-              <Link href="/promo">
-                <span>Lihat Promo</span>
-                <ArrowRight aria-hidden="true" />
-              </Link>
+            <Button asChild>
+              <CtaWa
+                href={buatTautanWaUmum(
+                  kontakSales,
+                  "Halo MyRepublic, saya masih butuh bantuan terkait layanan saya.",
+                  "Saya masih butuh bantuan terkait layanan saya."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden="true" />
+                <span>Chat WhatsApp Resmi</span>
+              </CtaWa>
             </Button>
           </CardFooter>
         </Card>

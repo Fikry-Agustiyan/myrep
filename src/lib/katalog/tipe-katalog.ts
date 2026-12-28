@@ -543,3 +543,40 @@ export function hitungRingkasanAddonDanTagihan(
     addonBerbayarSlugs,
   };
 }
+
+export function formatBenefitPublik(benefit: string): string {
+  const teks = benefit.trim();
+  const instalasiGratisSenilai = teks.match(/^gratis instalasi\s+(Rp[\d.]+)$/i);
+  if (instalasiGratisSenilai) {
+    return `Instalasi gratis (senilai ${instalasiGratisSenilai[1]})`;
+  }
+  if (/^include ont\/modem$/i.test(teks)) {
+    return "ONT/modem termasuk; fungsi Wi-Fi dikonfirmasi Sales";
+  }
+  return teks;
+}
+
+export function rapikanJawabanFaqPublik(jawaban: string): string {
+  return jawaban.replace(
+    /^Biaya berlangganan paket utama dan pajak 11%\./,
+    "Harga besar pada kartu paket sudah termasuk PPN 11%, jadi tidak ditambah pajak lagi. Rincian harga dasar + PPN tercantum di bawah harga besar tiap kartu."
+  );
+}
+
+export function ambilLabelBiayaInstalasi(paket: Pick<PaketPublik, "benefit">): string | null {
+  for (const item of paket.benefit) {
+    const teks = item.trim();
+    const gratisSenilai = teks.match(/^gratis instalasi\s+(Rp[\d.]+)$/i);
+    if (gratisSenilai) {
+      return `Gratis (senilai ${gratisSenilai[1]})`;
+    }
+    const berbayar = teks.match(/^biaya instalasi\s+(Rp[\d.]+)$/i);
+    if (berbayar) {
+      return berbayar[1];
+    }
+    if (/^instalasi gratis$/i.test(teks)) {
+      return "Gratis";
+    }
+  }
+  return null;
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus, Search } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
-import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
+import { rapikanJawabanFaqPublik, type FaqPublik } from "@/lib/katalog/tipe-katalog";
 import stylesAccordion from "./faq-accordion.module.css";
 import stylesBersama from "./faq-bersama.module.css";
 
@@ -27,7 +27,9 @@ export function FaqAccordion({
   const kunci = kataKunci.trim().toLowerCase();
   const daftarTampil = kunci
     ? daftarFaq.filter((item) =>
-        `${item.topik} ${item.pertanyaan} ${item.jawaban}`.toLowerCase().includes(kunci)
+        `${item.topik} ${item.pertanyaan} ${rapikanJawabanFaqPublik(item.jawaban)}`
+          .toLowerCase()
+          .includes(kunci)
       )
     : daftarFaq;
 
@@ -161,7 +163,9 @@ export function FaqAccordion({
                 </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Content className={styles["konten-jawaban"]}>
-                <div className={styles["panel-jawaban"]}>{item.jawaban}</div>
+                <div className={styles["panel-jawaban"]}>
+                  {rapikanJawabanFaqPublik(item.jawaban)}
+                </div>
               </Accordion.Content>
             </Accordion.Item>
           ))}

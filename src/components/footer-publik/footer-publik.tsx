@@ -97,28 +97,38 @@ export function FooterPublik({
         </div>
 
         <div className={styles["blok-aplikasi"]}>
-          <Link
-            href="/bantuan#aplikasi-myrepublic"
-            className={styles["daftar-badge"]}
-            aria-label="Informasi aplikasi MyRepublic di Pusat Bantuan"
-          >
-            <GambarResmi
-              src="/images/badge/app-store.webp"
-              loading="lazy"
-              alt="Lencana App Store aplikasi MyRepublic"
-              width={160}
-              height={48}
-              className={styles["badge-toko"]}
-            />
-            <GambarResmi
-              src="/images/badge/play-store.webp"
-              loading="lazy"
-              alt="Lencana Google Play Store aplikasi MyRepublic"
-              width={160}
-              height={48}
-              className={styles["badge-toko"]}
-            />
-          </Link>
+          <div className={styles["daftar-badge"]}>
+            <a
+              href="https://apps.apple.com/id/app/myrep/id6472151365"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Unduh aplikasi MyRep di App Store"
+            >
+              <GambarResmi
+                src="/images/badge/app-store.webp"
+                loading="lazy"
+                alt="Lencana App Store aplikasi MyRepublic"
+                width={160}
+                height={48}
+                className={styles["badge-toko"]}
+              />
+            </a>
+            <a
+              href="https://play.google.com/store/apps/details?id=id.net.myrepublic"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Unduh aplikasi MyRep di Google Play"
+            >
+              <GambarResmi
+                src="/images/badge/play-store.webp"
+                loading="lazy"
+                alt="Lencana Google Play Store aplikasi MyRepublic"
+                width={160}
+                height={48}
+                className={styles["badge-toko"]}
+              />
+            </a>
+          </div>
           <ul className={styles["daftar-sosial"]} aria-label="Media sosial MyRepublic">
             {(
               [

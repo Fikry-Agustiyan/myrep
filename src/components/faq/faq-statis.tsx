@@ -12,7 +12,7 @@ export function FaqStatis({ daftarFaq }: { daftarFaq: FaqPublik[] }) {
             Pertanyaan yang Sering Diajukan
           </h2>
           <Link href="/faq" className={styles["tautan-semua"]}>
-            <span>Lihat Semua FAQ</span>
+            <span>Lihat Semua Pertanyaan</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

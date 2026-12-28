@@ -289,7 +289,7 @@
     column-gap: 48px;
   }
 
-  .breadcrumb-daftar {
+  .wadah-header > nav {
     grid-column: 1 / -1;
   }
 

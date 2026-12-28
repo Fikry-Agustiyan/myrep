@@ -89,7 +89,7 @@ export function FaqAccordion({
           </h2>
           {tampilkanTautanSemua ? (
             <Link href="/faq" className={styles["tautan-semua"]}>
-              <span>Lihat Semua FAQ</span>
+              <span>Lihat Semua Pertanyaan</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           ) : null}

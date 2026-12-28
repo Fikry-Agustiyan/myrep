@@ -76,10 +76,10 @@ describe("bundle UX katalog dan promo", () => {
 
   it("baris kelayakan promo hanya memakai data promo", () => {
     expect(buatBarisKelayakanPromo(promoCalon)).toBe(
-      "Untuk calon pelanggan, mulai paket Nexus 300 Mbps, boost hingga 400 Mbps dari paket dasar Nexus 300 Mbps, tidak dapat digabungkan dengan promo atau diskon lain. Syarat lengkap dikonfirmasi Sales."
+      "Untuk calon pelanggan, mulai paket Nexus 300 Mbps, boost hingga 400 Mbps dari paket dasar Nexus 300 Mbps, tidak dapat digabungkan dengan promo atau diskon lain, harga Rp300.000 per bulan. Syarat lengkap dikonfirmasi Sales."
     );
     expect(buatBarisKelayakanPromo(promoLama)).toBe(
-      "Untuk pelanggan yang sudah berlangganan. Syarat lengkap dikonfirmasi Sales."
+      "Untuk pelanggan yang sudah berlangganan, harga Rp85.000 per bulan, ketentuan penggabungan dengan promo lain belum tercantum."
     );
     expect(
       buatBarisKelayakanPromo({
@@ -87,7 +87,9 @@ describe("bundle UX katalog dan promo", () => {
         deskripsi: "Internet hingga 400 Mbps hanya Rp300.000 per bulan.",
         catatanPublik: null,
       })
-    ).toBe("Kecepatan hingga 400 Mbps. Syarat lengkap dikonfirmasi Sales.");
+    ).toBe(
+      "Kecepatan hingga 400 Mbps, harga Rp300.000 per bulan, ketentuan penggabungan dengan promo lain belum tercantum."
+    );
   });
 
   it("baris kelayakan sembilan promo seed tidak menghilangkan syarat material", () => {
@@ -106,15 +108,15 @@ describe("bundle UX katalog dan promo", () => {
         })
       )
     ).toEqual([
-      "Untuk paket Fiber, boost Velo 150 ke 300 Mbps selama 6 bulan, Nexus 300 ke 400 Mbps selama 6 bulan, Neo 100 ke 200 Mbps selama 6 bulan, MyGamer 250 ke 350 Mbps selama 3 bulan, Promo Tematik 18 bulan tambah Rp10.000 di tagihan bulan pertama. Syarat lengkap dikonfirmasi Sales.",
-      "Kecepatan hingga 400 Mbps. Syarat lengkap dikonfirmasi Sales.",
-      "Untuk pelanggan yang sudah berlangganan. Syarat lengkap dikonfirmasi Sales.",
-      "Untuk calon pelanggan.",
-      "Untuk paket MyRepublic Air, 7 kali pembayaran pertama hanya cicilan modem Rp121.429 per periode tanpa biaya layanan internet, lalu modem menjadi milik pelanggan. Syarat lengkap dikonfirmasi Sales.",
-      "Untuk calon pelanggan, mulai paket Nexus 300 Mbps, boost hingga 400 Mbps dari paket dasar Nexus 300 Mbps, gratis tagihan bulan ke-4 bila membayar tepat waktu 3 bulan berturut-turut dan tidak terkena suspend, Combo TV tetap membayar sewa STB Rp85.000/bulan belum termasuk PPN pada bulan ke-4. Syarat lengkap dikonfirmasi Sales.",
+      "Untuk paket Fiber, boost Velo 150 ke 300 Mbps selama 6 bulan, Nexus 300 ke 400 Mbps selama 6 bulan, Neo 100 ke 200 Mbps selama 6 bulan, MyGamer 250 ke 350 Mbps selama 3 bulan, Promo Tematik 18 bulan tambah Rp10.000 di tagihan bulan pertama, ketentuan penggabungan dengan promo lain belum tercantum. Syarat lengkap dikonfirmasi Sales.",
+      "Kecepatan hingga 400 Mbps, harga Rp300.000 per bulan belum termasuk PPN 11%, ketentuan penggabungan dengan promo lain belum tercantum.",
+      "Untuk pelanggan yang sudah berlangganan, harga Rp85.000 per bulan belum termasuk PPN 11%, ketentuan penggabungan dengan promo lain belum tercantum.",
+      "Untuk calon pelanggan, gratis Vidio Lite, ketentuan penggabungan dengan promo lain belum tercantum.",
+      "Untuk paket MyRepublic Air, 7 kali pembayaran pertama hanya cicilan modem Rp121.429 per periode tanpa biaya layanan internet, lalu modem menjadi milik pelanggan, cicilan modem belum termasuk PPN, ketentuan penggabungan dengan promo lain belum tercantum. Syarat lengkap dikonfirmasi Sales.",
+      "Untuk calon pelanggan, mulai paket Nexus 300 Mbps, boost hingga 400 Mbps dari paket dasar Nexus 300 Mbps, gratis tagihan bulan ke-4 bila membayar tepat waktu 3 bulan berturut-turut dan tidak terkena suspend, Combo TV tetap membayar sewa STB Rp85.000/bulan belum termasuk PPN pada bulan ke-4, ketentuan penggabungan dengan promo lain belum tercantum. Syarat lengkap dikonfirmasi Sales.",
       "Untuk calon pelanggan, mulai paket Neo 100 Mbps, boost hingga 400 Mbps dari paket dasar Neo 100 Mbps, Combo TV tetap membayar sewa STB Rp85.000/bulan belum termasuk PPN 11% pada bulan ke-2, tidak dapat digabungkan dengan promo atau diskon lain, kecuali ada ketentuan khusus dari perusahaan. Syarat lengkap dikonfirmasi Sales.",
-      "Untuk calon pelanggan, boost Nexus 300 Mbps hingga 450 Mbps, Prime 500 ke 600 Mbps, dengan pembayaran di muka, hanya mencakup biaya internet, di luar add-on Combo TV, STB, dan OTT, gratis instalasi Rp500.000, tidak berlaku bersama promo gratis speed upgrade bulanan. Syarat lengkap dikonfirmasi Sales.",
-      "Untuk calon pelanggan, boost Prime 500 ke 600 Mbps, dengan pembayaran di muka, hanya mencakup biaya internet, di luar add-on, gratis instalasi Rp500.000, tidak berlaku bersama promo gratis speed upgrade bulanan. Syarat lengkap dikonfirmasi Sales.",
+      "Untuk calon pelanggan, boost Nexus 300 Mbps hingga 450 Mbps, Prime 500 ke 600 Mbps, dengan pembayaran di muka, hanya mencakup biaya internet, di luar add-on Combo TV, STB, dan OTT, gratis instalasi Rp500.000, harga belum termasuk PPN 11%, ketentuan penggabungan dengan promo lain belum tercantum, tidak berlaku bersama promo gratis speed upgrade bulanan. Syarat lengkap dikonfirmasi Sales.",
+      "Untuk calon pelanggan, boost Prime 500 ke 600 Mbps, dengan pembayaran di muka, hanya mencakup biaya internet, di luar add-on, gratis instalasi Rp500.000, harga belum termasuk PPN 11%, ketentuan penggabungan dengan promo lain belum tercantum, tidak berlaku bersama promo gratis speed upgrade bulanan. Syarat lengkap dikonfirmasi Sales.",
     ]);
   });
 
@@ -146,7 +148,7 @@ describe("bundle UX katalog dan promo", () => {
     expect(formatBenefitPublik("Gratis Instalasi Rp500.000")).toBe(
       "Instalasi gratis (senilai Rp500.000)"
     );
-    expect(formatBenefitPublik("Include ONT/Modem")).toContain("fungsi Wi-Fi dikonfirmasi Sales");
+    expect(formatBenefitPublik("Include ONT/Modem")).toBe("ONT/modem termasuk paket");
     expect(
       rapikanJawabanFaqPublik("Biaya berlangganan paket utama dan pajak 11%. Lanjut.")
     ).toContain("sudah termasuk PPN 11%, jadi tidak ditambah pajak lagi");

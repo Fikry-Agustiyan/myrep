@@ -43,7 +43,6 @@ describe("placeholder carousel banner", () => {
     expect(document.querySelectorAll("article img")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Banner berikutnya" }));
     expect(screen.getByLabelText("2 dari 2: Promo Kedua")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Jeda banner otomatis" }));
-    expect(screen.getByRole("button", { name: "Putar banner otomatis" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Jeda banner otomatis" })).toBeNull();
   });
 });

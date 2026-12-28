@@ -4,7 +4,11 @@ import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { LencanaStatusPromo } from "@/components/promo/lencana-status-promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 import { buatTautanWaPromo, type PromoPublik } from "@/lib/katalog/tipe-katalog";
-import { buatBarisKelayakanPromo, type StatusPromo } from "@/lib/validasi/promo";
+import {
+  bersihkanPpnRingkasanPromo,
+  buatBarisKelayakanPromo,
+  type StatusPromo,
+} from "@/lib/validasi/promo";
 import styles from "./kartu-promo.module.css";
 
 export function ambilAngkaUtamaPromo(nama: string): string | null {
@@ -62,7 +66,9 @@ export function KartuPromo({
         />
       </div>
       <p className={styles["periode-promo"]}>{promo.periode}</p>
-      <p className={styles["deskripsi-promo"]}>{promo.catatanPublik ?? promo.deskripsi}</p>
+      <p className={styles["deskripsi-promo"]}>
+        {bersihkanPpnRingkasanPromo(promo.catatanPublik ?? promo.deskripsi)}
+      </p>
       <p className={styles["kelayakan-promo"]}>{buatBarisKelayakanPromo(promo)}</p>
       {belumDimulai ? (
         <p className={styles["deskripsi-promo"]}>

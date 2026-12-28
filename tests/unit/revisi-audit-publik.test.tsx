@@ -38,7 +38,7 @@ describe("revisi temuan audit publik", () => {
         nomorWaSales="6281234567890"
       />
     );
-    expect(screen.getByText(/Rp333\.000\/bulan termasuk PPN 11%/)).toBeTruthy();
+    expect(screen.getByText(/Rp333\.000\/bulan dari CMS/)).toBeTruthy();
   });
   it("estimator menyembunyikan OTT untuk Business", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
@@ -60,7 +60,7 @@ describe("revisi temuan audit publik", () => {
       />
     );
     expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByText(/Rp333\.000\/bulan termasuk PPN 11%/)).toBeTruthy();
+    expect(screen.getByText(/Rp333\.000\/bulan dari CMS/)).toBeTruthy();
     cleanup();
     const logo = render(
       <GambarLogo gambarUrl={null} alt="Logo Vision+" judul="Vision+" labelKategori="OTT" />

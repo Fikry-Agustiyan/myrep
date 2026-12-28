@@ -158,14 +158,12 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
               <p className={styles["teks-deskripsi"]}>
-                Kelayakan dan syarat utama: {buatBarisKelayakanPromo(promo)}
+                Kelayakan dan syarat utama: {buatBarisKelayakanPromo(promo, "detail")}
               </p>
-              {buatBarisKelayakanPromo(promo) === "Syarat lengkap dikonfirmasi Sales." ? (
-                <p className={styles["teks-deskripsi"]}>
-                  Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum di
-                  halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
-                </p>
-              ) : null}
+              <p className={styles["teks-deskripsi"]}>
+                Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum
+                seluruhnya di halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
+              </p>
             </section>
 
             {promo.catatanPublik && promo.catatanPublik.trim() !== promo.deskripsi.trim() ? (

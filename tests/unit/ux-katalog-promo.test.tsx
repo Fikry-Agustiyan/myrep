@@ -99,13 +99,24 @@ describe("bundle UX katalog dan promo", () => {
       promo: { nama: string; deskripsi: string; catatan_publik: string | null }[];
     };
     expect(seed.promo).toHaveLength(9);
+    const barisRingkas = seed.promo.map((promo) =>
+      buatBarisKelayakanPromo({
+        nama: promo.nama,
+        deskripsi: promo.deskripsi,
+        catatanPublik: promo.catatan_publik,
+      })
+    );
+    expect(barisRingkas.join(" ")).not.toContain("PPN");
     expect(
       seed.promo.map((promo) =>
-        buatBarisKelayakanPromo({
-          nama: promo.nama,
-          deskripsi: promo.deskripsi,
-          catatanPublik: promo.catatan_publik,
-        })
+        buatBarisKelayakanPromo(
+          {
+            nama: promo.nama,
+            deskripsi: promo.deskripsi,
+            catatanPublik: promo.catatan_publik,
+          },
+          "detail"
+        )
       )
     ).toEqual([
       "Untuk paket Fiber, boost Velo 150 ke 300 Mbps selama 6 bulan, Nexus 300 ke 400 Mbps selama 6 bulan, Neo 100 ke 200 Mbps selama 6 bulan, MyGamer 250 ke 350 Mbps selama 3 bulan, Promo Tematik 18 bulan tambah Rp10.000 di tagihan bulan pertama, ketentuan penggabungan dengan promo lain belum tercantum. Syarat lengkap dikonfirmasi Sales.",

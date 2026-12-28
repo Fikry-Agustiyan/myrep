@@ -139,8 +139,23 @@ export function GeserRail({
     sinkronkanSlideTerlihat();
   }, [children, sinkronkanSlideTerlihat]);
 
+  const sinkronkanPanahFallback = useCallback(() => {
+    const wadah = refViewport.current;
+    if (!wadah) return;
+    setBisaKiri(wadah.scrollLeft > 1);
+    setBisaKanan(wadah.scrollLeft + wadah.clientWidth < wadah.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    if (emblaApi) return;
+    sinkronkanPanahFallback();
+    window.addEventListener("resize", sinkronkanPanahFallback);
+    return () => window.removeEventListener("resize", sinkronkanPanahFallback);
+  }, [emblaApi, children, sinkronkanPanahFallback]);
+
   function geser(arah: -1 | 1) {
     if (!emblaApi) {
+      if ((arah === -1 && !bisaKiri) || (arah === 1 && !bisaKanan)) return;
       const wadah = refViewport.current;
       if (wadah && typeof wadah.scrollBy === "function") {
         const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -215,9 +230,13 @@ export function GeserRail({
           aria-label={label}
           aria-keyshortcuts="ArrowLeft ArrowRight Home End"
           onKeyDown={tanganiTombol}
-          className={`max-w-full py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light ${emblaApi ? "overflow-hidden" : "snap-x snap-mandatory overflow-x-auto"}`}
+          onScroll={emblaApi ? undefined : sinkronkanPanahFallback}
+          className={`max-w-full py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light ${emblaApi ? "overflow-hidden" : "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}
         >
-          <div ref={refWadahSlide} className="flex touch-pan-y gap-4">
+          <div
+            ref={refWadahSlide}
+            className={`flex gap-4 ${emblaApi ? "touch-pan-y" : "touch-pan-x [&>*]:snap-start"}`}
+          >
             {children}
           </div>
         </div>

@@ -885,6 +885,35 @@ export function KatalogPaketInteraktif({
     document.getElementById("judul-estimator")?.focus({ preventScroll: true });
   }
 
+  function buatTautanWaKartu(paket: PaketPublik): string | undefined {
+    if (addonDipilihSlugs.length === 0) return undefined;
+    if (paketTerpilihEstimator?.slug === paket.slug) return tautanWaEstimator ?? undefined;
+    const ringkasanKartu = hitungRingkasanAddonDanTagihan(
+      paket,
+      daftarAddonPerangkat,
+      daftarAddonOtt,
+      addonDipilihSlugs
+    );
+    const namaBerbayar = ringkasanKartu.addonBerbayarSlugs.map((slug) =>
+      formatNamaAddonDariSlug(slug, petaNamaAddon)
+    );
+    const namaGratis = [...ringkasanKartu.setAddonGratisTerdeteksi].map((slug) => {
+      const durasi = ringkasanKartu.petaDurasiAddonGratis.get(slug);
+      return `${formatNamaAddonDariSlug(slug, petaNamaAddon)}${durasi ? ` gratis ${durasi}` : " gratis termasuk paket"}`;
+    });
+    if (namaBerbayar.length === 0 && namaGratis.length === 0) return undefined;
+    const bagianAddon = [
+      ...(namaBerbayar.length > 0 ? [`add-on berbayar ${namaBerbayar.join(", ")}`] : []),
+      ...(namaGratis.length > 0 ? [`add-on ${namaGratis.join(", ")}`] : []),
+    ].join(" dan ");
+    return (
+      buatTautanWa(
+        nomorWaSales,
+        `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(paket)} dengan ${bagianAddon}. Mohon rincian totalnya.`
+      ) ?? undefined
+    );
+  }
+
   const nexusPanduan = daftarPaket.find(
     (item) => item.kategori === "internet_only" && item.nama === "Nexus"
   );
@@ -1174,18 +1203,7 @@ export function KatalogPaketInteraktif({
                 }
                 terpilihEstimator={paketTerpilihEstimator?.slug === paket.slug}
                 onPilihEstimator={pilihPaketUntukEstimator}
-                tautanWaKustom={
-                  addonDipilihSlugs.length === 0
-                    ? undefined
-                    : paketTerpilihEstimator?.slug === paket.slug
-                      ? tautanWaEstimator
-                      : buatTautanWa(
-                          nomorWaSales,
-                          `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(paket)} dengan add-on ${addonDipilihSlugs
-                            .map((slug) => formatNamaAddonDariSlug(slug, petaNamaAddon))
-                            .join(", ")}. Mohon rincian totalnya.`
-                        )
-                }
+                tautanWaKustom={buatTautanWaKartu(paket)}
               />
             ))}
           </div>
@@ -1515,29 +1533,34 @@ export function KatalogPaketInteraktif({
             </aside>
           </div>
         ) : null}
-        {paketTerpilihEstimator && hasilEstimasi ? (
-          <div className={styles["bar-ringkasan-mobile"]}>
-            <div>
-              <span className={styles["label-bar-mobile"]}>
-                {formatNamaPaketLengkap(paketTerpilihEstimator)}
-              </span>
-              <strong>
-                {paketTerpilihEstimator.hargaBulananIdr === null
-                  ? "Hubungi Sales"
-                  : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
-              </strong>
-            </div>
-            <CtaWa
-              href={tautanWaEstimator}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["cta-bar-mobile"]}
-            >
-              Kirim via WhatsApp
-            </CtaWa>
-          </div>
-        ) : null}
       </section>
+
+      {paketTerpilihEstimator && hasilEstimasi ? (
+        <div
+          className={styles["bar-ringkasan-mobile"]}
+          role="region"
+          aria-label="Ringkasan paket terpilih"
+        >
+          <div>
+            <span className={styles["label-bar-mobile"]}>
+              {formatNamaPaketLengkap(paketTerpilihEstimator)}
+            </span>
+            <strong>
+              {paketTerpilihEstimator.hargaBulananIdr === null
+                ? "Hubungi Sales"
+                : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
+            </strong>
+          </div>
+          <CtaWa
+            href={tautanWaEstimator}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles["cta-bar-mobile"]}
+          >
+            Kirim via WhatsApp
+          </CtaWa>
+        </div>
+      ) : null}
     </div>
   );
 }

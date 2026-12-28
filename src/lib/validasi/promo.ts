@@ -247,7 +247,19 @@ export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" |
   return "umum";
 }
 
-export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
+export function bersihkanPpnRingkasanPromo(teks: string): string {
+  return teks
+    .replace(/\s*,?\s*(?:belum|sudah)?\s*termasuk PPN(?:\s*\d+%)?/gi, "")
+    .replace(/\s*\(PPN(?:\s*\d+%)?\)/gi, "")
+    .replace(/\s+([.,])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+export function buatBarisKelayakanPromo(
+  promo: PromoUntukKelayakan,
+  varian: "ringkas" | "detail" = "ringkas"
+): string {
   const teks = `${promo.deskripsi} ${promo.catatanPublik ?? ""}`;
   const bagian: string[] = [];
   const segmen = ambilSegmenPromo(promo);
@@ -329,7 +341,7 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
   );
   if (sewaStb) {
     bagian.push(
-      `Combo TV tetap membayar sewa STB ${sewaStb[1]}/bulan belum termasuk PPN${sewaStb[2] ?? ""} pada bulan ke-${sewaStb[3]}`
+      `Combo TV tetap membayar sewa STB ${sewaStb[1]}/bulan${varian === "detail" ? ` belum termasuk PPN${sewaStb[2] ?? ""}` : ""} pada bulan ke-${sewaStb[3]}`
     );
   }
   if (/tidak dapat digabungkan/i.test(teks)) {
@@ -349,8 +361,14 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
       : null;
   if (hargaBulanan && !bagian.some((item) => item.includes(hargaBulanan[1]))) {
     const ppn = hargaBulanan[2].match(/belum termasuk PPN\s*(\d+%)/i);
-    bagian.push(`harga ${hargaBulanan[1]} per bulan${ppn ? ` belum termasuk PPN ${ppn[1]}` : ""}`);
-  } else if (/belum termasuk PPN/i.test(teks) && !bagian.some((item) => /PPN/i.test(item))) {
+    bagian.push(
+      `harga ${hargaBulanan[1]} per bulan${ppn && varian === "detail" ? ` belum termasuk PPN ${ppn[1]}` : ""}`
+    );
+  } else if (
+    varian === "detail" &&
+    /belum termasuk PPN/i.test(teks) &&
+    !bagian.some((item) => /PPN/i.test(item))
+  ) {
     const ppn = teks.match(/belum termasuk PPN\s*(\d+%)/i);
     bagian.push(
       cicilanModem

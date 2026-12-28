@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
@@ -71,14 +73,16 @@ describe("katalog lanjut", () => {
         catatanPublik: null,
       }).toLowerCase()
     ).toContain("gratis vidio lite");
-    expect(
-      buatBarisKelayakanPromo({
-        nama: "Android Box",
-        deskripsi:
-          "Khusus yang sudah berlangganan. Harga Rp85.000 per bulan, belum termasuk PPN 11%.",
-        catatanPublik: null,
-      })
-    ).toContain("harga Rp85.000 per bulan belum termasuk PPN 11%");
+    const promoPpn = {
+      nama: "Android Box",
+      deskripsi:
+        "Khusus yang sudah berlangganan. Harga Rp85.000 per bulan, belum termasuk PPN 11%.",
+      catatanPublik: null,
+    };
+    expect(buatBarisKelayakanPromo(promoPpn)).not.toContain("PPN");
+    expect(buatBarisKelayakanPromo(promoPpn, "detail")).toContain(
+      "harga Rp85.000 per bulan belum termasuk PPN 11%"
+    );
     expect(
       buatBarisKelayakanPromo({
         nama: "Promo",
@@ -108,6 +112,47 @@ describe("katalog lanjut", () => {
     );
     expect(screen.getByRole("link", { name: /Konfirmasi promo .* ke Sales/ })).toBeTruthy();
     expect(screen.getByText("Konfirmasi ke Sales")).toBeTruthy();
+  });
+
+  it("kartu promo ringkas bebas PPN dan fallback syarat detail selalu hidup", () => {
+    const { container } = render(
+      <KartuPromo
+        promo={{
+          id: "android-box",
+          slug: "android-box",
+          nama: "Android Box",
+          periode: "1 - 31 Desember 2026",
+          periodeMulai: "2026-12-01",
+          periodeSelesai: "2026-12-31",
+          catatanPublik: null,
+          deskripsi:
+            "Khusus yang sudah berlangganan. Harga Rp85.000 per bulan, belum termasuk PPN 11%.",
+          gambarUrl: null,
+        }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(container.textContent).not.toContain("PPN");
+    expect(container.textContent).toContain("Rp85.000");
+
+    const sumberDetail = readFileSync(
+      resolve(process.cwd(), "src/app/(public)/promo/[slug]/page.tsx"),
+      "utf8"
+    );
+    expect(sumberDetail).toContain('buatBarisKelayakanPromo(promo, "detail")');
+    expect(sumberDetail).toContain("Syarat lengkap promo");
+    expect(sumberDetail).not.toContain('=== "Syarat lengkap dikonfirmasi Sales."');
+  });
+
+  it("upload dan FUP Business belum tercantum tanpa bukti resmi", () => {
+    const sumberBisnis = readFileSync(
+      resolve(process.cwd(), "src/app/(public)/bisnis/page.tsx"),
+      "utf8"
+    );
+    expect(sumberBisnis).not.toContain("Simetris download : upload 1 : 1 menurut");
+    expect(sumberBisnis).not.toContain("Internet UNLIMITED menurut halaman Business resmi");
+    expect(sumberBisnis).toContain('"Kecepatan upload"');
+    expect(sumberBisnis).toContain('"Kuota / FUP"');
   });
 
   it("ONT tegas per data manfaat dan biaya instalasi terbaca", () => {
@@ -178,6 +223,60 @@ describe("katalog lanjut", () => {
     expect(document.activeElement?.id).toBe("judul-estimator");
   });
 
+  it("bar ringkasan mobile di luar section estimator agar sticky dari grid", () => {
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketRumah, paketTv]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={addonOtt}
+        nomorWaSales="6281234567890"
+      />
+    );
+    const bar = screen.getByRole("region", { name: "Ringkasan paket terpilih" });
+    expect(bar.closest("#rincian-tagihan")).toBeNull();
+    const kartuGrid = screen.getAllByRole("link", { name: /Langganan via WhatsApp paket/ })[0];
+    expect(kartuGrid.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bar.parentElement?.contains(document.getElementById("rincian-tagihan"))).toBe(true);
+  });
+
+  it("CTA kartu menyaring add-on per kategori dan menandai yang gratis", () => {
+    const paketTvGratis: PaketPublik = {
+      ...paketTv,
+      nama: "Velo TV",
+      benefit: ["Include ONT/Modem", "Instalasi Gratis", "FREE 3 BULAN Vidio Platinum"],
+    };
+    const paketBusiness: PaketPublik = {
+      ...paketRumah,
+      id: "business-50",
+      slug: "business-50",
+      nama: "Business",
+      kategori: "business",
+      benefit: ["ONT dengan fungsi Wi-Fi"],
+    };
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketRumah, paketTvGratis, paketBusiness]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={addonOtt}
+        nomorWaSales="6281234567890"
+      />
+    );
+    fireEvent.click(screen.getByLabelText(/Vidio Platinum/));
+    fireEvent.click(screen.getByLabelText(/WeTV VIP/));
+    const ctaTv = screen.getByRole("link", { name: "Langganan via WhatsApp paket Velo TV" });
+    const pesanTv = decodeURIComponent(ctaTv.getAttribute("href") ?? "");
+    expect(pesanTv).toContain("add-on berbayar WeTV VIP");
+    expect(pesanTv).toContain("Vidio Platinum gratis 3 bulan");
+
+    fireEvent.click(screen.getByRole("button", { name: /^Business/ }));
+    const ctaBusiness = screen.getByRole("link", {
+      name: "Langganan via WhatsApp paket Business",
+    });
+    const pesanBusiness = decodeURIComponent(ctaBusiness.getAttribute("href") ?? "");
+    expect(pesanBusiness).not.toContain("WeTV VIP");
+    expect(pesanBusiness).not.toContain("Vidio Platinum");
+  });
+
   it("rail punya fallback scroll natif sebelum Embla", () => {
     render(
       <GeserRail label="Daftar uji">
@@ -187,6 +286,28 @@ describe("katalog lanjut", () => {
     );
     const wadah = screen.getByRole("region", { name: "Daftar uji" });
     expect(wadah.className).toContain("overflow-x-auto");
+    expect(wadah.firstElementChild?.className).toContain("touch-pan-x");
+
+    const aturMetrik = (scrollLeft: number) => {
+      Object.defineProperty(wadah, "scrollLeft", { value: scrollLeft, configurable: true });
+      Object.defineProperty(wadah, "clientWidth", { value: 200, configurable: true });
+      Object.defineProperty(wadah, "scrollWidth", { value: 600, configurable: true });
+    };
+    const panahKiri = screen.getByRole("button", { name: /ke kiri/ });
+    const panahKanan = screen.getByRole("button", { name: /ke kanan/ });
+    aturMetrik(0);
+    fireEvent.scroll(wadah);
+    expect(panahKiri.getAttribute("aria-disabled")).toBe("true");
+    expect(panahKanan.getAttribute("aria-disabled")).toBeNull();
+
+    aturMetrik(400);
+    fireEvent.scroll(wadah);
+    expect(panahKiri.getAttribute("aria-disabled")).toBeNull();
+    expect(panahKanan.getAttribute("aria-disabled")).toBe("true");
+    const scrollBy = vi.fn();
+    Object.defineProperty(wadah, "scrollBy", { value: scrollBy, configurable: true });
+    fireEvent.click(panahKanan);
+    expect(scrollBy).not.toHaveBeenCalled();
   });
 
   it("banner ringan tanpa label jeda dan Home berpindah ke banner pertama", () => {

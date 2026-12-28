@@ -55,7 +55,12 @@ export default async function BerandaPage() {
     isPromoTayangPublik(promo.periodeMulai, promo.periodeSelesai, hariIni)
   );
   const hargaMulai = daftarPaket
-    .filter((paket) => paket.hargaBulananIdr !== null)
+    .filter(
+      (paket) =>
+        paket.hargaBulananIdr !== null &&
+        paket.kategori !== "business" &&
+        paket.kategori !== "myrepublic_air"
+    )
     .map((paket) => hitungHargaDenganPpn(paket.hargaBulananIdr as number, paket.hargaTermasukPpn))
     .sort((a, b) => a - b)[0];
   const tautanWaHero = buatTautanWaUmum(

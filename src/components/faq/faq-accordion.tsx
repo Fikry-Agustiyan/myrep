@@ -31,12 +31,12 @@ export function FaqAccordion({
     pasang: ["pasang", "instalasi", "install", "pemasangan"],
     gangguan: ["gangguan", "kendala", "masalah", "bantuan"],
   };
-  const istilahCari = kataSinonim[kunci] ?? [kunci];
+  const grupIstilahCari = kunci.split(/\s+/).map((kata) => kataSinonim[kata] ?? [kata]);
   const daftarTampil = kunci
     ? daftarFaq.filter((item) => {
         const teks =
           `${item.topik} ${item.pertanyaan} ${rapikanJawabanFaqPublik(item.jawaban)}`.toLowerCase();
-        return istilahCari.some((istilah) => teks.includes(istilah));
+        return grupIstilahCari.every((grup) => grup.some((istilah) => teks.includes(istilah)));
       })
     : daftarFaq;
 

@@ -65,13 +65,13 @@ export default async function BisnisPage() {
           ],
           [
             "Kecepatan upload",
-            "Simetris download : upload 1 : 1 menurut halaman Business resmi",
-            "Simetris download : upload 1 : 1 menurut halaman Business resmi",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
           ],
           [
             "Kuota / FUP",
-            "Internet UNLIMITED menurut halaman Business resmi; ketentuan FUP belum tercantum eksplisit",
-            "Internet UNLIMITED menurut halaman Business resmi; ketentuan FUP belum tercantum eksplisit",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
           ],
           [
             "SLA",

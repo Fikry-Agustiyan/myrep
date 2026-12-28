@@ -23,7 +23,7 @@ import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 export const metadata: Metadata = metadataSeo("/bantuan", {
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic",
   description:
-    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan pertanyaan umum.",
+    "Bantuan gangguan, tagihan, dan berlangganan lewat WhatsApp resmi MyRepublic, Call Center 1500-818, email info@myrepublic.co.id, dan pertanyaan umum.",
 });
 
 const PILIHAN_BANTUAN = [

@@ -57,7 +57,7 @@ describe("kartu promo rumah yang terhubung", () => {
         nomorWaSales="6281234567890"
       />
     );
-    expect(bergambar.container.querySelectorAll("p")).toBeTruthy();
+    expect(bergambar.container.querySelectorAll("p")).toHaveLength(3);
     expect(screen.queryByText("Rp121.226")).toBeNull();
     cleanup();
 

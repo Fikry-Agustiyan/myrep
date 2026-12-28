@@ -64,6 +64,26 @@ export default async function BisnisPage() {
             nilaiBenefit(paketPro, /ont/i, "Tanya Sales"),
           ],
           [
+            "Kecepatan upload",
+            "Simetris download : upload 1 : 1 menurut halaman Business resmi",
+            "Simetris download : upload 1 : 1 menurut halaman Business resmi",
+          ],
+          [
+            "Kuota / FUP",
+            "Internet UNLIMITED menurut halaman Business resmi; ketentuan FUP belum tercantum eksplisit",
+            "Internet UNLIMITED menurut halaman Business resmi; ketentuan FUP belum tercantum eksplisit",
+          ],
+          [
+            "SLA",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+          ],
+          [
+            "Kontrak minimum",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
+          ],
+          [
             "Dukungan",
             nilaiBenefit(paketReguler, /cs prioritas/i, "Tanya Sales"),
             nilaiBenefit(paketPro, /cs prioritas/i, "Tanya Sales"),
@@ -100,7 +120,8 @@ export default async function BisnisPage() {
           <h1 className={styles["judul-halaman"]}>Solusi Internet MyRepublic Business</h1>
           <p className={styles["deskripsi-halaman"]}>
             Konektivitas untuk usaha dan korporasi yang kini terintegrasi bersama Moratelindo dengan
-            dukungan CS prioritas 24 jam dan Dynamic Private IP.
+            dukungan CS prioritas 24 jam. Business reguler memakai Dynamic Private IP, sedangkan
+            BusinessPro memakai 1 IP public static.
           </p>
 
           <div className={styles["baris-cta-hero"]}>
@@ -198,9 +219,11 @@ export default async function BisnisPage() {
             tombol Tanya via WhatsApp.
           </p>
           <p className={styles["teks-transparansi"]}>
-            Mohon lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, serta
-            ketersediaan area langsung melalui Sales Business MyRepublic sebelum melakukan
-            pemesanan.
+            Biaya instalasi BusinessPro Rp1.000.000 tercantum di halaman Business resmi tanpa
+            keterangan status PPN, jadi status PPN-nya belum tercantum dan perlu dikonfirmasi. Mohon
+            lakukan konfirmasi dan verifikasi penawaran resmi, biaya instalasi, SLA, kontrak
+            minimum, serta ketersediaan area langsung melalui Sales Business MyRepublic sebelum
+            melakukan pemesanan.
           </p>
         </section>
       </div>

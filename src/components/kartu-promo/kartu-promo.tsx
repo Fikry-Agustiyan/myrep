@@ -79,16 +79,20 @@ export function KartuPromo({
           <span className={styles["tombol-ambil-promo"]} aria-disabled="true">
             <span>Belum Dimulai</span>
           </span>
-        ) : berakhir || periodeKosong ? null : (
+        ) : berakhir ? null : (
           <CtaWa
             href={tautanWaPromo}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["tombol-ambil-promo"]}
-            aria-label={`Ambil promo ${promo.nama} via WhatsApp`}
+            aria-label={
+              periodeKosong
+                ? `Konfirmasi promo ${promo.nama} ke Sales via WhatsApp`
+                : `Ambil promo ${promo.nama} via WhatsApp`
+            }
           >
             <MessageCircle size={16} aria-hidden="true" />
-            <span>Ambil promo</span>
+            <span>{periodeKosong ? "Konfirmasi ke Sales" : "Ambil promo"}</span>
           </CtaWa>
         )}
         <Link

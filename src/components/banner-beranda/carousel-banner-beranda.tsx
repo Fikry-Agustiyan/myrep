@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GambarKonten } from "@/components/gambar-konten/gambar-konten";
 import { isTautanTujuanBannerValid } from "@/lib/validasi/url-gambar";
 import {
@@ -22,7 +22,6 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   const bannerTerbit = useMemo(() => siapkanBannerBeranda(daftarBanner), [daftarBanner]);
   const [Penuh, setPenuh] = useState<ComponentType<PropsCarouselBannerBeranda> | null>(null);
   const [indeksAktif, setIndeksAktif] = useState(0);
-  const [dijedaManual, setDijedaManual] = useState(false);
   const [tetanggaSiap, setTetanggaSiap] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const trekRef = useRef<HTMLDivElement | null>(null);
@@ -61,7 +60,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
   }, [indeksAman]);
 
   if (Penuh) {
-    return <Penuh daftarBanner={daftarBanner} indeksAwal={indeksAktif} dijedaAwal={dijedaManual} />;
+    return <Penuh daftarBanner={daftarBanner} indeksAwal={indeksAktif} />;
   }
 
   const banner = bannerTerbit[indeksAman];
@@ -75,7 +74,11 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
     if (trek && typeof trek.scrollTo === "function")
       trek.scrollTo({
         left: tujuan * trek.clientWidth,
-        behavior: Math.abs(tujuan - indeksAman) > 1 ? "instant" : "smooth",
+        behavior:
+          Math.abs(tujuan - indeksAman) > 1 ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
       });
   };
 
@@ -147,10 +150,22 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
         pointerDiDalamRef.current = false;
       }}
       onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") pindahKe(indeksAman - 1);
-        if (event.key === "ArrowRight") pindahKe(indeksAman + 1);
-        if (event.key === "Home") pindahKe(0);
-        if (event.key === "End") pindahKe(bannerTerbit.length - 1);
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          pindahKe(indeksAman - 1);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          pindahKe(indeksAman + 1);
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          pindahKe(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          pindahKe(bannerTerbit.length - 1);
+        }
       }}
     >
       <div className={styles["wadah-banner"]}>
@@ -218,19 +233,6 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              aria-label={dijedaManual ? "Putar banner otomatis" : "Jeda banner otomatis"}
-              aria-pressed={dijedaManual}
-              onClick={() => setDijedaManual((nilai) => !nilai)}
-              className={styles["tombol-jeda"]}
-            >
-              {dijedaManual ? (
-                <Play size={18} aria-hidden="true" />
-              ) : (
-                <Pause size={18} aria-hidden="true" />
-              )}
-            </button>
           </>
         ) : null}
       </div>

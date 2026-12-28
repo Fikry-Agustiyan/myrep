@@ -5,6 +5,7 @@ import { MessageCircle, Search, SlidersHorizontal } from "lucide-react";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import {
   LABEL_KATEGORI_PAKET,
+  ambilBiayaInstalasiIdr,
   ambilLabelBiayaInstalasi,
   bandingkanPaketKatalog,
   buatPetaNamaAddon,
@@ -593,10 +594,16 @@ export function KatalogPaketInteraktif({
 
   const daftarPaketEstimator = useMemo(
     () =>
-      kategoriAktif === "business"
-        ? daftarPaket.filter((item) => item.kategori === "business")
-        : daftarPaket.filter((item) => item.kategori !== "business"),
-    [daftarPaket, kategoriAktif]
+      kategoriAktif === "semua"
+        ? daftarPaket.filter((item) => item.kategori !== "business")
+        : daftarPaket.filter(
+            (item) =>
+              item.kategori === kategoriAktif &&
+              (kategoriAktif !== "internet_streaming" ||
+                subTabAktif === "Semua Streaming" ||
+                item.subTab === subTabAktif)
+          ),
+    [daftarPaket, kategoriAktif, subTabAktif]
   );
 
   const paketTerpilihEstimator = useMemo(() => {
@@ -666,6 +673,24 @@ export function KatalogPaketInteraktif({
     })) ?? []),
   ];
 
+  const biayaInstalasiIdr = paketTerpilihEstimator
+    ? ambilBiayaInstalasiIdr(paketTerpilihEstimator)
+    : null;
+  const totalBiayaAwal =
+    hasilEstimasi && biayaInstalasiIdr !== null ? hasilEstimasi.total + biayaInstalasiIdr : null;
+  const biayaAddonSesudahGratis = (hasilEstimasi?.slugAddonGratisTerdeteksi ?? [])
+    .filter((slug) => petaDurasiAddonGratis.has(slug))
+    .reduce((jumlah, slug) => {
+      const addon = [...daftarAddonPerangkat, ...daftarAddonOtt].find((item) => item.slug === slug);
+      return addon
+        ? jumlah + hitungHargaDenganPpn(addon.hargaBulananIdr, addon.hargaTermasukPpn)
+        : jumlah;
+    }, 0);
+  const totalSesudahMasaGratis =
+    hasilEstimasi && biayaAddonSesudahGratis > 0
+      ? hasilEstimasi.total + biayaAddonSesudahGratis
+      : null;
+
   const tautanWaEstimator = (() => {
     if (!paketTerpilihEstimator) {
       return buatTautanWa(
@@ -714,6 +739,14 @@ export function KatalogPaketInteraktif({
       `- PPN 11%: ${formatRupiah(hasilEstimasi.ppn)}`,
       `- Total${periodeTotal} termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}`,
       ...(labelInstalasi ? [`- Biaya instalasi (sekali bayar): ${labelInstalasi}`] : []),
+      ...(totalBiayaAwal !== null
+        ? [`- Total biaya awal (bulan pertama + instalasi): ${formatRupiah(totalBiayaAwal)}`]
+        : []),
+      ...(totalSesudahMasaGratis !== null
+        ? [
+            `- Estimasi total sesudah masa gratis add-on berakhir: ${formatRupiah(totalSesudahMasaGratis)}${periodeTotal} termasuk PPN 11%`,
+          ]
+        : []),
       "- Biaya administrasi: mohon konfirmasi bila berlaku.",
     ].join("\n");
     return buatTautanWa(nomorWaSales, rincian);
@@ -845,9 +878,11 @@ export function KatalogPaketInteraktif({
 
   function pilihPaketUntukEstimator(slug: string) {
     setPaketEstimatorSlug(slug);
+    const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document
       .getElementById("rincian-tagihan")
-      ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      ?.scrollIntoView?.({ behavior: kurangiGerak ? "auto" : "smooth", block: "start" });
+    document.getElementById("judul-estimator")?.focus({ preventScroll: true });
   }
 
   const nexusPanduan = daftarPaket.find(
@@ -1105,6 +1140,9 @@ export function KatalogPaketInteraktif({
             Menampilkan {paketHalamanIni.length} dari {paketTersaring.length} paket
             {kategoriAktif === "semua" ? " rumah" : kategoriAktif === "business" ? " Business" : ""}
           </p>
+          <button type="button" onClick={resetSemuaFilter} className={styles["tombol-reset"]}>
+            Reset Filter
+          </button>
         </div>
 
         {paketTersaring.length === 0 ? (
@@ -1136,6 +1174,18 @@ export function KatalogPaketInteraktif({
                 }
                 terpilihEstimator={paketTerpilihEstimator?.slug === paket.slug}
                 onPilihEstimator={pilihPaketUntukEstimator}
+                tautanWaKustom={
+                  addonDipilihSlugs.length === 0
+                    ? undefined
+                    : paketTerpilihEstimator?.slug === paket.slug
+                      ? tautanWaEstimator
+                      : buatTautanWa(
+                          nomorWaSales,
+                          `Halo Sales MyRepublic, saya ingin berlangganan paket ${formatNamaPaketLengkap(paket)} dengan add-on ${addonDipilihSlugs
+                            .map((slug) => formatNamaAddonDariSlug(slug, petaNamaAddon))
+                            .join(", ")}. Mohon rincian totalnya.`
+                        )
+                }
               />
             ))}
           </div>
@@ -1172,7 +1222,7 @@ export function KatalogPaketInteraktif({
         className={styles["section-estimator"]}
       >
         <div className={styles["kepala-estimator"]}>
-          <h2 id="judul-estimator" className={styles["judul-estimator"]}>
+          <h2 id="judul-estimator" tabIndex={-1} className={styles["judul-estimator"]}>
             Rincian Tagihan Bulanan
           </h2>
           <p className={styles["deskripsi-estimator"]}>
@@ -1186,7 +1236,9 @@ export function KatalogPaketInteraktif({
             <div className={styles["kolom-pilihan-estimator"]}>
               <div className={styles["grup-field"]}>
                 <label htmlFor="pilih-paket-estimator" className={styles["label-field"]}>
-                  {kategoriAktif === "business" ? "Pilih Paket Business" : "Pilih Paket Rumah"}
+                  {kategoriAktif === "semua"
+                    ? "Pilih Paket Rumah"
+                    : `Pilih Paket ${labelKategoriAktif}${konteksSubTabKatalog}`}
                 </label>
                 <select
                   id="pilih-paket-estimator"
@@ -1407,6 +1459,28 @@ export function KatalogPaketInteraktif({
                         </dd>
                       </div>
                     ) : null}
+                    {totalBiayaAwal !== null ? (
+                      <div className={styles["baris-rincian"]}>
+                        <dt>
+                          Total biaya awal (bulan pertama + instalasi)
+                          {biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? (
+                            <span className={styles["label-gratis-struk"]}>
+                              {" "}
+                              status PPN biaya instalasi belum tercantum
+                            </span>
+                          ) : null}
+                        </dt>
+                        <dd className={styles["nilai-rincian"]}>{formatRupiah(totalBiayaAwal)}</dd>
+                      </div>
+                    ) : null}
+                    {totalSesudahMasaGratis !== null ? (
+                      <div className={styles["baris-rincian"]}>
+                        <dt>Estimasi total sesudah masa gratis add-on berakhir</dt>
+                        <dd className={styles["nilai-rincian"]}>
+                          {formatRupiah(totalSesudahMasaGratis)}
+                        </dd>
+                      </div>
+                    ) : null}
                     <div className={styles["baris-rincian"]}>
                       <dt>Biaya administrasi</dt>
                       <dd className={styles["nilai-rincian"]}>Dikonfirmasi Sales bila berlaku</dd>
@@ -1439,6 +1513,28 @@ export function KatalogPaketInteraktif({
                 </>
               ) : null}
             </aside>
+          </div>
+        ) : null}
+        {paketTerpilihEstimator && hasilEstimasi ? (
+          <div className={styles["bar-ringkasan-mobile"]}>
+            <div>
+              <span className={styles["label-bar-mobile"]}>
+                {formatNamaPaketLengkap(paketTerpilihEstimator)}
+              </span>
+              <strong>
+                {paketTerpilihEstimator.hargaBulananIdr === null
+                  ? "Hubungi Sales"
+                  : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
+              </strong>
+            </div>
+            <CtaWa
+              href={tautanWaEstimator}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles["cta-bar-mobile"]}
+            >
+              Kirim via WhatsApp
+            </CtaWa>
           </div>
         ) : null}
       </section>

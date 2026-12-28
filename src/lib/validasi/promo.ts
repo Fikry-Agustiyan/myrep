@@ -338,6 +338,29 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
       `tidak dapat digabungkan dengan promo atau diskon lain${kecuali ? ", kecuali ada ketentuan khusus dari perusahaan" : ""}`
     );
   }
+  const gratisLayanan = teks.match(/gratis ([A-Za-z][A-Za-z0-9+ ]*?)(?: untuk|\.|,)/i);
+  if (gratisLayanan && !/speed|instalasi|tagihan|internet/i.test(gratisLayanan[1])) {
+    bagian.push(`gratis ${gratisLayanan[1].trim()}`);
+  }
+  const semuaHargaBulanan = [...teks.matchAll(/Rp[\d.]*\d\s*(?:per bulan|\/bulan)/gi)];
+  const hargaBulanan =
+    semuaHargaBulanan.length === 1 && !cicilanModem
+      ? teks.match(/(Rp[\d.]*\d)\s*(?:per bulan|\/bulan)([^.]*)/i)
+      : null;
+  if (hargaBulanan && !bagian.some((item) => item.includes(hargaBulanan[1]))) {
+    const ppn = hargaBulanan[2].match(/belum termasuk PPN\s*(\d+%)/i);
+    bagian.push(`harga ${hargaBulanan[1]} per bulan${ppn ? ` belum termasuk PPN ${ppn[1]}` : ""}`);
+  } else if (/belum termasuk PPN/i.test(teks) && !bagian.some((item) => /PPN/i.test(item))) {
+    const ppn = teks.match(/belum termasuk PPN\s*(\d+%)/i);
+    bagian.push(
+      cicilanModem
+        ? `cicilan modem belum termasuk PPN${ppn ? ` ${ppn[1]}` : ""}`
+        : `harga belum termasuk PPN${ppn ? ` ${ppn[1]}` : ""}`
+    );
+  }
+  if (!/tidak dapat digabungkan|dapat digabungkan/i.test(teks)) {
+    bagian.push("ketentuan penggabungan dengan promo lain belum tercantum");
+  }
   if (/tidak berlaku (?:promo )?gratis speed upgrade/i.test(teks)) {
     bagian.push("tidak berlaku bersama promo gratis speed upgrade bulanan");
   }

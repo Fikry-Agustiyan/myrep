@@ -551,7 +551,7 @@ export function formatBenefitPublik(benefit: string): string {
     return `Instalasi gratis (senilai ${instalasiGratisSenilai[1]})`;
   }
   if (/^include ont\/modem$/i.test(teks)) {
-    return "ONT/modem termasuk; fungsi Wi-Fi dikonfirmasi Sales";
+    return "ONT/modem termasuk paket";
   }
   return teks;
 }
@@ -561,6 +561,20 @@ export function rapikanJawabanFaqPublik(jawaban: string): string {
     /^Biaya berlangganan paket utama dan pajak 11%\./,
     "Harga besar pada kartu paket sudah termasuk PPN 11%, jadi tidak ditambah pajak lagi. Rincian harga dasar + PPN tercantum di bawah harga besar tiap kartu."
   );
+}
+
+export function ambilBiayaInstalasiIdr(paket: Pick<PaketPublik, "benefit">): number | null {
+  for (const item of paket.benefit) {
+    const teks = item.trim();
+    if (/^gratis instalasi/i.test(teks) || /^instalasi gratis$/i.test(teks)) {
+      return 0;
+    }
+    const berbayar = teks.match(/^biaya instalasi\s+Rp([\d.]+)$/i);
+    if (berbayar) {
+      return Number(berbayar[1].replace(/\./g, ""));
+    }
+  }
+  return null;
 }
 
 export function ambilLabelBiayaInstalasi(paket: Pick<PaketPublik, "benefit">): string | null {

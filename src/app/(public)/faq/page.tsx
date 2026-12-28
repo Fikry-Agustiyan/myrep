@@ -11,7 +11,7 @@ import styles from "./faq-page.module.css";
 export const metadata: Metadata = metadataSeo("/faq", {
   title: "Pertanyaan Umum (FAQ) | MyRepublic",
   description:
-    "Jawaban pertanyaan umum seputar pendaftaran paket internet fiber, instalasi H+1, rincian tagihan PPN 11%, TV kabel, dan IP Publik MyRepublic Indonesia.",
+    "Jawaban pertanyaan umum seputar pilihan paket internet fiber, instalasi, dan rincian biaya berlangganan MyRepublic Indonesia.",
 });
 
 export default async function FaqPage() {
@@ -47,15 +47,16 @@ export default async function FaqPage() {
       <HeaderHalamanPublik
         labelBreadcrumb="FAQ"
         judul="Pertanyaan yang Sering Diajukan (FAQ)"
-        deskripsi="Pelajari informasi resmi mengenai pilihan paket internet fiber, standar instalasi H+1, rincian tagihan bulanan PPN 11%, layanan TV kabel, serta dukungan teknis MyRepublic Indonesia."
+        deskripsi="Pertanyaan yang sudah diterbitkan di halaman ini seputar pilihan paket, biaya berlangganan, dan instalasi. Topik lain diarahkan ke Pusat Bantuan."
         varian="gelap"
       />
 
       <div className={styles["wadah-atas"]}>
         <p className={styles["subjudul-section"]}>
-          Perangkat: ONT/modem termasuk paket. Router Plus/Pro adalah add-on opsional berbayar bila
-          dipilih di Rincian Tagihan; STB mengikuti paket TV yang dipilih. Bila ada biaya sewa
-          perangkat pada paket tertentu, Sales mengonfirmasikan nominalnya sebelum berlangganan.
+          Perangkat mengikuti manfaat tiap paket: paket rumah mencantumkan ONT/modem termasuk paket,
+          paket Business mencantumkan ONT dengan fungsi Wi-Fi, dan MyRepublic Air mencantumkan Wifi
+          6. Router Plus/Pro adalah add-on opsional berbayar bila dipilih di Rincian Tagihan; STB
+          mengikuti paket TV yang dipilih.
         </p>
         <section aria-labelledby="judul-topik-faq" className={styles["section-blok"]}>
           <div className={styles["kepala-section"]}>
@@ -63,8 +64,8 @@ export default async function FaqPage() {
               Topik Bantuan Resmi
             </h2>
             <p className={styles["subjudul-section"]}>
-              Cakupan topik bantuan pelanggan MyRepublic Indonesia yang dapat Anda telusuri pada
-              daftar pertanyaan maupun halaman Pusat Bantuan.
+              Hanya topik dengan pertanyaan terbit yang dapat ditelusuri di daftar FAQ di bawah.
+              Topik tanpa pertanyaan terbit diarahkan ke Pusat Bantuan.
             </p>
           </div>
 
@@ -86,7 +87,7 @@ export default async function FaqPage() {
                     <p className={styles["keterangan-topik"]}>
                       {jumlah > 0
                         ? `${jumlah} pertanyaan tersedia di daftar FAQ`
-                        : "Panduan dan informasi layanan tersedia di Pusat Bantuan"}
+                        : "Belum ada pertanyaan terbit untuk topik ini, tanyakan lewat Pusat Bantuan"}
                     </p>
                   </Link>
                 </li>

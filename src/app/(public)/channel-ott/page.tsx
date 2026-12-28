@@ -54,8 +54,8 @@ export default async function ChannelOttPage() {
           <h1 className={styles["judul-halaman"]}>Channel TV & Platform Streaming OTT</h1>
           <p className={styles["deskripsi-halaman"]}>
             Nikmati hiburan lengkap dengan {daftarChannelTv.length} channel TV yang tersedia pada
-            paket Internet + TV, serta dukungan {daftarChannelOtt.length} platform streaming untuk
-            keluarga dan penggemar olahraga.
+            paket Internet + TV, serta {daftarChannelOtt.length} layanan/varian OTT untuk keluarga
+            dan penggemar olahraga.
           </p>
 
           <ul className={styles["strip-statistik"]} aria-label="Ringkasan hiburan">

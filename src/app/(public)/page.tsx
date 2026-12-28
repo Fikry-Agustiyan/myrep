@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Gamepad2, MonitorPlay, Percent, Tv, Wifi } from "lucide-react";
+import { ArrowRight, Gamepad2, MessageCircle, MonitorPlay, Percent, Tv, Wifi } from "lucide-react";
 import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-banner-beranda";
 import { FaqStatis } from "@/components/faq/faq-statis";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
@@ -21,6 +21,7 @@ import { pilihPaketUnggulanBeranda } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import { isPromoTayangPublik, urutkanPromoCalonDulu } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
+import { formatRupiah, hitungHargaDenganPpn } from "@/lib/validasi/harga-dan-ppn";
 
 const SHORTCUT = [
   { label: "Internet", href: "/paket", Ikon: Wifi },
@@ -53,6 +54,20 @@ export default async function BerandaPage() {
   const promoBerjalan = urutkanPromoCalonDulu(daftarPromo).filter((promo) =>
     isPromoTayangPublik(promo.periodeMulai, promo.periodeSelesai, hariIni)
   );
+  const hargaMulai = daftarPaket
+    .filter(
+      (paket) =>
+        paket.hargaBulananIdr !== null &&
+        paket.kategori !== "business" &&
+        paket.kategori !== "myrepublic_air"
+    )
+    .map((paket) => hitungHargaDenganPpn(paket.hargaBulananIdr as number, paket.hargaTermasukPpn))
+    .sort((a, b) => a - b)[0];
+  const tautanWaHero = buatTautanWaUmum(
+    kontakSales,
+    "Halo Sales MyRepublic, saya ingin berlangganan internet fiber MyRepublic. Mohon info paket dan ketersediaan di alamat saya.",
+    "Saya ingin berlangganan internet fiber MyRepublic."
+  );
   const tautanKetersediaan = buatTautanWaUmum(
     kontakSales,
     "Halo Sales MyRepublic, saya ingin menanyakan ketersediaan layanan MyRepublic.",
@@ -61,9 +76,35 @@ export default async function BerandaPage() {
 
   return (
     <>
-      <h1 className="px-4 pt-6 text-center text-2xl font-bold text-base-ink sm:text-3xl">
-        Internet Fiber MyRepublic untuk Rumah dan Hiburan
-      </h1>
+      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col items-center gap-3 px-4 pt-6 text-center sm:px-6">
+        <h1 className="text-2xl font-bold text-base-ink sm:text-3xl">
+          Internet Fiber MyRepublic untuk Rumah dan Hiburan
+        </h1>
+        <p className="max-w-2xl text-sm text-placeholder sm:text-base">
+          {hargaMulai
+            ? `Paket rumah mulai ${formatRupiah(hargaMulai)}/bulan termasuk PPN 11%, `
+            : ""}
+          internet UNLIMITED tanpa FUP dan ONT/modem termasuk paket rumah unggulan.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <CtaWa
+            href={tautanWaHero}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-rds-primary-200 px-5 py-3 text-sm font-semibold text-base-white hover:bg-[#522178] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>Berlangganan via WhatsApp</span>
+          </CtaWa>
+          <Link
+            href="/paket"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rds-primary-200 px-5 py-3 text-sm font-semibold text-rds-primary-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+          >
+            <span>Lihat Harga Paket</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
       <section aria-label="Promo dan layanan MyRepublic" className="bg-base-white">
         <CarouselBannerBeranda
           daftarBanner={daftarBanner.map((banner) => ({

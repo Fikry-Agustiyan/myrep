@@ -15,7 +15,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { isUrlGambarLangsungValid, isUrlStorageMediaProyek } from "@/lib/validasi/url-dan-formulir";
 import { buatTautanWaPromo } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo } from "@/lib/validasi/promo";
+import { ambilStatusPromo, buatBarisKelayakanPromo } from "@/lib/validasi/promo";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 import styles from "./detail-promo.module.css";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
@@ -158,8 +158,11 @@ async function KontenDetailPromo({ params }: { params: Promise<{ slug: string }>
               </h2>
               <p className={styles["teks-deskripsi"]}>{promo.deskripsi}</p>
               <p className={styles["teks-deskripsi"]}>
-                Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum di
-                halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
+                Kelayakan dan syarat utama: {buatBarisKelayakanPromo(promo, "detail")}
+              </p>
+              <p className={styles["teks-deskripsi"]}>
+                Syarat lengkap promo (kelayakan, ketentuan PPN, dan kontrak) belum tercantum
+                seluruhnya di halaman ini. Konfirmasi syaratnya ke Sales sebelum berlangganan.
               </p>
             </section>
 

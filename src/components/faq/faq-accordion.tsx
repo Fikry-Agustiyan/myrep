@@ -25,12 +25,19 @@ export function FaqAccordion({
   const [kataKunci, setKataKunci] = useState("");
   const inputPencarian = useRef<HTMLInputElement>(null);
   const kunci = kataKunci.trim().toLowerCase();
+  const kataSinonim: Record<string, string[]> = {
+    tagihan: ["tagihan", "biaya", "bayar", "pembayaran"],
+    bayar: ["bayar", "biaya", "tagihan", "pembayaran"],
+    pasang: ["pasang", "instalasi", "install", "pemasangan"],
+    gangguan: ["gangguan", "kendala", "masalah", "bantuan"],
+  };
+  const grupIstilahCari = kunci.split(/\s+/).map((kata) => kataSinonim[kata] ?? [kata]);
   const daftarTampil = kunci
-    ? daftarFaq.filter((item) =>
-        `${item.topik} ${item.pertanyaan} ${rapikanJawabanFaqPublik(item.jawaban)}`
-          .toLowerCase()
-          .includes(kunci)
-      )
+    ? daftarFaq.filter((item) => {
+        const teks =
+          `${item.topik} ${item.pertanyaan} ${rapikanJawabanFaqPublik(item.jawaban)}`.toLowerCase();
+        return grupIstilahCari.every((grup) => grup.some((istilah) => teks.includes(istilah)));
+      })
     : daftarFaq;
 
   useEffect(() => {

@@ -247,7 +247,35 @@ export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" |
   return "umum";
 }
 
-export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
+export function bersihkanPpnRingkasanPromo(teks: string): string {
+  const persen = String.raw`(?:\s*(?:sebesar\s+)?\(?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\)?)?`;
+  const awalan = String.raw`(?:(?:(?:belum|sudah|tidak|tanpa|bebas)\s+)?(?:termasuk|kena|terkena|dikenakan|dikenai)|belum|sudah|tidak|tanpa|bebas(?:\s+dari)?|di\s+(?:luar|dalam)|incl\.?|including|inclusive|excl\.?|excluding|exclusive|ex\.?|\+)`;
+  const akhiran = String.raw`(?:\s+(?:(?:belum|sudah|tidak)\s+termasuk|(?:tidak\s+)?(?:dikenakan|dikenai|kena|terkena)))?`;
+  const inti = String.raw`(?:(?:sebesar\s+)?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\s*)?PPN(?:-nya)?${persen}${akhiran}${persen}`;
+  const frasaPpn = new RegExp(
+    String.raw`\s*,?\s*(?:(?:${awalan}\s*)?\(\s*(?:${awalan}\s*)?${inti}\s*\)|(?:${awalan}\s*)?${inti})`,
+    "gi"
+  );
+  const persenSesudahKurung = new RegExp(
+    String.raw`((?:${awalan}\s*)?${inti})(\s*\)+)\s*(?:sebesar\s+)?\(?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\)?`,
+    "gi"
+  );
+  return teks
+    .replace(/\(\s*(PPN(?:-nya)?|\d+(?:[.,]\d+)?\s*(?:%|persen))\s*\)/gi, "$1")
+    .replace(persenSesudahKurung, "$1$2")
+    .replace(frasaPpn, "")
+    .replace(/\(\s*[,.;:]?\s*\)/g, "")
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/,\s*([.)])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[,.;:\s]+/, "")
+    .trim();
+}
+
+export function buatBarisKelayakanPromo(
+  promo: PromoUntukKelayakan,
+  varian: "ringkas" | "detail" = "ringkas"
+): string {
   const teks = `${promo.deskripsi} ${promo.catatanPublik ?? ""}`;
   const bagian: string[] = [];
   const segmen = ambilSegmenPromo(promo);
@@ -329,7 +357,7 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
   );
   if (sewaStb) {
     bagian.push(
-      `Combo TV tetap membayar sewa STB ${sewaStb[1]}/bulan belum termasuk PPN${sewaStb[2] ?? ""} pada bulan ke-${sewaStb[3]}`
+      `Combo TV tetap membayar sewa STB ${sewaStb[1]}/bulan${varian === "detail" ? ` belum termasuk PPN${sewaStb[2] ?? ""}` : ""} pada bulan ke-${sewaStb[3]}`
     );
   }
   if (/tidak dapat digabungkan/i.test(teks)) {
@@ -337,6 +365,35 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
     bagian.push(
       `tidak dapat digabungkan dengan promo atau diskon lain${kecuali ? ", kecuali ada ketentuan khusus dari perusahaan" : ""}`
     );
+  }
+  const gratisLayanan = teks.match(/gratis ([A-Za-z][A-Za-z0-9+ ]*?)(?: untuk|\.|,)/i);
+  if (gratisLayanan && !/speed|instalasi|tagihan|internet/i.test(gratisLayanan[1])) {
+    bagian.push(`gratis ${gratisLayanan[1].trim()}`);
+  }
+  const semuaHargaBulanan = [...teks.matchAll(/Rp[\d.]*\d\s*(?:per bulan|\/bulan)/gi)];
+  const hargaBulanan =
+    semuaHargaBulanan.length === 1 && !cicilanModem
+      ? teks.match(/(Rp[\d.]*\d)\s*(?:per bulan|\/bulan)([^.]*)/i)
+      : null;
+  if (hargaBulanan && !bagian.some((item) => item.includes(hargaBulanan[1]))) {
+    const ppn = hargaBulanan[2].match(/belum termasuk PPN\s*(\d+%)/i);
+    bagian.push(
+      `harga ${hargaBulanan[1]} per bulan${ppn && varian === "detail" ? ` belum termasuk PPN ${ppn[1]}` : ""}`
+    );
+  } else if (
+    varian === "detail" &&
+    /belum termasuk PPN/i.test(teks) &&
+    !bagian.some((item) => /PPN/i.test(item))
+  ) {
+    const ppn = teks.match(/belum termasuk PPN\s*(\d+%)/i);
+    bagian.push(
+      cicilanModem
+        ? `cicilan modem belum termasuk PPN${ppn ? ` ${ppn[1]}` : ""}`
+        : `harga belum termasuk PPN${ppn ? ` ${ppn[1]}` : ""}`
+    );
+  }
+  if (!/tidak dapat digabungkan|dapat digabungkan/i.test(teks)) {
+    bagian.push("ketentuan penggabungan dengan promo lain belum tercantum");
   }
   if (/tidak berlaku (?:promo )?gratis speed upgrade/i.test(teks)) {
     bagian.push("tidak berlaku bersama promo gratis speed upgrade bulanan");
@@ -356,7 +413,11 @@ export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
   if (bagian.length === 0) {
     return "Syarat lengkap dikonfirmasi Sales.";
   }
-  const kalimat = `${ringkasan.charAt(0).toUpperCase()}${ringkasan.slice(1)}.`;
+  const ringkasanTampil = varian === "ringkas" ? bersihkanPpnRingkasanPromo(ringkasan) : ringkasan;
+  if (!ringkasanTampil) {
+    return "Syarat lengkap dikonfirmasi Sales.";
+  }
+  const kalimat = `${ringkasanTampil.charAt(0).toUpperCase()}${ringkasanTampil.slice(1)}.`;
   return syaratTertinggal ? `${kalimat} Syarat lengkap dikonfirmasi Sales.` : kalimat;
 }
 

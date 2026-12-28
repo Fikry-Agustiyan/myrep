@@ -60,8 +60,11 @@ export default function KebijakanPrivasiPage() {
               <MessageCircle size={20} aria-hidden="true" className={styles["ikon-aksen"]} />
               <h3 className={styles["judul-pilar"]}>Diteruskan ke WhatsApp (Meta) Resmi</h3>
               <p className={styles["teks-pilar"]}>
-                Tombol WhatsApp membuka percakapan langsung dengan Sales MyRepublic. Pesan awal
-                hanya berisi konteks paket atau promo yang Anda pilih.
+                Tombol WhatsApp membuka percakapan langsung dengan Sales atau bantuan MyRepublic.
+                Pesan awal hanya berisi konteks paket, promo, atau kendala yang Anda pilih. Di dalam
+                percakapan WhatsApp, Anda dapat diminta menyampaikan ID pelanggan dan alamat
+                pemasangan agar layanan atau gangguan diperiksa; data itu Anda sampaikan langsung di
+                WhatsApp, bukan lewat form atau database website ini.
               </p>
             </article>
 

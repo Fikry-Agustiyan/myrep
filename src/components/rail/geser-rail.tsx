@@ -139,8 +139,33 @@ export function GeserRail({
     sinkronkanSlideTerlihat();
   }, [children, sinkronkanSlideTerlihat]);
 
+  const sinkronkanPanahFallback = useCallback(() => {
+    const wadah = refViewport.current;
+    if (!wadah) return;
+    setBisaKiri(wadah.scrollLeft > 1);
+    setBisaKanan(wadah.scrollLeft + wadah.clientWidth < wadah.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    if (emblaApi) return;
+    sinkronkanPanahFallback();
+    window.addEventListener("resize", sinkronkanPanahFallback);
+    return () => window.removeEventListener("resize", sinkronkanPanahFallback);
+  }, [emblaApi, children, sinkronkanPanahFallback]);
+
   function geser(arah: -1 | 1) {
-    if (!emblaApi) return;
+    if (!emblaApi) {
+      if ((arah === -1 && !bisaKiri) || (arah === 1 && !bisaKanan)) return;
+      const wadah = refViewport.current;
+      if (wadah && typeof wadah.scrollBy === "function") {
+        const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        wadah.scrollBy({
+          left: arah * wadah.clientWidth * 0.8,
+          behavior: kurangiGerak ? "auto" : "smooth",
+        });
+      }
+      return;
+    }
     if ((arah === -1 && !bisaKiri) || (arah === 1 && !bisaKanan)) return;
     const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (arah === -1) emblaApi.scrollPrev(kurangiGerak);
@@ -148,7 +173,27 @@ export function GeserRail({
   }
 
   function tanganiTombol(event: KeyboardEvent<HTMLDivElement>) {
-    if (!emblaApi || event.target !== event.currentTarget) return;
+    if (event.target !== event.currentTarget) return;
+    if (!emblaApi) {
+      const wadah = refViewport.current;
+      if (!wadah || typeof wadah.scrollBy !== "function") return;
+      const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const perilaku = kurangiGerak ? "auto" : "smooth";
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        wadah.scrollBy({
+          left: (event.key === "ArrowLeft" ? -1 : 1) * wadah.clientWidth * 0.8,
+          behavior: perilaku,
+        });
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        wadah.scrollTo({
+          left: event.key === "Home" ? 0 : wadah.scrollWidth,
+          behavior: perilaku,
+        });
+      }
+      return;
+    }
     const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -185,9 +230,13 @@ export function GeserRail({
           aria-label={label}
           aria-keyshortcuts="ArrowLeft ArrowRight Home End"
           onKeyDown={tanganiTombol}
-          className="max-w-full overflow-hidden py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
+          onScroll={emblaApi ? undefined : sinkronkanPanahFallback}
+          className={`max-w-full py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light ${emblaApi ? "overflow-hidden" : "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}
         >
-          <div ref={refWadahSlide} className="flex touch-pan-y gap-4">
+          <div
+            ref={refWadahSlide}
+            className={`flex gap-4 ${emblaApi ? "[touch-action:pan-y_pinch-zoom]" : "[touch-action:pan-x_pan-y_pinch-zoom] [&>*]:snap-start"}`}
+          >
             {children}
           </div>
         </div>

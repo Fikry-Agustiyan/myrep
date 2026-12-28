@@ -23,6 +23,7 @@ export interface PropsKartuPaket {
   lencanaTambahan?: string | null;
   terpilihEstimator?: boolean;
   onPilihEstimator?: (slug: string) => void;
+  tautanWaKustom?: string | null;
 }
 
 export function KartuPaket({
@@ -34,6 +35,7 @@ export function KartuPaket({
   lencanaTambahan = null,
   terpilihEstimator = false,
   onPilihEstimator,
+  tautanWaKustom,
 }: PropsKartuPaket) {
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
@@ -47,7 +49,7 @@ export function KartuPaket({
     nominalPpnIdr,
     totalTermasukPpnIdr,
   } = ambilRincianHargaTampil(paket, modePpn);
-  const tautanWa = buatTautanWaPaket(paket, modePpn, nomorWaSales);
+  const tautanWa = tautanWaKustom || buatTautanWaPaket(paket, modePpn, nomorWaSales);
   const benefitBersih = [...new Set(paket.benefit.map(formatBenefitPublik).filter(Boolean))];
   const benefitUtama = benefitBersih.slice(0, 3);
   const benefitLainnya = benefitBersih.slice(3);

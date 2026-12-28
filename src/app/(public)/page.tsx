@@ -4,6 +4,7 @@ import { CarouselBannerBeranda } from "@/components/banner-beranda/carousel-bann
 import { FaqStatis } from "@/components/faq/faq-statis";
 import { KartuPaket } from "@/components/kartu-paket/kartu-paket";
 import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
+import { StripPenghargaan } from "@/components/penghargaan/strip-penghargaan";
 import { GeserRail } from "@/components/rail/geser-rail";
 import { RailChannel } from "@/components/rail/rail-channel";
 import { RailOtt } from "@/components/rail/rail-ott";
@@ -219,6 +220,8 @@ export default async function BerandaPage() {
       <RailOtt daftarOtt={daftarOtt} />
 
       <RailChannel daftarChannel={daftarChannel} />
+
+      <StripPenghargaan />
 
       <FaqStatis daftarFaq={daftarFaq.slice(0, 6)} />
 

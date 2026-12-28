@@ -19,7 +19,7 @@ import {
 } from "@/lib/katalog/ambil-konten-terbit";
 import { pilihPaketUnggulanBeranda } from "@/lib/katalog/tipe-katalog";
 import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
-import { isPromoTayangPublik } from "@/lib/validasi/promo";
+import { isPromoTayangPublik, urutkanPromoCalonDulu } from "@/lib/validasi/promo";
 import { CtaWa } from "@/components/whatsapp/cta-wa";
 
 const SHORTCUT = [
@@ -50,7 +50,7 @@ export default async function BerandaPage() {
     ambilBannerBerandaTerbit(),
     ambilTanggalHariIniTerbit(),
   ]);
-  const promoBerjalan = daftarPromo.filter((promo) =>
+  const promoBerjalan = urutkanPromoCalonDulu(daftarPromo).filter((promo) =>
     isPromoTayangPublik(promo.periodeMulai, promo.periodeSelesai, hariIni)
   );
   const tautanKetersediaan = buatTautanWaUmum(

@@ -108,7 +108,7 @@ export function HeaderPublik({
   useEffect(() => {
     if (drawerTerbuka) {
       drawerPernahTerbukaRef.current = true;
-      drawerRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+      drawerRef.current?.querySelector<HTMLElement>('[aria-label="Tutup menu"]')?.focus();
     } else if (drawerPernahTerbukaRef.current) {
       if (pathnameSebelumRef.current !== pathname) {
         drawerPernahTerbukaRef.current = false;

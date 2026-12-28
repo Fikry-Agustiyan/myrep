@@ -226,6 +226,33 @@
 .tombol-outline:active {
   transform: scale(0.97);
 }
+.tombol-estimator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rds-primary-200);
+  background: var(--base-white);
+  color: var(--rds-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-estimator[aria-pressed="true"] {
+  background: var(--rds-primary-200);
+  color: var(--base-white);
+}
+
+.tombol-estimator:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
 .tautan-detail {
   display: inline-flex;
   align-items: center;
@@ -357,6 +384,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .tombol-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .tombol-estimator:hover {
+    background: var(--primary-tint);
+  }
+
+  .tombol-estimator[aria-pressed="true"]:hover {
     background: var(--primary-hover);
   }
 

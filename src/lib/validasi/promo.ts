@@ -227,3 +227,173 @@ export function urutkanPromoPublik<
     return (a.periodeMulai ?? "9999-12-31").localeCompare(b.periodeMulai ?? "9999-12-31");
   });
 }
+
+export interface PromoUntukKelayakan {
+  nama: string;
+  deskripsi: string;
+  catatanPublik: string | null;
+}
+
+export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" | "umum" {
+  const teks = `${promo.nama} ${promo.deskripsi} ${promo.catatanPublik ?? ""}`.toLowerCase();
+  if (
+    /sudah berlangganan|pelanggan lama|pelanggan eksisting|khusus pelanggan yang sudah/.test(teks)
+  ) {
+    return "lama";
+  }
+  if (/calon pelanggan|pelanggan baru/.test(teks)) {
+    return "calon";
+  }
+  return "umum";
+}
+
+export function buatBarisKelayakanPromo(promo: PromoUntukKelayakan): string {
+  const teks = `${promo.deskripsi} ${promo.catatanPublik ?? ""}`;
+  const bagian: string[] = [];
+  const segmen = ambilSegmenPromo(promo);
+  if (segmen === "calon") {
+    bagian.push("Untuk calon pelanggan");
+  } else if (segmen === "lama") {
+    bagian.push("Untuk pelanggan yang sudah berlangganan");
+  }
+  const tierBoost = [
+    ...teks.matchAll(
+      /\b(Neo|Velo|Nexus|Prime|Wonder|Ultra|MyGamer)\s+(\d+(?:[.,]\d+)?)\s*(Mbps|Gbps)?\s+(dengan upgrade hingga|upgrade hingga|hingga|menjadi|ke)\s+(\d+(?:[.,]\d+)?)\s*(Mbps|Gbps)(?:\s+selama promo)?(?:\s+(\d+)\s+bulan)?/gi
+    ),
+  ].filter(
+    (tier, indeks, semua) =>
+      semua.findIndex(
+        (lain) => lain[1] === tier[1] && lain[2] === tier[2] && lain[5] === tier[5]
+      ) === indeks
+  );
+  const mulaiPaket = teks.match(/mulai paket\s+([A-Za-z]+(?:\s?\d+\s*Mbps)?)/i);
+  if (mulaiPaket && !tierBoost.some((tier) => tier[1] === mulaiPaket[1].split(" ")[0])) {
+    bagian.push(`mulai paket ${mulaiPaket[1].trim()}`);
+  } else if (/paket air|myrepublic air/i.test(`${promo.nama} ${teks}`)) {
+    bagian.push("untuk paket MyRepublic Air");
+  } else if (/untuk paket fiber/i.test(teks)) {
+    bagian.push("untuk paket Fiber");
+  }
+  if (tierBoost.length > 0) {
+    bagian.push(
+      `boost ${tierBoost
+        .map(
+          (tier) =>
+            `${tier[1]} ${tier[2]}${tier[3] ? ` ${tier[3]}` : ""} ${/hingga/i.test(tier[4]) ? "hingga" : "ke"} ${tier[5]} ${tier[6]}${tier[7] ? ` selama ${tier[7]} bulan` : ""}`
+        )
+        .join(", ")}`
+    );
+  } else {
+    const boostHingga = teks.match(/(?:kecepatan(?: internet)?|internet) hingga\s+(\d+)\s*Mbps/i);
+    if (boostHingga && mulaiPaket) {
+      bagian.push(`boost hingga ${boostHingga[1]} Mbps dari paket dasar ${mulaiPaket[1].trim()}`);
+    } else if (boostHingga) {
+      bagian.push(`kecepatan hingga ${boostHingga[1]} Mbps`);
+    }
+  }
+  const cicilanModem = teks.match(
+    /(\d+) kali pembayaran pertama, bayar cicilan modem (Rp[\d.]*\d)[^.]*tanpa biaya layanan internet/i
+  );
+  if (cicilanModem) {
+    bagian.push(
+      `${cicilanModem[1]} kali pembayaran pertama hanya cicilan modem ${cicilanModem[2]} per periode tanpa biaya layanan internet${/modem menjadi milik pelanggan/i.test(teks) ? ", lalu modem menjadi milik pelanggan" : ""}`
+    );
+  }
+  const tepatWaktu = teks.match(
+    /gratis tagihan bulan ke-(\d+) bila membayar tepat waktu (\d+) bulan berturut-turut/i
+  );
+  if (tepatWaktu) {
+    bagian.push(
+      `gratis tagihan bulan ke-${tepatWaktu[1]} bila membayar tepat waktu ${tepatWaktu[2]} bulan berturut-turut${/tidak terkena suspend/i.test(teks) ? " dan tidak terkena suspend" : ""}`
+    );
+  }
+  if (/pembayaran di muka/i.test(teks)) {
+    bagian.push("dengan pembayaran di muka");
+  }
+  const cakupan = teks.match(/hanya mencakup biaya internet di luar add-on([^.]*)/i);
+  if (cakupan) {
+    bagian.push(`hanya mencakup biaya internet, di luar add-on${cakupan[1].trimEnd()}`);
+  }
+  const gratisInstalasi = teks.match(/gratis instalasi (Rp[\d.]*\d)/i);
+  if (gratisInstalasi) {
+    bagian.push(`gratis instalasi ${gratisInstalasi[1]}`);
+  }
+  const tematik = teks.match(
+    /promo tematik (\d+) bulan tambah (Rp[\d.]*\d) di tagihan bulan pertama/i
+  );
+  if (tematik) {
+    bagian.push(`Promo Tematik ${tematik[1]} bulan tambah ${tematik[2]} di tagihan bulan pertama`);
+  }
+  const sewaStb = teks.match(
+    /tetap membayar sewa STB (Rp[\d.]*\d)\/bulan belum termasuk PPN( \d+%)? pada bulan ke-(\d+)/i
+  );
+  if (sewaStb) {
+    bagian.push(
+      `Combo TV tetap membayar sewa STB ${sewaStb[1]}/bulan belum termasuk PPN${sewaStb[2] ?? ""} pada bulan ke-${sewaStb[3]}`
+    );
+  }
+  if (/tidak dapat digabungkan/i.test(teks)) {
+    const kecuali = teks.match(/kecuali (?:ada )?ketentuan khusus(?: dari perusahaan)?/i);
+    bagian.push(
+      `tidak dapat digabungkan dengan promo atau diskon lain${kecuali ? ", kecuali ada ketentuan khusus dari perusahaan" : ""}`
+    );
+  }
+  if (/tidak berlaku (?:promo )?gratis speed upgrade/i.test(teks)) {
+    bagian.push("tidak berlaku bersama promo gratis speed upgrade bulanan");
+  }
+  const ringkasan = bagian.join(", ");
+  const syaratTertinggal =
+    [...teks.matchAll(/selama (\d+) bulan/gi)].some(
+      (durasi) => !ringkasan.includes(`selama ${durasi[1]} bulan`)
+    ) ||
+    [...teks.matchAll(/(Rp[\d.]*\d)(?:\/(?:\d+ )?bulan| per bulan| per periode)/gi)].some(
+      (harga) => !ringkasan.includes(harga[1])
+    ) ||
+    [...teks.matchAll(/bulan ke-(\d+)/gi)].some(
+      (bulan) => !ringkasan.includes(`bulan ke-${bulan[1]}`)
+    ) ||
+    /pembayaran ke-\d+ normal|setelah \d+ kali/i.test(teks);
+  if (bagian.length === 0) {
+    return "Syarat lengkap dikonfirmasi Sales.";
+  }
+  const kalimat = `${ringkasan.charAt(0).toUpperCase()}${ringkasan.slice(1)}.`;
+  return syaratTertinggal ? `${kalimat} Syarat lengkap dikonfirmasi Sales.` : kalimat;
+}
+
+export function hitungSisaHariPromo(
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): number | null {
+  const selesai = parseTanggalIso(periodeSelesai);
+  const hariIni = parseTanggalIso(hariIniJakarta);
+  if (!selesai || !hariIni) {
+    return null;
+  }
+  const selisih =
+    (Date.UTC(selesai[0], selesai[1] - 1, selesai[2]) -
+      Date.UTC(hariIni[0], hariIni[1] - 1, hariIni[2])) /
+    86400000;
+  return selisih >= 0 ? selisih : null;
+}
+
+export function formatSisaHariPromo(
+  periodeSelesai: string | null,
+  hariIniJakarta: string
+): string | null {
+  const sisa = hitungSisaHariPromo(periodeSelesai, hariIniJakarta);
+  if (sisa === null) {
+    return null;
+  }
+  if (sisa === 0) {
+    return "Berakhir hari ini";
+  }
+  return `Sisa ${sisa} hari`;
+}
+
+const URUTAN_SEGMEN_PROMO = { calon: 0, umum: 1, lama: 2 } as const;
+
+export function urutkanPromoCalonDulu<T extends PromoUntukKelayakan>(daftarPromo: T[]): T[] {
+  return [...daftarPromo].sort(
+    (a, b) => URUTAN_SEGMEN_PROMO[ambilSegmenPromo(a)] - URUTAN_SEGMEN_PROMO[ambilSegmenPromo(b)]
+  );
+}

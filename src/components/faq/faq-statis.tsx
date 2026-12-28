@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
-import type { FaqPublik } from "@/lib/katalog/tipe-katalog";
+import { rapikanJawabanFaqPublik, type FaqPublik } from "@/lib/katalog/tipe-katalog";
 import styles from "./faq-bersama.module.css";
 
 export function FaqStatis({ daftarFaq }: { daftarFaq: FaqPublik[] }) {
@@ -34,7 +34,7 @@ export function FaqStatis({ daftarFaq }: { daftarFaq: FaqPublik[] }) {
                 </span>
                 <Plus size={20} aria-hidden="true" className={styles["ikon-plus"]} />
               </summary>
-              <div className={styles["panel-jawaban"]}>{item.jawaban}</div>
+              <div className={styles["panel-jawaban"]}>{rapikanJawabanFaqPublik(item.jawaban)}</div>
             </details>
           ))}
         </div>

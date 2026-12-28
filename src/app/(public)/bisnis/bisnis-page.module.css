@@ -260,3 +260,44 @@
     border-color: var(--primary);
   }
 }
+
+.wadah-tabel-perbandingan {
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background: var(--base-white);
+}
+
+.tabel-perbandingan {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tabel-perbandingan caption {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--rds-primary-200);
+}
+
+.tabel-perbandingan th,
+.tabel-perbandingan td {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabel-perbandingan thead th {
+  border-top: 0;
+  background: var(--surface-light-muted);
+  color: var(--base-ink);
+}
+
+.tabel-perbandingan tbody th {
+  font-weight: 600;
+  color: var(--base-ink);
+}

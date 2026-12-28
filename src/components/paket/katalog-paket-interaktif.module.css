@@ -127,7 +127,7 @@
   background: var(--base-white);
   color: var(--base-ink);
   font-family: var(--font-inter), sans-serif;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .input-cari::placeholder {
@@ -168,7 +168,7 @@
   background: var(--base-white);
   color: var(--base-ink);
   font-family: var(--font-inter), sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -1179,4 +1179,61 @@
 .item-checkbox-addon-terpilih {
   background: var(--primary-tint, #f3ecfa);
   border-color: var(--rds-primary-200, #662d91);
+}
+
+.panduan-aktivitas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.kartu-panduan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: var(--touch-target-min);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--base-white);
+  color: var(--base-ink);
+  font-family: var(--font-inter), sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kartu-panduan[aria-pressed="true"] {
+  border-color: var(--rds-primary-200);
+  background: var(--primary-tint);
+}
+
+.kartu-panduan:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
+}
+
+.judul-panduan {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rds-primary-200);
+}
+
+.keterangan-panduan {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--placeholder);
+}
+
+@media (min-width: 768px) {
+  .panduan-aktivitas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kartu-panduan:hover {
+    border-color: var(--rds-primary-200);
+    background: var(--primary-tint);
+  }
 }

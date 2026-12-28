@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { KartuPromo } from "@/components/kartu-promo/kartu-promo";
 import type { PromoPublik } from "@/lib/katalog/tipe-katalog";
-import { ambilStatusPromo } from "@/lib/validasi/promo";
+import { ambilStatusPromo, urutkanPromoCalonDulu } from "@/lib/validasi/promo";
 import styles from "./daftar-promo.module.css";
 
 export interface PropsDaftarPromo {
@@ -21,7 +21,7 @@ export function DaftarPromo({
   tingkatJudul = 3,
 }: PropsDaftarPromo) {
   const [arsipTerbuka, setArsipTerbuka] = useState(false);
-  const promoBerjalan = daftarPromo.filter(
+  const promoBerjalan = urutkanPromoCalonDulu(daftarPromo).filter(
     (promo) =>
       ambilStatusPromo(promo.periodeMulai, promo.periodeSelesai, tanggalHariIni) !== "berakhir"
   );

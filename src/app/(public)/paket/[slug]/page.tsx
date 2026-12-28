@@ -17,6 +17,7 @@ import {
   LABEL_KATEGORI_PAKET,
   ambilKecepatanBoosterTampil,
   buatPetaNamaAddon,
+  formatBenefitPublik,
   formatNamaAddonDariSlug,
   formatNamaPaketLengkap,
   type PaketPublik,
@@ -229,7 +230,7 @@ async function KontenDetailPaket({ params }: { params: Promise<{ slug: string }>
                 {paket.benefit.map((item) => (
                   <li key={item} className={styles["item-benefit"]}>
                     <Check size={18} aria-hidden="true" className={styles["ikon-centang"]} />
-                    <span>{item}</span>
+                    <span>{formatBenefitPublik(item)}</span>
                   </li>
                 ))}
               </ul>

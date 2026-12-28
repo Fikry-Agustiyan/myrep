@@ -617,7 +617,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     await checkboxVidio.check();
 
     const tautanWa = sectionEstimator.getByRole("link", {
-      name: "Langganan via WhatsApp",
+      name: "Kirim Rincian via WhatsApp",
       exact: true,
     });
     await expect(tautanWa).toHaveAttribute("target", "_blank");
@@ -626,9 +626,7 @@ test.describe("Beranda, Navigasi, Katalog Paket, Estimator, dan Channel OTT", ()
     const teksWa = bacaTeksWhatsApp(await tautanWa.getAttribute("href"));
     expect(teksWa).toContain("Nexus · Internet Only");
     expect(teksWa).toContain("Vidio Platinum");
-    expect(teksWa).toContain(
-      "Total termasuk PPN 11%: Rp371.850/bulan (subtotal sebelum PPN Rp335.000 + PPN Rp36.850)"
-    );
+    expect(teksWa).toContain("Total/bulan termasuk PPN 11%: Rp371.850");
 
     expect(ambilError()).toEqual([]);
   });

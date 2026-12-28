@@ -23,8 +23,8 @@ export function RailChannel({ daftarChannel }: { daftarChannel: ChannelTvPublik[
             </h2>
             <p className="mt-1 text-sm text-placeholder">
               {ringkas
-                ? `Sebagian channel pilihan dari film, olahraga, hiburan, sampai anak. Lihat detail untuk seluruh ${daftarChannel.length} channel.`
-                : "Seluruh channel TV MyRepublic, dari film, olahraga, hiburan, sampai anak."}
+                ? `Sebagian channel pilihan dari film, olahraga, hiburan, sampai anak, tersedia pada paket Internet + TV. Lihat detail untuk seluruh ${daftarChannel.length} channel.`
+                : "Seluruh channel TV MyRepublic, tersedia pada paket Internet + TV, dari film, olahraga, hiburan, sampai anak."}
             </p>
           </div>
           <Link

@@ -131,9 +131,9 @@ describe("paket, promo, dan estimator", () => {
     expect(ringkasan.textContent).toContain("Subtotal sebelum PPNRp280.000");
     expect(ringkasan.textContent).toContain("PPN 11%Rp30.800");
     expect(ringkasan.textContent).toContain("Total/bulanRp310.800");
-    const tautanWa = within(ringkasan).getByRole("link", { name: "Langganan via WhatsApp" });
+    const tautanWa = within(ringkasan).getByRole("link", { name: "Kirim Rincian via WhatsApp" });
     expect(decodeURIComponent(tautanWa.getAttribute("href") ?? "")).toContain(
-      "Total termasuk PPN 11%: Rp310.800/bulan"
+      "Total/bulan termasuk PPN 11%: Rp310.800"
     );
   });
 
@@ -158,11 +158,11 @@ describe("paket, promo, dan estimator", () => {
     expect(ringkasan.textContent).toContain("Subtotal sebelum PPNRp634.000");
     expect(ringkasan.textContent).toContain("PPN 11%Rp69.740");
     expect(ringkasan.textContent).toContain("Total/bulanRp703.740");
-    const tautanWa = within(ringkasan).getByRole("link", { name: "Langganan via WhatsApp" });
+    const tautanWa = within(ringkasan).getByRole("link", { name: "Kirim Rincian via WhatsApp" });
     const pesanWa = decodeURIComponent(tautanWa.getAttribute("href") ?? "");
     expect(pesanWa).not.toContain("WeTV VIP");
-    expect(pesanWa).toContain("tanpa add-on berbayar");
-    expect(pesanWa).toContain("Total termasuk PPN 11%: Rp703.740/bulan");
+    expect(pesanWa).not.toContain("- Add-on");
+    expect(pesanWa).toContain("Total/bulan termasuk PPN 11%: Rp703.740");
   });
 
   it("memilih paket di estimator mempertahankan fokus di select", () => {

@@ -128,7 +128,8 @@ describe("temuan adversarial", () => {
     render(<CarouselBannerBeranda daftarBanner={daftarBanner} />);
     const strip = screen.getByRole("group", { name: "Pilih banner" });
     expect(strip.className).toContain("overflow-x-auto");
-    expect(strip.className).toContain("right-[6.5rem]");
+    expect(strip.className).toContain("bottom-11");
+    expect(strip.className).toContain("max-w-[calc(100%-1rem)]");
     expect(strip.className).toContain("md:max-w-[calc(100%-7rem)]");
     const dotTerakhir = screen.getByRole("button", { name: "Tampilkan banner 10: Promo 10" });
     expect(dotTerakhir.className).toContain("h-11");

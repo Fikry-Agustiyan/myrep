@@ -596,7 +596,7 @@ export function CarouselBannerBeranda({
               ref={stripDotRef}
               role="group"
               aria-label="Pilih banner"
-              className="absolute right-[6.5rem] bottom-0 left-12 z-10 flex overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto md:right-auto md:left-1/2 md:w-fit md:max-w-[calc(100%-7rem)] md:-translate-x-1/2"
+              className="absolute bottom-11 left-1/2 z-10 flex w-fit max-w-[calc(100%-1rem)] -translate-x-1/2 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto md:bottom-0 md:max-w-[calc(100%-7rem)]"
             >
               {bannerTerbit.map((banner, indeks) => (
                 <button
@@ -635,7 +635,7 @@ export function CarouselBannerBeranda({
                     className={
                       indeks === indeksAman
                         ? "h-2 w-6 rounded-full bg-rds-primary-200 ring-1 ring-black/40 shadow-sm transition-all motion-reduce:transition-none"
-                        : "h-2 w-2 rounded-full bg-rds-primary-200/30 ring-1 ring-black/40 shadow-sm transition-all group-hover:bg-rds-primary-200/60 motion-reduce:transition-none "
+                        : "h-2 w-2 rounded-full bg-rds-primary-200/55 ring-1 ring-black/50 shadow-sm transition-all group-hover:bg-rds-primary-200/80 motion-reduce:transition-none "
                     }
                   />
                 </button>

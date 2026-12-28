@@ -76,17 +76,19 @@ export default async function BerandaPage() {
 
   return (
     <>
-      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col items-center gap-3 px-4 pt-6 text-center sm:px-6">
-        <h1 className="text-2xl font-bold text-base-ink sm:text-3xl">
-          Internet Fiber MyRepublic untuk Rumah dan Hiburan
-        </h1>
-        <p className="max-w-2xl text-sm text-placeholder sm:text-base">
-          {hargaMulai
-            ? `Paket rumah mulai ${formatRupiah(hargaMulai)}/bulan termasuk PPN 11%, `
-            : ""}
-          internet UNLIMITED tanpa FUP dan ONT/modem termasuk paket rumah unggulan.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="mx-auto flex max-w-[var(--container-max-width)] flex-col items-center gap-3 px-4 pt-6 text-center sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:text-left">
+        <div className="flex flex-col items-center gap-3 lg:items-start">
+          <h1 className="max-w-3xl text-balance text-2xl font-bold leading-tight text-base-ink sm:text-3xl">
+            Internet Fiber MyRepublic untuk Rumah dan Hiburan
+          </h1>
+          <p className="max-w-2xl text-sm text-placeholder sm:text-base">
+            {hargaMulai
+              ? `Paket rumah mulai ${formatRupiah(hargaMulai)}/bulan termasuk PPN 11%, `
+              : ""}
+            internet UNLIMITED tanpa FUP dan ONT/modem termasuk paket rumah unggulan.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
           <CtaWa
             href={tautanWaHero}
             target="_blank"

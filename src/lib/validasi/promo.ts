@@ -249,10 +249,22 @@ export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" |
 
 export function bersihkanPpnRingkasanPromo(teks: string): string {
   return teks
-    .replace(/\s*,?\s*(?:belum|sudah)?\s*termasuk PPN(?:\s*\d+%)?/gi, "")
-    .replace(/\s*\(PPN(?:\s*\d+%)?\)/gi, "")
-    .replace(/\s+([.,])/g, "$1")
+    .replace(
+      /\s*\((?:di luar\s+|(?:belum|sudah|tidak)\s+termasuk\s+|termasuk\s+)?PPN(?:\s*\d+(?:[.,]\d+)?%)?\)/gi,
+      ""
+    )
+    .replace(/\s*,?\s*(?:belum|sudah|tidak)?\s*termasuk\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?/gi, "")
+    .replace(/\s*,?\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?\s*(?:belum|sudah|tidak)\s*termasuk/gi, "")
+    .replace(
+      /\s*,?\s*(?:di luar|belum|sudah|excl\.?|excluding|\+)\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?/gi,
+      ""
+    )
+    .replace(/\s*,?\s*\bPPN(?:\s*\d+(?:[.,]\d+)?%)?\b/gi, "")
+    .replace(/\(\s*\)/g, "")
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/,\s*([.])/g, "$1")
     .replace(/\s{2,}/g, " ")
+    .replace(/^[,.;:\s]+/, "")
     .trim();
 }
 
@@ -397,7 +409,11 @@ export function buatBarisKelayakanPromo(
   if (bagian.length === 0) {
     return "Syarat lengkap dikonfirmasi Sales.";
   }
-  const kalimat = `${ringkasan.charAt(0).toUpperCase()}${ringkasan.slice(1)}.`;
+  const ringkasanTampil = varian === "ringkas" ? bersihkanPpnRingkasanPromo(ringkasan) : ringkasan;
+  if (!ringkasanTampil) {
+    return "Syarat lengkap dikonfirmasi Sales.";
+  }
+  const kalimat = `${ringkasanTampil.charAt(0).toUpperCase()}${ringkasanTampil.slice(1)}.`;
   return syaratTertinggal ? `${kalimat} Syarat lengkap dikonfirmasi Sales.` : kalimat;
 }
 

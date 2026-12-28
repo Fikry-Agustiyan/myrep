@@ -12,7 +12,7 @@ import {
   formatBenefitPublik,
   type PaketPublik,
 } from "@/lib/katalog/tipe-katalog";
-import { buatBarisKelayakanPromo } from "@/lib/validasi/promo";
+import { bersihkanPpnRingkasanPromo, buatBarisKelayakanPromo } from "@/lib/validasi/promo";
 
 const paketRumah: PaketPublik = {
   id: "velo",
@@ -144,6 +144,37 @@ describe("katalog lanjut", () => {
     expect(sumberDetail).not.toContain('=== "Syarat lengkap dikonfirmasi Sales."');
   });
 
+  it("ringkasan promo membuang semua varian frasa PPN", () => {
+    const varian = [
+      "Harga Rp85.000 per bulan, belum termasuk PPN 11%.",
+      "Harga Rp85.000 per bulan (belum termasuk PPN 11%).",
+      "Harga Rp85.000/bulan + PPN 11%",
+      "Harga Rp85.000 per bulan di luar PPN.",
+      "Harga Rp85.000 per bulan belum PPN.",
+      "PPN 11% belum termasuk, harga Rp85.000 per bulan.",
+      "Harga Rp85.000 per bulan excl. PPN.",
+      "Harga Rp85.000 per bulan termasuk PPN11%.",
+    ];
+    for (const teks of varian) {
+      const bersih = bersihkanPpnRingkasanPromo(teks);
+      expect(bersih).not.toContain("PPN");
+      expect(bersih).toContain("Rp85.000");
+      expect(bersih).not.toContain("()");
+      expect(bersih).not.toMatch(/^[,.;:]/);
+    }
+    expect(
+      bersihkanPpnRingkasanPromo("Instalasi gratis (senilai Rp500.000, belum termasuk PPN).")
+    ).toBe("Instalasi gratis (senilai Rp500.000).");
+    const promoCakupan = {
+      nama: "Promo Cakupan",
+      deskripsi:
+        "Untuk calon pelanggan. Hanya mencakup biaya internet di luar add-on, belum termasuk PPN 11%.",
+      catatanPublik: null,
+    };
+    expect(buatBarisKelayakanPromo(promoCakupan)).not.toContain("PPN");
+    expect(buatBarisKelayakanPromo(promoCakupan, "detail")).toContain("PPN");
+  });
+
   it("upload dan FUP Business belum tercantum tanpa bukti resmi", () => {
     const sumberBisnis = readFileSync(
       resolve(process.cwd(), "src/app/(public)/bisnis/page.tsx"),
@@ -196,6 +227,15 @@ describe("katalog lanjut", () => {
     expect(screen.getByText(/Total biaya awal/)).toBeTruthy();
     expect(screen.getByText(/sesudah masa gratis add-on berakhir/)).toBeTruthy();
     expect(screen.getAllByText(/biaya awal/).length).toBeGreaterThan(1);
+    const barSticky = screen.getByRole("region", { name: "Ringkasan paket terpilih" });
+    expect(barSticky.textContent).toContain("Rp777.500 estimasi biaya awal");
+    expect(barSticky.textContent).toContain("Status PPN instalasi belum tercantum");
+    const pesanWa = decodeURIComponent(
+      screen.getByRole("link", { name: "Kirim Rincian via WhatsApp" }).getAttribute("href") ?? ""
+    );
+    expect(pesanWa).toContain(
+      "Total biaya awal (bulan pertama + instalasi): Rp777.500 (estimasi; status PPN biaya instalasi belum tercantum, mohon konfirmasi)"
+    );
 
     fireEvent.click(screen.getByRole("button", { name: /Internet \+ TV/ }));
     const dropdown = screen.getByLabelText("Pilih Paket Internet + TV") as HTMLSelectElement;
@@ -286,7 +326,9 @@ describe("katalog lanjut", () => {
     );
     const wadah = screen.getByRole("region", { name: "Daftar uji" });
     expect(wadah.className).toContain("overflow-x-auto");
-    expect(wadah.firstElementChild?.className).toContain("touch-pan-x");
+    expect(wadah.firstElementChild?.className).toContain("[touch-action:pan-x_pan-y]");
+    expect(wadah.firstElementChild?.className).not.toContain("touch-pan-x");
+    expect(wadah.firstElementChild?.className).not.toContain("touch-pan-y");
 
     const aturMetrik = (scrollLeft: number) => {
       Object.defineProperty(wadah, "scrollLeft", { value: scrollLeft, configurable: true });

@@ -740,7 +740,9 @@ export function KatalogPaketInteraktif({
       `- Total${periodeTotal} termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}`,
       ...(labelInstalasi ? [`- Biaya instalasi (sekali bayar): ${labelInstalasi}`] : []),
       ...(totalBiayaAwal !== null
-        ? [`- Total biaya awal (bulan pertama + instalasi): ${formatRupiah(totalBiayaAwal)}`]
+        ? [
+            `- Total biaya awal (bulan pertama + instalasi): ${formatRupiah(totalBiayaAwal)}${biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? " (estimasi; status PPN biaya instalasi belum tercantum, mohon konfirmasi)" : ""}`,
+          ]
         : []),
       ...(totalSesudahMasaGratis !== null
         ? [
@@ -1548,8 +1550,13 @@ export function KatalogPaketInteraktif({
             <strong>
               {paketTerpilihEstimator.hargaBulananIdr === null
                 ? "Hubungi Sales"
-                : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
+                : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " estimasi biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
             </strong>
+            {totalBiayaAwal !== null && biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? (
+              <span className={styles["label-bar-mobile"]}>
+                Status PPN instalasi belum tercantum
+              </span>
+            ) : null}
           </div>
           <CtaWa
             href={tautanWaEstimator}

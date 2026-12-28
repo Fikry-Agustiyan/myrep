@@ -214,6 +214,7 @@ describe("bundle UX katalog dan promo", () => {
     expect(pesanWa).toContain("Rincian dari estimator:");
     expect(pesanWa).toContain("Total/bulan termasuk PPN 11%: Rp333.000");
     expect(pesanWa).toContain("Biaya instalasi (sekali bayar): Gratis (senilai Rp500.000)");
+    expect(pesanWa).not.toContain("status PPN biaya instalasi belum tercantum");
   });
 
   it("pesan WA estimator memuat durasi add-on gratis dan peringatan setelah masa gratis", () => {

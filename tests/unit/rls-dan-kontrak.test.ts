@@ -425,7 +425,12 @@ describe("Kontrak seed, skema Drizzle, RLS, header keamanan, dan RBAC Server Act
     );
     expect(cssGambar).not.toContain("linear-gradient");
     expect(cssGambar).not.toContain("inisial");
-    expect(cssGambar).toContain("aspect-ratio: 4 / 1");
+    expect(cssGambar).toMatch(/\.rasio-banner\s*\{[^}]*height: 100%/);
+    const cssCarouselBanner = readFileSync(
+      resolve(process.cwd(), "src/components/banner-beranda/carousel-banner-beranda.module.css"),
+      "utf8"
+    );
+    expect(cssCarouselBanner).toMatch(/\.tautan-banner\s*\{[^}]*aspect-ratio: 4 \/ 1/);
     const manajemenBanner = readFileSync(
       resolve(process.cwd(), "src/components/admin/manajemen-banner.tsx"),
       "utf8"

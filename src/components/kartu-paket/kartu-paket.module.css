@@ -26,8 +26,13 @@
   }
 }
 
+.baris-lencana {
+  display: flex;
+  align-items: flex-start;
+  min-height: 25px;
+}
+
 .lencana-unggulan {
-  align-self: flex-start;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   background: var(--rds-primary-200);
@@ -67,15 +72,6 @@
   gap: 8px;
 }
 
-.nilai-kecepatan {
-  font-family: var(--font-sora), sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: var(--base-ink);
-}
-
 .pill-booster {
   display: inline-flex;
   align-items: center;
@@ -94,6 +90,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-height: 76px;
 }
 
 .baris-harga {
@@ -128,9 +125,9 @@
 
 .teks-hubungi-sales {
   font-family: var(--font-sora), sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--rds-primary-200);
 }
 

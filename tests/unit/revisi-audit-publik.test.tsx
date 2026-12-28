@@ -84,6 +84,13 @@ describe("revisi temuan audit publik", () => {
     expect(detail).not.toContain("Ketentuan & Ringkasan Promo");
     expect(baca("src/styles/tokens.css")).toContain("--placeholder: #4d4d4d");
   });
+  it("tabel Business hanya memuat aspek berdata dan hero punya ringkasan pilihan", () => {
+    const s = baca("src/app/(public)/bisnis/page.tsx");
+    expect(s).not.toContain("Belum tercantum di halaman Business resmi, konfirmasi Sales");
+    expect(s).toContain("Tabel ini hanya");
+    expect(s).toContain("belum tercantum di halaman Business resmi, jadi konfirmasi ke Sales");
+    expect(s).toContain('aria-label="Ringkasan pilihan Business"');
+  });
   it("label PPN tidak ganda dan tidak ada ternary identik", () => {
     const s = baca("src/components/paket/katalog-paket-interaktif.tsx");
     expect(s).not.toContain('? "total termasuk PPN" : "total termasuk PPN"');

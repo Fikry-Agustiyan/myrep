@@ -196,6 +196,37 @@ describe("kartu paket rumah yang terhubung", () => {
     ).toBeTruthy();
   });
 
+  it("harus menampilkan kecepatan sekali di judul tanpa pengulangan angka besar", () => {
+    render(
+      <KartuPaket
+        paket={{ ...paketDasar, nama: "Business 150", kecepatanBoosterMbps: null }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(screen.getByRole("heading", { name: "Business 150 Mbps" })).toBeTruthy();
+    expect(screen.getAllByText(/150 Mbps/)).toHaveLength(1);
+  });
+
+  it("harus memberi hierarki harga yang sama pada kartu tanpa harga seperti Neo", () => {
+    render(
+      <KartuPaket
+        paket={{
+          ...paketDasar,
+          nama: "Neo",
+          kecepatanMbps: 100,
+          kecepatanBoosterMbps: null,
+          hargaBulananIdr: null,
+          idealPerangkat: null,
+        }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(screen.getByRole("heading", { name: "Neo 100 Mbps" })).toBeTruthy();
+    expect(screen.getByText("Hubungi Sales untuk harga")).toBeTruthy();
+    expect(screen.getByText("Konfirmasi harga terbaru ke Sales")).toBeTruthy();
+    expect(screen.getByText("Cocok untuk pemakaian ringan")).toBeTruthy();
+  });
+
   it("harus menampilkan chevron dekoratif pada disclosure manfaat", () => {
     const { container } = render(<KartuPaket paket={paketDasar} nomorWaSales="6281234567890" />);
     const chevron = container.querySelector("summary svg");

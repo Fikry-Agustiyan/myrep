@@ -15,7 +15,55 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.isi-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
+  min-width: 0;
+}
+
+.ringkasan-pilihan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-specular);
+  border-radius: var(--radius-xl);
+  background: var(--surface-light-muted);
+}
+
+.judul-ringkasan {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--base-ink);
+}
+
+.baris-ringkasan {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--rds-primary-200);
+}
+
+.baris-ringkasan strong {
+  color: var(--base-ink);
+}
+
+.catatan-ringkasan {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rds-primary-200);
 }
 
 .breadcrumb-daftar {
@@ -234,6 +282,17 @@
 }
 
 @media (min-width: 1024px) {
+  .wadah-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    align-items: center;
+    column-gap: 48px;
+  }
+
+  .wadah-header > nav {
+    grid-column: 1 / -1;
+  }
+
   .grid-bisnis {
     grid-template-columns: repeat(3, 1fr);
     align-items: stretch;

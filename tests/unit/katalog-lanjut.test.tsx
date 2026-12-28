@@ -248,8 +248,12 @@ describe("katalog lanjut", () => {
     );
     expect(sumberBisnis).not.toContain("Simetris download : upload 1 : 1 menurut");
     expect(sumberBisnis).not.toContain("Internet UNLIMITED menurut halaman Business resmi");
-    expect(sumberBisnis).toContain('"Kecepatan upload"');
-    expect(sumberBisnis).toContain('"Kuota / FUP"');
+    expect(sumberBisnis).not.toContain('"Kecepatan upload"');
+    expect(sumberBisnis).not.toContain('"Kuota / FUP"');
+    expect(sumberBisnis).toContain("Kecepatan upload, kuota/FUP, SLA, dan kontrak");
+    expect(sumberBisnis).toContain(
+      "minimum belum tercantum di halaman Business resmi, jadi konfirmasi ke Sales"
+    );
   });
 
   it("ONT tegas per data manfaat dan biaya instalasi terbaca", () => {

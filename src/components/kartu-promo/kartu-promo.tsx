@@ -52,12 +52,13 @@ export function KartuPromo({
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 400px"
           kualitas={60}
         />
-      ) : null}
-      {angkaUtama ? (
-        <p className={styles["angka-utama"]} aria-hidden="true">
-          {angkaUtama}
-        </p>
-      ) : null}
+      ) : (
+        <div className={styles["visual-angka"]} aria-hidden="true">
+          <p className={angkaUtama ? styles["angka-utama"] : styles["nama-visual"]}>
+            {angkaUtama ?? promo.nama}
+          </p>
+        </div>
+      )}
       <div className={styles["kepala-kartu"]}>
         <Judul className={styles["judul-promo"]}>{promo.nama}</Judul>
         <LencanaStatusPromo

@@ -40,6 +40,7 @@ export function KartuPaket({
   const labelKategori = LABEL_KATEGORI_PAKET[paket.kategori];
   const labelSubTab = paket.subTab ? `${labelKategori} · ${paket.subTab}` : labelKategori;
   const kecepatanTampil = formatKecepatan(paket.kecepatanMbps);
+  const namaTampil = paket.nama.replace(new RegExp(`\\s+${paket.kecepatanMbps}$`), "");
   const kecepatanBoosterTampil = ambilKecepatanBoosterTampil(paket);
   const {
     hargaTampil,
@@ -93,32 +94,38 @@ export function KartuPaket({
         paket.labelUnggulan !== null ? styles["kartu-unggulan"] : ""
       }`}
     >
-      {paket.labelUnggulan || lencanaTambahan ? (
-        <span className={styles["lencana-unggulan"]}>{paket.labelUnggulan ?? lencanaTambahan}</span>
-      ) : null}
+      <div className={styles["baris-lencana"]}>
+        {paket.labelUnggulan || lencanaTambahan ? (
+          <span className={styles["lencana-unggulan"]}>
+            {paket.labelUnggulan ?? lencanaTambahan}
+          </span>
+        ) : null}
+      </div>
 
       <div className={styles["kepala-kartu"]}>
         {tampilkanSublabelKategori ? (
           <span className={styles["sublabel-kategori"]}>{labelSubTab}</span>
         ) : null}
         <h3 className={styles["nama-paket"]}>
-          {paket.nama} {kecepatanTampil}
+          {namaTampil} {kecepatanTampil}
           {paket.subTab ? ` · ${paket.subTab}` : ""}
         </h3>
         {persona ? <p className={styles["persona-paket"]}>Cocok untuk {persona}</p> : null}
-        <div className={styles["baris-kecepatan"]}>
-          <span className={styles["nilai-kecepatan"]}>{kecepatanTampil}</span>
-          {kecepatanBoosterTampil ? (
+        {kecepatanBoosterTampil ? (
+          <div className={styles["baris-kecepatan"]}>
             <span className={styles["pill-booster"]}>
               Boost {kecepatanBoosterTampil} Mbps, hanya selama promo aktif pelanggan baru
             </span>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
       <div className={styles["blok-harga"]}>
         {hargaTampil === null ? (
-          <span className={styles["teks-hubungi-sales"]}>{labelPpn}</span>
+          <>
+            <span className={styles["teks-hubungi-sales"]}>{labelPpn}</span>
+            <span className={styles["keterangan-harga"]}>Konfirmasi harga terbaru ke Sales</span>
+          </>
         ) : (
           <>
             <div className={styles["baris-harga"]}>

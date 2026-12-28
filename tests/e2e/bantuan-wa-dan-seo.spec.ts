@@ -65,10 +65,10 @@ test.describe("Berlangganan dan Bantuan WhatsApp Langsung serta SEO/Header", () 
     await expect(page.locator("#konten-utama form")).toHaveCount(0);
 
     const tautanGangguan = page.getByRole("link", {
-      name: "Chat Bantuan Gangguan / Tagihan",
+      name: "Hubungi Bantuan Gangguan / Tagihan",
     });
     const tautanBerlangganan = page.getByRole("link", {
-      name: "Chat Sales untuk Berlangganan",
+      name: "Hubungi Sales untuk Berlangganan",
     });
     for (const tautan of [tautanGangguan, tautanBerlangganan]) {
       await expect(tautan).toHaveAttribute("target", "_blank");

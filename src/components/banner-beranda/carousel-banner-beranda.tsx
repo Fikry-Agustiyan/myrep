@@ -195,7 +195,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
             <div
               role="group"
               aria-label="Pilih banner"
-              className="absolute right-[6.5rem] bottom-0 left-12 z-10 flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:right-auto md:left-1/2 md:w-fit md:max-w-[calc(100%-7rem)] md:-translate-x-1/2"
+              className="absolute bottom-11 left-1/2 z-10 flex w-fit max-w-[calc(100%-1rem)] -translate-x-1/2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:bottom-0 md:max-w-[calc(100%-7rem)]"
             >
               {bannerTerbit.map((item, indeks) => (
                 <button
@@ -205,7 +205,7 @@ export function CarouselBannerBeranda({ daftarBanner }: PropsCarouselBannerBeran
                   aria-label={`Tampilkan banner ${indeks + 1}: ${item.judul}`}
                   aria-current={indeks === indeksAman ? "true" : undefined}
                   onClick={() => pindahKe(indeks)}
-                  className="group inline-flex h-11 min-w-6 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light sm:min-w-11"
+                  className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-light"
                 >
                   <span
                     aria-hidden="true"

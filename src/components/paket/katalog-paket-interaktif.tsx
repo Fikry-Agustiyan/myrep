@@ -693,7 +693,10 @@ export function KatalogPaketInteraktif({
     );
     const barisGratis = hasilEstimasi.slugAddonGratisTerdeteksi.map(
       (slug) =>
-        `- Add-on ${formatNamaAddonDariSlug(slug, petaNamaAddon)}: Rp0 (sudah termasuk paket)`
+        `- Add-on ${formatNamaAddonDariSlug(slug, petaNamaAddon)}: Rp0 (${petaDurasiAddonGratis.has(slug) ? `gratis ${petaDurasiAddonGratis.get(slug)}, ` : ""}sudah termasuk paket)`
+    );
+    const adaDurasiGratis = hasilEstimasi.slugAddonGratisTerdeteksi.some((slug) =>
+      petaDurasiAddonGratis.has(slug)
     );
     const labelInstalasi = ambilLabelBiayaInstalasi(paketTerpilihEstimator);
     const rincian = [
@@ -702,6 +705,11 @@ export function KatalogPaketInteraktif({
       `- Paket: ${formatRupiah(hitungHargaDenganPpn(paketTerpilihEstimator.hargaBulananIdr, paketTerpilihEstimator.hargaTermasukPpn))}${periodeTotal} termasuk PPN 11%`,
       ...barisAddon,
       ...barisGratis,
+      ...(adaDurasiGratis
+        ? [
+            "- Catatan: add-on gratis berlaku selama durasi di atas; setelah masa gratis berakhir, biaya add-on mohon dikonfirmasi Sales.",
+          ]
+        : []),
       `- Subtotal sebelum PPN: ${formatRupiah(hasilEstimasi.subtotal)}`,
       `- PPN 11%: ${formatRupiah(hasilEstimasi.ppn)}`,
       `- Total${periodeTotal} termasuk PPN 11%: ${formatRupiah(hasilEstimasi.total)}`,
@@ -1408,6 +1416,9 @@ export function KatalogPaketInteraktif({
                     <p className={styles["catatan-estimator"]}>
                       Add-on bertanda Gratis sudah termasuk bundel paket ini, jadi tidak ditagih
                       lagi sebagai add-on berbayar.
+                      {petaDurasiAddonGratis.size > 0
+                        ? " Setelah masa gratis berakhir, biaya add-on dikonfirmasi Sales."
+                        : ""}
                     </p>
                   ) : null}
                   <p className={styles["catatan-total-estimator"]}>

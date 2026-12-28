@@ -64,26 +64,6 @@ export default async function BisnisPage() {
             nilaiBenefit(paketPro, /ont/i, "Tanya Sales"),
           ],
           [
-            "Kecepatan upload",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-          ],
-          [
-            "Kuota / FUP",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-          ],
-          [
-            "SLA",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-          ],
-          [
-            "Kontrak minimum",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-            "Belum tercantum di halaman Business resmi, konfirmasi Sales",
-          ],
-          [
             "Dukungan",
             nilaiBenefit(paketReguler, /cs prioritas/i, "Tanya Sales"),
             nilaiBenefit(paketPro, /cs prioritas/i, "Tanya Sales"),
@@ -112,33 +92,70 @@ export default async function BisnisPage() {
             </ol>
           </nav>
 
-          <span className={styles["lencana-hero"]}>
-            <Building2 size={15} aria-hidden="true" />
-            <span>MyRepublic Business · Terintegrasi dengan Moratelindo</span>
-          </span>
+          <div className={styles["isi-hero"]}>
+            <span className={styles["lencana-hero"]}>
+              <Building2 size={15} aria-hidden="true" />
+              <span>MyRepublic Business · Terintegrasi dengan Moratelindo</span>
+            </span>
 
-          <h1 className={styles["judul-halaman"]}>Solusi Internet MyRepublic Business</h1>
-          <p className={styles["deskripsi-halaman"]}>
-            Konektivitas untuk usaha dan korporasi yang kini terintegrasi bersama Moratelindo dengan
-            dukungan CS prioritas 24 jam. Business reguler memakai Dynamic Private IP, sedangkan
-            BusinessPro memakai 1 IP public static.
-          </p>
+            <h1 className={styles["judul-halaman"]}>Solusi Internet MyRepublic Business</h1>
+            <p className={styles["deskripsi-halaman"]}>
+              Konektivitas untuk usaha dan korporasi yang kini terintegrasi bersama Moratelindo
+              dengan dukungan CS prioritas 24 jam. Business reguler memakai Dynamic Private IP,
+              sedangkan BusinessPro memakai 1 IP public static.
+            </p>
 
-          <div className={styles["baris-cta-hero"]}>
-            <CtaWa
-              href={tautanWaBisnis}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["tombol-hero-primary"]}
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Hubungi Sales Business</span>
-            </CtaWa>
-            <a href="#judul-katalog-bisnis" className={styles["tombol-hero-sekunder"]}>
-              <span>Lihat Paket Business</span>
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            <div className={styles["baris-cta-hero"]}>
+              <CtaWa
+                href={tautanWaBisnis}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["tombol-hero-primary"]}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>Hubungi Sales Business</span>
+              </CtaWa>
+              <a href="#judul-katalog-bisnis" className={styles["tombol-hero-sekunder"]}>
+                <span>Lihat Paket Business</span>
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
+
+          <aside className={styles["ringkasan-pilihan"]} aria-label="Ringkasan pilihan Business">
+            <h2 className={styles["judul-ringkasan"]}>Pilih sesuai kebutuhan</h2>
+            <div className={styles["baris-ringkasan"]}>
+              <strong>Business</strong>
+              <span>
+                Dynamic Private IP, instalasi{" "}
+                {paketReguler[0]
+                  ? (ambilLabelBiayaInstalasi(paketReguler[0]) ?? "tanya Sales").replace(
+                      /^Gratis/,
+                      "gratis"
+                    )
+                  : "tanya Sales"}
+                .
+              </span>
+            </div>
+            <div className={styles["baris-ringkasan"]}>
+              <strong>BusinessPro</strong>
+              <span>
+                1 IP public static dan access point, instalasi{" "}
+                {paketPro[0]
+                  ? (ambilLabelBiayaInstalasi(paketPro[0]) ?? "tanya Sales").replace(
+                      /^Gratis/,
+                      "gratis"
+                    )
+                  : "tanya Sales"}
+                .
+              </span>
+            </div>
+            <p className={styles["catatan-ringkasan"]}>
+              Keduanya didukung CS prioritas 24 jam. Kecepatan upload, kuota/FUP, SLA, dan kontrak
+              minimum belum tercantum di halaman Business resmi, jadi konfirmasi ke Sales sebelum
+              memilih.
+            </p>
+          </aside>
         </div>
       </header>
 
@@ -162,7 +179,8 @@ export default async function BisnisPage() {
                 <caption>
                   Perbandingan Business dan BusinessPro. Pilih BusinessPro bila usaha Anda
                   membutuhkan IP public static yang alamatnya tetap; Business reguler memakai
-                  Dynamic Private IP dengan instalasi gratis pada data paket.
+                  Dynamic Private IP dengan instalasi gratis pada data paket. Tabel ini hanya memuat
+                  aspek yang tercantum pada data paket resmi.
                 </caption>
                 <thead>
                   <tr>

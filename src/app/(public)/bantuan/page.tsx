@@ -23,7 +23,7 @@ import { buatTautanWaUmum } from "@/lib/whatsapp/buat-tautan-wa";
 export const metadata: Metadata = metadataSeo("/bantuan", {
   title: "Pusat Bantuan & Layanan Pelanggan | MyRepublic",
   description:
-    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan FAQ.",
+    "Pilih bantuan gangguan dan tagihan atau berlangganan lewat WhatsApp resmi MyRepublic Indonesia, Call Center 1500-818, email info@myrepublic.co.id, dan pertanyaan umum.",
 });
 
 const PILIHAN_BANTUAN = [
@@ -32,7 +32,7 @@ const PILIHAN_BANTUAN = [
     judul: "Gangguan / Tagihan",
     deskripsi:
       "Koneksi bermasalah, tagihan tidak sesuai, atau ada kendala instalasi? Sampaikan lewat WhatsApp agar langsung ditindaklanjuti.",
-    labelTombol: "Chat Bantuan Gangguan / Tagihan",
+    labelTombol: "Hubungi Bantuan Gangguan / Tagihan",
     pesanWa:
       "Halo MyRepublic, saya pelanggan MyRepublic dan butuh bantuan terkait gangguan/tagihan layanan saya.",
     konteksWa: "Saya pelanggan MyRepublic dan butuh bantuan terkait gangguan/tagihan layanan saya.",
@@ -43,7 +43,7 @@ const PILIHAN_BANTUAN = [
     judul: "Berlangganan",
     deskripsi:
       "Tanya paket, promo yang berjalan, dan pemasangan baru langsung ke Sales MyRepublic lewat WhatsApp.",
-    labelTombol: "Chat Sales untuk Berlangganan",
+    labelTombol: "Hubungi Sales untuk Berlangganan",
     pesanWa:
       "Halo Sales MyRepublic, saya ingin bertanya dan berlangganan paket internet MyRepublic.",
     konteksWa: "Saya ingin bertanya dan berlangganan paket internet MyRepublic.",
@@ -59,7 +59,7 @@ export default async function BantuanPage() {
       <HeaderHalamanPublik
         labelBreadcrumb="Pusat Bantuan"
         judul="Pusat Bantuan MyRepublic Indonesia"
-        deskripsi="Pilih kebutuhanmu di bawah ini, lalu lanjut lewat saluran resmi MyRepublic."
+        deskripsi="Pilih kebutuhan Anda di bawah ini, lalu lanjut lewat saluran resmi MyRepublic."
         varian="gelap"
       />
 
@@ -67,11 +67,11 @@ export default async function BantuanPage() {
         <section aria-labelledby="judul-pilihan-bantuan" className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
             <h2 id="judul-pilihan-bantuan" className="text-2xl font-bold">
-              Anda butuh yang mana?
+              Bantuan apa yang Anda butuhkan?
             </h2>
             <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground">
-              Dua pilihan ini terhubung ke WhatsApp yang sama. Pesan pembukanya berbeda supaya
-              pesanmu langsung jelas sejak awal.
+              Dua pilihan ini terhubung ke WhatsApp yang sama. Pesan pembukanya berbeda supaya pesan
+              Anda langsung jelas sejak awal.
             </p>
           </div>
 
@@ -218,20 +218,20 @@ export default async function BantuanPage() {
 
         <section aria-labelledby="judul-faq-gangguan-tagihan" className="flex flex-col gap-4">
           <h2 id="judul-faq-gangguan-tagihan" className="text-2xl font-bold">
-            FAQ Gangguan &amp; Tagihan
+            Pertanyaan Gangguan &amp; Tagihan
           </h2>
           {[
             [
               "Internet mati atau sangat lambat, apa langkah pertama?",
-              "Siapkan ID pelanggan dan alamat pemasangan, lalu chat bantuan gangguan/tagihan di atas atau telepon Call Center 1500-818 agar koneksi Anda diperiksa dari sisi jaringan. Sampaikan sejak kapan gangguan terjadi dan apakah semua perangkat terdampak.",
+              "Siapkan ID pelanggan dan alamat pemasangan, lalu hubungi bantuan gangguan/tagihan lewat WhatsApp di atas atau telepon Call Center 1500-818 agar koneksi Anda diperiksa dari sisi jaringan. Sampaikan sejak kapan gangguan terjadi dan apakah semua perangkat terdampak.",
             ],
             [
               "Tagihan saya berbeda dari harga paket, kenapa?",
-              "Harga besar pada kartu paket sudah termasuk PPN 11%. Selisih dapat berasal dari add-on berbayar, sewa Set Top Box, atau biaya administrasi bila berlaku pada layanan Anda. Minta rincian tagihan lewat chat bantuan agar tiap komponen dijelaskan.",
+              "Harga besar pada kartu paket sudah termasuk PPN 11%. Selisih dapat berasal dari add-on berbayar, sewa Set Top Box, atau biaya administrasi bila berlaku pada layanan Anda. Minta rincian tagihan lewat bantuan WhatsApp agar tiap komponen dijelaskan.",
             ],
             [
               "Bagaimana cara membayar dan mengecek tagihan?",
-              "Tagihan dapat dicek dan dibayar melalui aplikasi MyRep, atau tanyakan kanal pembayaran resmi lewat chat bantuan dan Call Center 1500-818. Bayar hanya melalui kanal resmi MyRepublic.",
+              "Tagihan dapat dicek dan dibayar melalui aplikasi MyRep, atau tanyakan kanal pembayaran resmi lewat bantuan WhatsApp dan Call Center 1500-818. Bayar hanya melalui kanal resmi MyRepublic.",
             ],
           ].map(([pertanyaan, jawaban]) => (
             <details
@@ -306,13 +306,13 @@ export default async function BantuanPage() {
           <CardContent className="flex flex-col items-center gap-2 px-0">
             <CardTitle className="text-xl">Masih butuh bantuan?</CardTitle>
             <CardDescription>
-              Lihat daftar FAQ lengkap, atau langsung chat WhatsApp resmi MyRepublic.
+              Lihat daftar pertanyaan lengkap, atau langsung hubungi WhatsApp resmi MyRepublic.
             </CardDescription>
           </CardContent>
           <CardFooter className="flex flex-wrap justify-center gap-3 px-0">
             <Button asChild variant="outline">
               <Link href="/faq">
-                <span>Lihat Semua FAQ</span>
+                <span>Lihat Semua Pertanyaan</span>
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
@@ -327,7 +327,7 @@ export default async function BantuanPage() {
                 rel="noopener noreferrer"
               >
                 <MessageCircle aria-hidden="true" />
-                <span>Chat WhatsApp Resmi</span>
+                <span>Hubungi WhatsApp Resmi</span>
               </CtaWa>
             </Button>
           </CardFooter>

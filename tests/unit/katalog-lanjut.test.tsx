@@ -182,6 +182,15 @@ describe("katalog lanjut", () => {
       "Harga Rp85.000 per bulan termasuk PPN 11 persen.",
       "Harga Rp85.000 per bulan, PPN 11% belum termasuk.",
       "Harga Rp85.000 per bulan, PPN belum termasuk 11%.",
+      "Harga Rp85.000 per bulan (belum termasuk PPN) 11%.",
+      "Harga Rp85.000 per bulan (termasuk PPN) 11%.",
+      "Harga Rp85.000 per bulan (tanpa PPN) 11%.",
+      "Harga Rp85.000 per bulan (bebas PPN) 11%.",
+      "Harga Rp85.000 per bulan (incl. PPN) 11%.",
+      "Harga Rp85.000 per bulan (excl. PPN) 11%.",
+      "Harga Rp85.000 per bulan (PPN belum termasuk) 11%.",
+      "Harga Rp85.000 per bulan (belum termasuk PPN) sebesar 11%.",
+      "Harga Rp85.000 per bulan (belum termasuk PPN) 11 persen.",
     ];
     for (const teks of varian) {
       const bersih = bersihkanPpnRingkasanPromo(teks);
@@ -206,6 +215,22 @@ describe("katalog lanjut", () => {
     expect(
       bersihkanPpnRingkasanPromo("Instalasi gratis (senilai Rp500.000, belum termasuk PPN).")
     ).toBe("Instalasi gratis (senilai Rp500.000).");
+    expect(
+      bersihkanPpnRingkasanPromo("Instalasi gratis (senilai Rp500.000, belum termasuk PPN) 11%.")
+    ).toBe("Instalasi gratis (senilai Rp500.000).");
+    expect(
+      bersihkanPpnRingkasanPromo(
+        "Diskon 11% untuk pelanggan, harga Rp85.000 per bulan (belum termasuk PPN)."
+      )
+    ).toBe("Diskon 11% untuk pelanggan, harga Rp85.000 per bulan.");
+    expect(
+      bersihkanPpnRingkasanPromo(
+        "Harga Rp85.000 per bulan (belum termasuk PPN), diskon 11% untuk pelanggan."
+      )
+    ).toBe("Harga Rp85.000 per bulan, diskon 11% untuk pelanggan.");
+    expect(
+      bersihkanPpnRingkasanPromo("Harga Rp85.000 per bulan (belum termasuk PPN) dan diskon 11%.")
+    ).toBe("Harga Rp85.000 per bulan dan diskon 11%.");
     const promoCakupan = {
       nama: "Promo Cakupan",
       deskripsi:

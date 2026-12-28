@@ -256,8 +256,13 @@ export function bersihkanPpnRingkasanPromo(teks: string): string {
     String.raw`\s*,?\s*(?:(?:${awalan}\s*)?\(\s*(?:${awalan}\s*)?${inti}\s*\)|(?:${awalan}\s*)?${inti})`,
     "gi"
   );
+  const persenSesudahKurung = new RegExp(
+    String.raw`((?:${awalan}\s*)?${inti})(\s*\)+)\s*(?:sebesar\s+)?\(?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\)?`,
+    "gi"
+  );
   return teks
     .replace(/\(\s*(PPN(?:-nya)?|\d+(?:[.,]\d+)?\s*(?:%|persen))\s*\)/gi, "$1")
+    .replace(persenSesudahKurung, "$1$2")
     .replace(frasaPpn, "")
     .replace(/\(\s*[,.;:]?\s*\)/g, "")
     .replace(/\s+([.,;:])/g, "$1")

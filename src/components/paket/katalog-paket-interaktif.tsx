@@ -678,6 +678,7 @@ export function KatalogPaketInteraktif({
     : null;
   const totalBiayaAwal =
     hasilEstimasi && biayaInstalasiIdr !== null ? hasilEstimasi.total + biayaInstalasiIdr : null;
+  const instalasiBerbayar = biayaInstalasiIdr !== null && biayaInstalasiIdr > 0;
   const biayaAddonSesudahGratis = (hasilEstimasi?.slugAddonGratisTerdeteksi ?? [])
     .filter((slug) => petaDurasiAddonGratis.has(slug))
     .reduce((jumlah, slug) => {
@@ -741,7 +742,7 @@ export function KatalogPaketInteraktif({
       ...(labelInstalasi ? [`- Biaya instalasi (sekali bayar): ${labelInstalasi}`] : []),
       ...(totalBiayaAwal !== null
         ? [
-            `- Total biaya awal (bulan pertama + instalasi): ${formatRupiah(totalBiayaAwal)}${biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? " (estimasi; status PPN biaya instalasi belum tercantum, mohon konfirmasi)" : ""}`,
+            `- Total biaya awal (bulan pertama + instalasi): ${formatRupiah(totalBiayaAwal)}${instalasiBerbayar ? " (estimasi; status PPN biaya instalasi belum tercantum, mohon konfirmasi)" : ""}`,
           ]
         : []),
       ...(totalSesudahMasaGratis !== null
@@ -1483,7 +1484,7 @@ export function KatalogPaketInteraktif({
                       <div className={styles["baris-rincian"]}>
                         <dt>
                           Total biaya awal (bulan pertama + instalasi)
-                          {biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? (
+                          {instalasiBerbayar ? (
                             <span className={styles["label-gratis-struk"]}>
                               {" "}
                               status PPN biaya instalasi belum tercantum
@@ -1550,9 +1551,9 @@ export function KatalogPaketInteraktif({
             <strong>
               {paketTerpilihEstimator.hargaBulananIdr === null
                 ? "Hubungi Sales"
-                : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? " estimasi biaya awal" : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
+                : `${formatRupiah(totalBiayaAwal ?? hasilEstimasi.total)}${totalBiayaAwal !== null ? (instalasiBerbayar ? " estimasi biaya awal" : " biaya awal") : hasilEstimasi.labelPeriode === "Total/30 hari" ? "/30 hari" : "/bulan"}`}
             </strong>
-            {totalBiayaAwal !== null && biayaInstalasiIdr !== null && biayaInstalasiIdr > 0 ? (
+            {totalBiayaAwal !== null && instalasiBerbayar ? (
               <span className={styles["label-bar-mobile"]}>
                 Status PPN instalasi belum tercantum
               </span>

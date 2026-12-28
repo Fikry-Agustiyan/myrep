@@ -248,21 +248,20 @@ export function ambilSegmenPromo(promo: PromoUntukKelayakan): "calon" | "lama" |
 }
 
 export function bersihkanPpnRingkasanPromo(teks: string): string {
+  const persen = String.raw`(?:\s*(?:sebesar\s+)?\(?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\)?)?`;
+  const awalan = String.raw`(?:(?:(?:belum|sudah|tidak|tanpa|bebas)\s+)?(?:termasuk|kena|terkena|dikenakan|dikenai)|belum|sudah|tidak|tanpa|bebas(?:\s+dari)?|di\s+(?:luar|dalam)|incl\.?|including|inclusive|excl\.?|excluding|exclusive|ex\.?|\+)`;
+  const akhiran = String.raw`(?:\s+(?:(?:belum|sudah|tidak)\s+termasuk|(?:tidak\s+)?(?:dikenakan|dikenai|kena|terkena)))?`;
+  const inti = String.raw`(?:(?:sebesar\s+)?\d+(?:[.,]\d+)?\s*(?:%|persen\b)\s*)?PPN(?:-nya)?${persen}${akhiran}${persen}`;
+  const frasaPpn = new RegExp(
+    String.raw`\s*,?\s*(?:(?:${awalan}\s*)?\(\s*(?:${awalan}\s*)?${inti}\s*\)|(?:${awalan}\s*)?${inti})`,
+    "gi"
+  );
   return teks
-    .replace(
-      /\s*\((?:di luar\s+|(?:belum|sudah|tidak)\s+termasuk\s+|termasuk\s+)?PPN(?:\s*\d+(?:[.,]\d+)?%)?\)/gi,
-      ""
-    )
-    .replace(/\s*,?\s*(?:belum|sudah|tidak)?\s*termasuk\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?/gi, "")
-    .replace(/\s*,?\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?\s*(?:belum|sudah|tidak)\s*termasuk/gi, "")
-    .replace(
-      /\s*,?\s*(?:di luar|belum|sudah|excl\.?|excluding|\+)\s*PPN(?:\s*\d+(?:[.,]\d+)?%)?/gi,
-      ""
-    )
-    .replace(/\s*,?\s*\bPPN(?:\s*\d+(?:[.,]\d+)?%)?\b/gi, "")
-    .replace(/\(\s*\)/g, "")
+    .replace(/\(\s*(PPN(?:-nya)?|\d+(?:[.,]\d+)?\s*(?:%|persen))\s*\)/gi, "$1")
+    .replace(frasaPpn, "")
+    .replace(/\(\s*[,.;:]?\s*\)/g, "")
     .replace(/\s+([.,;:])/g, "$1")
-    .replace(/,\s*([.])/g, "$1")
+    .replace(/,\s*([.)])/g, "$1")
     .replace(/\s{2,}/g, " ")
     .replace(/^[,.;:\s]+/, "")
     .trim();

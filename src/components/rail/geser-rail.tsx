@@ -235,7 +235,7 @@ export function GeserRail({
         >
           <div
             ref={refWadahSlide}
-            className={`flex gap-4 ${emblaApi ? "touch-pan-y" : "[touch-action:pan-x_pan-y] [&>*]:snap-start"}`}
+            className={`flex gap-4 ${emblaApi ? "[touch-action:pan-y_pinch-zoom]" : "[touch-action:pan-x_pan-y_pinch-zoom] [&>*]:snap-start"}`}
           >
             {children}
           </div>

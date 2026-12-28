@@ -154,14 +154,55 @@ describe("katalog lanjut", () => {
       "PPN 11% belum termasuk, harga Rp85.000 per bulan.",
       "Harga Rp85.000 per bulan excl. PPN.",
       "Harga Rp85.000 per bulan termasuk PPN11%.",
+      "Harga Rp85.000 per bulan tanpa PPN 11%.",
+      "Harga Rp85.000 per bulan (tanpa PPN 11%).",
+      "Harga Rp85.000 per bulan bebas PPN 11%.",
+      "Harga Rp85.000 per bulan bebas dari PPN 11%.",
+      "Harga Rp85.000 per bulan incl. PPN 11%.",
+      "Harga Rp85.000 per bulan incl PPN.",
+      "Harga Rp85.000 per bulan including PPN 11%.",
+      "Harga Rp85.000 per bulan ex PPN 11%.",
+      "Harga Rp85.000 per bulan ex. PPN.",
+      "Harga Rp85.000 per bulan excluding PPN 11%.",
+      "Harga Rp85.000 per bulan tidak kena PPN 11%.",
+      "Harga Rp85.000 per bulan kena PPN 11%.",
+      "Harga Rp85.000 per bulan dikenakan PPN 11%.",
+      "Harga Rp85.000 per bulan tidak dikenakan PPN 11%.",
+      "Harga Rp85.000 per bulan tanpa dikenakan PPN 11%.",
+      "Harga Rp85.000 per bulan dikenai PPN 11%.",
+      "Harga Rp85.000 per bulan tidak dikenai PPN 11%.",
+      "Harga Rp85.000 per bulan, PPN sebesar 11%.",
+      "Harga Rp85.000 per bulan sebesar 11% PPN.",
+      "Harga Rp85.000 per bulan, 11% PPN.",
+      "Harga Rp85.000 per bulan termasuk 11% PPN.",
+      "Harga Rp85.000 per bulan PPN (11%).",
+      "Harga Rp85.000 per bulan (PPN) 11%.",
+      "Harga Rp85.000 per bulan (11%) PPN.",
+      "Harga Rp85.000 per bulan termasuk (PPN 11%).",
+      "Harga Rp85.000 per bulan termasuk PPN 11 persen.",
+      "Harga Rp85.000 per bulan, PPN 11% belum termasuk.",
+      "Harga Rp85.000 per bulan, PPN belum termasuk 11%.",
     ];
     for (const teks of varian) {
       const bersih = bersihkanPpnRingkasanPromo(teks);
       expect(bersih).not.toContain("PPN");
+      expect(bersih).not.toContain("11%");
+      expect(bersih).not.toContain("11 persen");
+      expect(bersih).not.toMatch(/\b(tanpa|bebas|incl|ex|kena|dikenakan|dikenai|sebesar)\b/i);
       expect(bersih).toContain("Rp85.000");
       expect(bersih).not.toContain("()");
       expect(bersih).not.toMatch(/^[,.;:]/);
     }
+    expect(
+      bersihkanPpnRingkasanPromo(
+        "Diskon 11% untuk pelanggan, harga Rp85.000 per bulan belum termasuk PPN."
+      )
+    ).toBe("Diskon 11% untuk pelanggan, harga Rp85.000 per bulan.");
+    expect(
+      bersihkanPpnRingkasanPromo(
+        "Harga Rp85.000 per bulan, bebas biaya instalasi dan tanpa biaya tambahan, belum termasuk PPN 11%."
+      )
+    ).toBe("Harga Rp85.000 per bulan, bebas biaya instalasi dan tanpa biaya tambahan.");
     expect(
       bersihkanPpnRingkasanPromo("Instalasi gratis (senilai Rp500.000, belum termasuk PPN).")
     ).toBe("Instalasi gratis (senilai Rp500.000).");
@@ -240,6 +281,21 @@ describe("katalog lanjut", () => {
     fireEvent.click(screen.getByRole("button", { name: /Internet \+ TV/ }));
     const dropdown = screen.getByLabelText("Pilih Paket Internet + TV") as HTMLSelectElement;
     expect([...dropdown.options].map((opsi) => opsi.value)).toEqual(["velo-internet-tv"]);
+  });
+
+  it("sticky instalasi gratis tampil biaya awal tanpa label estimasi", () => {
+    render(
+      <KatalogPaketInteraktif
+        daftarPaket={[paketTv]}
+        daftarAddonPerangkat={[]}
+        daftarAddonOtt={[]}
+        nomorWaSales="6281234567890"
+      />
+    );
+    const barSticky = screen.getByRole("region", { name: "Ringkasan paket terpilih" });
+    expect(barSticky.textContent).toContain("Rp277.500 biaya awal");
+    expect(barSticky.textContent).not.toContain("estimasi biaya awal");
+    expect(barSticky.textContent).not.toContain("Status PPN instalasi");
   });
 
   it("CTA kartu membawa add-on tercentang dan Hitung Estimator memindah fokus", () => {
@@ -326,9 +382,14 @@ describe("katalog lanjut", () => {
     );
     const wadah = screen.getByRole("region", { name: "Daftar uji" });
     expect(wadah.className).toContain("overflow-x-auto");
-    expect(wadah.firstElementChild?.className).toContain("[touch-action:pan-x_pan-y]");
+    expect(wadah.firstElementChild?.className).toContain("[touch-action:pan-x_pan-y_pinch-zoom]");
     expect(wadah.firstElementChild?.className).not.toContain("touch-pan-x");
     expect(wadah.firstElementChild?.className).not.toContain("touch-pan-y");
+    const sumberRail = readFileSync(
+      resolve(process.cwd(), "src/components/rail/geser-rail.tsx"),
+      "utf8"
+    );
+    expect(sumberRail).toContain("[touch-action:pan-y_pinch-zoom]");
 
     const aturMetrik = (scrollLeft: number) => {
       Object.defineProperty(wadah, "scrollLeft", { value: scrollLeft, configurable: true });

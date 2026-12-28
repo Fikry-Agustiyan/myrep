@@ -113,7 +113,7 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("beranda slide", () => {
-  it("harus mengurutkan banner, paket, promo, hiburan, FAQ, lalu ketersediaan tanpa business", async () => {
+  it("harus mengurutkan banner, paket, promo, hiburan, penghargaan, FAQ, lalu ketersediaan tanpa business", async () => {
     const { default: BerandaPage } = await import("@/app/(public)/page");
     const { container } = render(await BerandaPage());
 
@@ -122,9 +122,11 @@ describe("beranda slide", () => {
       "Promo",
       "2 Layanan/Varian OTT",
       "20 Channel TV",
+      "Penghargaan & Sertifikasi",
       "Pertanyaan yang Sering Diajukan",
       "Ketersediaan Layanan",
     ]);
+    expect(screen.getByText("ISO 27001")).toBeTruthy();
     expect(screen.queryByText(/MyRepublic Business/)).toBeNull();
     expect(container.querySelector('a[href="/bisnis"]')).toBeNull();
     expect(screen.getByRole("region", { name: "Daftar promo" })).toBeTruthy();

@@ -39,6 +39,41 @@ describe("kartu promo rumah yang terhubung", () => {
     expect(screen.getByRole("link", { name: /Lihat Detail Promo/ })).toBeTruthy();
   });
 
+  it("harus satu pita visual seragam ketika kartu bergambar, berangka, atau tanpa keduanya", () => {
+    const cssGambar = readFileSync(
+      resolve(process.cwd(), "src/components/gambar-konten/gambar-konten.module.css"),
+      "utf8"
+    );
+    const cssKartu = readFileSync(
+      resolve(process.cwd(), "src/components/kartu-promo/kartu-promo.module.css"),
+      "utf8"
+    );
+    expect(cssGambar).toMatch(/\.rasio-kartu\.wadah-promo\s*\{[^}]*aspect-ratio: 2 \/ 1/);
+    expect(cssKartu).toMatch(/\.visual-angka\s*\{[^}]*aspect-ratio: 2 \/ 1/);
+
+    const bergambar = render(
+      <KartuPromo
+        promo={{ ...promoDasar, gambarUrl: "/images/ott/vidio.webp" }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(bergambar.container.querySelectorAll("p")).toBeTruthy();
+    expect(screen.queryByText("Rp121.226")).toBeNull();
+    cleanup();
+
+    render(<KartuPromo promo={promoDasar} nomorWaSales="6281234567890" />);
+    expect(screen.getByText("Rp121.226")).toBeTruthy();
+    cleanup();
+
+    render(
+      <KartuPromo
+        promo={{ ...promoDasar, nama: "Gratis Vidio Lite", gambarUrl: null }}
+        nomorWaSales="6281234567890"
+      />
+    );
+    expect(screen.getAllByText("Gratis Vidio Lite").length).toBeGreaterThanOrEqual(2);
+  });
+
   it("harus tanpa angka karangan ketika judul tidak memuat angka", () => {
     expect(ambilAngkaUtamaPromo("Gratis Vidio Lite")).toBeNull();
   });
